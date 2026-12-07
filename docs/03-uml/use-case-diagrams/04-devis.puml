@@ -39,7 +39,6 @@ CU19 ..> CU13 : <<extend>> [remise autorisée]
 CU19 ..> CU17 : <<extend>> [remise révisée]
 CU22 ..> CU17 : <<extend>> [réserve restante]
 legend bottom
-D03/D09/D21/D22 : accord par client seul ; 15 jours par défaut ; version acceptée immuable ;
-révision suspend les travaux concernés. Réservation : échec possible sans annuler l’accord.
+D21/D27/D28 : accord client seul ; 15 jours par défaut ; dernier devis accepté historique comme plafond ; réservation complète ou attente, accord conservé.
 endlegend
 @enduml

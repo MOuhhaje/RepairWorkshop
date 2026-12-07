@@ -11,11 +11,11 @@ rectangle "RepairWorkshop" {
   usecase "CU-31\nCorriger paiement / rembourser" as CU31
   usecase "CU-32\nConsulter corrections financières" as CU32
   usecase "CU-33\nRestituer et clôturer" as CU33
-  usecase "AUX-15\nCalculer / contrôler montant final" as AUX15
+  usecase "AUX-15\nCalculer montant / dernier plafond accepté" as AUX15
   usecase "AUX-16\nContrôler paiement intégral" as AUX16
   usecase "AUX-17\nContrôler restitution" as AUX17
   usecase "AUX-18\nAnnuler erreur de saisie" as AUX18
-  usecase "AUX-19\nEnregistrer remboursement intégral" as AUX19
+  usecase "AUX-19\nRembourser intégralement et tracer dette" as AUX19
   usecase "CU-22\nLibérer réservations (réf. diagramme 05)" as CU22
 }
 G -- CU28
@@ -36,7 +36,6 @@ AUX18 --|> CU31
 AUX19 --|> CU31
 CU22 ..> CU33 : <<extend>> [réserve restante]
 legend bottom
-D06/D16–D18 : espèces, montant dû exact ; plafond frais d’échec ; zéro dû sans paiement ; succès =
-tests validés ; correction gérant seul.
+D17/D18/D27/D29 : plafond dernier accepté ; espèces ; zéro sans paiement ; correction gérant avec dette maintenue/abandonnée motivée ; restitution historique intacte.
 endlegend
 @enduml

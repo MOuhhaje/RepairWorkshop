@@ -1,0 +1,224 @@
+# DCU-07 — Finance et restitution — v0.7
+
+[Conditions et exceptions communes](00-common-conditions.md) · [Diagramme PlantUML](../use-case-diagrams/07-finance.puml) · [SVG](../use-case-diagrams/07-finance.svg)
+
+## CU-28 — Enregistrer les frais réellement engagés
+
+| Champ | Description |
+| --- | --- |
+| Objectif | Recenser frais réels admissibles d'échec/annulation après travaux. |
+| Acteurs | Gérant, réceptionniste |
+| Priorité | M |
+| Déclencheur | Issue non réussie avec frais. |
+| Préconditions | Gérant/réceptionniste ; historique des accords, dépenses et justificatifs accessible. Conditions communes applicables. |
+| EF | EF-33 |
+| CA | CA-33 |
+
+**Scénario nominal**
+
+1. Consulte diagnostic réalisé, coûts de sortie et exceptions.
+2. Identifie dernier devis réellement accepté.
+3. Enregistre frais effectivement engagés avec preuve et autorisation historique.
+4. Exclut retours et perte non automatiquement imputable.
+5. Contrôle doublons et plafond.
+6. Enregistre frais admissibles.
+
+**Scénarios alternatifs :** Aucun devis accepté : seul diagnostic réalisé accepté ; devis révisé refusé : plafond dernier accepté ; frais externes seulement si préautorisés selon politique.
+
+**Exceptions :** Fictif, non justifié, non autorisé, doublon ou dépassement : refus/finalisation bloquée. Exceptions communes applicables.
+
+**Postconditions :** Frais admissibles tracés, aucun transfert automatique de dépassement.
+
+**Règles métier / contraintes :** RG39, RG40, RG41, RG47, RG53, RG67, RG70, RG71.
+
+**Critères vérifiables :** 600 accepté, 850 refusé : 450 admissible si justifié, 650 bloqué ; sans devis accepté seulement diagnostic.
+
+**Tests proposés :** T24, T25, T35, T55, T62, T63, T71.
+
+**Précisions résiduelles :** Catégories exactes de frais et main-d'œuvre à préciser.
+
+---
+
+## CU-29 — Finaliser le montant dû
+
+| Champ | Description |
+| --- | --- |
+| Objectif | Calculer et figer la dette initiale finale. |
+| Acteurs | Gérant, réceptionniste (personnel autorisé) |
+| Priorité | M |
+| Déclencheur | Fin technique, refus définitif ou annulation. |
+| Préconditions | Gérant/réceptionniste autorisé ; issue connue ; données et justificatifs disponibles. Conditions communes applicables. |
+| EF | EF-34 |
+| CA | CA-34 |
+
+**Scénario nominal**
+
+1. Identifie issue.
+2. Récupère montant/accords historiques.
+3. AUX-15 calcule selon issue et dernier plafond accepté si applicable.
+4. Vérifie frais/diagnostic/remise et absence de doublon.
+5. Fige montant dû et état financier.
+
+**Scénarios alternatifs :** Succès : devis accepté ; sans devis accepté, diagnostic réalisé accepté seul ; échec/annulation après travaux : frais réels plafonnés ; avant diagnostic sans frais : zéro.
+
+**Exceptions :** Issue inconnue, frais non justifiés, dépassement, dossier payé modifié directement. Exceptions communes applicables.
+
+**Postconditions :** Dette exigible ou non facturable zéro ; aucun encaissement fictif.
+
+**Règles métier / contraintes :** RG15, RG30, RG39, RG40, RG41, RG46, RG47, RG48, RG55, RG56, RG59, RG64, RG67.
+
+**Critères vérifiables :** Refus initial après diagnostic 100 → 100 ; frais 650 plafond 600 bloqués ; annulation avant diagnostic sans frais → zéro.
+
+**Tests proposés :** T24, T35, T36, T55, T62, T63, T72, T73.
+
+**Précisions résiduelles :** Effet remises sur diagnostic et précision frais à fixer.
+
+---
+
+## CU-30 — Enregistrer un paiement intégral en espèces
+
+| Champ | Description |
+| --- | --- |
+| Objectif | Enregistrer règlement intégral en espèces réellement reçu. |
+| Acteurs | Gérant, réceptionniste |
+| Priorité | M |
+| Déclencheur | Remise des espèces. |
+| Préconditions | Gérant/réceptionniste ; dette positive finalisée/exigible ; aucun encaissement valide concurrent. Conditions communes applicables. |
+| EF | EF-21 |
+| CA | CA-21 |
+
+**Scénario nominal**
+
+1. Ouvre dossier.
+2. Affiche solde dû.
+3. Confirme espèces effectivement reçues pour montant exact dû.
+4. AUX-16 vérifie montant, mode, unicité.
+5. Enregistre transaction datée et auteur.
+6. Actualise situation financière.
+7. Reçu disponible CU-35.
+
+**Scénarios alternatifs :** Après correction, nouvel encaissement uniquement si dette maintenue et exigible.
+
+**Exceptions :** Partiel, acompte, carte/virement, zéro, excédent, doublon ou conflit : refus. Exceptions communes applicables.
+
+**Postconditions :** Encaissement valide unique et situation payée ; trace conservée.
+
+**Règles métier / contraintes :** RG27, RG28, RG29, RG30, RG31, RG45, RG56, RG59, RG60, RG69.
+
+**Critères vérifiables :** 850 dû : 850 espèces seulement, aucun doublon ; dette nulle interdit nouvel encaissement.
+
+**Tests proposés :** T03, T04, T19, T30, T38, T64.
+
+**Précisions résiduelles :** Traitement de monnaie rendue hors saisie du montant net exact.
+
+---
+
+## CU-31 — Corriger un paiement ou enregistrer un remboursement intégral
+
+| Champ | Description |
+| --- | --- |
+| Objectif | Corriger erreur ou rembourser intégralement avec décision de dette explicite. |
+| Acteurs | Gérant |
+| Priorité | M |
+| Déclencheur | Erreur d'encaissement ou remboursement autorisé. |
+| Préconditions | Gérant ; original existant ; pas de correction incompatible ; motif explicite. Conditions communes applicables. |
+| EF | EF-22, EF-43 |
+| CA | CA-22, CA-43 |
+
+**Scénario nominal**
+
+1. Sélectionne original.
+2. Choisit correction fictive ou remboursement réel.
+3. Saisit motif et décision de dette.
+4. Système vérifie montant/absence double correction.
+5. Pour remboursement confirme remise effective de totalité espèces.
+6. Enregistre correction liée et recalcule net/dette.
+7. Préserve restitution/clôture historique.
+
+**Scénarios alternatifs :** AUX-18 annulation fictive : aucune sortie d'espèces, dette maintenue. AUX-19 remboursement réel : dette maintenue ou abandon intégral explicitement motivé.
+
+**Exceptions :** Réceptionniste, remboursement partiel, motif absent, annulation masquant argent reçu, double correction/concurrence. Exceptions communes applicables.
+
+**Postconditions :** Original/correction conservés ; net et dette cohérents ; aucun cycle technique rouvert.
+
+**Règles métier / contraintes :** RG13, RG31, RG33, RG60, RG61, RG69.
+
+**Critères vérifiables :** 850 fictif annulé : net 0 dette 850 ; 850 réel remboursé : net 0, dette 850 ou 0 selon décision ; second remboursement refusé.
+
+**Tests proposés :** T39, T40, T54, T64, T65.
+
+**Précisions résiduelles :** Catégories de motifs et justificatifs à définir.
+
+---
+
+## CU-32 — Consulter l'historique des corrections financières
+
+| Champ | Description |
+| --- | --- |
+| Objectif | Consulter historique financier et situation de dette. |
+| Acteurs | Gérant, réceptionniste en lecture |
+| Priorité | M |
+| Déclencheur | Ouverture détail financier. |
+| Préconditions | Gérant ou réceptionniste en lecture ; ressource autorisée. Conditions communes applicables. |
+| EF | EF-43 |
+| CA | CA-43 |
+
+**Scénario nominal**
+
+1. Sélectionne dossier.
+2. Récupère original et corrections.
+3. Affiche type, montant, motif, auteur/date et décision de dette.
+4. Présente net et solde exigible.
+5. Permet vérifier calcul.
+
+**Scénarios alternatifs :** Sans paiement/correction ; dossier restitué corrigé après clôture.
+
+**Exceptions :** Accès interdit, données incohérentes ou erreur réseau. Exceptions communes applicables.
+
+**Postconditions :** Lecture seule ; aucune dette modifiée.
+
+**Règles métier / contraintes :** RG33, RG60, RG61, RG69.
+
+**Critères vérifiables :** Remboursement intégral et décision dette lisibles ; historique restitution préservé.
+
+**Tests proposés :** T40, T64, T65.
+
+**Précisions résiduelles :** Champs de lecture à détailler.
+
+---
+
+## CU-33 — Restituer un appareil et clôturer son dossier
+
+| Champ | Description |
+| --- | --- |
+| Objectif | Restituer physiquement et clôturer le dossier. |
+| Acteurs | Gérant, réceptionniste |
+| Priorité | M |
+| Déclencheur | Récupération par client. |
+| Préconditions | Gérant/réceptionniste ; dossier ouvert à restituer, issue connue, montant finalisé ; succès exige tests réussis ; dette réglée ou nulle. Conditions communes applicables. |
+| EF | EF-15, EF-23, EF-35, EF-39 |
+| CA | CA-15, CA-23, CA-35, CA-39 |
+
+**Scénario nominal**
+
+1. Ouvre dossier.
+2. AUX-17 contrôle issue, tests si succès, paiement/solde et droits.
+3. Identifie réserves restantes.
+4. Libère via CU-22 si nécessaire.
+5. Confirme remise réelle de l'appareil.
+6. Enregistre date/auteur et clôture sans changer issue.
+
+**Scénarios alternatifs :** Échec/refus/annulation avec solde réglé ; zéro dû sans paiement ; abandon décidé par gérant puis récupération ; aucune réserve restante.
+
+**Exceptions :** Dette due non réglée, succès sans tests, issue inconnue, déjà restitué ou transition interdite. Exceptions communes applicables.
+
+**Postconditions :** Restitué et clôturé ; historique technique intact ; aucune réserve inutile ; correction financière séparée possible.
+
+**Règles métier / contraintes :** RG12, RG13, RG32, RG34, RG35, RG36, RG38, RG46, RG48, RG51, RG59, RG64, RG69, RG72.
+
+**Critères vérifiables :** Échec réglé restitue sans devenir succès ; zéro dû sans transaction ; succès non payé refusé ; réceptionniste restitue abandon sous conditions.
+
+**Tests proposés :** T05, T20, T31, T36, T37, T65, T68, T73.
+
+**Précisions résiduelles :** Procédure physique de remise à préciser.
+

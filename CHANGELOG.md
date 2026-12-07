@@ -7,6 +7,14 @@
 - Correspondance visuelle avec les statuts métier proposés, sans changement des décisions D01–D06.
 - Maquettes différées jusqu'à la finalisation de la conception ; aucune fonctionnalité développée.
 
+## 0.7 — 2026-12-07
+
+- D24–D31 validées (UML-O01–O08 résolus) ; référentiel consolidé : 31 décisions, 72 RG, 46 EF, 34 ENF, 46 CA, 26 CT inchangées et 73 scénarios de validation.
+- Ajout CU-42 annulation, AUX-20 contrôle phase/droit, EF-45/46, ENF-33/34, RG63–72, T57–73.
+- Compte vérifié et accord diagnostic numérique, dernier devis accepté comme plafond, réservation complète, correction/dette motivée, consommation présumée D30, décision d'abandon gérant.
+- Mise à jour contexte, acteurs, catalogue, huit sources PlantUML et SVG, matrices de traçabilité ; ajout des 42 fiches textuelles en huit domaines.
+- Précisions résiduelles explicites ; O10–O12 ouvertes ; aucun test applicatif ni rendu PlantUML exécuté. Activités non commencées.
+
 ## 0.6 — 2026-12-07
 
 - Ajout de docs/03-uml : contexte, acteurs, catalogue CU-01–CU-41, matrice EF ↔ CU, 8 diagrammes, 19 AUX et explications des relations.

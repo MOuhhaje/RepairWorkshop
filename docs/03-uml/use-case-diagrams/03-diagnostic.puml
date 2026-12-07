@@ -4,24 +4,23 @@ skinparam shadowing false
 title 03 — Diagnostics et tarification
 actor "Gérant" as G
 actor "Réceptionniste" as R
-actor "Client" as C
+actor "Client vérifié propriétaire" as C
 actor "Technicien affecté" as T
 rectangle "RepairWorkshop" {
   usecase "CU-10\nConfigurer les tarifs" as CU10
   usecase "CU-11\nEnregistrer accord diagnostic" as CU11
   usecase "CU-12\nRéaliser / enregistrer diagnostic" as CU12
-  usecase "AUX-04\nFiger le tarif accepté" as AUX04
+  usecase "AUX-04\nFiger tarif et accord numérique horodaté" as AUX04
   usecase "AUX-05\nContrôler accord préalable" as AUX05
 }
 G -- CU10
-G -- CU11
-R -- CU11
+G -- CU11 : communication seulement
+R -- CU11 : communication seulement
 C -- CU11
 T -- CU12
 CU11 ..> AUX04 : <<include>>
 CU12 ..> AUX05 : <<include>>
 legend bottom
-D07/D15 : tarif accepté avant diagnostic, figé ; diagnostic réalisé facturable même si refus du
-devis. Preuve d’accord à préciser.
+D15/D26 : accord numérique horodaté du client propriétaire seul avant diagnostic ; personnel communique le tarif, sans valider.
 endlegend
 @enduml

@@ -1,6 +1,6 @@
-# Catalogue des cas d'utilisation — v0.6
+# Catalogue des cas d'utilisation — v0.7
 
-41 cas principaux, identifiants CU-01 à CU-41 conservés ; 36 M, 3 S, 2 C. Les regroupements de CRUD et les actions composées sont des choix de granularité, pas un nombre de pages React. Les 19 AUX sont des comportements de support proposés.
+42 cas : 37 M, 3 S, 2 C. CU-01–41 conservés ; CU-42 ajouté à DCU-02. AUX-01–19 conservés, AUX-20 contrôle l'annulation ; les AUX sont des comportements auxiliaires, pas de nouveaux objectifs utilisateur.
 
 ## 01 — Authentification et administration
 
@@ -11,7 +11,7 @@
 | CU-03 | Vérifier son adresse e-mail | Client inscrit | M |
 | CU-04 | Gérer les comptes internes | Gérant | M |
 
-## 02 — Clients, appareils et réception
+## 02 — Clients, appareils, réception et annulation
 
 | ID | Cas d'utilisation | Acteurs | Priorité |
 | --- | --- | --- | --- |
@@ -20,13 +20,14 @@
 | CU-07 | Ouvrir un dossier de réparation | Gérant, réceptionniste | M |
 | CU-08 | Consulter les dossiers de réparation | Gérant, réceptionniste, technicien affecté | M |
 | CU-09 | Affecter un technicien | Gérant, réceptionniste | M |
+| CU-42 | Annuler un dossier de réparation | Gérant et réceptionniste avant travaux ; gérant seul après démarrage | M |
 
 ## 03 — Diagnostics et tarification
 
 | ID | Cas d'utilisation | Acteurs | Priorité |
 | --- | --- | --- | --- |
 | CU-10 | Configurer les tarifs du diagnostic | Gérant | M |
-| CU-11 | Enregistrer l'accord préalable au diagnostic | Client, personnel autorisé | M |
+| CU-11 | Enregistrer l'accord préalable au diagnostic | Client vérifié propriétaire ; gérant/réceptionniste pour communication seulement | M |
 | CU-12 | Réaliser et enregistrer un diagnostic | Technicien affecté | M |
 
 ## 04 — Gestion des devis
@@ -81,8 +82,8 @@
 | CU-38 | Consulter les historiques | Personnel autorisé | S |
 | CU-39 | Recevoir des notifications métier | Destinataires autorisés, service de messagerie envisagé | C |
 | CU-40 | Exporter les données | Gérant | C |
-| CU-41 | Traiter un dossier abandonné | Gérant | S |
+| CU-41 | Traiter un dossier abandonné | Gérant (décision), réceptionniste (signalement seulement) | S |
 
 ## Contraintes générales
 
-EF-02 : authentification et autorisation par rôle/ressource en précondition et au moment de l'action. Pour les CU publics, appliquer leurs propres préconditions. Les autorisations de lecture des documents et historiques restent à préciser. Le système lui-même, React, Laravel et la base ne sont pas acteurs externes. Les mécanismes de réservation, calcul, autorisation et CUMP sont des comportements internes. Voir [diagrammes](use-case-diagrams/README.md) et [traçabilité](04-traceability-matrix.md).
+EF-02 transversal ; rôle, ressource et phase vérifiés côté serveur. CU-07 requiert compte client vérifié, CU-11 accord numérique propriétaire uniquement, CU-42 permissions selon démarrage. CU-41 décision gérant, signalement réceptionniste, restitution CU-33. D30 : pas de CU de consommation séparée ; calcul présumé dans CU-24. Voir [spécifications](use-case-specifications/README.md).

@@ -29,7 +29,6 @@ S --|> U
 C --|> U
 CU02 ..> AUX01 : <<include>>
 legend bottom
-D20/D23 : rôle CLIENT unique à l’inscription ; e-mail vérifié avant accès métier ; aucun
-rattachement historique.
+D20/D23/D25 : rôle CLIENT unique, e-mail vérifié avant accès métier et nouveau dossier ; aucun rattachement historique.
 endlegend
 @enduml

@@ -1,10 +1,10 @@
-# Acteurs UML — v0.6
+# Acteurs UML — v0.7
 
 | ID | Acteur | Objectif et limites |
 |---|---|---|
-| ACT01 | Gérant | Administration, supervision, tarifs, remises, utilisateurs, finances et statistiques. Ne décide pas à la place du client. |
-| ACT02 | Réceptionniste | Clients, appareils, dossiers, affectation, devis, paiement et restitution. Pas de remise ni correction de paiement. |
-| ACT03 | Technicien | Diagnostics, besoins en pièces, réparations et tests. Uniquement dossiers affectés. |
+| ACT01 | Gérant | Administration, supervision, tarifs, remises, utilisateurs, finances et statistiques. Annule avant/après travaux, décide abandon ; ne décide pas à la place du client. |
+| ACT02 | Réceptionniste | Clients, appareils, dossiers, affectation, devis, paiement et restitution. Annule avant travaux seulement ; signale abandon sans décider ; pas de remise ni correction paiement. |
+| ACT03 | Technicien | Diagnostics après accord numérique, besoins en pièces, réparations et tests. Uniquement dossiers affectés. |
 | ACT04 | Gestionnaire de stock | Pièces, réservations, mouvements, retours et disponibilité. Pas d'accès général aux données financières. |
 | ACT05 | Client | Accord, décision sur devis et lecture de ses propres ressources ; compte vérifié pour espace métier. |
 | ACT06 | Visiteur | Inscription autonome ; aucun rôle métier ni données privées avant authentification/vérification. |
@@ -24,4 +24,6 @@ flowchart BT
 
 Les flèches de cette vue synthétique représentent des spécialisations vers le parent. La notation UML formelle (triangle vide) est utilisée dans DCU-01.
 
-Voir [matrice des permissions v0.5](../02-requirements/08-business-policies.md). EF-02 : contrôle transversal côté serveur, jamais un contournement via un cas inclus. Les comportements automatiques déclenchés par un cas autorisé ne confèrent pas au déclencheur le droit d'exécuter directement l'opération interne.
+Voir [matrice des permissions v0.7](../02-requirements/08-business-policies.md). EF-02 : contrôle transversal côté serveur, jamais un contournement via un cas inclus. Les comportements automatiques déclenchés par un cas autorisé ne confèrent pas au déclencheur le droit d'exécuter directement l'opération interne.
+
+D25/D26 : client propriétaire actif vérifié obligatoire pour nouveau dossier ; accord diagnostic et devis par le client seul. Les associations de personnel à CU-11 et CU-41 représentent uniquement communication/signalement, jamais décision.

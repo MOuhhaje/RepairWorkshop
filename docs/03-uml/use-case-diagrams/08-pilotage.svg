@@ -1,80 +1,80 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1290 1018" width="1290" height="1018" role="img"><title>08 — Espace client et pilotage</title><desc>Diagramme UML reconstitué du modèle PlantUML ; les associations sont des traits pleins, les dépendances sont pointillées, les généralisations ont un triangle vide.</desc><defs><marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L10 6 L1 11" fill="none" stroke="#334155" stroke-width="1.4"/></marker><marker id="tri" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L12 7 L1 13 Z" fill="white" stroke="#334155" stroke-width="1.4"/></marker></defs><rect width="1290" height="1018" fill="white"/>
-<text x="645" y="30" font-family="Arial, sans-serif" font-size="22" text-anchor="middle" fill="#172334" font-weight="700">08 — Espace client et pilotage</text>
-<rect x="285" y="54" width="985" height="886" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.4"/>
-<text x="300" y="76" font-family="Arial, sans-serif" font-size="15" text-anchor="start" fill="#334155" font-weight="700">RepairWorkshop</text>
-<path d="M187 640 C222 640,274 110,309 110" fill="none" stroke="#8190a3" stroke-width="1.1"/>
-<path d="M187 640 C222 640,274 216,309 216" fill="none" stroke="#8190a3" stroke-width="1.1"/>
-<path d="M187 640 C222 640,274 640,309 640" fill="none" stroke="#8190a3" stroke-width="1.1"/>
-<path d="M187 216 C222 216,274 216,309 216" fill="none" stroke="#8190a3" stroke-width="1.1"/>
-<path d="M187 322 C222 322,274 216,309 216" fill="none" stroke="#8190a3" stroke-width="1.1"/>
-<path d="M187 216 C222 216,274 322,309 322" fill="none" stroke="#8190a3" stroke-width="1.1"/>
-<path d="M187 216 C222 216,274 428,309 428" fill="none" stroke="#8190a3" stroke-width="1.1"/>
-<path d="M187 322 C222 322,274 428,309 428" fill="none" stroke="#8190a3" stroke-width="1.1"/>
-<path d="M187 428 C222 428,274 428,309 428" fill="none" stroke="#8190a3" stroke-width="1.1"/>
-<path d="M187 216 C222 216,274 534,309 534" fill="none" stroke="#8190a3" stroke-width="1.1"/>
-<path d="M187 322 C222 322,274 534,309 534" fill="none" stroke="#8190a3" stroke-width="1.1"/>
-<path d="M187 428 C222 428,274 534,309 534" fill="none" stroke="#8190a3" stroke-width="1.1"/>
-<path d="M187 534 C222 534,274 534,309 534" fill="none" stroke="#8190a3" stroke-width="1.1"/>
-<path d="M187 216 C222 216,274 640,309 640" fill="none" stroke="#8190a3" stroke-width="1.1"/>
-<path d="M187 746 C222 746,274 640,309 640" fill="none" stroke="#8190a3" stroke-width="1.1"/>
-<path d="M187 216 C222 216,274 746,309 746" fill="none" stroke="#8190a3" stroke-width="1.1"/>
-<path d="M187 216 C222 216,274 852,309 852" fill="none" stroke="#8190a3" stroke-width="1.1"/>
-<path d="M621 428 C757.5 428,757.5 428,894 428" stroke="#334155" stroke-width="1.3" fill="none" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
-<text x="757.5" y="421" font-family="Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#172334" paint-order="stroke" stroke="white" stroke-width="4" stroke-linejoin="round">« extend »</text>
-<text x="757.5" y="434" font-family="Arial,sans-serif" font-size="10" text-anchor="middle" fill="#475569" paint-order="stroke" stroke="white" stroke-width="3">[critères saisis]</text>
-<path d="M894 534 C757.5 534,757.5 852,621 852" stroke="#334155" stroke-width="1.3" fill="none" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
-<text x="757.5" y="686" font-family="Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#172334" paint-order="stroke" stroke="white" stroke-width="4" stroke-linejoin="round">« extend »</text>
-<text x="757.5" y="699" font-family="Arial,sans-serif" font-size="10" text-anchor="middle" fill="#475569" paint-order="stroke" stroke="white" stroke-width="3">[abandon validé et réserve restante]</text>
-<rect x="23" y="186" width="164" height="60" rx="6" fill="#edf2f7" stroke="#475569"/>
-<text x="105" y="203" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#64748b" font-weight="400">« acteur »</text>
-<text x="105" y="220" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#172334" font-weight="600">Gérant</text>
-<rect x="23" y="292" width="164" height="60" rx="6" fill="#edf2f7" stroke="#475569"/>
-<text x="105" y="309" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#64748b" font-weight="400">« acteur »</text>
-<text x="105" y="326" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#172334" font-weight="600">Réceptionniste</text>
-<rect x="23" y="398" width="164" height="60" rx="6" fill="#edf2f7" stroke="#475569"/>
-<text x="105" y="415" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#64748b" font-weight="400">« acteur »</text>
-<text x="105" y="432" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#172334" font-weight="600">Technicien affecté</text>
-<rect x="23" y="504" width="164" height="60" rx="6" fill="#edf2f7" stroke="#475569"/>
-<text x="105" y="521" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#64748b" font-weight="400">« acteur »</text>
-<text x="105" y="538" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#172334" font-weight="600">Gestionnaire stock</text>
-<rect x="23" y="610" width="164" height="60" rx="6" fill="#edf2f7" stroke="#475569"/>
-<text x="105" y="627" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#64748b" font-weight="400">« acteur »</text>
-<text x="105" y="644" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#172334" font-weight="600">Client vérifié</text>
-<rect x="23" y="716" width="164" height="60" rx="6" fill="#edf2f7" stroke="#475569"/>
-<text x="105" y="733" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#64748b" font-weight="400">« acteur »</text>
-<text x="105" y="750" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#172334" font-weight="600">Service de messagerie</text>
-<text x="105" y="764" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#172334" font-weight="600">(envisagé)</text>
-<ellipse cx="465" cy="110" rx="156" ry="37" fill="#e8f1ff" stroke="#475569" stroke-width="1.15"/>
-<text x="465" y="99" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#475569" font-weight="700">CU-34</text>
-<text x="465" y="115" font-family="Arial, sans-serif" font-size="12.2" text-anchor="middle" fill="#172334" font-weight="400">Consulter espace client</text>
-<ellipse cx="465" cy="216" rx="156" ry="37" fill="#e8f1ff" stroke="#475569" stroke-width="1.15"/>
-<text x="465" y="205" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#475569" font-weight="700">CU-35</text>
-<text x="465" y="221" font-family="Arial, sans-serif" font-size="12.2" text-anchor="middle" fill="#172334" font-weight="400">Consulter / imprimer documents</text>
-<ellipse cx="465" cy="322" rx="156" ry="37" fill="#e8f1ff" stroke="#475569" stroke-width="1.15"/>
-<text x="465" y="311" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#475569" font-weight="700">CU-36</text>
-<text x="465" y="327" font-family="Arial, sans-serif" font-size="12.2" text-anchor="middle" fill="#172334" font-weight="400">Consulter tableau de bord</text>
-<ellipse cx="465" cy="428" rx="156" ry="37" fill="#e8f1ff" stroke="#475569" stroke-width="1.15"/>
-<text x="465" y="417" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#475569" font-weight="700">CU-37</text>
-<text x="465" y="433" font-family="Arial, sans-serif" font-size="12.2" text-anchor="middle" fill="#172334" font-weight="400">Rechercher et filtrer dossiers</text>
-<ellipse cx="465" cy="534" rx="156" ry="37" fill="#e8f1ff" stroke="#475569" stroke-width="1.15"/>
-<text x="465" y="523" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#475569" font-weight="700">CU-38</text>
-<text x="465" y="539" font-family="Arial, sans-serif" font-size="12.2" text-anchor="middle" fill="#172334" font-weight="400">Consulter historiques</text>
-<ellipse cx="465" cy="640" rx="156" ry="37" fill="#e8f1ff" stroke="#475569" stroke-width="1.15"/>
-<text x="465" y="629" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#475569" font-weight="700">CU-39</text>
-<text x="465" y="645" font-family="Arial, sans-serif" font-size="12.2" text-anchor="middle" fill="#172334" font-weight="400">Recevoir notifications métier (C)</text>
-<ellipse cx="465" cy="746" rx="156" ry="37" fill="#e8f1ff" stroke="#475569" stroke-width="1.15"/>
-<text x="465" y="735" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#475569" font-weight="700">CU-40</text>
-<text x="465" y="751" font-family="Arial, sans-serif" font-size="12.2" text-anchor="middle" fill="#172334" font-weight="400">Exporter données (C)</text>
-<ellipse cx="465" cy="852" rx="156" ry="37" fill="#e8f1ff" stroke="#475569" stroke-width="1.15"/>
-<text x="465" y="841" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#475569" font-weight="700">CU-41</text>
-<text x="465" y="857" font-family="Arial, sans-serif" font-size="12.2" text-anchor="middle" fill="#172334" font-weight="400">Traiter dossier abandonné (S)</text>
-<ellipse cx="1060" cy="428" rx="166" ry="37" fill="#f1f5f9" stroke="#475569" stroke-width="1.15"/>
-<text x="1060" y="417" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#475569" font-weight="700">CU-08</text>
-<text x="1060" y="433" font-family="Arial, sans-serif" font-size="12.2" text-anchor="middle" fill="#172334" font-weight="400">Consulter dossiers (réf. diagramme</text>
-<text x="1060" y="447" font-family="Arial, sans-serif" font-size="12.2" text-anchor="middle" fill="#172334" font-weight="400">02)</text>
-<ellipse cx="1060" cy="534" rx="166" ry="37" fill="#f1f5f9" stroke="#475569" stroke-width="1.15"/>
-<text x="1060" y="523" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#475569" font-weight="700">CU-22</text>
-<text x="1060" y="539" font-family="Arial, sans-serif" font-size="12.2" text-anchor="middle" fill="#172334" font-weight="400">Libérer réservations (réf.</text>
-<text x="1060" y="553" font-family="Arial, sans-serif" font-size="12.2" text-anchor="middle" fill="#172334" font-weight="400">diagramme 05)</text>
-<text x="20" y="971" font-family="Arial, sans-serif" font-size="12" text-anchor="start" fill="#334155" font-weight="400">EF02/D20/D23 : lecture par rôle et ressource ; aucun ancien dossier lié ; KPI calculés ; filtres URL. Accès documents/historiques à préciser.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1460 1083" role="img"><title>Espace client et pilotage</title><defs><marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L10 6 L1 11" fill="none" stroke="#334155"/></marker><marker id="tri" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L12 7 L1 13 Z" fill="white" stroke="#334155"/></marker></defs><rect width="1460" height="1083" fill="white"/><rect x="310" y="52" width="1125" height="963" rx="8" fill="#f8fafc" stroke="#64748b"/>
+<text x="730" y="30" font-family="Arial,sans-serif" font-size="22" text-anchor="middle" fill="#182639" font-weight="700">DCU-08 — Espace client et pilotage</text>
+<text x="325" y="76" font-family="Arial,sans-serif" font-size="15" text-anchor="start" fill="#182639" font-weight="700">RepairWorkshop</text>
+<path d="M209 695 C267 695,267 115,325 115" fill="none" stroke="#94a3b8" stroke-width="1.3" />
+<path d="M209 695 C267 695,267 231,325 231" fill="none" stroke="#94a3b8" stroke-width="1.3" />
+<path d="M209 695 C267 695,267 695,325 695" fill="none" stroke="#94a3b8" stroke-width="1.3" />
+<path d="M209 231 C267 231,267 231,325 231" fill="none" stroke="#94a3b8" stroke-width="1.3" />
+<path d="M209 347 C267 347,267 231,325 231" fill="none" stroke="#94a3b8" stroke-width="1.3" />
+<path d="M209 231 C267 231,267 347,325 347" fill="none" stroke="#94a3b8" stroke-width="1.3" />
+<path d="M209 231 C267 231,267 463,325 463" fill="none" stroke="#94a3b8" stroke-width="1.3" />
+<path d="M209 347 C267 347,267 463,325 463" fill="none" stroke="#94a3b8" stroke-width="1.3" />
+<path d="M209 463 C267 463,267 463,325 463" fill="none" stroke="#94a3b8" stroke-width="1.3" />
+<path d="M209 231 C267 231,267 579,325 579" fill="none" stroke="#94a3b8" stroke-width="1.3" />
+<path d="M209 347 C267 347,267 579,325 579" fill="none" stroke="#94a3b8" stroke-width="1.3" />
+<path d="M209 463 C267 463,267 579,325 579" fill="none" stroke="#94a3b8" stroke-width="1.3" />
+<path d="M209 579 C267 579,267 579,325 579" fill="none" stroke="#94a3b8" stroke-width="1.3" />
+<path d="M209 231 C267 231,267 695,325 695" fill="none" stroke="#94a3b8" stroke-width="1.3" />
+<path d="M209 811 C267 811,267 695,325 695" fill="none" stroke="#94a3b8" stroke-width="1.3" />
+<path d="M209 231 C267 231,267 811,325 811" fill="none" stroke="#94a3b8" stroke-width="1.3" />
+<path d="M209 231 C267 231,267 927,325 927" fill="none" stroke="#94a3b8" stroke-width="1.3" />
+<text x="267" y="571" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#24364c" paint-order="stroke" stroke="white" stroke-width="4">décision</text>
+<path d="M209 347 C267 347,267 927,325 927" fill="none" stroke="#94a3b8" stroke-width="1.3" />
+<text x="267" y="629" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#24364c" paint-order="stroke" stroke="white" stroke-width="4">signalement seulement</text>
+<path d="M675 463 C830 463,830 463,985 463" fill="none" stroke="#334155" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="830" y="455" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#24364c" paint-order="stroke" stroke="white" stroke-width="4">« extend » [critères saisis]</text>
+<path d="M985 579 C830 579,830 927,675 927" fill="none" stroke="#334155" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="830" y="745" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#24364c" paint-order="stroke" stroke="white" stroke-width="4">« extend » [abandon validé et</text>
+<text x="830" y="758" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#24364c" paint-order="stroke" stroke="white" stroke-width="4">réserve restante]</text>
+<rect x="21" y="199" width="188" height="64" rx="5" fill="#edf2f7" stroke="#64748b"/>
+<text x="115" y="219" font-family="Arial,sans-serif" font-size="10" text-anchor="middle" fill="#182639" font-weight="400">« acteur »</text>
+<text x="115" y="235" font-family="Arial,sans-serif" font-size="12" text-anchor="middle" fill="#182639" font-weight="600">Gérant</text>
+<rect x="21" y="315" width="188" height="64" rx="5" fill="#edf2f7" stroke="#64748b"/>
+<text x="115" y="335" font-family="Arial,sans-serif" font-size="10" text-anchor="middle" fill="#182639" font-weight="400">« acteur »</text>
+<text x="115" y="351" font-family="Arial,sans-serif" font-size="12" text-anchor="middle" fill="#182639" font-weight="600">Réceptionniste</text>
+<rect x="21" y="431" width="188" height="64" rx="5" fill="#edf2f7" stroke="#64748b"/>
+<text x="115" y="451" font-family="Arial,sans-serif" font-size="10" text-anchor="middle" fill="#182639" font-weight="400">« acteur »</text>
+<text x="115" y="467" font-family="Arial,sans-serif" font-size="12" text-anchor="middle" fill="#182639" font-weight="600">Technicien affecté</text>
+<rect x="21" y="547" width="188" height="64" rx="5" fill="#edf2f7" stroke="#64748b"/>
+<text x="115" y="567" font-family="Arial,sans-serif" font-size="10" text-anchor="middle" fill="#182639" font-weight="400">« acteur »</text>
+<text x="115" y="583" font-family="Arial,sans-serif" font-size="12" text-anchor="middle" fill="#182639" font-weight="600">Gestionnaire stock</text>
+<rect x="21" y="663" width="188" height="64" rx="5" fill="#edf2f7" stroke="#64748b"/>
+<text x="115" y="683" font-family="Arial,sans-serif" font-size="10" text-anchor="middle" fill="#182639" font-weight="400">« acteur »</text>
+<text x="115" y="699" font-family="Arial,sans-serif" font-size="12" text-anchor="middle" fill="#182639" font-weight="600">Client vérifié</text>
+<rect x="21" y="779" width="188" height="64" rx="5" fill="#edf2f7" stroke="#64748b"/>
+<text x="115" y="799" font-family="Arial,sans-serif" font-size="10" text-anchor="middle" fill="#182639" font-weight="400">« acteur »</text>
+<text x="115" y="815" font-family="Arial,sans-serif" font-size="12" text-anchor="middle" fill="#182639" font-weight="600">Service de messagerie</text>
+<text x="115" y="829" font-family="Arial,sans-serif" font-size="12" text-anchor="middle" fill="#182639" font-weight="600">(envisagé)</text>
+<ellipse cx="500" cy="115" rx="175" ry="38" fill="#e8f1ff" stroke="#64748b"/>
+<text x="500" y="104" font-family="Arial,sans-serif" font-size="11" text-anchor="middle" fill="#182639" font-weight="700">CU-34</text>
+<text x="500" y="120" font-family="Arial,sans-serif" font-size="12" text-anchor="middle" fill="#182639" font-weight="400">Consulter espace client</text>
+<ellipse cx="500" cy="231" rx="175" ry="38" fill="#e8f1ff" stroke="#64748b"/>
+<text x="500" y="220" font-family="Arial,sans-serif" font-size="11" text-anchor="middle" fill="#182639" font-weight="700">CU-35</text>
+<text x="500" y="236" font-family="Arial,sans-serif" font-size="12" text-anchor="middle" fill="#182639" font-weight="400">Consulter / imprimer documents</text>
+<ellipse cx="500" cy="347" rx="175" ry="38" fill="#e8f1ff" stroke="#64748b"/>
+<text x="500" y="336" font-family="Arial,sans-serif" font-size="11" text-anchor="middle" fill="#182639" font-weight="700">CU-36</text>
+<text x="500" y="352" font-family="Arial,sans-serif" font-size="12" text-anchor="middle" fill="#182639" font-weight="400">Consulter tableau de bord</text>
+<ellipse cx="500" cy="463" rx="175" ry="38" fill="#e8f1ff" stroke="#64748b"/>
+<text x="500" y="452" font-family="Arial,sans-serif" font-size="11" text-anchor="middle" fill="#182639" font-weight="700">CU-37</text>
+<text x="500" y="468" font-family="Arial,sans-serif" font-size="12" text-anchor="middle" fill="#182639" font-weight="400">Rechercher et filtrer dossiers</text>
+<ellipse cx="500" cy="579" rx="175" ry="38" fill="#e8f1ff" stroke="#64748b"/>
+<text x="500" y="568" font-family="Arial,sans-serif" font-size="11" text-anchor="middle" fill="#182639" font-weight="700">CU-38</text>
+<text x="500" y="584" font-family="Arial,sans-serif" font-size="12" text-anchor="middle" fill="#182639" font-weight="400">Consulter historiques</text>
+<ellipse cx="500" cy="695" rx="175" ry="38" fill="#e8f1ff" stroke="#64748b"/>
+<text x="500" y="684" font-family="Arial,sans-serif" font-size="11" text-anchor="middle" fill="#182639" font-weight="700">CU-39</text>
+<text x="500" y="700" font-family="Arial,sans-serif" font-size="12" text-anchor="middle" fill="#182639" font-weight="400">Recevoir notifications métier (C)</text>
+<ellipse cx="500" cy="811" rx="175" ry="38" fill="#e8f1ff" stroke="#64748b"/>
+<text x="500" y="800" font-family="Arial,sans-serif" font-size="11" text-anchor="middle" fill="#182639" font-weight="700">CU-40</text>
+<text x="500" y="816" font-family="Arial,sans-serif" font-size="12" text-anchor="middle" fill="#182639" font-weight="400">Exporter données (C)</text>
+<ellipse cx="500" cy="927" rx="175" ry="38" fill="#e8f1ff" stroke="#64748b"/>
+<text x="500" y="916" font-family="Arial,sans-serif" font-size="11" text-anchor="middle" fill="#182639" font-weight="700">CU-41</text>
+<text x="500" y="932" font-family="Arial,sans-serif" font-size="12" text-anchor="middle" fill="#182639" font-weight="400">Traiter dossier abandonné (S)</text>
+<ellipse cx="1160" cy="463" rx="175" ry="38" fill="#f1f5f9" stroke="#64748b"/>
+<text x="1160" y="452" font-family="Arial,sans-serif" font-size="11" text-anchor="middle" fill="#182639" font-weight="700">CU-08</text>
+<text x="1160" y="468" font-family="Arial,sans-serif" font-size="12" text-anchor="middle" fill="#182639" font-weight="400">Consulter dossiers (réf. diagramme 02)</text>
+<ellipse cx="1160" cy="579" rx="175" ry="38" fill="#f1f5f9" stroke="#64748b"/>
+<text x="1160" y="568" font-family="Arial,sans-serif" font-size="11" text-anchor="middle" fill="#182639" font-weight="700">CU-22</text>
+<text x="1160" y="584" font-family="Arial,sans-serif" font-size="12" text-anchor="middle" fill="#182639" font-weight="400">Libérer réservations (réf. diagramme</text>
+<text x="1160" y="598" font-family="Arial,sans-serif" font-size="12" text-anchor="middle" fill="#182639" font-weight="400">05)</text>
+<text x="22" y="1041" font-family="Arial,sans-serif" font-size="12" text-anchor="start" fill="#182639" font-weight="400">D31 : réceptionniste signale, gérant décide abandon ; restitution CU-33 par gérant/réceptionniste ; pas de clôture automatique. Lecture selon ressource.</text>
 </svg>

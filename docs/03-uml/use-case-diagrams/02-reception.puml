@@ -1,7 +1,7 @@
 @startuml
 left to right direction
 skinparam shadowing false
-title 02 — Clients, appareils et réception
+title 02 — Clients, appareils, réception et annulation
 actor "Gérant" as G
 actor "Réceptionniste" as R
 actor "Technicien affecté" as T
@@ -11,8 +11,11 @@ rectangle "RepairWorkshop" {
   usecase "CU-07\nOuvrir un dossier" as CU07
   usecase "CU-08\nConsulter les dossiers" as CU08
   usecase "CU-09\nAffecter un technicien" as CU09
-  usecase "AUX-02\nVérifier appareil et dossier actif" as AUX02
+  usecase "AUX-02\nVérifier compte vérifié, appareil et dossier actif" as AUX02
   usecase "AUX-03\nVérifier technicien actif" as AUX03
+  usecase "CU-42\nAnnuler un dossier" as CU42
+  usecase "AUX-20\nContrôler phase et droit d’annulation" as AUX20
+  usecase "CU-22\nLibérer réservations (réf. diagramme 05)" as CU22
 }
 G -- CU05
 G -- CU06
@@ -27,8 +30,11 @@ R -- CU09
 T -- CU08
 CU07 ..> AUX02 : <<include>>
 CU09 ..> AUX03 : <<include>>
+G -- CU42
+R -- CU42 : avant travaux seulement
+CU42 ..> AUX20 : <<include>>
+CU22 ..> CU42 : <<extend>> [réserve restante]
 legend bottom
-RG05–RG09 : client et appareil valides ; un seul dossier actif par appareil ; technicien actif ;
-lecture limitée aux dossiers affectés.
+D24/D25 : compte propriétaire actif vérifié ; un dossier actif par appareil. Annulation avant travaux G/R, après démarrage G seul ; interdite après succès/clôture.
 endlegend
 @enduml

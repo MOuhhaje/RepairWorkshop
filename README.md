@@ -7,16 +7,16 @@ Application web de gestion des clients, appareils électroniques, interventions,
 
 ### Phase 1 — Analyse métier (instantané v0.3)
 
-Les décisions et règles actualisées sont dans la phase 2 v0.5.
+Les décisions et règles actualisées sont dans la phase 2 v0.7.
 - [Contexte, problématique et objectifs](docs/01-discovery/01-contexte-objectifs.md)
 - [Décisions, acteurs et processus métier](docs/01-discovery/02-acteurs-processus.md)
 - [Catalogue des 38 règles de gestion](docs/01-discovery/03-regles-gestion.md)
 - [Périmètre et exigences préliminaires](docs/01-discovery/04-perimetre-exigences.md)
 - [Indicateurs, risques et scénarios de validation](docs/01-discovery/05-validation-risques.md)
 
-### Phase 2 — Ingénierie des exigences (v0.5)
+### Phase 2 — Ingénierie des exigences (v0.7 consolidée)
 
-- [Décisions D01–D23 et règles métier consolidées](docs/02-requirements/00-decisions-regles-metier.md)
+- [Décisions D01–D31 et règles métier consolidées](docs/02-requirements/00-decisions-regles-metier.md)
 - [Exigences fonctionnelles](docs/02-requirements/01-functional-requirements.md)
 - [Exigences non fonctionnelles](docs/02-requirements/02-non-functional-requirements.md)
 - [Contraintes techniques et académiques](docs/02-requirements/03-technical-constraints.md)
@@ -27,14 +27,17 @@ Les décisions et règles actualisées sont dans la phase 2 v0.5.
 
 - [Politiques métier et matrice des permissions](docs/02-requirements/08-business-policies.md)
 
-### Phase 3 — Analyse et conception UML (v0.6)
+### Phase 3 — Analyse et conception UML (v0.7)
 
 - [Index UML et hypothèses](docs/03-uml/README.md)
 - [Diagramme de contexte](docs/03-uml/01-system-context.md)
 - [Acteurs](docs/03-uml/02-actors.md)
-- [Catalogue des 41 cas d'utilisation](docs/03-uml/03-use-case-catalog.md)
+- [Catalogue des 42 cas d'utilisation](docs/03-uml/03-use-case-catalog.md)
 - [Matrice EF ↔ CU](docs/03-uml/04-traceability-matrix.md)
 - [Huit diagrammes et sources PlantUML](docs/03-uml/use-case-diagrams/README.md)
+
+- [Spécifications textuelles des 42 CU](docs/03-uml/use-case-specifications/README.md)
+- [Arbitrages résolus et précisions](docs/03-uml/use-case-specifications/10-open-issues.md)
 
 ### Identité visuelle — proposition v1.0
 - [Charte graphique RepairFlow](docs/02-design/charte-graphique.md)
@@ -49,7 +52,7 @@ La charte est une proposition à valider. Les maquettes sont différées jusqu'�
 
 ## État du projet
 
-Phases 1 et 2 documentées ; D01–D23 validées. Référentiel courant v0.5 : diagnostic payant par catégorie, frais d'échec plafonnés, paiement intégral espèces, réservation et CUMP, inscription vérifiée sans liaison historique, versionnement et rôles uniques. Les précisions résiduelles et O10–O12 restent ouvertes. Aucun test exécuté ni développement attesté. Conception UML v0.6 : contexte, acteurs, catalogue, traçabilité et huit diagrammes publiés. Prochaine étape : spécifications textuelles des CU.
+Phases 1 et 2 documentées, référentiel métier v0.7 consolidé : D01–D31, 72 RG, 46 EF, 34 ENF. UML v0.7 : 42 CU, huit diagrammes et 42 spécifications textuelles. Annulation selon phase, compte vérifié, accord numérique, dernier plafond accepté, réservation complète, dette motivée, sortie présumée consommée, décision abandon gérant. Aucun test exécuté. Prochaine étape : diagrammes d'activités. O10–O12 et précisions résiduelles ouvertes.
 
 Le travail individuel souhaité reste soumis à l’autorisation du formateur.
 

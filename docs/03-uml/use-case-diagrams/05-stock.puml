@@ -12,8 +12,8 @@ rectangle "RepairWorkshop" {
   usecase "CU-23\nGérer les références" as CU23
   usecase "CU-24\nEnregistrer un mouvement" as CU24
   usecase "CU-25\nConsulter alertes stock faible" as CU25
-  usecase "AUX-09\nContrôler disponibilité / réservation" as AUX09
-  usecase "AUX-10\nContrôler invariants du stock" as AUX10
+  usecase "AUX-09\nContrôler disponibilité de tous les besoins" as AUX09
+  usecase "AUX-10\nContrôler invariants et retours/pertes liés" as AUX10
   usecase "AUX-11\nRecalculer le CUMP" as AUX11
   usecase "AUX-12\nFiger coût historique de sortie" as AUX12
 }
@@ -34,7 +34,6 @@ CU24 ..> AUX10 : <<include>>
 AUX11 ..> CU24 : <<extend>> [entrée / retour valorisé]
 AUX12 ..> CU24 : <<extend>> [sortie physique]
 legend bottom
-D19 : disponible = physique − réservé ; 0 ≤ réservé ≤ physique. Réservation sans sortie ; retour lié
-à sortie. Réservation complète proposée.
+D28/D30 : réservation tout ou rien ; sortie présumée consommée, sauf retour/perte liée. Perte déjà sortie : aucun second décrément ; coût historique.
 endlegend
 @enduml

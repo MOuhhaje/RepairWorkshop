@@ -1,14 +1,16 @@
-# Diagrammes de cas d'utilisation — v0.6
+# Diagrammes de cas d'utilisation — v0.7
 
-Huit diagrammes, sources PlantUML éditables reprises du dossier de phase 3.2. Les aperçus SVG sont reconstruits à partir des mêmes déclarations et relations (mise en page différente des rendus Graphviz de l'archive locale). Les sources n'ont pas été exécutées avec PlantUML. Les vues partagent les identifiants CU-08, CU-21, CU-22. Les associations sont des lignes pleines ; include/extend pointillés orientés vers le cas inclus/de base ; généralisation orientée vers le parent avec triangle vide.
-
-Préconditions transversales : authentification si protégée, droit par rôle et ressource, vérification e-mail pour le client. Pas de include « se connecter » systématique. Les relations ne représentent pas simplement l'ordre chronologique. Les extensions sont exécutées si leurs conditions sont satisfaites.
+Huit vues actualisées, 42 CU et 20 AUX. Sources PlantUML et aperçus SVG reconstruits ; pas de rendu par PlantUML exécuté. Les associations étiquetées limitent la participation. EF-02 transversal.
 
 ## DCU-01 — Authentification et administration
 
-![01 — Authentification et administration](01-authentification.svg)
+![Authentification et administration](01-authentification.svg)
 
-[Source PlantUML](01-authentification.puml) · [SVG](01-authentification.svg)
+[PlantUML](01-authentification.puml) · [SVG](01-authentification.svg)
+
+Inscription inclut l'envoi du lien, vérification ultérieure autonome ; généralisation des cinq rôles inscrits.
+
+**Contraintes :** D20/D23/D25 : rôle CLIENT unique, e-mail vérifié avant accès métier et nouveau dossier ; aucun rattachement historique.
 
 | Source | Relation | Destination | Condition |
 | --- | --- | --- | --- |
@@ -17,143 +19,127 @@ Préconditions transversales : authentification si protégée, droit par rôle e
 | T | Généralisation | U | — |
 | S | Généralisation | U | — |
 | C | Généralisation | U | — |
-| CU-02 | include | AUX-01 | — |
+| CU-02 | include | AUX-01 | <<include>> |
 
-L'inscription valide déclenche obligatoirement l'envoi du lien ; la vérification est une action ultérieure autonome. Les cinq rôles héritent des interactions communes de l'utilisateur inscrit, sans cumul de permissions. Scénario : visiteur crée un compte CLIENT, reçoit le lien, vérifie l'e-mail puis accède à son espace après connexion. Rôle interne injecté, doublon ou lien invalide : refus.
+## DCU-02 — Clients, appareils, réception et annulation
 
-**Contraintes :** RG01–RG04, RG43, RG44, RG57, RG58.
+![Clients, appareils, réception et annulation](02-reception.svg)
 
-## DCU-02 — Clients, appareils et réception
+[PlantUML](02-reception.puml) · [SVG](02-reception.svg)
 
-![02 — Clients, appareils et réception](02-reception.svg)
+CU-07 inclut le contrôle du compte vérifié et de l'appareil. CU-09 contrôle le technicien. CU-42 inclut AUX-20 : recontrôle phase et rôle ; CU-22 étend CU-42 si réserve restante. Le réceptionniste ne peut annuler après début de travaux.
 
-[Source PlantUML](02-reception.puml) · [SVG](02-reception.svg)
+**Contraintes :** D24/D25 : compte propriétaire actif vérifié ; un dossier actif par appareil. Annulation avant travaux G/R, après démarrage G seul ; interdite après succès/clôture.
 
 | Source | Relation | Destination | Condition |
 | --- | --- | --- | --- |
-| CU-07 | include | AUX-02 | — |
-| CU-09 | include | AUX-03 | — |
-
-La création du dossier contrôle toujours l'appareil et l'absence de dossier actif ; l'affectation contrôle le rôle et l'activité du technicien. Créer une fiche n'est pas systématique : elle peut déjà exister. Scénario : sélectionner client/appareil, créer dossier, affecter un technicien actif. Doublon ou affectation invalide : refus.
-
-**Contraintes :** RG05–RG09, RG58.
+| CU-07 | include | AUX-02 | <<include>> |
+| CU-09 | include | AUX-03 | <<include>> |
+| CU-42 | include | AUX-20 | <<include>> |
+| CU-22 | extend | CU-42 | <<extend>> [réserve restante] |
 
 ## DCU-03 — Diagnostics et tarification
 
-![03 — Diagnostics et tarification](03-diagnostic.svg)
+![Diagnostics et tarification](03-diagnostic.svg)
 
-[Source PlantUML](03-diagnostic.puml) · [SVG](03-diagnostic.svg)
+[PlantUML](03-diagnostic.puml) · [SVG](03-diagnostic.svg)
+
+CU-11 fige tarif et preuve numérique horodatée ; personnel communique seulement. CU-12 contrôle l'accord antérieur, ne le crée pas.
+
+**Contraintes :** D15/D26 : accord numérique horodaté du client propriétaire seul avant diagnostic ; personnel communique le tarif, sans valider.
 
 | Source | Relation | Destination | Condition |
 | --- | --- | --- | --- |
-| CU-11 | include | AUX-04 | — |
-| CU-12 | include | AUX-05 | — |
-
-L'accord fige le tarif ; le diagnostic vérifie un accord déjà obtenu, sans inclure une nouvelle demande d'accord. Scénario : tarif 100 MAD accepté, changement à 120, diagnostic conserve 100 MAD ; refus si accord manquant.
-
-**Contraintes :** RG10, RG39, RG49.
+| CU-11 | include | AUX-04 | <<include>> |
+| CU-12 | include | AUX-05 | <<include>> |
 
 ## DCU-04 — Gestion des devis
 
-![04 — Gestion des devis](04-devis.svg)
+![Gestion des devis](04-devis.svg)
 
-[Source PlantUML](04-devis.puml) · [SVG](04-devis.svg)
+[PlantUML](04-devis.puml) · [SVG](04-devis.svg)
+
+Calcul/échéance et droit de décision obligatoires ; acceptation inclut traitement de réservation tout ou rien. Remise et libération de réserves conditionnelles ; dernier devis accepté conservé comme plafond historique.
+
+**Contraintes :** D21/D27/D28 : accord client seul ; 15 jours par défaut ; dernier devis accepté historique comme plafond ; réservation complète ou attente, accord conservé.
 
 | Source | Relation | Destination | Condition |
 | --- | --- | --- | --- |
-| CU-13 | include | AUX-06 | — |
-| CU-17 | include | AUX-06 | — |
-| CU-14 | include | AUX-07 | — |
-| CU-15 | include | AUX-08 | — |
-| CU-16 | include | AUX-08 | — |
-| CU-15 | include | CU-21 | — |
-| CU-19 | extend | CU-13 | remise autorisée |
-| CU-19 | extend | CU-17 | remise révisée |
-| CU-22 | extend | CU-17 | réserve restante |
-
-Établir/réviser calcule le total ; soumettre fixe l'échéance ; décider vérifie la version et le propriétaire. L'acceptation déclenche le traitement de la réservation, même sans pièce nécessaire ou en cas d'insuffisance. Remise facultative par gérant et libération d'une réserve restante : extensions conditionnelles. Scénario : devis v1 accepté 600 MAD, nouvelle panne, v2 850 MAD ; suspendre travaux concernés jusqu'à réacceptation. Plafond après refus de v2 à préciser.
-
-**Contraintes :** RG11, RG14–RG19, RG51, RG54–RG56.
+| CU-13 | include | AUX-06 | <<include>> |
+| CU-17 | include | AUX-06 | <<include>> |
+| CU-14 | include | AUX-07 | <<include>> |
+| CU-15 | include | AUX-08 | <<include>> |
+| CU-16 | include | AUX-08 | <<include>> |
+| CU-15 | include | CU-21 | <<include>> |
+| CU-19 | extend | CU-13 | <<extend>> [remise autorisée] |
+| CU-19 | extend | CU-17 | <<extend>> [remise révisée] |
+| CU-22 | extend | CU-17 | <<extend>> [réserve restante] |
 
 ## DCU-05 — Stock et réservations
 
-![05 — Stock et réservations](05-stock.svg)
+![Stock et réservations](05-stock.svg)
 
-[Source PlantUML](05-stock.puml) · [SVG](05-stock.svg)
+[PlantUML](05-stock.puml) · [SVG](05-stock.svg)
+
+Réservation contrôle tous les besoins ; sortie et libération vérifient invariants. CUMP pour entrée/retour ; coût historique à la sortie ; consommation présumée déduite des retours/pertes, pas de mouvement de consommation.
+
+**Contraintes :** D28/D30 : réservation tout ou rien ; sortie présumée consommée, sauf retour/perte liée. Perte déjà sortie : aucun second décrément ; coût historique.
 
 | Source | Relation | Destination | Condition |
 | --- | --- | --- | --- |
-| CU-21 | include | AUX-09 | — |
-| CU-22 | include | AUX-10 | — |
-| CU-24 | include | AUX-10 | — |
-| AUX-11 | extend | CU-24 | entrée / retour valorisé |
-| AUX-12 | extend | CU-24 | sortie physique |
-
-Réserver ne signifie pas sortir ; disponibilité et invariants sont contrôlés. Le CUMP est recalculé lors d'une entrée valorisée (retour au coût historique proposé) ; le coût historique est figé lors de la sortie. Ces extensions deviennent obligatoires lorsque leur condition est satisfaite. Exemple : physique 10, réserver 4 → disponible 6 ; sortir 3 → physique 7, réservé 1, disponible 6 ; libérer 1 puis retourner 1 non consommée → physique 8. Réservation tout ou rien proposée.
-
-**Contraintes :** RG20–RG26, RG37, RG42, RG50–RG53.
+| CU-21 | include | AUX-09 | <<include>> |
+| CU-22 | include | AUX-10 | <<include>> |
+| CU-24 | include | AUX-10 | <<include>> |
+| AUX-11 | extend | CU-24 | <<extend>> [entrée / retour valorisé] |
+| AUX-12 | extend | CU-24 | <<extend>> [sortie physique] |
 
 ## DCU-06 — Interventions techniques
 
-![06 — Interventions techniques](06-interventions.svg)
+![Interventions techniques](06-interventions.svg)
 
-[Source PlantUML](06-interventions.puml) · [SVG](06-interventions.svg)
+[PlantUML](06-interventions.puml) · [SVG](06-interventions.svg)
+
+Contrôler accord/affectation/pièces et état avant travaux ; succès après tests. Le technicien ne reprend pas un annulé et ne crée pas de consommation séparée.
+
+**Contraintes :** D24/D30 : aucune reprise d'un annulé ; travaux autorisés seulement ; sortie présumée consommée, retour/perte enregistrés au stock ; tests avant succès.
 
 | Source | Relation | Destination | Condition |
 | --- | --- | --- | --- |
-| CU-26 | include | AUX-13 | — |
-| CU-27 | include | AUX-14 | — |
-
-Démarrer/reprendre vérifie les préconditions. Les tests peuvent être répétés ultérieurement : pas d'include entre intervention et tests. Scénario : devis accepté, pièces requises réservées ou sorties, intervention, tests ; échec entraîne reprise autorisée ou fin technique échouée.
-
-**Contraintes :** RG09–RG12, RG34–RG37, RG46.
+| CU-26 | include | AUX-13 | <<include>> |
+| CU-27 | include | AUX-14 | <<include>> |
 
 ## DCU-07 — Gestion financière et restitution
 
-![07 — Gestion financière et restitution](07-finance.svg)
+![Gestion financière et restitution](07-finance.svg)
 
-[Source PlantUML](07-finance.puml) · [SVG](07-finance.svg)
+[PlantUML](07-finance.puml) · [SVG](07-finance.svg)
+
+Calcul du dernier plafond accepté, vérification espèces intégrales et contrôle de restitution. Correction et remboursement sont spécialisations ; dette selon motif explicite ; libération conditionnelle. Restitution n'inclut pas paiement : zéro ou paiement antérieur possible.
+
+**Contraintes :** D17/D18/D27/D29 : plafond dernier accepté ; espèces ; zéro sans paiement ; correction gérant avec dette maintenue/abandonnée motivée ; restitution historique intacte.
 
 | Source | Relation | Destination | Condition |
 | --- | --- | --- | --- |
-| CU-29 | include | AUX-15 | — |
-| CU-30 | include | AUX-16 | — |
-| CU-33 | include | AUX-17 | — |
+| CU-29 | include | AUX-15 | <<include>> |
+| CU-30 | include | AUX-16 | <<include>> |
+| CU-33 | include | AUX-17 | <<include>> |
 | AUX-18 | Généralisation | CU-31 | — |
 | AUX-19 | Généralisation | CU-31 | — |
-| CU-22 | extend | CU-33 | réserve restante |
-
-Finaliser calcule selon l'issue et le plafond. Encaisser contrôle le montant exact positif et l'absence de paiement valide. Restituer vérifie les conditions, sans obliger un nouvel encaissement : paiement antérieur ou zéro dû possible. Annulation d'erreur et remboursement réel sont des spécialisations distinctes de CU31. Réserve restante libérée à la clôture. Scénario : échec, frais autorisés 250 sous plafond 850, espèces 250 puis restitution sans déclarer succès.
-
-**Contraintes :** RG27–RG33, RG38, RG40, RG41, RG45, RG47, RG48, RG59–RG61.
+| CU-22 | extend | CU-33 | <<extend>> [réserve restante] |
 
 ## DCU-08 — Espace client et pilotage
 
-![08 — Espace client et pilotage](08-pilotage.svg)
+![Espace client et pilotage](08-pilotage.svg)
 
-[Source PlantUML](08-pilotage.puml) · [SVG](08-pilotage.svg)
+[PlantUML](08-pilotage.puml) · [SVG](08-pilotage.svg)
+
+Filtrage étend consultation ; libération conditionnelle lors abandon décidé. Réceptionniste signale seulement ; décision gérant. Notifications facultatives indépendantes de vérification.
+
+**Contraintes :** D31 : réceptionniste signale, gérant décide abandon ; restitution CU-33 par gérant/réceptionniste ; pas de clôture automatique. Lecture selon ressource.
 
 | Source | Relation | Destination | Condition |
 | --- | --- | --- | --- |
-| CU-37 | extend | CU-08 | critères saisis |
-| CU-22 | extend | CU-41 | abandon validé et réserve restante |
+| CU-37 | extend | CU-08 | <<extend>> [critères saisis] |
+| CU-22 | extend | CU-41 | <<extend>> [abandon validé et réserve restante] |
 
-La recherche et les filtres complètent facultativement la consultation ; leur combinaison est conservée dans l'URL. L'abandon validé libère les réservations restantes si nécessaire ; aucune disposition automatique. Notifications métier facultatives, distinctes de l'e-mail obligatoire de vérification. Scénario : gérant filtre par statut et technicien ; client n'accède qu'à ses documents ; technicien filtre ses dossiers affectés.
-
-**Contraintes :** RG02, RG04, RG24, RG36, RG44, RG46, RG51, RG56–RG58, RG62.
-
-## Synthèse
-
-| Diagramme | include | extend | Généralisation |
-| --- | --- | --- | --- |
-| 01-authentification | 1 | 0 | 5 |
-| 02-reception | 2 | 0 | 0 |
-| 03-diagnostic | 2 | 0 | 0 |
-| 04-devis | 6 | 3 | 0 |
-| 05-stock | 3 | 2 | 0 |
-| 06-interventions | 2 | 0 | 0 |
-| 07-finance | 3 | 1 | 2 |
-| 08-pilotage | 0 | 2 | 0 |
-| Total | 19 | 8 | 7 |
-
-Les 19 AUX ne sont pas des exigences nouvelles. Les règles de réservation complète, libération à la révision, coût du retour, échéances et permissions opérationnelles non validées restent des conventions de modélisation. Les opérations internes déclenchées par CU-15/CU-17/CU-33/CU-41 ne permettent pas au client/réceptionniste d'exécuter directement un CU réservé au stock.
+Les include ne donnent pas de droits directs au déclencheur ; les extensions s'exécutent lorsque leur garde est vraie. Les diagrammes ne sont pas des workflows. D24–D31 validées ; conventions techniques résiduelles dans le référentiel.

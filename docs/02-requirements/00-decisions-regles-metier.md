@@ -1,8 +1,8 @@
-# Décisions et règles métier — v0.5
+# Décisions et règles métier — v0.7
 
-Référentiel courant — 7 décembre 2026. D01–D23 validées. Les conventions d'implémentation et détails non explicitement arbitrés sont signalés comme propositions ; voir 07-mvp-scope.md. Les documents v0.3 et les commits v0.4 restent historiques.
+Référentiel courant. D01–D31 validées, identifiants conservés. D24–D31 résolvent UML-O01–O08. D30 remplace l'obligation de consommation séparée ; D25/D26 remplacent le parcours nouveau dossier sans compte. Les détails explicitement marqués proposés restent à confirmer.
 
-## Décisions validées
+## Décisions
 
 | ID | Décision |
 | --- | --- |
@@ -29,24 +29,32 @@ Référentiel courant — 7 décembre 2026. D01–D23 validées. Les conventions
 | D21 | O07 — Versionnement, nouvelle acceptation et validité configurable de 15 jours par défaut. |
 | D22 | O08 — MAD, deux décimales, remises par gérant, devis et reçus, sans calcul automatique de TVA. |
 | D23 | O09 — Un rôle par utilisateur et matrice des permissions validée. |
+| D24 | UML-O01 — CU-42 : annulation par gérant ou réceptionniste avant travaux, par gérant seul après démarrage ; interdite après succès ou clôture. |
+| D25 | UML-O02 — Compte client vérifié obligatoire avant ouverture de tout nouveau dossier. |
+| D26 | UML-O03 — Accord numérique horodaté du client propriétaire dans son espace client avant diagnostic. |
+| D27 | UML-O04 — Frais réels justifiés et autorisés, diagnostic inclus, plafonnés au dernier devis effectivement accepté. |
+| D28 | UML-O05 — Réservation atomique complète, sans réservation partielle. |
+| D29 | UML-O06 — Dette maintenue ou abandonnée selon motif explicite ; correction de saisie et remboursement réel distincts. |
+| D30 | UML-O07 — Sortie considérée consommée sauf retour ou perte explicitement enregistré. |
+| D31 | UML-O08 — Décision d'abandon par gérant ; restitution par gérant ou réceptionniste. |
 
 ## Règles consolidées
 
 | ID | Règle |
 | --- | --- |
 | RG01 | Chaque utilisateur possède une adresse e-mail unique. |
-| RG02 | Un utilisateur possède un seul rôle ; les droits sont limités par la matrice de permissions et la ressource (D23). |
+| RG02 | Un utilisateur possède un seul rôle ; droits par rôle, ressource et phase de travaux ; annulation conditionnelle D24, décision d'abandon D31. |
 | RG03 | Un utilisateur désactivé ne peut pas se connecter. |
 | RG04 | Un client ne peut accéder qu'à ses propres données. |
-| RG05 | Un client possédant un historique de réparation ne peut pas être supprimé définitivement. |
+| RG05 | Un client avec historique ne peut être supprimé définitivement. Aucune suppression de fiche liée à un compte ou dépendance bloquante ; anciennes fiches conservées sans rattachement MVP. |
 | RG06 | Chaque appareil appartient à un client. |
-| RG07 | Chaque dossier concerne un seul appareil. |
+| RG07 | Un dossier concerne un seul appareil ; tout nouveau dossier exige le compte actif CLIENT vérifié du propriétaire (D25). |
 | RG08 | Un appareil peut avoir plusieurs réparations successives, mais un seul dossier actif à la fois. |
 | RG09 | Une réparation nécessite un technicien affecté par le gérant ou le réceptionniste (D10). |
-| RG10 | Le diagnostic requiert l'accord préalable du client sur son tarif ; le diagnostic réalisé précède la soumission du devis (D15). |
+| RG10 | Diagnostic uniquement après accord numérique horodaté du client propriétaire sur son tarif dans son espace ; diagnostic réalisé avant soumission du devis (D15,D26). |
 | RG11 | Le démarrage ou la reprise des travaux concernés exige le devis en vigueur accepté dans sa période de validité ; une version expirée non acceptée ne peut être acceptée (D03,D09,D21). |
 | RG12 | Une réparation ne peut être déclarée réussie sans validation des tests techniques. |
-| RG13 | Un dossier clôturé ne peut plus être modifié directement. |
+| RG13 | Dossier clôturé non modifiable directement ; correction financière distincte et tracée autorisée au gérant sans réouverture technique (D29). |
 | RG14 | Chaque devis est associé à un dossier de réparation. |
 | RG15 | Total du devis = diagnostic accepté + pièces + main-d'œuvre et autres lignes autorisées − remises autorisées ; diagnostic inclus une seule fois, montants MAD à deux décimales, sans calcul TVA (D15,D22). |
 | RG16 | Les prix sont positifs ou nuls ; les quantités sont des entiers strictement positifs. |
@@ -56,7 +64,7 @@ Référentiel courant — 7 décembre 2026. D01–D23 validées. Les conventions
 | RG20 | Chaque pièce possède une référence unique. |
 | RG21 | Le stock physique, le stock réservé et le stock disponible ne peuvent être négatifs ; réservé ≤ physique et disponible = physique − réservé (D19). |
 | RG22 | Une réservation ne dépasse pas le disponible ; une sortie liée à une réparation ne dépasse pas la quantité réservée restante ni le physique, sous contrôle atomique. |
-| RG23 | Toute sortie pour réparation est liée à la réservation, au dossier et à l'intervention concernée ; sortie et consommation réelle sont distinctes (D11,D19). |
+| RG23 | Sortie pour intervention liée à réservation, dossier et intervention ; présumée consommée sauf retour ou perte explicitement enregistré (D30). Aucun second décrément à la consommation. |
 | RG24 | Chaque mouvement conserve sa date, sa quantité et son responsable. |
 | RG25 | Une alerte est déclenchée lorsque le stock atteint ou descend sous le seuil minimal. |
 | RG26 | Une pièce ayant un historique de mouvements ne peut pas être supprimée définitivement. |
@@ -68,24 +76,24 @@ Référentiel courant — 7 décembre 2026. D01–D23 validées. Les conventions
 | RG32 | Après succès, restitution seulement si tests validés et montant dû intégralement réglé, ou montant nul (D17). |
 | RG33 | Seul le gérant peut annuler un encaissement erroné ou enregistrer un remboursement intégral effectif ; conserver l'original, motif, montant, date et auteur ; aucune suppression ni double correction (D18). |
 | RG34 | Tout changement de statut respecte les transitions autorisées. |
-| RG35 | Une réparation annulée ne peut pas être poursuivie directement. |
+| RG35 | Dossier annulé non repris directement, historique conservé ; annulation distincte de restitution et clôture (D24). |
 | RG36 | Tout changement de statut est traçable. |
 | RG37 | Si les pièces indispensables ne peuvent être réservées après acceptation, le dossier attend les pièces ; une reprise nécessite les pièces requises sorties ou réservées pour le dossier selon son étape. |
 | RG38 | La restitution est enregistrée avec sa date et son responsable. |
 | RG39 | Tarif du diagnostic configuré par catégorie, communiqué et accepté avant diagnostic ; valeur historique conservée ; facturable une fois réalisé même sans réparation ; inclus dans le devis (D15). |
-| RG40 | En cas d'échec, seuls frais effectivement engagés, justifiés et préalablement autorisés, diagnostic compris, sont facturables, plafonnés au devis accepté applicable (D16). |
-| RG41 | Aucun coût compté deux fois, notamment le diagnostic ; une pièce retournée non consommée n'est pas facturable. |
+| RG40 | Frais d'échec/annulation après travaux : uniquement frais réels justifiés et préautorisés, diagnostic inclus, plafonnés au dernier devis effectivement accepté ; devis refusé/soumis ne constitue pas autorisation (D27). Sans devis jamais accepté, seul diagnostic réalisé et accepté facturable. |
+| RG41 | Aucun double comptage ; pièce retournée exclue des consommations facturables ; perte exclue des consommations présumées et non automatiquement facturable. |
 | RG42 | L'acceptation du devis déclenche la réservation selon disponibilité, sans diminution du physique ; seule la sortie effective diminue le physique et consomme la réservation correspondante (D19). |
 | RG43 | L'inscription autonome crée seulement un compte de rôle client unique ; vérification e-mail obligatoire avant accès à l'espace client (D20,D23). |
 | RG44 | Aucun rattachement, fusion ou récupération d'une ancienne fiche ou de ses dossiers par un nouveau compte dans le MVP, même si e-mail ou téléphone concordent (D20). |
 | RG45 | Encaissement en espèces uniquement, sur place, enregistré par gérant ou réceptionniste ; aucun paiement bancaire, carte ou virement (D18). |
 | RG46 | Résultat technique, restitution, avancement et état financier restent distincts ; un échec restitué n'est pas un succès. |
-| RG47 | Frais non justifiés, non autorisés, non engagés, ou dépassant le plafond applicable ne peuvent être imputés au client ; le dépassement bloque la finalisation jusqu'à correction conforme (D16). |
+| RG47 | Frais fictifs, non autorisés, non justifiés ou dépassement du dernier devis accepté interdits ; finalisation bloquée jusqu'à correction conforme, sans transfert automatique au client. |
 | RG48 | Après refus, annulation ou échec, restitution possible avec résultat technique conservé, montant dû intégralement réglé ou nul ; un diagnostic non réalisé sans autres frais autorisés ne donne lieu à aucun paiement (D17). |
-| RG49 | Le gérant configure le tarif par catégorie ; le dossier conserve le tarif et la preuve de l'accord préalable ; une modification de tarif ne change pas l'accord historique (D15). |
-| RG50 | Après acceptation, réserver atomiquement les quantités requises disponibles par référence ; si insuffisance, aucune réservation partielle dans le MVP (convention proposée), dossier en attente ; nouvelle tentative possible (D19). |
-| RG51 | Une réservation est liée au dossier et à la version du devis ; annulation, abandon validé, remplacement ou clôture libèrent les quantités réservées non sorties. Après remplacement, réserver à nouveau sur la version acceptée (convention proposée). |
-| RG52 | Le retour d'une pièce non consommée réintègre le physique à partir de la sortie d'origine, sans dépasser la quantité sortie non consommée/non retournée ; aucune réservation recréée automatiquement. |
+| RG49 | Gérant configure tarif par catégorie ; accord numérique du client conserve identifiant, dossier, montant, date/heure serveur et version des conditions présentées (détail de preuve proposé). Personnel ne valide pas à sa place. |
+| RG50 | Après acceptation, réservation atomique complète des besoins restants ; si une référence insuffisante aucune nouvelle réservation partielle, dossier en attente, accord conservé ; nouvelle tentative autorisée (D28). |
+| RG51 | Réservations liées à dossier/version ; annulation, abandon validé si devenues inutiles, remplacement ou clôture libèrent les quantités non sorties ; nouvelle réservation sur nouveau devis accepté, sans dupliquer sorties historiques. |
+| RG52 | Retour réel d'une pièce utilisable déjà sortie, lié à sortie d'origine ; quantité cumulée retournée + perdue ≤ quantité sortie ; réintègre physique sans recréer automatiquement une réservation (D30). |
 | RG53 | Les entrées valorisent le stock par CUMP ; la sortie conserve son coût unitaire historique ; le retour reprend le coût de sortie. Une réservation n'affecte pas le CUMP. Précision interne et arrondi à fixer en architecture. |
 | RG54 | Tout devis soumis enregistre une date d'expiration calculée à partir de sa durée configurable (15 jours par défaut) ; seules les versions en vigueur, soumises et non expirées peuvent être acceptées. Une acceptation valide reste valable pour les travaux convenus. |
 | RG55 | Seul le gérant applique une remise ; après acceptation, toute remise exige une nouvelle version et un nouvel accord. Le total ne peut être négatif ; la remise ne supprime pas le diagnostic dû en cas de refus/échec sans politique explicite. |
@@ -93,48 +101,46 @@ Référentiel courant — 7 décembre 2026. D01–D23 validées. Les conventions
 | RG57 | Une inscription publique vérifie l'e-mail avant accès aux données métier ; un e-mail de compte déjà utilisé ne crée pas un deuxième compte ; aucune ancienne fiche n'est automatiquement liée. |
 | RG58 | Les comptes internes sont gérés par le gérant ; technicien limité aux dossiers affectés, stock limité aux données nécessaires aux pièces, client limité à ses propres ressources ; aucune exception pour l'accord du devis. |
 | RG59 | Un dossier au montant nul a un état financier non facturable/soldé sans encaissement ; aucune transaction de 0 DH n'est enregistrée. |
-| RG60 | Annulation d'une erreur d'enregistrement et remboursement réel sont distincts ; remboursement en espèces intégral, unique, enregistré après remise effective ; annulation ne doit pas effacer un encaissement réel non remboursé. Une nouvelle perception n'est possible que si une dette reste exigible. |
-| RG61 | Après remboursement ou correction, le solde exigible est recalculé à partir de la dette corrigée et des encaissements nets ; un dossier déjà restitué reste historiquement restitué. Procédure de correction après clôture à préciser. |
-| RG62 | Le gérant ou réceptionniste peut clôturer un dossier abandonné uniquement selon procédure autorisée ; aucune destruction/revente ni suppression automatique ; jusqu'à décision le dossier reste ouvert. |
+| RG60 | Correction d'encaissement fictif distincte du remboursement réel en espèces intégral, unique, enregistré par gérant après remise effective ; une erreur de saisie ne masque pas de l'argent réellement reçu ; nouveau paiement seulement si dette exigible. |
+| RG61 | Dette maintenue ou abandonnée selon motif explicite du gérant ; annulation d'encaissement fictif maintient dette ; remboursement réel réduit encaissements nets, dette maintenue ou abandonnée selon décision tracée ; restitution historique intacte (D29). |
+| RG62 | Gérant seul décide officiellement de l'abandon ; réceptionniste peut signaler, gérant ou réceptionniste exécute restitution selon RG32/RG48 ; aucune clôture automatique, suppression, destruction ou revente ; dossier reste ouvert jusqu'à fin autorisée (D31). |
+| RG63 | Annulation avant démarrage des travaux : gérant ou réceptionniste ; après démarrage : gérant seul. Annulation interdite après succès ou clôture. Diagnostic ne constitue pas le démarrage des travaux de réparation (interprétation de D24). |
+| RG64 | Annulation trace auteur, date, motif, état/issue et arrête les travaux ; libère les réservations restantes, conserve sorties et accords historiques ; prépare le montant dû et la restitution sans clôturer ni supprimer. |
+| RG65 | Nouveau dossier interdit sans compte CLIENT actif vérifié lié à la fiche propriétaire ; ancienne fiche non liée reste historique, sans rattachement autorisé (D25). |
+| RG66 | Accord diagnostic numérique explicite du client propriétaire vérifié, horodaté côté serveur, montant figé ; absence/refus bloque diagnostic ; employé ne peut accepter ni modifier l'accord historique (D26). |
+| RG67 | Dernier devis effectivement accepté conservé comme référence historique de plafond malgré remplacement/refus/expiration d'une nouvelle version. Chaque dépense doit avoir été autorisée lorsqu'engagée ; sans devis accepté, seulement diagnostic réalisé accepté (D27). |
+| RG68 | Réservation complète des besoins restants en une transaction ; insuffisance d'une seule référence entraîne attente sans nouvelle réservation partielle, physique inchangé ; acceptation reste valide (D28). |
+| RG69 | Correction financière trace type, motif, décision de dette, montant, auteur/date et original ; annulation d'erreur maintient dette, remboursement réel intégral avec dette maintenue ou abandon intégral de dette explicitement motivé ; aucune double correction. Une correction post-clôture ne rouvre pas le dossier (D29). |
+| RG70 | Consommation présumée = sortie − retours − pertes liées ; quantités entières non négatives, retours et pertes cumulés ≤ sortie. Aucun événement de consommation supplémentaire obligatoire (D30). |
+| RG71 | Perte d'une pièce déjà sortie est liée à la sortie et ne diminue pas le physique une deuxième fois ; perte dans le stock diminue le physique sous invariants. Retour réintègre le physique au coût historique ; perte exclue de consommation présumée et ne devient pas automatiquement facturable. |
+| RG72 | Gérant décide/justifie l'abandon ; réceptionniste peut signaler mais non décider ; restitution par gérant ou réceptionniste après contrôle financier/technique applicable, aucune disposition automatique (D31). |
 
-## Processus cible
+## Parcours cible (synthèse, pas encore diagramme d'activités UML)
 
 ```mermaid
 flowchart TD
- A[Réception et affectation] --> B[Tarif diagnostic annoncé]
- B --> C{Accord préalable ?}
- C -->|Non| Z[Fin sans diagnostic]
- C -->|Oui| D[Diagnostic réalisé]
- D --> E[Devis avec diagnostic inclus et échéance]
- E --> F{Acceptation valide ?}
- F -->|Refus définitif| G[Diagnostic dû]
- F -->|Révision ou expiration| E
- F -->|Oui| H{Réservation possible ?}
- H -->|Non| I[Attente pièces]
- I --> H
- H -->|Oui| J[Réservation sans sortie physique]
- J --> K[Sortie effective et intervention]
- K --> L{Tests réussis ?}
- L -->|Oui| M[Total devis accepté]
- L -->|Échec définitif| N[Frais réels autorisés plafonnés]
- L -->|Reprise autorisée| K
- G --> P{Montant dû positif ?}
- M --> P
- N --> P
- Z --> P
- P -->|Oui| Q[Encaissement intégral en espèces]
- P -->|Non| R[Restitution et clôture]
- Q --> R
+ A[Compte client vérifié] --> B[Réception et affectation]
+ B --> C[Accord numérique diagnostic]
+ C -->|Refus ou annulation| Z[Fin sans diagnostic]
+ C -->|Accord| D[Diagnostic réalisé]
+ D --> E[Devis avec échéance]
+ E -->|Refus sans devis accepté| F[Diagnostic dû]
+ E -->|Acceptation| G{Réservation complète possible ?}
+ G -->|Non| H[Attente sans réservation partielle]
+ H --> G
+ G -->|Oui| I[Sortie effective présumée consommée]
+ I --> J[Intervention et tests]
+ J -->|Succès| K[Total du devis accepté]
+ J -->|Échec ou annulation autorisée| L[Frais réels plafonnés au dernier accepté]
+ J -->|Révision| E
+ Z --> M[Finaliser montant dû]
+ F --> M
+ K --> M
+ L --> M
+ M --> N{Montant positif ?}
+ N -->|Oui| P[Encaissement espèces intégral]
+ N -->|Non| Q[Restitution et clôture]
+ P --> Q
 ```
 
-En cas de version révisée, suspendre les travaux concernés, conserver les frais et sorties historiques, libérer les réservations non sorties selon convention et réserver sur la version nouvellement acceptée. Le plafond applicable aux dépenses déjà autorisées après révision/refus nécessite une précision métier. Annulation/abandon : conserver le résultat et libérer les réservations non nécessaires ; appareil abandonné sans décision reste ouvert.
-
-## Modèle d'états proposé
-
-- Avancement : réception, accord diagnostic, diagnostic, attente devis, accepté, attente pièces, intervention, tests, fin technique, clôture.
-- Résultat technique : non déterminé, succès, échec, non réalisé.
-- Devis : brouillon, soumis, accepté, refusé, expiré, remplacé ; expiration seulement pour une version encore en attente d'accord.
-- Situation financière : non payé, payé, non facturable (zéro dû), à recalculer après correction. Transactions : encaissement, annulation d'erreur, remboursement intégral effectif ; historiques indépendants.
-- Restitution : non restitué, restitué, avec date et responsable.
-
-Voir [politique métier et permissions](08-business-policies.md) et [périmètre](07-mvp-scope.md).
+Annulation CU-42 : avant travaux gérant/réceptionniste ; après démarrage gérant seul ; interdite après succès/clôture. Historique et résultat préservés, réserve non sortie libérée, pas de restitution implicite. Révision : conserver dernier accord historique et coûts autorisés, suspendre travaux concernés, nouvelle acceptation. Situation financière distincte : payé/non payé/non facturable ; corrections gérant, dette maintenue ou abandonnée motivée, sans réouverture technique. Abandon : décision gérant, dossier ouvert jusqu'à fin autorisée. Voir politiques et spécifications UML.

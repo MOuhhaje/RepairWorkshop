@@ -36,11 +36,11 @@ S -- CU38
 G -- CU39
 MAIL -- CU39
 G -- CU40
-G -- CU41
+G -- CU41 : décision
+R -- CU41 : signalement seulement
 CU37 ..> CU08 : <<extend>> [critères saisis]
 CU22 ..> CU41 : <<extend>> [abandon validé et réserve restante]
 legend bottom
-EF02/D20/D23 : lecture par rôle et ressource ; aucun ancien dossier lié ; KPI calculés ; filtres
-URL. Accès documents/historiques à préciser.
+D31 : réceptionniste signale, gérant décide abandon ; restitution CU-33 par gérant/réceptionniste ; pas de clôture automatique. Lecture selon ressource.
 endlegend
 @enduml

@@ -1,13 +1,13 @@
-# Politiques métier et matrice des permissions — v0.5
+# Politiques métier et matrice des permissions — v0.7
 
-D15–D23 sont validées. Les modalités détaillées ci-dessous qui dépassent le choix explicite sont des conventions de conception proposées, identifiées comme telles ; elles ne sont pas des règles légales ou fiscales vérifiées.
+D15–D31 sont validées. Les modalités détaillées ci-dessous qui dépassent le choix explicite sont des conventions de conception proposées, identifiées comme telles ; elles ne sont pas des règles légales ou fiscales vérifiées.
 
 ## Tarification et frais
 
 - Diagnostic : tarif configurable par catégorie par le gérant, accord préalable, prix figé et facturable si réalisé, inclus une fois dans le devis.
 - Succès : total du devis accepté, diagnostic inclus.
 - Refus avant réparation après diagnostic : diagnostic dû. Avant diagnostic sans frais : zéro.
-- Échec : diagnostic + frais effectivement engagés, justifiés, autorisés et distincts, plafonnés au devis accepté applicable. Dépassement bloque la finalisation jusqu'à correction conforme.
+- Échec : diagnostic + frais effectivement engagés, justifiés, autorisés et distincts, plafonnés au dernier devis effectivement accepté (D27), même après refus de révision ; sans devis accepté seul diagnostic réalisé accepté facturable. Dépassement bloque la finalisation jusqu'à correction conforme.
 - Convention proposée : pièces consommées non récupérables au coût historique, main-d'œuvre réelle au tarif convenu, frais externes préautorisés ; pas de marge supplémentaire sur frais d'échec, pas de facturation de pièces retournées. Le coût réel et les catégories exactes doivent être confirmés.
 - Remises gérant uniquement, nouvelle version après accord, MAD deux décimales, aucun calcul TVA. Devis et reçus imprimables ; pas de garantie de conformité fiscale.
 
@@ -22,7 +22,7 @@ Physique = unités présentes en stock. Réservé = unités engagées non sortie
 | Sortie des 3 | 7 | 0 | 7 |
 | Retour 1 non consommée | 8 | 0 | 8 |
 
-Conventions proposées : réserver toutes les références requises atomiquement après acceptation ; si une manque, attendre sans réservation partielle. Les réservations sont liées à une version et un dossier ; lors du remplacement, libérer le non sorti et réserver le besoin restant après nouvel accord ; ne jamais réattribuer les quantités déjà sorties. Libérer aussi le non sorti en cas d'annulation et clôture. Un retour lié à sa sortie ne peut dépasser le non consommé/non retourné ; il ne recrée pas automatiquement une réserve. Mouvements : entrée, sortie, retour, perte, ajustement motivé ; pertes/ajustements respectent les réservations restantes.
+D28 validée : réserver toutes les références requises atomiquement après acceptation ; si une manque, attendre sans réservation partielle. Les réservations sont liées à une version et un dossier ; lors du remplacement, libérer le non sorti et réserver le besoin restant après nouvel accord ; ne jamais réattribuer les quantités déjà sorties. Libérer aussi le non sorti en cas d'annulation et clôture. D30 : sortie présumée consommée ; retour et perte liés diminuent la consommation présumée. Cumul retours + pertes ≤ sortie. Retour réel réintègre le physique sans recréer automatiquement la réserve ; perte déjà sortie ne décrémente pas à nouveau le physique. Perte non automatiquement facturable. Mouvements : entrée, sortie, retour, perte, ajustement motivé ; pertes/ajustements respectent les réservations restantes.
 
 CUMP après entrée = (valeur stock physique avant entrée + valeur entrée) / (quantité physique avant entrée + quantité entrée). Exemple : 10×100 + 10×120 = 2 200 / 20 = 110 MAD. Sortie au CUMP courant, coût figé historiquement ; retour au coût historique de sortie, traité comme entrée valorisée (convention proposée). Précision interne CUMP, arrondis et coût de correction à fixer en architecture.
 
@@ -30,15 +30,19 @@ CUMP après entrée = (valeur stock physique avant entrée + valeur entrée) / (
 
 Espèces exclusivement, en une fois, montant exact dû > 0. Gérant et réceptionniste enregistrent. Montant nul : restitution sans transaction de zéro. En cas de succès, tests validés obligatoires ; en cas d'échec/refus, préserver résultat. Tout montant dû doit être réglé avant restitution selon politique du mini-projet.
 
-Gérant seul annule une erreur d'enregistrement ou enregistre le remboursement intégral réellement remis en espèces ; original, auteur, date, motif et montant conservés. Aucun double remboursement ; annulation ne masque pas un encaissement réel. Un nouveau règlement est possible uniquement si une dette reste exigible. Les règles de dette après remboursement et de correction post-clôture restent à préciser. Aucun appareil abandonné détruit, vendu ou supprimé automatiquement.
+Gérant seul annule une erreur d'enregistrement ou enregistre le remboursement intégral réellement remis en espèces ; original, auteur, date, motif et montant conservés. Aucun double remboursement ; annulation ne masque pas un encaissement réel. Un nouveau règlement est possible uniquement si une dette reste exigible. D29 : erreur d'encaissement fictif maintient dette ; remboursement réel intégral avec dette maintenue ou abandonnée selon motif explicite tracé. Un dossier restitué demeure clôturé ; correction financière distincte, aucun nouvel encaissement si dette nulle. Aucun appareil abandonné détruit, vendu ou supprimé automatiquement.
 
 ## Comptes et devis
 
-Compte client autonome, rôle CLIENT unique, e-mail vérifié avant accès métier, e-mail de compte unique. Aucun rattachement à une fiche préexistante dans le MVP, même si coordonnées identiques ; une nouvelle fiche est créée selon convention proposée. Les fiches sans compte restent possibles pour la réception ; leurs modalités d'accord et de traitement restent à préciser. Gérant seul crée les comptes internes. Téléphone obligatoire et récupération mot de passe par e-mail : détails proposés.
+Compte client autonome, rôle CLIENT unique, e-mail vérifié avant accès métier, e-mail de compte unique. Aucun rattachement à une fiche préexistante dans le MVP, même si coordonnées identiques ; une nouvelle fiche est créée selon convention proposée. D25 : tout nouveau dossier requiert un compte CLIENT actif vérifié du propriétaire ; anciennes fiches non liées restent historiques. D26 : accord numérique horodaté par client propriétaire dans espace client ; personnel communique tarif mais ne valide jamais à sa place. Gérant seul crée les comptes internes. Téléphone obligatoire et récupération mot de passe par e-mail : détails proposés.
 
 Devis soumis : durée configurable de 15 jours par défaut, date d'échéance figée. Seule version en vigueur, soumise et non expirée acceptable. Une version acceptée avant échéance ne devient pas invalide pendant les travaux convenus (convention proposée). Modification = nouvelle version + nouvel accord ; suspendre travaux concernés. Anciennes versions conservées. Dossier payé : pas de modification directe.
 
-## Matrice de permissions (D23)
+## Annulation et abandon
+
+D24 : annulation avant travaux par gérant/réceptionniste, après démarrage gérant seul, interdite après succès/clôture. Interprétation : démarrage = réparation effective, pas diagnostic. Arrêter travaux, tracer motif/date/auteur, libérer réservations non sorties, conserver coûts/accords et préparer montant dû ; aucune restitution implicite. D31 : réceptionniste peut signaler abandon ; gérant décide ; restitution via CU-33 par les deux rôles si conditions remplies.
+
+## Matrice de permissions (D23–D31)
 
 | Permission | Gérant | Réceptionniste | Technicien | Gestionnaire stock | Client |
 |---|:---:|:---:|:---:|:---:|:---:|
@@ -50,6 +54,12 @@ Devis soumis : durée configurable de 15 jours par défaut, date d'échéance fi
 | Consulter tous dossiers | ✓ | ✓ | — | — | — |
 | Consulter dossiers affectés | ✓ | ✓ | ✓ | — | — |
 | Affecter technicien | ✓ | ✓ | — | — | — |
+| Accepter tarif diagnostic | — | — | — | — | ✓ |
+| Communiquer tarif diagnostic | ✓ | ✓ | — | — | — |
+| Annuler dossier avant travaux | ✓ | ✓ | — | — | — |
+| Annuler dossier après démarrage | ✓ | — | — | — | — |
+| Signaler abandon | ✓ | ✓ | — | — | — |
+| Décider abandon | ✓ | — | — | — | — |
 | Réaliser diagnostic | — | — | ✓ | — | — |
 | Établir/soumettre devis | ✓ | ✓ | — | — | — |
 | Accepter/refuser son devis | — | — | — | — | ✓ |
@@ -65,4 +75,4 @@ Devis soumis : durée configurable de 15 jours par défaut, date d'échéance fi
 | Consulter ses réparations/devis | — | — | — | — | ✓ |
 | Consulter statistiques globales | ✓ | — | — | — | — |
 
-La permission de rattachement présente dans l'ancienne matrice est neutralisée par D20 (exclusion MVP). Le technicien est limité à ses dossiers affectés ; le stock ne voit que les informations nécessaires aux pièces, pas les informations financières privées. Le gérant ne contourne pas l'accord du client. Les accès documentaires, la preuve de l'accord diagnostic et la consultation des tarifs nécessaires au travail seront précisés dans les cas d'utilisation sans élargir les droits validés.
+La permission de rattachement présente dans l'ancienne matrice est neutralisée par D20 (exclusion MVP). Le technicien est limité à ses dossiers affectés ; le stock ne voit que les informations nécessaires aux pièces, pas les informations financières privées. Le gérant ne contourne aucun accord du client. La création de dossier exige le compte vérifié du propriétaire. Les accès documentaires, le format technique de preuve d'accord et la consultation des tarifs nécessaires au travail seront précisés dans les cas d'utilisation sans élargir les droits validés.
