@@ -1,5 +1,12 @@
 # Historique des modifications
 
+## Non publié — 2026-12-07
+
+- Ajout de la charte graphique RepairFlow v1.0 (proposition à valider) : palette, typographie Manrope, composants, accessibilité et thèmes.
+- Ajout de quatre esquisses de logo SVG réutilisables : symbole, logotype, combinaison horizontale et version sombre.
+- Correspondance visuelle avec les statuts métier proposés, sans changement des décisions D01–D06.
+- Maquettes différées jusqu'à la finalisation de la conception ; aucune fonctionnalité développée.
+
 ## 0.3 — 2026-12-07
 
 - Ajout du référentiel de découverte : contexte, objectifs, AS-IS/TO-BE, acteurs, permissions proposées et décisions D01–D06.
