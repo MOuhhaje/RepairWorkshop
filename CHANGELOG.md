@@ -7,6 +7,14 @@
 - Correspondance visuelle avec les statuts métier proposés, sans changement des décisions D01–D06.
 - Maquettes différées jusqu'à la finalisation de la conception ; aucune fonctionnalité développée.
 
+## 0.4 — 2026-12-07
+
+- Validation D07–D14 et consolidation D01–D14.
+- 48 règles métier, 35 EF, 28 ENF, 26 contraintes, 35 critères fonctionnels et 32 scénarios de validation proposés.
+- Diagnostic payant, frais réels en cas d'échec, devis versionnés, sortie effective de stock, inscription autonome, encaissement intégral sur place et choix Laravel.
+- Ajout d'une matrice de traçabilité, du plan de validation et des arbitrages ouverts.
+- Conservation de la charte graphique et des anciens documents ; aucun test exécuté, aucune fonctionnalité développée dans ce commit.
+
 ## 0.3 — 2026-12-07
 
 - Ajout du référentiel de découverte : contexte, objectifs, AS-IS/TO-BE, acteurs, permissions proposées et décisions D01–D06.

@@ -1,5 +1,7 @@
 # Périmètre et exigences préliminaires
 
+> **Instantané v0.3 :** les décisions D07–D14 et les règles en vigueur sont consolidées dans [le référentiel v0.4](../02-requirements/00-decisions-regles-metier.md). Les [arbitrages ouverts actuels](../02-requirements/07-mvp-scope.md) remplacent les anciennes questions résolues ci-dessous.
+
 Le catalogue ci-dessous est un inventaire de découverte, pas la spécification EF/ENF finale de phase 2.
 
 ## Modules et besoins fonctionnels préliminaires

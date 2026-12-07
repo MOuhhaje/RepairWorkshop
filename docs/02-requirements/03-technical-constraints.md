@@ -1,0 +1,32 @@
+# Contraintes techniques et académiques — v0.4
+
+Source : cahier des charges OFPPT M204/C12, sections 2 à 6. D14 fixe le choix parmi MockAPI et Laravel. Les versions de Laravel/PHP, la base de données, l'authentification et l'hébergement seront décidés en architecture.
+
+| ID | Contrainte | Vérification |
+| --- | --- | --- |
+| CT-01 | API Laravel | D14 sélectionne Laravel parmi les deux options autorisées ; vérifier la communication front-end/API. |
+| CT-02 | Entités liées | Au moins quatre entités reliées par des relations métier. |
+| CT-03 | CRUD | Au moins deux entités avec CRUD complet ; candidats clients et pièces. |
+| CT-04 | Refus métier | Au moins trois opérations refusées avec message clair. |
+| CT-05 | Redux Toolkit | configureStore ; createSlice par domaine. |
+| CT-06 | Asynchronisme | createAsyncThunk et pending, fulfilled, rejected. |
+| CT-07 | React Redux | Provider, useSelector, useDispatch. |
+| CT-08 | Sélecteurs | Sélecteurs hors composants ; au moins un createSelector mémorisé. |
+| CT-09 | Données dérivées | Recherche et filtres via sélecteur ; aucune liste filtrée dans le store. |
+| CT-10 | React Router v6 | Au moins six routes avec Routes et Route element. |
+| CT-11 | Routage avancé | Paramétrée useParams, protégée, imbriquée Outlet et 404 path=*. |
+| CT-12 | Bootstrap | Bootstrap ou react-bootstrap. |
+| CT-13 | Animation et assets | Au moins une transition ou keyframes et assets importés de src/assets. |
+| CT-14 | Hooks personnalisés | Au moins deux hooks, chacun utilisé au moins deux fois. |
+| CT-15 | Tests | Au moins six tests réussis. |
+| CT-16 | États de chargement | Chargement, erreur, vide et rempli sur chaque écran chargé. |
+| CT-17 | KPI | Au moins quatre indicateurs chiffrés calculés. |
+| CT-18 | Filtres URL | Recherche + deux filtres combinables dans l'URL. |
+| CT-19 | Rôles | Au moins deux rôles distincts ; cinq retenus par D02/D05. |
+| CT-20 | Déploiement | En ligne et F5 sur route interne. |
+| CT-21 | Git | Au moins vingt commits lisibles répartis sur toute la période. |
+| CT-22 | README | Projet en trois lignes, trois captures, prérequis/installation/lancement serveur et app, comptes de test, réalisé/non réalisé, bugs, architecture et répartition. |
+| CT-23 | Document de conception | 3–6 pages : problème/utilisateurs, trois règles, hors périmètre, données, état global JS commenté, tableau Redux/local/calculé, actions/sélecteurs, routes, maquettes/composants/props et répartition. |
+| CT-24 | Équipe et avancement | Binôme, trinôme sur dérogation ; travail individuel non autorisé à ce stade. Séance : document, app connectée, CRUD, Redux DevTools, commits des membres. |
+| CT-25 | Soutenance | 15 minutes max : 2 problème, 6 démonstration, 2 bilan, 5 questions ; deux rôles, CRUD, refus, filtres URL copiée, KPI vérifié, serveur arrêté, F5 en ligne et time travel Redux ; chaque membre explique le code. |
+| CT-26 | Bilan | Comptes composants/slices/thunks/sélecteurs/tests, longueur max, commits par personne, temps estimé, tâches difficiles/faciles, réflexion de 15 lignes ; code et URL déployée. |

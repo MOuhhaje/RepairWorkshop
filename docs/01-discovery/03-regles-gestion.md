@@ -1,5 +1,7 @@
 # Catalogue des règles de gestion
 
+> **Instantané v0.3 :** les décisions D07–D14 et les règles en vigueur sont consolidées dans [le référentiel v0.4](../02-requirements/00-decisions-regles-metier.md). Les [arbitrages ouverts actuels](../02-requirements/07-mvp-scope.md) remplacent les anciennes questions résolues ci-dessous.
+
 Version 0.3 — 38 règles. Les décisions D01–D06 sont validées ; les modalités complémentaires sont proposées et non encore validées individuellement.
 
 ## Utilisateurs et clients
