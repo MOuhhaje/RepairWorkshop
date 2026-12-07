@@ -7,6 +7,14 @@
 - Correspondance visuelle avec les statuts métier proposés, sans changement des décisions D01–D06.
 - Maquettes différées jusqu'à la finalisation de la conception ; aucune fonctionnalité développée.
 
+## 0.6 — 2026-12-07
+
+- Ajout de docs/03-uml : contexte, acteurs, catalogue CU-01–CU-41, matrice EF ↔ CU, 8 diagrammes, 19 AUX et explications des relations.
+- 8 sources PlantUML reprises de la phase 3.2 et 8 aperçus SVG reconstruits ; PNG/DOT originaux restent dans l'archive locale.
+- 44 EF reliées (EF-02 transversal), 19 include, 8 extend, 7 généralisations (5 acteurs et 2 cas).
+- Hypothèses et limites identifiées, sans modification du référentiel v0.5 ni de l'identité visuelle.
+- Aucun test applicatif exécuté ; prochaine étape : spécifications textuelles.
+
 ## 0.5 — 2026-12-07
 
 - Validation O01–O09 sous D15–D23, consolidation des 23 décisions.

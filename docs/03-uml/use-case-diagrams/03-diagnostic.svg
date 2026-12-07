@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1290 594" width="1290" height="594" role="img"><title>03 — Diagnostics et tarification</title><desc>Diagramme UML reconstitué du modèle PlantUML ; les associations sont des traits pleins, les dépendances sont pointillées, les généralisations ont un triangle vide.</desc><defs><marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L10 6 L1 11" fill="none" stroke="#334155" stroke-width="1.4"/></marker><marker id="tri" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L12 7 L1 13 Z" fill="white" stroke="#334155" stroke-width="1.4"/></marker></defs><rect width="1290" height="594" fill="white"/>
+<text x="645" y="30" font-family="Arial, sans-serif" font-size="22" text-anchor="middle" fill="#172334" font-weight="700">03 — Diagnostics et tarification</text>
+<rect x="285" y="54" width="985" height="462" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.4"/>
+<text x="300" y="76" font-family="Arial, sans-serif" font-size="15" text-anchor="start" fill="#334155" font-weight="700">RepairWorkshop</text>
+<path d="M187 110 C222 110,274 163,309 163" fill="none" stroke="#8190a3" stroke-width="1.1"/>
+<path d="M187 110 C222 110,274 269,309 269" fill="none" stroke="#8190a3" stroke-width="1.1"/>
+<path d="M187 216 C222 216,274 269,309 269" fill="none" stroke="#8190a3" stroke-width="1.1"/>
+<path d="M187 322 C222 322,274 269,309 269" fill="none" stroke="#8190a3" stroke-width="1.1"/>
+<path d="M187 428 C222 428,274 375,309 375" fill="none" stroke="#8190a3" stroke-width="1.1"/>
+<path d="M621 269 C757.5 269,757.5 216,894 216" stroke="#334155" stroke-width="1.3" fill="none" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="757.5" y="235.5" font-family="Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#172334" paint-order="stroke" stroke="white" stroke-width="4" stroke-linejoin="round">« include »</text>
+<path d="M621 375 C757.5 375,757.5 322,894 322" stroke="#334155" stroke-width="1.3" fill="none" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="757.5" y="341.5" font-family="Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#172334" paint-order="stroke" stroke="white" stroke-width="4" stroke-linejoin="round">« include »</text>
+<rect x="23" y="80" width="164" height="60" rx="6" fill="#edf2f7" stroke="#475569"/>
+<text x="105" y="97" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#64748b" font-weight="400">« acteur »</text>
+<text x="105" y="114" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#172334" font-weight="600">Gérant</text>
+<rect x="23" y="186" width="164" height="60" rx="6" fill="#edf2f7" stroke="#475569"/>
+<text x="105" y="203" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#64748b" font-weight="400">« acteur »</text>
+<text x="105" y="220" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#172334" font-weight="600">Réceptionniste</text>
+<rect x="23" y="292" width="164" height="60" rx="6" fill="#edf2f7" stroke="#475569"/>
+<text x="105" y="309" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#64748b" font-weight="400">« acteur »</text>
+<text x="105" y="326" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#172334" font-weight="600">Client</text>
+<rect x="23" y="398" width="164" height="60" rx="6" fill="#edf2f7" stroke="#475569"/>
+<text x="105" y="415" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#64748b" font-weight="400">« acteur »</text>
+<text x="105" y="432" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#172334" font-weight="600">Technicien affecté</text>
+<ellipse cx="465" cy="163" rx="156" ry="37" fill="#e8f1ff" stroke="#475569" stroke-width="1.15"/>
+<text x="465" y="152" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#475569" font-weight="700">CU-10</text>
+<text x="465" y="168" font-family="Arial, sans-serif" font-size="12.2" text-anchor="middle" fill="#172334" font-weight="400">Configurer les tarifs</text>
+<ellipse cx="465" cy="269" rx="156" ry="37" fill="#e8f1ff" stroke="#475569" stroke-width="1.15"/>
+<text x="465" y="258" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#475569" font-weight="700">CU-11</text>
+<text x="465" y="274" font-family="Arial, sans-serif" font-size="12.2" text-anchor="middle" fill="#172334" font-weight="400">Enregistrer accord diagnostic</text>
+<ellipse cx="465" cy="375" rx="156" ry="37" fill="#e8f1ff" stroke="#475569" stroke-width="1.15"/>
+<text x="465" y="364" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#475569" font-weight="700">CU-12</text>
+<text x="465" y="380" font-family="Arial, sans-serif" font-size="12.2" text-anchor="middle" fill="#172334" font-weight="400">Réaliser / enregistrer diagnostic</text>
+<ellipse cx="1060" cy="216" rx="166" ry="37" fill="#f1f5f9" stroke="#475569" stroke-width="1.15"/>
+<text x="1060" y="205" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#475569" font-weight="700">AUX-04</text>
+<text x="1060" y="221" font-family="Arial, sans-serif" font-size="12.2" text-anchor="middle" fill="#172334" font-weight="400">Figer le tarif accepté</text>
+<ellipse cx="1060" cy="322" rx="166" ry="37" fill="#f1f5f9" stroke="#475569" stroke-width="1.15"/>
+<text x="1060" y="311" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#475569" font-weight="700">AUX-05</text>
+<text x="1060" y="327" font-family="Arial, sans-serif" font-size="12.2" text-anchor="middle" fill="#172334" font-weight="400">Contrôler accord préalable</text>
+<text x="20" y="547" font-family="Arial, sans-serif" font-size="12" text-anchor="start" fill="#334155" font-weight="400">D07/D15 : tarif accepté avant diagnostic, figé ; diagnostic réalisé facturable même si refus du devis. Preuve d’accord à préciser.</text>
+</svg>

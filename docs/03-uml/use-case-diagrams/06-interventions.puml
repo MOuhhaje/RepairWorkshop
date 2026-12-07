@@ -1,0 +1,20 @@
+@startuml
+left to right direction
+skinparam shadowing false
+title 06 — Interventions techniques
+actor "Technicien affecté" as T
+rectangle "RepairWorkshop" {
+  usecase "CU-26\nRéaliser et suivre intervention" as CU26
+  usecase "CU-27\nEffectuer / enregistrer tests" as CU27
+  usecase "AUX-13\nContrôler préconditions de réparation" as AUX13
+  usecase "AUX-14\nValider résultat et tracer état" as AUX14
+}
+T -- CU26
+T -- CU27
+CU26 ..> AUX13 : <<include>>
+CU27 ..> AUX14 : <<include>>
+legend bottom
+RG09–RG12/RG34 : diagnostic, affectation, accord en vigueur, pièces nécessaires ; succès interdit
+sans tests validés ; reprise sous conditions.
+endlegend
+@enduml

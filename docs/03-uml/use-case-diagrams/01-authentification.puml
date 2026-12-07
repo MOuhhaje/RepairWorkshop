@@ -1,0 +1,35 @@
+@startuml
+left to right direction
+skinparam shadowing false
+title 01 — Authentification et administration
+actor "Utilisateur inscrit\n(abstrait)" as U
+actor "Gérant" as G
+actor "Réceptionniste" as R
+actor "Technicien" as T
+actor "Gestionnaire de stock" as S
+actor "Client inscrit" as C
+actor "Visiteur" as V
+actor "Service de messagerie\n(envisagé)" as MAIL
+rectangle "RepairWorkshop" {
+  usecase "CU-01\nOuvrir / fermer une session" as CU01
+  usecase "CU-02\nS’inscrire" as CU02
+  usecase "CU-03\nVérifier son e-mail" as CU03
+  usecase "CU-04\nGérer les comptes internes" as CU04
+  usecase "AUX-01\nEnvoyer le lien de vérification" as AUX01
+}
+U -- CU01
+G -- CU04
+V -- CU02
+C -- CU03
+MAIL -- AUX01
+G --|> U
+R --|> U
+T --|> U
+S --|> U
+C --|> U
+CU02 ..> AUX01 : <<include>>
+legend bottom
+D20/D23 : rôle CLIENT unique à l’inscription ; e-mail vérifié avant accès métier ; aucun
+rattachement historique.
+endlegend
+@enduml

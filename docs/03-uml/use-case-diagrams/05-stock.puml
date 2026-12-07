@@ -1,0 +1,40 @@
+@startuml
+left to right direction
+skinparam shadowing false
+title 05 — Stock et réservations
+actor "Gérant" as G
+actor "Gestionnaire de stock" as S
+actor "Technicien" as T
+rectangle "RepairWorkshop" {
+  usecase "CU-20\nDemander des pièces" as CU20
+  usecase "CU-21\nTraiter les réservations" as CU21
+  usecase "CU-22\nLibérer les réservations" as CU22
+  usecase "CU-23\nGérer les références" as CU23
+  usecase "CU-24\nEnregistrer un mouvement" as CU24
+  usecase "CU-25\nConsulter alertes stock faible" as CU25
+  usecase "AUX-09\nContrôler disponibilité / réservation" as AUX09
+  usecase "AUX-10\nContrôler invariants du stock" as AUX10
+  usecase "AUX-11\nRecalculer le CUMP" as AUX11
+  usecase "AUX-12\nFiger coût historique de sortie" as AUX12
+}
+T -- CU20
+G -- CU21
+G -- CU22
+G -- CU23
+G -- CU24
+G -- CU25
+S -- CU21
+S -- CU22
+S -- CU23
+S -- CU24
+S -- CU25
+CU21 ..> AUX09 : <<include>>
+CU22 ..> AUX10 : <<include>>
+CU24 ..> AUX10 : <<include>>
+AUX11 ..> CU24 : <<extend>> [entrée / retour valorisé]
+AUX12 ..> CU24 : <<extend>> [sortie physique]
+legend bottom
+D19 : disponible = physique − réservé ; 0 ≤ réservé ≤ physique. Réservation sans sortie ; retour lié
+à sortie. Réservation complète proposée.
+endlegend
+@enduml

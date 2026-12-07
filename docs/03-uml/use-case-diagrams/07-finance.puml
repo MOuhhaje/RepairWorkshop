@@ -1,0 +1,42 @@
+@startuml
+left to right direction
+skinparam shadowing false
+title 07 — Gestion financière et restitution
+actor "Gérant" as G
+actor "Réceptionniste" as R
+rectangle "RepairWorkshop" {
+  usecase "CU-28\nEnregistrer frais réels" as CU28
+  usecase "CU-29\nFinaliser montant dû" as CU29
+  usecase "CU-30\nEncaisser en espèces" as CU30
+  usecase "CU-31\nCorriger paiement / rembourser" as CU31
+  usecase "CU-32\nConsulter corrections financières" as CU32
+  usecase "CU-33\nRestituer et clôturer" as CU33
+  usecase "AUX-15\nCalculer / contrôler montant final" as AUX15
+  usecase "AUX-16\nContrôler paiement intégral" as AUX16
+  usecase "AUX-17\nContrôler restitution" as AUX17
+  usecase "AUX-18\nAnnuler erreur de saisie" as AUX18
+  usecase "AUX-19\nEnregistrer remboursement intégral" as AUX19
+  usecase "CU-22\nLibérer réservations (réf. diagramme 05)" as CU22
+}
+G -- CU28
+G -- CU29
+G -- CU30
+G -- CU32
+G -- CU33
+R -- CU28
+R -- CU29
+R -- CU30
+R -- CU32
+R -- CU33
+G -- CU31
+CU29 ..> AUX15 : <<include>>
+CU30 ..> AUX16 : <<include>>
+CU33 ..> AUX17 : <<include>>
+AUX18 --|> CU31
+AUX19 --|> CU31
+CU22 ..> CU33 : <<extend>> [réserve restante]
+legend bottom
+D06/D16–D18 : espèces, montant dû exact ; plafond frais d’échec ; zéro dû sans paiement ; succès =
+tests validés ; correction gérant seul.
+endlegend
+@enduml

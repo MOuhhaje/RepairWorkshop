@@ -1,0 +1,46 @@
+@startuml
+left to right direction
+skinparam shadowing false
+title 08 — Espace client et pilotage
+actor "Gérant" as G
+actor "Réceptionniste" as R
+actor "Technicien affecté" as T
+actor "Gestionnaire stock" as S
+actor "Client vérifié" as C
+actor "Service de messagerie\n(envisagé)" as MAIL
+rectangle "RepairWorkshop" {
+  usecase "CU-34\nConsulter espace client" as CU34
+  usecase "CU-35\nConsulter / imprimer documents" as CU35
+  usecase "CU-36\nConsulter tableau de bord" as CU36
+  usecase "CU-37\nRechercher et filtrer dossiers" as CU37
+  usecase "CU-38\nConsulter historiques" as CU38
+  usecase "CU-39\nRecevoir notifications métier (C)" as CU39
+  usecase "CU-40\nExporter données (C)" as CU40
+  usecase "CU-41\nTraiter dossier abandonné (S)" as CU41
+  usecase "CU-08\nConsulter dossiers (réf. diagramme 02)" as CU08
+  usecase "CU-22\nLibérer réservations (réf. diagramme 05)" as CU22
+}
+C -- CU34
+C -- CU35
+C -- CU39
+G -- CU35
+R -- CU35
+G -- CU36
+G -- CU37
+R -- CU37
+T -- CU37
+G -- CU38
+R -- CU38
+T -- CU38
+S -- CU38
+G -- CU39
+MAIL -- CU39
+G -- CU40
+G -- CU41
+CU37 ..> CU08 : <<extend>> [critères saisis]
+CU22 ..> CU41 : <<extend>> [abandon validé et réserve restante]
+legend bottom
+EF02/D20/D23 : lecture par rôle et ressource ; aucun ancien dossier lié ; KPI calculés ; filtres
+URL. Accès documents/historiques à préciser.
+endlegend
+@enduml

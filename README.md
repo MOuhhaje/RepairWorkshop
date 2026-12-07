@@ -27,6 +27,15 @@ Les décisions et règles actualisées sont dans la phase 2 v0.5.
 
 - [Politiques métier et matrice des permissions](docs/02-requirements/08-business-policies.md)
 
+### Phase 3 — Analyse et conception UML (v0.6)
+
+- [Index UML et hypothèses](docs/03-uml/README.md)
+- [Diagramme de contexte](docs/03-uml/01-system-context.md)
+- [Acteurs](docs/03-uml/02-actors.md)
+- [Catalogue des 41 cas d'utilisation](docs/03-uml/03-use-case-catalog.md)
+- [Matrice EF ↔ CU](docs/03-uml/04-traceability-matrix.md)
+- [Huit diagrammes et sources PlantUML](docs/03-uml/use-case-diagrams/README.md)
+
 ### Identité visuelle — proposition v1.0
 - [Charte graphique RepairFlow](docs/02-design/charte-graphique.md)
 - [Logo horizontal](docs/02-design/assets/logo-horizontal.svg) · [Logotype](docs/02-design/assets/logo-wordmark.svg) · [Symbole](docs/02-design/assets/logo-symbol.svg) · [Version sombre](docs/02-design/assets/logo-dark.svg)
@@ -40,7 +49,7 @@ La charte est une proposition à valider. Les maquettes sont différées jusqu'�
 
 ## État du projet
 
-Phases 1 et 2 documentées ; D01–D23 validées. Référentiel courant v0.5 : diagnostic payant par catégorie, frais d'échec plafonnés, paiement intégral espèces, réservation et CUMP, inscription vérifiée sans liaison historique, versionnement et rôles uniques. Les précisions résiduelles et O10–O12 restent ouvertes. Aucun test exécuté ni développement attesté. Prochaine étape : conception UML.
+Phases 1 et 2 documentées ; D01–D23 validées. Référentiel courant v0.5 : diagnostic payant par catégorie, frais d'échec plafonnés, paiement intégral espèces, réservation et CUMP, inscription vérifiée sans liaison historique, versionnement et rôles uniques. Les précisions résiduelles et O10–O12 restent ouvertes. Aucun test exécuté ni développement attesté. Conception UML v0.6 : contexte, acteurs, catalogue, traçabilité et huit diagrammes publiés. Prochaine étape : spécifications textuelles des CU.
 
 Le travail individuel souhaité reste soumis à l’autorisation du formateur.
 

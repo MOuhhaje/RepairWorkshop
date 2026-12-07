@@ -1,0 +1,117 @@
+# Traçabilité UML — v0.6
+
+44 EF référencées (43 par des CU explicites, EF-02 transversalement). Cette couverture documentaire ne démontre ni réalisation ni réussite des tests. Le lien CA suit l'identifiant de l'EF dans la v0.5.
+
+## EF vers CU
+
+| EF | Domaine | CU / contrôle | CA |
+| --- | --- | --- | --- |
+| EF-01 | Authentification | CU-01 | CA-01 |
+| EF-02 | Autorisation | Contrôle transversal des CU protégés | CA-02 |
+| EF-03 | Utilisateurs | CU-04 | CA-03 |
+| EF-04 | Clients | CU-05 | CA-04 |
+| EF-05 | Appareils | CU-06 | CA-05 |
+| EF-06 | Dossiers | CU-07, CU-08 | CA-06 |
+| EF-07 | Affectation | CU-09 | CA-07 |
+| EF-08 | Dossiers affectés | CU-08 | CA-08 |
+| EF-09 | Diagnostic | CU-12 | CA-09 |
+| EF-10 | Calcul du devis | CU-13 | CA-10 |
+| EF-11 | Soumission | CU-14 | CA-11 |
+| EF-12 | Décision client | CU-15, CU-16 | CA-12 |
+| EF-13 | Versionnement | CU-17 | CA-13 |
+| EF-14 | Démarrage | CU-26 | CA-14 |
+| EF-15 | Statuts | CU-12, CU-14, CU-15, CU-16, CU-17, CU-26, CU-27, CU-33 | CA-15 |
+| EF-16 | Tests techniques | CU-27 | CA-16 |
+| EF-17 | Références stock | CU-23 | CA-17 |
+| EF-18 | Mouvements | CU-24 | CA-18 |
+| EF-19 | Demande de pièces | CU-20, CU-21 | CA-19 |
+| EF-20 | Alerte de stock | CU-25 | CA-20 |
+| EF-21 | Paiement | CU-30 | CA-21 |
+| EF-22 | Correction paiement | CU-31 | CA-22 |
+| EF-23 | Restitution après succès | CU-33 | CA-23 |
+| EF-24 | Espace client | CU-34 | CA-24 |
+| EF-25 | Tableau de bord | CU-36 | CA-25 |
+| EF-26 | Recherche et filtres | CU-37 | CA-26 |
+| EF-27 | Historique | CU-38 | CA-27 |
+| EF-28 | Documents | CU-35 | CA-28 |
+| EF-29 | Notifications | CU-39 | CA-29 |
+| EF-30 | Export | CU-40 | CA-30 |
+| EF-31 | Inscription autonome | CU-02, CU-03 | CA-31 |
+| EF-32 | Diagnostic payant | CU-11, CU-12, CU-13 | CA-32 |
+| EF-33 | Frais d'échec | CU-28 | CA-33 |
+| EF-34 | Montant final dû | CU-29 | CA-34 |
+| EF-35 | Restitution sans réparation | CU-33 | CA-35 |
+| EF-36 | Tarifs du diagnostic | CU-10 | CA-36 |
+| EF-37 | Accord diagnostic | CU-11 | CA-37 |
+| EF-38 | Réservations | CU-15, CU-21 | CA-38 |
+| EF-39 | Libération des réservations | CU-17, CU-22, CU-33 | CA-39 |
+| EF-40 | Valorisation CUMP | CU-24 | CA-40 |
+| EF-41 | Validité du devis | CU-14, CU-15, CU-18 | CA-41 |
+| EF-42 | Remises | CU-19 | CA-42 |
+| EF-43 | Suivi des corrections financières | CU-31, CU-32 | CA-43 |
+| EF-44 | Abandon du dossier | CU-41 | CA-44 |
+
+## CU vers EF
+
+| CU | EF associées |
+| --- | --- |
+| CU-01 | EF-01 |
+| CU-02 | EF-31 |
+| CU-03 | EF-31 |
+| CU-04 | EF-03 |
+| CU-05 | EF-04 |
+| CU-06 | EF-05 |
+| CU-07 | EF-06 |
+| CU-08 | EF-06, EF-08 |
+| CU-09 | EF-07 |
+| CU-10 | EF-36 |
+| CU-11 | EF-32, EF-37 |
+| CU-12 | EF-09, EF-15, EF-32 |
+| CU-13 | EF-10, EF-32 |
+| CU-14 | EF-11, EF-15, EF-41 |
+| CU-15 | EF-12, EF-15, EF-38, EF-41 |
+| CU-16 | EF-12, EF-15 |
+| CU-17 | EF-13, EF-15, EF-39 |
+| CU-18 | EF-41 |
+| CU-19 | EF-42 |
+| CU-20 | EF-19 |
+| CU-21 | EF-19, EF-38 |
+| CU-22 | EF-39 |
+| CU-23 | EF-17 |
+| CU-24 | EF-18, EF-40 |
+| CU-25 | EF-20 |
+| CU-26 | EF-14, EF-15 |
+| CU-27 | EF-15, EF-16 |
+| CU-28 | EF-33 |
+| CU-29 | EF-34 |
+| CU-30 | EF-21 |
+| CU-31 | EF-22, EF-43 |
+| CU-32 | EF-43 |
+| CU-33 | EF-15, EF-23, EF-35, EF-39 |
+| CU-34 | EF-24 |
+| CU-35 | EF-28 |
+| CU-36 | EF-25 |
+| CU-37 | EF-26 |
+| CU-38 | EF-27 |
+| CU-39 | EF-29 |
+| CU-40 | EF-30 |
+| CU-41 | EF-44 |
+
+EF-02 s'applique à tous les CU protégés, sans lister les 41 comme des objectifs d'autorisation.
+
+## Diagrammes et exigences
+
+| Diagramme | Cas principaux | EF couvertes (hors contrôle transversal) |
+| --- | --- | --- |
+| DCU-01 | CU-01 à CU-04 | EF-01, EF-03, EF-31 |
+| DCU-02 | CU-05 à CU-09 | EF-04, EF-05, EF-06, EF-07, EF-08 |
+| DCU-03 | CU-10 à CU-12 | EF-09, EF-15, EF-32, EF-36, EF-37 |
+| DCU-04 | CU-13 à CU-19 | EF-10, EF-11, EF-12, EF-13, EF-15, EF-19, EF-32, EF-38, EF-39, EF-41, EF-42 |
+| DCU-05 | CU-20 à CU-25 | EF-17, EF-18, EF-19, EF-20, EF-38, EF-39, EF-40 |
+| DCU-06 | CU-26 à CU-27 | EF-14, EF-15, EF-16 |
+| DCU-07 | CU-28 à CU-33 | EF-15, EF-21, EF-22, EF-23, EF-33, EF-34, EF-35, EF-39, EF-43 |
+| DCU-08 | CU-34 à CU-41 | EF-06, EF-08, EF-24, EF-25, EF-26, EF-27, EF-28, EF-29, EF-30, EF-39, EF-44 |
+
+## Limite de couverture
+
+EF-15 et EF-39 couvrent aussi les transitions d'annulation ; le catalogue n'a pas de CU autonome « Annuler un dossier ». Il faudra préciser ce scénario et son rattachement lors des spécifications textuelles. EF-02 doit être détaillée dans chaque précondition et test d'autorisation. L'inclusion de CU-21 déclenche un traitement automatique et n'accorde pas au client des droits de gestion du stock.
