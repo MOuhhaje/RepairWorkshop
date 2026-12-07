@@ -12,6 +12,12 @@ Application web de gestion des clients, appareils électroniques, interventions,
 - [Périmètre et exigences préliminaires](docs/01-discovery/04-perimetre-exigences.md)
 - [Indicateurs, risques et scénarios de validation](docs/01-discovery/05-validation-risques.md)
 
+### Identité visuelle — proposition v1.0
+- [Charte graphique RepairFlow](docs/02-design/charte-graphique.md)
+- [Logo horizontal](docs/02-design/assets/logo-horizontal.svg) · [Logotype](docs/02-design/assets/logo-wordmark.svg) · [Symbole](docs/02-design/assets/logo-symbol.svg) · [Version sombre](docs/02-design/assets/logo-dark.svg)
+
+La charte est une proposition à valider. Les maquettes sont différées jusqu'à la finalisation de la conception.
+
 ### Documents de conception (instantanés v0.2)
 - [Document de conception (Word)](docs/Document_de_conception.docx)
 - [Document de conception (Markdown)](docs/conception.md)
