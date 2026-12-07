@@ -11,7 +11,7 @@ Le projet vise à centraliser le suivi des clients, appareils, interventions, pi
 
 ## État du projet
 
-Phase de conception. Les choix techniques, règles métier, rôles, fonctionnalités et planning restent à définir.
+Phase de conception — version 0.2. Les décisions D01 à D06 sont validées : tous les appareils électroniques, quatre rôles internes, acceptation préalable du client, gestion du stock, espace client authentifié et paiement intégral uniquement. Les permissions détaillées, les autres règles métier, les choix techniques et le planning restent à définir. Le travail individuel souhaité reste soumis à l’autorisation du formateur.
 
 ## Organisation
 
