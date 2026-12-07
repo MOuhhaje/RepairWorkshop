@@ -1,6 +1,6 @@
 # Indicateurs, risques et validation
 
-> **Instantané v0.3 :** les décisions D07–D14 et les règles en vigueur sont consolidées dans [le référentiel v0.4](../02-requirements/00-decisions-regles-metier.md). Les [arbitrages ouverts actuels](../02-requirements/07-mvp-scope.md) remplacent les anciennes questions résolues ci-dessous.
+> **Instantané v0.3 :** les décisions D07–D23 et les règles en vigueur sont consolidées dans [le référentiel v0.5](../02-requirements/00-decisions-regles-metier.md). Les [arbitrages ouverts actuels](../02-requirements/07-mvp-scope.md) remplacent les anciennes questions résolues ci-dessous.
 
 ## Indicateurs proposés
 

@@ -1,10 +1,10 @@
-# Décisions et règles métier — v0.4
+# Décisions et règles métier — v0.5
 
-Référentiel courant, 7 décembre 2026. Remplace les passages concernés de v0.3, qui reste un historique. Les décisions D01–D14 sont validées ; règles dérivées et détails non explicitement décidés restent proposés. D14 est une décision technique.
+Référentiel courant — 7 décembre 2026. D01–D23 validées. Les conventions d'implémentation et détails non explicitement arbitrés sont signalés comme propositions ; voir 07-mvp-scope.md. Les documents v0.3 et les commits v0.4 restent historiques.
 
-## Décisions
+## Décisions validées
 
-| ID | Décision validée |
+| ID | Décision |
 | --- | --- |
 | D01 | Tous les appareils électroniques. |
 | D02 | Gérant, réceptionniste, technicien et gestionnaire de stock. |
@@ -20,13 +20,22 @@ Référentiel courant, 7 décembre 2026. Remplace les passages concernés de v0.
 | D12 | Inscription autonome du client. |
 | D13 | Paiement sur place enregistré par le personnel ; pas de paiement en ligne. |
 | D14 | API Laravel. |
+| D15 | O01 — Tarif du diagnostic configurable par catégorie, accepté avant diagnostic et inclus dans le devis. |
+| D16 | O02 — Frais réels justifiés et autorisés en cas d'échec, diagnostic compris, plafonnés au devis accepté. |
+| D17 | O03 — Restitution après règlement intégral des frais dus ; restitution sans paiement lorsque le montant est nul. |
+| D18 | O04 — Espèces uniquement ; annulation et remboursement intégral réservés au gérant. |
+| D19 | O05 — Réservation des pièces après acceptation du devis, sortie effective et valorisation CUMP. |
+| D20 | O06 — Inscription autonome avec vérification e-mail ; aucun rattachement aux anciennes fiches ou anciens dossiers dans le MVP. |
+| D21 | O07 — Versionnement, nouvelle acceptation et validité configurable de 15 jours par défaut. |
+| D22 | O08 — MAD, deux décimales, remises par gérant, devis et reçus, sans calcul automatique de TVA. |
+| D23 | O09 — Un rôle par utilisateur et matrice des permissions validée. |
 
-## Catalogue consolidé
+## Règles consolidées
 
 | ID | Règle |
 | --- | --- |
 | RG01 | Chaque utilisateur possède une adresse e-mail unique. |
-| RG02 | Chaque utilisateur ne peut effectuer que les opérations autorisées par son rôle. |
+| RG02 | Un utilisateur possède un seul rôle ; les droits sont limités par la matrice de permissions et la ressource (D23). |
 | RG03 | Un utilisateur désactivé ne peut pas se connecter. |
 | RG04 | Un client ne peut accéder qu'à ses propres données. |
 | RG05 | Un client possédant un historique de réparation ne peut pas être supprimé définitivement. |
@@ -34,77 +43,98 @@ Référentiel courant, 7 décembre 2026. Remplace les passages concernés de v0.
 | RG07 | Chaque dossier concerne un seul appareil. |
 | RG08 | Un appareil peut avoir plusieurs réparations successives, mais un seul dossier actif à la fois. |
 | RG09 | Une réparation nécessite un technicien affecté par le gérant ou le réceptionniste (D10). |
-| RG10 | Un diagnostic doit être réalisé avant la soumission du devis. |
-| RG11 | Le démarrage ou la reprise des travaux concernés par un devis révisé exige l'acceptation du devis en vigueur par le client (D03, D09). |
+| RG10 | Le diagnostic requiert l'accord préalable du client sur son tarif ; le diagnostic réalisé précède la soumission du devis (D15). |
+| RG11 | Le démarrage ou la reprise des travaux concernés exige le devis en vigueur accepté dans sa période de validité ; une version expirée non acceptée ne peut être acceptée (D03,D09,D21). |
 | RG12 | Une réparation ne peut être déclarée réussie sans validation des tests techniques. |
 | RG13 | Un dossier clôturé ne peut plus être modifié directement. |
 | RG14 | Chaque devis est associé à un dossier de réparation. |
-| RG15 | Le devis calcule les lignes de pièces et de main-d’œuvre ; le diagnostic payant est présenté distinctement. L'inclusion de son prix dans le forfait et les taxes/remises restent à arbitrer (D07). |
+| RG15 | Total du devis = diagnostic accepté + pièces + main-d'œuvre et autres lignes autorisées − remises autorisées ; diagnostic inclus une seule fois, montants MAD à deux décimales, sans calcul TVA (D15,D22). |
 | RG16 | Les prix sont positifs ou nuls ; les quantités sont des entiers strictement positifs. |
 | RG17 | Seul le client concerné peut accepter ou refuser son devis. |
-| RG18 | Un devis accepté est immuable ; toute modification nécessite une nouvelle version et une nouvelle acceptation (D09). Les travaux concernés sont suspendus jusqu'à cette acceptation ; modalités d'abandon à préciser. |
-| RG19 | Un seul devis en vigueur par dossier ; les versions et décisions antérieures sont conservées. |
+| RG18 | Un devis accepté est immuable ; sa modification requiert une nouvelle version et une nouvelle acceptation. Les travaux concernés sont suspendus jusqu'à réacceptation (D09,D21). |
+| RG19 | Un seul devis en vigueur par dossier ; les versions, dates et décisions antérieures sont conservées. Un devis payé ne se modifie pas directement. |
 | RG20 | Chaque pièce possède une référence unique. |
-| RG21 | Le stock disponible ne peut jamais être négatif. |
-| RG22 | Une sortie ne peut pas dépasser la quantité disponible. |
-| RG23 | Toute sortie de pièce destinée à une réparation est liée à une intervention ou à son dossier et traçable ; la consommation réelle est distinguée de la sortie (D11). Le mécanisme exact de liaison reste à préciser. |
+| RG21 | Le stock physique, le stock réservé et le stock disponible ne peuvent être négatifs ; réservé ≤ physique et disponible = physique − réservé (D19). |
+| RG22 | Une réservation ne dépasse pas le disponible ; une sortie liée à une réparation ne dépasse pas la quantité réservée restante ni le physique, sous contrôle atomique. |
+| RG23 | Toute sortie pour réparation est liée à la réservation, au dossier et à l'intervention concernée ; sortie et consommation réelle sont distinctes (D11,D19). |
 | RG24 | Chaque mouvement conserve sa date, sa quantité et son responsable. |
 | RG25 | Une alerte est déclenchée lorsque le stock atteint ou descend sous le seuil minimal. |
 | RG26 | Une pièce ayant un historique de mouvements ne peut pas être supprimée définitivement. |
 | RG27 | Chaque paiement est associé à un dossier de réparation. |
 | RG28 | Le montant d'un paiement est strictement positif. |
 | RG29 | Les acomptes et paiements partiels sont interdits. |
-| RG30 | Le paiement correspond exactement au montant final dû (diagnostic, réparation ou frais d'échec selon le cas), jamais automatiquement au devis en cas d'échec (D06–D08). |
+| RG30 | Un paiement en espèces correspond exactement au montant final dû (diagnostic, devis accepté ou frais réels plafonnés) ; aucun paiement fictif pour montant nul (D06,D15–D18). |
 | RG31 | Un dossier payant ne peut posséder qu'un seul paiement valide. |
-| RG32 | Un appareil réparé ne peut être restitué qu'après validation technique et paiement intégral du montant dû. La restitution sans réparation suit RG48. |
-| RG33 | L'annulation d'un paiement conserve une trace de l'opération. |
+| RG32 | Après succès, restitution seulement si tests validés et montant dû intégralement réglé, ou montant nul (D17). |
+| RG33 | Seul le gérant peut annuler un encaissement erroné ou enregistrer un remboursement intégral effectif ; conserver l'original, motif, montant, date et auteur ; aucune suppression ni double correction (D18). |
 | RG34 | Tout changement de statut respecte les transitions autorisées. |
 | RG35 | Une réparation annulée ne peut pas être poursuivie directement. |
 | RG36 | Tout changement de statut est traçable. |
-| RG37 | Les pièces indispensables indisponibles entraînent une attente de pièces ; la reprise exige la disponibilité des pièces nécessaires. La réservation éventuelle est à préciser. |
+| RG37 | Si les pièces indispensables ne peuvent être réservées après acceptation, le dossier attend les pièces ; une reprise nécessite les pièces requises sorties ou réservées pour le dossier selon son étape. |
 | RG38 | La restitution est enregistrée avec sa date et son responsable. |
-| RG39 | Tout diagnostic réalisé est payant même si le devis est refusé ou la réparation impossible (D07). Tarif et moment d'exigibilité à préciser. |
-| RG40 | En cas d'échec, seuls les frais réellement engagés sont facturés selon D08 ; chaque ligne de frais doit être justifiée et rattachée au dossier. Les catégories facturables et leur plafond restent ouverts. |
-| RG41 | Le montant final distingue le diagnostic et les frais applicables ; le même coût ne peut être compté deux fois. Convention proposée à valider. |
-| RG42 | Le stock diminue à la sortie effective, jamais lors du seul devis accepté (D11). Les retours de pièces non utilisées sont tracés séparément si autorisés. |
-| RG43 | L'inscription publique crée exclusivement un compte client (D12) ; aucun rôle interne ne peut être choisi ou injecté par le client. |
-| RG44 | Le rattachement d'un compte client à une fiche existante ou à un dossier doit être vérifié ; une simple connaissance de l'identifiant ne suffit pas. Procédure proposée à préciser. |
-| RG45 | Le paiement est réalisé sur place et enregistré par le gérant ou le réceptionniste (D13 ; rôles proposés) ; aucune transaction bancaire en ligne n'est initiée par l'application. |
-| RG46 | Le résultat technique (succès, échec, non réalisé), la restitution et l'état du paiement sont distincts ; la restitution ne transforme pas un échec en succès. Proposition de conception. |
-| RG47 | Une ligne de frais non justifiée ou non autorisée par la politique tarifaire applicable ne peut être ajoutée au montant dû. Les modalités d'information et d'accord du client restent ouvertes. |
-| RG48 | La restitution après refus ou échec doit permettre de clôturer le dossier sans le déclarer réparé. Le paiement intégral des frais dus avant restitution est une proposition à valider, ainsi que les exceptions et l'absence de diagnostic réalisé. |
+| RG39 | Tarif du diagnostic configuré par catégorie, communiqué et accepté avant diagnostic ; valeur historique conservée ; facturable une fois réalisé même sans réparation ; inclus dans le devis (D15). |
+| RG40 | En cas d'échec, seuls frais effectivement engagés, justifiés et préalablement autorisés, diagnostic compris, sont facturables, plafonnés au devis accepté applicable (D16). |
+| RG41 | Aucun coût compté deux fois, notamment le diagnostic ; une pièce retournée non consommée n'est pas facturable. |
+| RG42 | L'acceptation du devis déclenche la réservation selon disponibilité, sans diminution du physique ; seule la sortie effective diminue le physique et consomme la réservation correspondante (D19). |
+| RG43 | L'inscription autonome crée seulement un compte de rôle client unique ; vérification e-mail obligatoire avant accès à l'espace client (D20,D23). |
+| RG44 | Aucun rattachement, fusion ou récupération d'une ancienne fiche ou de ses dossiers par un nouveau compte dans le MVP, même si e-mail ou téléphone concordent (D20). |
+| RG45 | Encaissement en espèces uniquement, sur place, enregistré par gérant ou réceptionniste ; aucun paiement bancaire, carte ou virement (D18). |
+| RG46 | Résultat technique, restitution, avancement et état financier restent distincts ; un échec restitué n'est pas un succès. |
+| RG47 | Frais non justifiés, non autorisés, non engagés, ou dépassant le plafond applicable ne peuvent être imputés au client ; le dépassement bloque la finalisation jusqu'à correction conforme (D16). |
+| RG48 | Après refus, annulation ou échec, restitution possible avec résultat technique conservé, montant dû intégralement réglé ou nul ; un diagnostic non réalisé sans autres frais autorisés ne donne lieu à aucun paiement (D17). |
+| RG49 | Le gérant configure le tarif par catégorie ; le dossier conserve le tarif et la preuve de l'accord préalable ; une modification de tarif ne change pas l'accord historique (D15). |
+| RG50 | Après acceptation, réserver atomiquement les quantités requises disponibles par référence ; si insuffisance, aucune réservation partielle dans le MVP (convention proposée), dossier en attente ; nouvelle tentative possible (D19). |
+| RG51 | Une réservation est liée au dossier et à la version du devis ; annulation, abandon validé, remplacement ou clôture libèrent les quantités réservées non sorties. Après remplacement, réserver à nouveau sur la version acceptée (convention proposée). |
+| RG52 | Le retour d'une pièce non consommée réintègre le physique à partir de la sortie d'origine, sans dépasser la quantité sortie non consommée/non retournée ; aucune réservation recréée automatiquement. |
+| RG53 | Les entrées valorisent le stock par CUMP ; la sortie conserve son coût unitaire historique ; le retour reprend le coût de sortie. Une réservation n'affecte pas le CUMP. Précision interne et arrondi à fixer en architecture. |
+| RG54 | Tout devis soumis enregistre une date d'expiration calculée à partir de sa durée configurable (15 jours par défaut) ; seules les versions en vigueur, soumises et non expirées peuvent être acceptées. Une acceptation valide reste valable pour les travaux convenus. |
+| RG55 | Seul le gérant applique une remise ; après acceptation, toute remise exige une nouvelle version et un nouvel accord. Le total ne peut être négatif ; la remise ne supprime pas le diagnostic dû en cas de refus/échec sans politique explicite. |
+| RG56 | Montants client en MAD, deux décimales ; aucun calcul automatique de TVA dans le MVP. Les devis et reçus sont imprimables ; le reçu est un document interne, non une garantie de conformité fiscale. |
+| RG57 | Une inscription publique vérifie l'e-mail avant accès aux données métier ; un e-mail de compte déjà utilisé ne crée pas un deuxième compte ; aucune ancienne fiche n'est automatiquement liée. |
+| RG58 | Les comptes internes sont gérés par le gérant ; technicien limité aux dossiers affectés, stock limité aux données nécessaires aux pièces, client limité à ses propres ressources ; aucune exception pour l'accord du devis. |
+| RG59 | Un dossier au montant nul a un état financier non facturable/soldé sans encaissement ; aucune transaction de 0 DH n'est enregistrée. |
+| RG60 | Annulation d'une erreur d'enregistrement et remboursement réel sont distincts ; remboursement en espèces intégral, unique, enregistré après remise effective ; annulation ne doit pas effacer un encaissement réel non remboursé. Une nouvelle perception n'est possible que si une dette reste exigible. |
+| RG61 | Après remboursement ou correction, le solde exigible est recalculé à partir de la dette corrigée et des encaissements nets ; un dossier déjà restitué reste historiquement restitué. Procédure de correction après clôture à préciser. |
+| RG62 | Le gérant ou réceptionniste peut clôturer un dossier abandonné uniquement selon procédure autorisée ; aucune destruction/revente ni suppression automatique ; jusqu'à décision le dossier reste ouvert. |
 
-## Processus cible actualisé
+## Processus cible
 
 ```mermaid
 flowchart TD
- A[Réception et affectation] --> B[Diagnostic payant]
- B --> C[Devis soumis]
- C --> D{Accepté ?}
- D -->|Non| E[Réviser ou renoncer]
- E -->|Réviser| C
- E -->|Renoncer| F[Montant final diagnostic et frais applicables]
- D -->|Oui| G{Pièces nécessaires disponibles ?}
- G -->|Non| H[Attente]
- H --> G
- G -->|Oui| I[Sortie effective des pièces puis réparation]
- I --> J{Tests réussis ?}
- J -->|Oui| K[Montant final selon devis accepté]
- J -->|Non et échec définitif| L[Diagnostic et frais réels justifiés]
- J -->|Reprise autorisée| I
- L --> M[Paiement intégral sur place]
- F --> M
- K --> M
- M --> N[Restitution et clôture selon issue]
+ A[Réception et affectation] --> B[Tarif diagnostic annoncé]
+ B --> C{Accord préalable ?}
+ C -->|Non| Z[Fin sans diagnostic]
+ C -->|Oui| D[Diagnostic réalisé]
+ D --> E[Devis avec diagnostic inclus et échéance]
+ E --> F{Acceptation valide ?}
+ F -->|Refus définitif| G[Diagnostic dû]
+ F -->|Révision ou expiration| E
+ F -->|Oui| H{Réservation possible ?}
+ H -->|Non| I[Attente pièces]
+ I --> H
+ H -->|Oui| J[Réservation sans sortie physique]
+ J --> K[Sortie effective et intervention]
+ K --> L{Tests réussis ?}
+ L -->|Oui| M[Total devis accepté]
+ L -->|Échec définitif| N[Frais réels autorisés plafonnés]
+ L -->|Reprise autorisée| K
+ G --> P{Montant dû positif ?}
+ M --> P
+ N --> P
+ Z --> P
+ P -->|Oui| Q[Encaissement intégral en espèces]
+ P -->|Non| R[Restitution et clôture]
+ Q --> R
 ```
 
-En cas de changement du devis accepté : suspendre les travaux concernés, créer une nouvelle version et attendre l'acceptation. Le diagramme représente une politique proposée de restitution après règlement ; les cas d'échec et de refus nécessitent validation de ses exceptions.
+En cas de version révisée, suspendre les travaux concernés, conserver les frais et sorties historiques, libérer les réservations non sorties selon convention et réserver sur la version nouvellement acceptée. Le plafond applicable aux dépenses déjà autorisées après révision/refus nécessite une précision métier. Annulation/abandon : conserver le résultat et libérer les réservations non nécessaires ; appareil abandonné sans décision reste ouvert.
 
-### États distincts (proposition)
-- Avancement : réception, diagnostic, attente devis, approuvé, attente pièces, intervention, tests, fin technique, clôture.
+## Modèle d'états proposé
+
+- Avancement : réception, accord diagnostic, diagnostic, attente devis, accepté, attente pièces, intervention, tests, fin technique, clôture.
 - Résultat technique : non déterminé, succès, échec, non réalisé.
-- Devis : brouillon, soumis, accepté, refusé, remplacé.
-- Paiement : non payé, payé ; annulation tracée. Aucun paiement partiel.
-- Restitution : non restitué, restitué ; conserver date et responsable. Un dossier échoué restitué n'est pas une réussite.
+- Devis : brouillon, soumis, accepté, refusé, expiré, remplacé ; expiration seulement pour une version encore en attente d'accord.
+- Situation financière : non payé, payé, non facturable (zéro dû), à recalculer après correction. Transactions : encaissement, annulation d'erreur, remboursement intégral effectif ; historiques indépendants.
+- Restitution : non restitué, restitué, avec date et responsable.
 
-La modélisation exacte des statuts et des transitions sera réalisée en phase UML.
+Voir [politique métier et permissions](08-business-policies.md) et [périmètre](07-mvp-scope.md).

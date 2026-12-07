@@ -1,4 +1,4 @@
-# Contraintes techniques et académiques — v0.4
+# Contraintes techniques et académiques — v0.5
 
 Source : cahier des charges OFPPT M204/C12, sections 2 à 6. D14 fixe le choix parmi MockAPI et Laravel. Les versions de Laravel/PHP, la base de données, l'authentification et l'hébergement seront décidés en architecture.
 

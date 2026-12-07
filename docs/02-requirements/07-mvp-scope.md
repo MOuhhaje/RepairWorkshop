@@ -1,50 +1,52 @@
-# Périmètre MVP, KPI et arbitrages — v0.4
+# MVP, KPI et arbitrages — v0.5
 
 ## Priorités
 
-29 Must, 4 Should, 2 Could. Priorités proposées : le MVP conserve les 14 décisions validées mais reste ambitieux.
+39 Must, 3 Should, 2 Could. Les priorités sont des propositions d'organisation ; MVP ambitieux, parcours complet avant enrichissements.
 
-- Must : parcours réception → diagnostic payant → devis → réparation ou échec/refus → montant dû → paiement intégral sur place → restitution ; cinq rôles, inscription client, stock, KPI et filtres.
-- Should : alertes de stock, consultation d'historique, impression et annulation tracée de paiement sous politique à définir.
-- Could : notifications et export Excel ; QR code facultatif non spécifié.
-- Won't : paiement partiel, acompte, paiement en ligne, application mobile native, comptabilité générale, paie, multi-ateliers et IA de diagnostic.
+- Must : cinq rôles, inscription client vérifiée, réception, accord diagnostic, devis avec durée et remises, approbation, réservation/sortie effective/CUMP, interventions, frais d'échec plafonnés, paiement intégral en espèces, corrections financières gérant, restitution, devis/reçus, KPI, recherche et filtres.
+- Should : alertes stock, consultation des historiques, traitement du dossier abandonné (aucune disposition automatique même si interface différée).
+- Could : notifications métier et export Excel ; vérification e-mail obligatoire indépendante des notifications facultatives.
+- Won't : paiement partiel, acompte, carte/virement/paiement en ligne, rattachement d'anciens dossiers, multi-rôles, calcul automatique TVA, comptabilité générale, paie, multi-ateliers, app native, IA de diagnostic.
 
 ## KPI proposés
 
 | ID | Indicateur | Définition de travail |
 |---|---|---|
-| KPI01 | Dossiers actifs | Dossiers ouverts non clôturés, y compris attente de règlement ou restitution ; règle exacte des annulations à confirmer. |
-| KPI02 | Réparations réussies | Dossiers avec résultat technique succès, restitués ou non ; échecs exclus. |
-| KPI03 | Encaissements | Somme des paiements valides, diagnostics et frais compris. |
-| KPI04 | Montant à encaisser | Somme des montants finaux exigibles non réglés, y compris diagnostic seul ou frais d'échec. Les devis non finalisés ne sont pas des créances. |
-| KPI05 | Durée moyenne | Moyenne réception → validation technique réussie ; population à confirmer. |
-| KPI06 | Acceptation des devis | Versions soumises ayant reçu acceptation / versions ayant reçu une réponse × 100 ; convention par dossier/version à confirmer ; zéro réponse : non applicable. |
-| KPI07 | Stock faible | Références au seuil minimal ou en dessous. |
-| KPI08 | Charge des techniciens | Dossiers actifs affectés nécessitant encore du travail technique ; définition à confirmer. |
+| KPI01 | Dossiers actifs | Dossiers ouverts non clôturés, attente règlement/restitution incluse. |
+| KPI02 | Réparations réussies | Résultat technique succès, restitué ou non ; échecs exclus. |
+| KPI03 | Encaissements nets | Encaissements réels moins remboursements réels ; annulations d'erreurs exclues sans double déduction. |
+| KPI04 | Montant à encaisser | Somme des dettes finales exigibles non soldées ; diagnostic seul et frais d'échec inclus. |
+| KPI05 | Durée moyenne | Réception → validation technique réussie. |
+| KPI06 | Taux d'acceptation | Versions acceptées / versions ayant reçu une réponse × 100 ; zéro réponse : non applicable. |
+| KPI07 | Stock faible | Références au seuil minimal ou moins, sur disponible (convention proposée). |
+| KPI08 | Charge techniciens | Dossiers affectés nécessitant du travail technique. |
 
-KPI01–04 en priorité. Dates, périodes et conventions à valider.
+KPI01–04 prioritaires. Périodes, fuseau et population exacte : O12.
 
-## Points ouverts (ne pas confondre avec décisions validées)
+## Arbitrages
 
-| ID | Question | Proposition ou effet |
+O01–O09 validés sous D15–D23. Voir [décisions](00-decisions-regles-metier.md) et [politiques](08-business-policies.md).
+
+| ID | Reste à traiter | Phase |
 |---|---|---|
-| O01 | Tarif du diagnostic : fixe, par catégorie ou variable ? Quand est-il communiqué et exigible ? Inclus dans devis réussi ou ajouté ? | Tarif annoncé avant diagnostic ; ligne distincte, sans double comptage. Aucun tarif réel fixé. |
-| O02 | Frais réels en cas d'échec : pièces utilisées, main-d'œuvre, temps, frais externes, marge, prix coûtant, plafond ? | Justificatifs par ligne, validation du montant, information/accord du client et plafonds à définir ; pas de devis intégral automatique. |
-| O03 | Refus, annulation, appareil irréparable, abandon, absence de diagnostic réalisé, réparation gratuite, restitution avant paiement ? | Paiement des frais dus avant restitution proposé, exceptions à décider. Pas de statut succès artificiel. |
-| O04 | Paiement erroné, remboursement, correction après clôture, moyen sur place et annulation ? | Autorisation spécifique, journal et règlement de remplacement ; pas d'effacement ni de paiement partiel. |
-| O05 | Stock : réservation, sorties concurrentes, pièces sorties non utilisées, retours, pertes et coût historique ? | Sortie effective uniquement ; retour traçable si autorisé ; politique de réservation et valorisation à fixer. |
-| O06 | Inscription et fiches clients préexistantes : validation e-mail/téléphone, preuve de possession, doublons ? | Aucun lien automatique non vérifié ; méthode à définir avant mise en production. |
-| O07 | Devis révisé après début du travail ou paiement, ancien devis refusé, délai de réponse ? | Suspension des travaux concernés, nouvelle acceptation ; cas financiers à décider. |
-| O08 | Taxe, remise, arrondi, nature du reçu ou de la facture ? | Montants décimaux exacts ; aucune règle fiscale supposée. |
-| O09 | Permissions détaillées, lectures internes, partage de dossiers, possibilité de plusieurs rôles ? | Matrice v0.3 proposée, D10 confirmée, inscription réservée au rôle client. |
-| O10 | Architecture Laravel : base de données, versions, auth/session, hébergement ; pagination et sélecteurs ? | Choix en phase architecture ; exigences académiques inchangées. |
-| O11 | Taille du MVP, dates de soutenance, répartition, autorisation de travail individuel ? | Binôme exigé, trinôme sur dérogation ; travail individuel à faire autoriser par le formateur. |
-| O12 | Seuils de performance, taux limites, conservation des données, périodes KPI ? | Critères proposés dans ENF, environnement de test à définir. |
+| O10 | SGBD, versions, auth Laravel, hébergement, pagination/sélecteurs et mécanismes transactionnels. | Architecture |
+| O11 | Taille MVP, répartition, planning et autorisation de travail individuel par formateur. | Planification |
+| O12 | Seuils performance, conservation des données, périodes KPI et environnement de test. | Architecture/qualité |
+
+### Précisions résiduelles à valider (ne rouvrent pas les choix principaux)
+
+- Tarifs réels et preuve d'accord diagnostic pour une fiche sans compte ; procédure de dépôt et d'acceptation si client non inscrit.
+- Plafond applicable après refus d'une version révisée, coût déjà engagé sous versions anciennes, catégories exactes de frais, convention de main-d'œuvre et remises touchant le diagnostic.
+- Réservation tout ou rien, reprise automatique/manuelle, délai de conservation, libération lors de remplacement et pièces sorties mais non consommées ; précision interne CUMP, retour au coût de sortie et arrondis.
+- Motifs de remboursement, dette éventuellement rétablie ou abandonnée, correction exceptionnelle d'un dossier clôturé ; traiter l'abandon sans disposition automatique.
+- Durée de vérification e-mail, convention d'heure d'expiration du devis, paramètres de configuration par gérant et accès à la consultation des documents.
+- Conformité fiscale ou droit de rétention dans un atelier réel non établis ; la politique validée est une règle de simulation académique.
 
 ## Risques
 
-Conserver R01–R08 de la découverte (périmètre, statuts, stock, finance, sécurité, Git, déploiement, retard). D07–D08 ajoutent un risque de frais contestés ou double facturation ; D12 ajoute un risque d'association frauduleuse de comptes ; D11 ajoute un risque de concurrence ou retour mal tracé. Mitigations : politique tarifaire, preuves et tests ; contrôle d'identité ; transactions et contrôles serveur.
+Conserver R01–R08. Risques spécifiques : surréservation, coûts historiques erronés, contestation des frais, double remboursement et récupération d'anciennes données. Mitigations : transactions, invariants, coûts figés, accords et justificatifs, droits par ressource et tests concurrents.
 
 ## Statut
 
-Phase 2 documentée, non validée dans tous ses détails. Aucun test exécuté. Conception UML peut commencer sur le parcours nominal et les décisions validées, en gardant les arbitrages tarifaires et les exceptions explicitement ouverts. Les documents de conception v0.2 restent historiques ; leur synthèse académique finale (3–6 pages) est à produire.
+Phase 2 : référentiel documentaire consolidé, prêt pour conception UML sous conventions explicites. Aucun test exécuté, aucune fonctionnalité implémentée dans cette révision. Documents Word/Markdown v0.2 historiques ; synthèse académique finale à synchroniser.

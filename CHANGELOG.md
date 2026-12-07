@@ -7,6 +7,14 @@
 - Correspondance visuelle avec les statuts métier proposés, sans changement des décisions D01–D06.
 - Maquettes différées jusqu'à la finalisation de la conception ; aucune fonctionnalité développée.
 
+## 0.5 — 2026-12-07
+
+- Validation O01–O09 sous D15–D23, consolidation des 23 décisions.
+- 62 RG, 44 EF, 32 ENF, 26 CT, 44 CA et 56 scénarios proposés.
+- Diagnostic par catégorie et accord, frais plafonnés, restitution à zéro, espèces et remboursement intégral par gérant, réservation distincte du stock physique, CUMP, vérification e-mail sans rattachement historique, échéance devis, remises et rôle unique.
+- Matrice de permissions adaptée à D20 ; politiques, traçabilité et plan de tests actualisés.
+- Conventions résiduelles identifiées ; O10–O12 reportées. Aucun test exécuté ni développement dans ce commit.
+
 ## 0.4 — 2026-12-07
 
 - Validation D07–D14 et consolidation D01–D14.

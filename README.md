@@ -7,16 +7,16 @@ Application web de gestion des clients, appareils électroniques, interventions,
 
 ### Phase 1 — Analyse métier (instantané v0.3)
 
-Les décisions et règles actualisées sont dans la phase 2 v0.4.
+Les décisions et règles actualisées sont dans la phase 2 v0.5.
 - [Contexte, problématique et objectifs](docs/01-discovery/01-contexte-objectifs.md)
 - [Décisions, acteurs et processus métier](docs/01-discovery/02-acteurs-processus.md)
 - [Catalogue des 38 règles de gestion](docs/01-discovery/03-regles-gestion.md)
 - [Périmètre et exigences préliminaires](docs/01-discovery/04-perimetre-exigences.md)
 - [Indicateurs, risques et scénarios de validation](docs/01-discovery/05-validation-risques.md)
 
-### Phase 2 — Ingénierie des exigences (v0.4)
+### Phase 2 — Ingénierie des exigences (v0.5)
 
-- [Décisions D01–D14 et règles métier consolidées](docs/02-requirements/00-decisions-regles-metier.md)
+- [Décisions D01–D23 et règles métier consolidées](docs/02-requirements/00-decisions-regles-metier.md)
 - [Exigences fonctionnelles](docs/02-requirements/01-functional-requirements.md)
 - [Exigences non fonctionnelles](docs/02-requirements/02-non-functional-requirements.md)
 - [Contraintes techniques et académiques](docs/02-requirements/03-technical-constraints.md)
@@ -24,6 +24,8 @@ Les décisions et règles actualisées sont dans la phase 2 v0.4.
 - [Matrice de traçabilité](docs/02-requirements/05-traceability-matrix.md)
 - [Plan de tests](docs/02-requirements/06-test-plan.md)
 - [MVP, KPI et arbitrages](docs/02-requirements/07-mvp-scope.md)
+
+- [Politiques métier et matrice des permissions](docs/02-requirements/08-business-policies.md)
 
 ### Identité visuelle — proposition v1.0
 - [Charte graphique RepairFlow](docs/02-design/charte-graphique.md)
@@ -38,7 +40,7 @@ La charte est une proposition à valider. Les maquettes sont différées jusqu'�
 
 ## État du projet
 
-Phases 1 et 2 documentées. D01–D14 sont validées : diagnostic payant, frais réels en cas d'échec, nouvelle acceptation des devis révisés, affectation par gérant/réceptionniste, sortie effective de stock, inscription client autonome, paiement intégral sur place, API Laravel. Les détails tarifaires, exceptions, permissions et choix d'architecture restent à arbitrer. Aucun test exécuté ni développement attesté. La conception UML est l'étape suivante.
+Phases 1 et 2 documentées ; D01–D23 validées. Référentiel courant v0.5 : diagnostic payant par catégorie, frais d'échec plafonnés, paiement intégral espèces, réservation et CUMP, inscription vérifiée sans liaison historique, versionnement et rôles uniques. Les précisions résiduelles et O10–O12 restent ouvertes. Aucun test exécuté ni développement attesté. Prochaine étape : conception UML.
 
 Le travail individuel souhaité reste soumis à l’autorisation du formateur.
 
