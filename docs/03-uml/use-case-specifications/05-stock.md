@@ -189,7 +189,7 @@
 
 ---
 
-**Consolidation v0.11 :** D35/RG76 : sortie liée à intervention planifiée ou démarrée du même dossier, même affectation et version acceptée. Planification et sortie ne marquent pas le début effectif. D38 : précision CUMP et arrondi ouverts.
+**Consolidation v0.11 :** D35/RG76 : sortie liée à intervention planifiée ou démarrée du même dossier, même affectation et version acceptée. Planification et sortie ne marquent pas le début effectif. D38-A–C : DECIMAL(19,6) HALF_UP, CUMP zéro si physique nul, ajustement positif coût justifié, négatif coût courant.
 
 **Complément normatif v0.11 :** D44/RG85 : sortie exige réserve valide au moment du précontrôle et du recontrôle d'écriture ; si non valide, refus et régularisation selon politique à définir, sans second décrément.
 
@@ -226,3 +226,5 @@
 
 **Précisions résiduelles :** Seuil sur disponible proposé.
 
+
+**Consolidation v0.15 :** retour utilisable au coût historique, aucune réserve recréée ; aucune perte après sortie décrémentée une deuxième fois. [D38](../../04-architecture/backend-design/06-arbitrages-D38.md).

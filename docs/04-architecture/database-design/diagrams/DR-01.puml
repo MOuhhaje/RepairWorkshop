@@ -2,7 +2,7 @@
 hide methods
 skinparam shadowing false
 left to right direction
-title DR-01 — Identité, réception et dossiers (v0.14)
+title DR-01 — Identité, réception et dossiers (v0.15)
 entity "utilisateurs" as utilisateurs {
   *id : BIGINT UNSIGNED [PK]
   *public_id : CHAR(26) CHARACTER SET ascii COLLATE ascii_bin
@@ -96,7 +96,7 @@ entity "restitutions" as restitutions {
   *id : BIGINT UNSIGNED [PK]
   *restitue_le : DATETIME(6)
   *resultat_conserve : VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin
-  *solde_au_moment : DECIMAL(p,2) [D38]
+  *solde_au_moment : DECIMAL(15,2)
   *dossier_id : BIGINT UNSIGNED [FK]
   *remis_par_id : BIGINT UNSIGNED [FK]
 }
@@ -119,7 +119,7 @@ dossiers_reparation ||--o| restitutions : AS-16 / dossier_id
 utilisateurs ||--o{ restitutions : AS-17 / remis_par_id
 legend bottom
   PK = primaire, FK = étrangère, G = générée ; * = NOT NULL
-  DECIMAL(p,2) / DECIMAL(p,s) : tailles ouvertes D38
+  DECIMAL(15,2) / DECIMAL(19,6) : tailles validées D38-A
   DATETIME(6) UTC, horloge serveur
   AS-27 et D32 : liens logiques, pas de FK
 endlegend

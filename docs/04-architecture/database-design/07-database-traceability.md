@@ -18,3 +18,8 @@ Liaisons de contribution, aucune preuve de test exécuté.
 | BD-12 | D29,D32,D43,D45 | CI-01–16 | RG05,RG13,RG36,RG84,RG87 | T74,T93,T95,T100 |
 
 [AS-01–64 et contraintes physiques](04-cles-index-contraintes.md) ; [CI-01–16 et tests](05-integrite-et-projections.md) ; [AT](../03-technology-traceability.md) ; [AG](../09-architecture-traceability.md). AT-08 et AG-04/10/12 structurent le modèle MySQL ; CT-02/03/04 et ENF-15/16/18/26/29/30/34 sont soutenues, preuves à produire. D32 journal technique générique : vérification de cible et payload en service (T74) ; aucune nouvelle association métier. Les 100 tests restent inchangés.
+
+## Consolidation v0.15 — D38-A–F
+
+DECIMAL(15,2) pour MAD et DECIMAL(19,6) pour CUMP/coûts unitaires historiques (D38-A). Brick Math exact, HALF_UP : six décimales au CUMP, deux par poste facturable puis somme exacte. Pas de FLOAT/DOUBLE ou arrondi implicite. Plages métier, limites quantités et compatibilité réelle à tester.
+La base_calcul existante doit conserver une version de politique, sources, postes, autorisations, durée effective en minutes et taux historique lorsqu'applicable, coûts, arrondis et plafond ; rectification conserve avant/après. Les colonnes supplémentaires duree_minutes, taux_horaire_snapshot et unite_tarification restent candidates ; choix entre colonnes et preuves structurées non validé. 31 tables et 256 colonnes inchangées ; aucune migration. [Politique D38](../backend-design/06-arbitrages-D38.md).

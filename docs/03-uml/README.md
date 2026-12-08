@@ -35,3 +35,7 @@ Phase 3.7 : 8 DET, 47 états/projections et 113 transitions/événements. D39–
 [Architecture v0.12](../04-architecture/README.md) · [Traçabilité technique et UML](../04-architecture/03-technology-traceability.md). Modèles métier v0.11 conservés, aucun schéma SQL ni code créé.
 
 Phase 4.2 validée en v0.13 : [architecture globale](../04-architecture/05-global-architecture.md), [quatre diagrammes d'architecture](../04-architecture/diagrams/README.md) et [matrice AG](../04-architecture/09-architecture-traceability.md). Les modèles métier v0.11 restent inchangés. Prochaine phase 4.3 : modèle relationnel MySQL.
+
+## Consolidation v0.15 — architecture backend et D38
+
+[BK-01–10 et D38-A–F](../04-architecture/backend-design/07-traceabilite-et-validation.md) sont validés. Les mentions historiques de report de D38 sont désormais résolues pour les choix A–F : DECIMAL(15,2) MAD, DECIMAL(19,6) coûts, Brick Math HALF_UP, CUMP zéro si physique nul, remise fixe hors diagnostic, frais nets sans marge et base calcul versionnée. D27/D43 inchangés. Les modalités résiduelles restent ouvertes ; aucun nouveau modèle métier, aucun test exécuté.

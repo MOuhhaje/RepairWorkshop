@@ -139,3 +139,7 @@ Les contrôles CI-01–CI-16 détaillent les règles principales ; les contraint
 | D43 | CU-29, CU-30, CU-32, CU-33 | T93–96 |
 | D44 | CU-21, CU-22, CU-24, CU-26, CU-27 | T97–99 |
 | D45 | CU-19, CU-24, CU-29 | T100 |
+
+## Consolidation v0.15 — architecture backend et D38
+
+[BK-01–10 et D38-A–F](../04-architecture/backend-design/07-traceabilite-et-validation.md) sont validés. Les mentions historiques de report de D38 sont désormais résolues pour les choix A–F : DECIMAL(15,2) MAD, DECIMAL(19,6) coûts, Brick Math HALF_UP, CUMP zéro si physique nul, remise fixe hors diagnostic, frais nets sans marge et base calcul versionnée. D27/D43 inchangés. Les modalités résiduelles restent ouvertes ; aucun nouveau modèle métier, aucun test exécuté.

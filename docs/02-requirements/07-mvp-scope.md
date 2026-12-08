@@ -26,7 +26,7 @@ KPI01–04 prioritaires. Périodes, fuseau et population exacte : O12.
 
 ## Arbitrages
 
-O01–O09 validés sous D15–D23 ; UML-O01–O08 validés sous D24–D31 ; CL-O01–O07 arbitrés sous D32–D38 (D38 = report des détails tarifaires). Voir [décisions](00-decisions-regles-metier.md) et [politiques](08-business-policies.md).
+O01–O09 validés sous D15–D23 ; UML-O01–O08 validés sous D24–D31 ; CL-O01–O07 arbitrés sous D32–D38 (D38 = report historique, résolu pour D38-A–F en v0.15). Voir [décisions](00-decisions-regles-metier.md) et [politiques](08-business-policies.md).
 
 | ID | Reste à traiter | Phase |
 |---|---|---|
@@ -36,8 +36,8 @@ O01–O09 validés sous D15–D23 ; UML-O01–O08 validés sous D24–D31 ; CL-O
 
 ### Précisions résiduelles (ne rouvrent pas D01–D45)
 
-- Tarifs réels, catégories exactes de frais, convention de main-d'œuvre et effet des remises sur le diagnostic ; plafond dernier accepté fixé par D27.
-- Précision interne CUMP/arrondis, durée configurable de réservation, expiration/renouvellement et relance automatique D44 (modalités ouvertes), modalités de retour réel et motif de perte ; D28 et D30 sont fixées.
+- Taux chiffrés, unités commerciales, preuves de temps, frais avant début et pertes non atelier ; D38-E/D fixent calcul net et remise hors diagnostic ; D27 fixe plafond.
+- CUMP/arrondis validés D38-A–C ; durée configurable de réservation, expiration/renouvellement et relance automatique D44 (modalités ouvertes), modalités de retour réel et motif de perte ; D28 et D30 sont fixées.
 - Motifs/justificatifs précis des corrections et abandon de dette, preuve remise espèces, audit ; D29 impose décision explicite sans réouverture technique.
 - Instant serveur/fuseau, durée du lien e-mail, format/version de preuve numérique, accès documentaire détaillé, traitement d'un abandon sans restitution ; aucun acte de disposition automatique.
 - Conformité fiscale et droit de rétention non établis : politique de simulation académique, pas validation juridique.
@@ -48,7 +48,7 @@ Conserver R01–R08. Risques spécifiques : surréservation, coûts historiques 
 
 ## Statut
 
-Référentiel métier v0.11 ; UML documenté et publié (séquences et états-transitions inclus) ; choix technologiques v0.12, architecture globale v0.13 et modèle relationnel v0.14 validés, phase 4.4 à concevoir. Aucun test exécuté, aucune fonctionnalité implémentée. Word/Markdown v0.2 historiques.
+Référentiel métier v0.11 ; UML documenté et publié (séquences et états-transitions inclus) ; choix technologiques v0.12, architecture globale v0.13 et modèle relationnel v0.14 et architecture backend v0.15 validés, phase 4.5 à concevoir. Aucun test exécuté, aucune fonctionnalité implémentée. Word/Markdown v0.2 historiques.
 
 
 ## Compléments D39–D45 (normatifs)
@@ -69,4 +69,6 @@ D44 : durée configurable distincte de validité du devis. Une réservation non 
 
 [Architecture globale v0.13](../04-architecture/05-global-architecture.md) · [Arbitrages ouverts](../04-architecture/04-open-architecture-decisions.md). Périmètre métier inchangé.
 
-[Conception MySQL v0.14](../04-architecture/database-design/README.md). Aucun périmètre métier modifié ; D38 et D44 restent ouverts sur leurs modalités.
+[Conception MySQL v0.14](../04-architecture/database-design/README.md). Aucun périmètre métier modifié ; D38-A–F validés, modalités résiduelles et D44 ouvertes.
+
+[Architecture backend v0.15](../04-architecture/backend-design/README.md).

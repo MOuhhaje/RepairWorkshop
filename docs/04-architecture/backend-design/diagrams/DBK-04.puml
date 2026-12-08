@@ -1,0 +1,29 @@
+@startuml
+left to right direction
+skinparam shadowing false
+title DBK-04 — Finance : calcul et gardes D38 (v0.15)
+component "Issue connue" as ISS
+component "Accord historique / diagnostic" as H
+component "Frais nets / coûts historiques" as F
+component "FinalAmountCalculator / Brick Math" as CAL
+component "Plafond / preuves / HALF_UP" as CAP
+component "TX16 : situation unique" as TX
+component "TX16-R : rectifier si D43" as RECT
+component "TX17 : encaissement intégral" as PAY
+component "TX18 : correction / remboursement" as COR
+component "TX22 : restitution si gardes" as RET
+component "Refus / aucune finalisation" as BLOCK
+ISS --> CAL
+H --> CAL
+F --> CAL
+CAL --> CAP
+CAP --> TX : admissible
+CAP --> BLOCK : inadmissible
+TX --> RECT : aucun paiement historique
+TX --> PAY : solde positif
+RECT --> PAY : solde positif
+PAY --> COR : G / intégral
+TX --> RET : zéro
+PAY --> RET : solde nul
+COR --> RET : si admissible
+@enduml

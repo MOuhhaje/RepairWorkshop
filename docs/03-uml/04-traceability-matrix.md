@@ -153,3 +153,7 @@ Voir [AT ↔ D/RG/EF/ENF/CT/tests et liens UML](../04-architecture/03-technology
 ## Conception relationnelle v0.14
 
 [BD-01–BD-12 ↔ décisions, CI/RG et tests](../04-architecture/database-design/07-database-traceability.md) ; 64 AS référencées, 31 tables dont journal technique générique, 17 énumérations préservées. D38 tailles DECIMAL ouvertes ; DATETIME(6) UTC validé. Aucun changement des exigences ou modèles métier, aucune preuve d'exécution.
+
+## Consolidation v0.15 — architecture backend et D38
+
+[BK-01–10 et D38-A–F](../04-architecture/backend-design/07-traceabilite-et-validation.md) sont validés. Les mentions historiques de report de D38 sont désormais résolues pour les choix A–F : DECIMAL(15,2) MAD, DECIMAL(19,6) coûts, Brick Math HALF_UP, CUMP zéro si physique nul, remise fixe hors diagnostic, frais nets sans marge et base calcul versionnée. D27/D43 inchangés. Les modalités résiduelles restent ouvertes ; aucun nouveau modèle métier, aucun test exécuté.

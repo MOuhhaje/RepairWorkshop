@@ -23,6 +23,13 @@
 - Correspondance visuelle avec les statuts métier proposés, sans changement des décisions D01–D06.
 - Maquettes différées jusqu'à la finalisation de la conception ; aucune fonctionnalité développée.
 
+## 0.15 — 2026-12-08
+
+- Phase 4.4 : BK-01–BK-10 validés ; 31 modèles, 64 associations et quatre FK de support, 42 CU, 25 TX ; Actions, Services, Workflows, DTO, Policies, Events et Jobs ; quatre diagrammes DBK-01–04 (PlantUML et SVG).
+- D38-A–F validés : DECIMAL(15,2) MAD, DECIMAL(19,6) coûts, Brick Math HALF_UP par poste, CUMP zéro si physique nul, remise fixe hors diagnostic, frais nets sans marge et base de calcul versionnée. D27/D43 préservés ; tailles DECIMAL du MPD et diagrammes DR actualisées. 31 tables, 256 colonnes conservées ; représentation du temps/taux et preuve à préciser, aucun nouveau barème.
+- RG79, EF/CA concernés, ENF-17, T84/T100 et fiches métier actualisés ; D01–D45, AT/AG/BD historiques conservés. 87 RG, 46 EF, 34 ENF, 26 CT, 46 CA, 100 scénarios ; aucun test exécuté.
+- D44, D45, O10–O12, preuve, taux chiffrés, frais avant début, pertes non atelier, verrous/idempotence, hébergement ouverts. Aucun code, migration, installation ou DDL exécutable. Travaux UX/UI parallèles préservés. Prochaine étape 4.5.
+
 ## 0.14 — 2026-12-08
 
 - Phase 4.3 : BD-01–BD-12 validées (dernière confirmation : DATETIME(6) UTC, horloge serveur). BIGINT interne + ULID public ; InnoDB, utf8mb4, SQL strict ; VARCHAR + CHECK ; colonnes générées uniques, FK composites, invalidation paiement synchronisée et compteurs de stock matérialisés ; RESTRICT et audit.

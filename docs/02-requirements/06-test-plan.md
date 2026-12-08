@@ -1,6 +1,6 @@
 # Plan de validation — v0.11
 
-100 scénarios proposés, aucun exécuté. T01–73 conservés/actualisés, T74–85 conservés ; T86–100 nouveaux. T84 inclut une revue documentaire ; les tests de précision détaillée restent à définir après D38.
+100 scénarios proposés, aucun exécuté. T01–73 conservés/actualisés, T74–85 conservés ; T86–100 nouveaux. T84 inclut une revue documentaire et les vecteurs complémentaires D38-A–F v0.15 ; aucun test exécuté.
 
 | Test | Exigences | Scénario | Résultat attendu |
 | --- | --- | --- | --- |
@@ -87,7 +87,7 @@
 | T81 | EF-34, EF-35, ENF-16, ENF-26 | Finaliser zéro puis relancer/concurrence. | Une seule situation créée avec montant zéro ; aucune transaction nulle ; restitution possible sous autres conditions. |
 | T82 | EF-45, EF-15, EF-25, EF-35 | Gérant annule après début sans résultat concluant. | INTERROMPU, ni succès ni échec établi ; montant à finaliser, non restitué. |
 | T83 | EF-45, EF-15 | Annuler avant travaux sans résultat établi ; annuler après ECHEC établi. | NON_REALISE pour premier, ECHEC préservé pour second ; règles D24 respectées. |
-| T84 | EF-40, EF-42, EF-33, ENF-17 | Vérifier spécification de précision et règles tarifaires avant implémentation. | MAD deux décimales, CUMP historique, remise gérant, plafond et justification respectés ; précision/arrondis/barèmes marqués à définir, aucun 6 décimales/HALF_UP imposé. |
+| T84 | EF-40, EF-42, EF-33, ENF-17 | Vérifier spécification D38-A–F et vecteurs de calcul avant implémentation. | DECIMAL(15,2)/(19,6), HALF_UP, trois postes 0,335 → 1,02, CUMP zéro si physique nul, remise fixe hors diagnostic, frais nets sans marge, perte atelier exclue, 90 min à 120/h = 180 ; plafond D27 respecté. |
 | T85 | EF-07, EF-14, EF-09 | Technicien unique désactivé ou indisponible après affectation. | Aucune substitution ; actions techniques bloquées, dossier suspendu/traitement autorisé sans réaffectation. |
 | T86 | EF-03, EF-02, EF-31 | Gérant désactive client vérifié ; réceptionniste tente réactiver ; gérant réactive sans changement adresse. | Accès/vérification bloqués pendant inactivité, réceptionniste refusé, vérification historique conservée. |
 | T87 | EF-15, EF-34, EF-35, EF-39 | Refus diagnostic ou devis expiré/refusé avant travaux ; personnel constate fin. | Fin explicite NON_REALISE si pas d'issue établie, réserves inutiles libérées, aucune nouvelle acceptation, montant selon historique. |
@@ -103,8 +103,10 @@
 | T97 | EF-38, EF-39, EF-14, EF-18 | Réserve devenue non valide selon durée configurée ; tenter sortie/démarrage puis relance. | Refus si réserve requise non valide ; relance atomique besoins restants, accord conservé, aucun double décrément. Paramètres à définir en phase 4. |
 | T98 | EF-38, ENF-16, ENF-26 | Deux relances automatiques concurrentes et une référence indisponible. | Aucune nouvelle réserve partielle/doublon ; attente, accord conservé ; déclencheur à définir. |
 | T99 | EF-16, EF-23 | Un test requis manque ou échoue ; tenter succès. | Succès refusé jusqu'à validation de tous tests requis ; catalogue à confirmer. |
-| T100 | EF-34, EF-40, EF-42 | Revue des arbitrages D38/D45 avant implémentation. | Détails ouverts explicitement recensés, aucun barème/arrondi ou mécanisme technique non validé imposé. |
+| T100 | EF-34, EF-40, EF-42 | Revue D38-A–F validés et arbitrages D45 résiduels. | Décisions validées appliquées ; limites, taux chiffrés, preuves, représentation du temps, frais avant début, pertes non atelier et mécanismes techniques non validés restent explicitement ouverts. |
 
 ## Stratégie
 
 Unitaires : calculs MAD, CUMP, consommation présumée, plafond et dette/KPI. Intégration Laravel : accords numériques, compte vérifié, permissions selon phase, concurrence, rollback, réservations complètes, corrections et transitions. E2E : succès, refus, échec, annulation avant/après travaux, zéro dû, abandon et restitution. Minimum académique six tests réussis, non un plafond.
+
+[Vecteurs D38 complémentaires (sans nouveau numéro T)](../04-architecture/backend-design/07-traceabilite-et-validation.md).

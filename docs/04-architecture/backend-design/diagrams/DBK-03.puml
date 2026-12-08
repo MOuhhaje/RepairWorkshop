@@ -1,0 +1,26 @@
+@startuml
+left to right direction
+skinparam shadowing false
+title DBK-03 — TX09 : accord et disponibilité (v0.15)
+component "Client propriétaire / décision" as REQ
+component "Gardes / version en vigueur" as G
+component "Quotes : décision" as Q
+component "Stock : vérifier lot complet" as S
+component "Réserver lot entier" as YES
+component "Aucune réserve partielle" as NO
+component "Dossiers : PRET_TRAVAUX" as READY
+component "Dossiers : ATTENTE_PIECES" as WAIT
+component "Commit cohérent" as COM
+component "Erreur technique : rollback" as ERR
+REQ --> G
+G --> Q : admissible
+Q --> S
+S --> YES : suffisant
+S --> NO : insuffisant
+YES --> READY
+NO --> WAIT
+READY --> COM
+WAIT --> COM
+Q --> ERR : panne
+YES --> ERR : panne
+@enduml

@@ -2,7 +2,7 @@
 hide methods
 skinparam shadowing false
 left to right direction
-title DR-03 — Stock et interventions (v0.14)
+title DR-03 — Stock et interventions (v0.15)
 entity "pieces" as pieces {
   *id : BIGINT UNSIGNED [PK]
   *public_id : CHAR(26) CHARACTER SET ascii COLLATE ascii_bin
@@ -10,7 +10,7 @@ entity "pieces" as pieces {
   *designation : VARCHAR(180)
   *seuil_minimal : INT UNSIGNED
   *stock_physique : INT UNSIGNED
-  *cump : DECIMAL(p,s) [D38]
+  *cump : DECIMAL(19,6)
   *stock_reserve : INT UNSIGNED
   *stock_disponible : INT UNSIGNED [G]
 }
@@ -51,7 +51,7 @@ entity "mouvements_stock" as mouvements_stock {
   *type : VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin
   *quantite : INT UNSIGNED
   *date_mouvement : DATETIME(6)
-   cout_unitaire_historique : DECIMAL(p,s) [D38]
+   cout_unitaire_historique : DECIMAL(19,6)
    motif : TEXT
   *piece_id : BIGINT UNSIGNED [FK]
   *responsable_id : BIGINT UNSIGNED [FK]
@@ -102,8 +102,8 @@ entity "versions_devis" as versions_devis {
    soumise_le : DATETIME(6)
    expire_le : DATETIME(6)
    remplacee_le : DATETIME(6)
-  *montant_diagnostic : DECIMAL(p,2) [D38]
-  *remise : DECIMAL(p,2) [D38]
+  *montant_diagnostic : DECIMAL(15,2)
+  *remise : DECIMAL(15,2)
    devis_en_vigueur_id : BIGINT UNSIGNED [G]
   *devis_id : BIGINT UNSIGNED [FK]
   *dossier_id : BIGINT UNSIGNED [FK]
@@ -156,7 +156,7 @@ dossiers_reparation |o--o{ mouvements_stock : AS-51 / dossier_id
 mouvements_stock |o--o{ mouvements_stock : AS-52 / sortie_origine_id
 legend bottom
   PK = primaire, FK = étrangère, G = générée ; * = NOT NULL
-  DECIMAL(p,2) / DECIMAL(p,s) : tailles ouvertes D38
+  DECIMAL(15,2) / DECIMAL(19,6) : tailles validées D38-A
   DATETIME(6) UTC, horloge serveur
   AS-27 et D32 : liens logiques, pas de FK
 endlegend

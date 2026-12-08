@@ -11,7 +11,7 @@ Validation explicite 8 décembre 2026. D01–D45, AT-01–AT-16, AG-01–AG-12 i
 | BD-05 | Colonnes générées uniques et FK composites | Garde active/courante, cibles UNIQUE ; compatibilité DDL à tester. |
 | BD-06 | invalide_le synchronisé avec correction + UNIQUE générée | Garde paiement valide, correction atomique, historique préservé. |
 | BD-07 | Physique et réservé matérialisés ; disponible généré | Compteurs réconciliables, gardes transactionnelles. |
-| BD-08 | Reporter toutes les tailles DECIMAL définitives à la validation D38 | p MAD et p/s coûts ouverts ; MAD 2 décimales maintenu. |
+| BD-08 | Reporter toutes les tailles DECIMAL définitives à la validation D38 | Report résolu par D38-A v0.15 : DECIMAL(15,2) MAD, DECIMAL(19,6) coûts. |
 | BD-09 | DATETIME(6) UTC, horloge serveur | UTC obligatoire ; formats API et affichage ouverts. |
 | BD-10 | Singleton, devis 15 jours, durée réserve configurable sans défaut imposé | Unité secondes candidate ; expiration/renouvellement/relance 4.8. |
 | BD-11 | PK/FK/UNIQUE et index composites candidats ; EXPLAIN ultérieur | Index à éprouver sur requêtes/données représentatives. |
@@ -23,13 +23,18 @@ Validation explicite 8 décembre 2026. D01–D45, AT-01–AT-16, AG-01–AG-12 i
 1. Les relations AS-09/26/45 exigent au moins une ligne fille ; le workflow impose ce minimum (pas une FK seule). AS-27 est une unicité conditionnelle et invariant exact un courant par devis après commit, pas une 65e association ni un FK vers colonne virtuelle.
 2. Les FK composites impliquent des UNIQUE cibles redondants par rapport à PK, assumés pour garantir la cohérence. Pas de FK sur colonne virtuelle. Vérifier l'ordre des DDL et la compatibilité réelle MySQL 8.4 lors d'un prototype séparé autorisé.
 3. AS-01 compte CLIENT facultatif ; aucune réattribution aux fiches historiques. Immuabilité d'affectation et de l'appartenance historique d'un dossier, politique de changement de propriété non validée.
-4. Les colonnes techniques ajoutées ne modifient pas UML : preuve accord, base calcul, auteur finalisation, invalidation paiement, marqueur fin sans travaux, discriminant d'action, ULID, échéance et compteur de réserve. D38/D44/D45 restent ouverts.
+4. Les colonnes techniques ajoutées ne modifient pas UML : preuve accord, base calcul, auteur finalisation, invalidation paiement, marqueur fin sans travaux, discriminant d'action, ULID, échéance et compteur de réserve. D38-A–F validés ; modalités résiduelles, D44/D45 ouvertes.
 5. Infrastructure Laravel (sessions, jobs, failed_jobs, cache éventuel, compléments audit, notifications, documents privés) : tables et structures non définies ici, à spécifier en 4.7–4.9. Aucun service n'a été lancé.
 
 ## Montants — BD-08 / D38
 
-DECIMAL(p,2) pour MAD : échelle 2 imposée par D22, précision totale p ouverte. DECIMAL(p,s) pour CUMP/coûts internes : p et s ouverts. Notation documentaire symbolique, non DDL. Aucune taille définitive, aucun arrondi, barème ou précision CUMP imposés. Ne pas utiliser DECIMAL sans paramètres, FLOAT/DOUBLE ou arrondi silencieux. Fixer tailles, plages et calcul intermédiaire avec D38 avant migration.
+DECIMAL(15,2) pour MAD et DECIMAL(19,6) pour CUMP/coûts unitaires historiques (D38-A). Brick Math exact, HALF_UP : six décimales au CUMP, deux par poste facturable puis somme exacte. Pas de FLOAT/DOUBLE ou arrondi implicite. Plages métier, limites quantités et compatibilité réelle à tester.
 
 ## Dates — BD-09
 
 DATETIME(6) UTC, horloge serveur de confiance. DATETIME ne convertit pas automatiquement les fuseaux : normaliser en UTC à l'écriture et interpréter comme UTC à la lecture ; préciser formats API, affichage et configuration de connexion en 4.5/4.7. Aucun DEFAULT/ON UPDATE implicite sur événements historiques. Les échéances sont comparées à l'instant serveur, pas à l'heure client ; décision strictement avant échéance. Pas de TIMESTAMP(6) retenu.
+
+## Consolidation v0.15 — D38-A–F
+
+DECIMAL(15,2) pour MAD et DECIMAL(19,6) pour CUMP/coûts unitaires historiques (D38-A). Brick Math exact, HALF_UP : six décimales au CUMP, deux par poste facturable puis somme exacte. Pas de FLOAT/DOUBLE ou arrondi implicite. Plages métier, limites quantités et compatibilité réelle à tester.
+La base_calcul existante doit conserver une version de politique, sources, postes, autorisations, durée effective en minutes et taux historique lorsqu'applicable, coûts, arrondis et plafond ; rectification conserve avant/après. Les colonnes supplémentaires duree_minutes, taux_horaire_snapshot et unite_tarification restent candidates ; choix entre colonnes et preuves structurées non validé. 31 tables et 256 colonnes inchangées ; aucune migration. [Politique D38](../backend-design/06-arbitrages-D38.md).

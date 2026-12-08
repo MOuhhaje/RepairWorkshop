@@ -2,13 +2,13 @@
 hide methods
 skinparam shadowing false
 left to right direction
-title DR-04 — Finance (v0.14)
+title DR-04 — Finance (v0.15)
 entity "frais_reels" as frais_reels {
   *id : BIGINT UNSIGNED [PK]
   *public_id : CHAR(26) CHARACTER SET ascii COLLATE ascii_bin
   *nature : VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin
   *libelle : VARCHAR(255)
-  *montant : DECIMAL(p,2) [D38]
+  *montant : DECIMAL(15,2)
   *engage_le : DATETIME(6)
   *justificatif : TEXT
   *preuve_autorisation : TEXT
@@ -21,7 +21,7 @@ entity "frais_reels" as frais_reels {
 entity "situations_financieres" as situations_financieres {
   *id : BIGINT UNSIGNED [PK]
   *public_id : CHAR(26) CHARACTER SET ascii COLLATE ascii_bin
-  *montant_final : DECIMAL(p,2) [D38]
+  *montant_final : DECIMAL(15,2)
   *finalise_le : DATETIME(6)
   *base_calcul : TEXT
   *dossier_id : BIGINT UNSIGNED [FK]
@@ -31,7 +31,7 @@ entity "situations_financieres" as situations_financieres {
 entity "paiements" as paiements {
   *id : BIGINT UNSIGNED [PK]
   *public_id : CHAR(26) CHARACTER SET ascii COLLATE ascii_bin
-  *montant : DECIMAL(p,2) [D38]
+  *montant : DECIMAL(15,2)
   *encaisse_le : DATETIME(6)
   *mode : VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin
   *reference_recu : VARCHAR(64)
@@ -44,7 +44,7 @@ entity "corrections_paiement" as corrections_paiement {
   *id : BIGINT UNSIGNED [PK]
   *public_id : CHAR(26) CHARACTER SET ascii COLLATE ascii_bin
   *type : VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin
-  *montant : DECIMAL(p,2) [D38]
+  *montant : DECIMAL(15,2)
   *motif : TEXT
   *decision_dette : VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin
   *corrige_le : DATETIME(6)
@@ -54,8 +54,8 @@ entity "corrections_paiement" as corrections_paiement {
 entity "rectifications_montant" as rectifications_montant {
   *id : BIGINT UNSIGNED [PK]
   *public_id : CHAR(26) CHARACTER SET ascii COLLATE ascii_bin
-  *ancien_montant : DECIMAL(p,2) [D38]
-  *nouveau_montant : DECIMAL(p,2) [D38]
+  *ancien_montant : DECIMAL(15,2)
+  *nouveau_montant : DECIMAL(15,2)
   *rectifie_le : DATETIME(6)
   *motif : TEXT
   *justificatifs : TEXT
@@ -85,8 +85,8 @@ entity "versions_devis" as versions_devis {
    soumise_le : DATETIME(6)
    expire_le : DATETIME(6)
    remplacee_le : DATETIME(6)
-  *montant_diagnostic : DECIMAL(p,2) [D38]
-  *remise : DECIMAL(p,2) [D38]
+  *montant_diagnostic : DECIMAL(15,2)
+  *remise : DECIMAL(15,2)
    devis_en_vigueur_id : BIGINT UNSIGNED [G]
   *devis_id : BIGINT UNSIGNED [FK]
   *dossier_id : BIGINT UNSIGNED [FK]
@@ -99,7 +99,7 @@ entity "mouvements_stock" as mouvements_stock {
   *type : VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin
   *quantite : INT UNSIGNED
   *date_mouvement : DATETIME(6)
-   cout_unitaire_historique : DECIMAL(p,s) [D38]
+   cout_unitaire_historique : DECIMAL(19,6)
    motif : TEXT
   *piece_id : BIGINT UNSIGNED [FK]
   *responsable_id : BIGINT UNSIGNED [FK]
@@ -141,7 +141,7 @@ situations_financieres ||--o{ rectifications_montant : AS-63 / situation_id
 utilisateurs ||--o{ rectifications_montant : AS-64 / auteur_id
 legend bottom
   PK = primaire, FK = étrangère, G = générée ; * = NOT NULL
-  DECIMAL(p,2) / DECIMAL(p,s) : tailles ouvertes D38
+  DECIMAL(15,2) / DECIMAL(19,6) : tailles validées D38-A
   DATETIME(6) UTC, horloge serveur
   AS-27 et D32 : liens logiques, pas de FK
 endlegend

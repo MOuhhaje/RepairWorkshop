@@ -17,7 +17,7 @@ RG08 (un actif/appareil), RG19/RG75 (version en vigueur et décision unique), RG
 |---|---|
 | RG21, RG22, RG50, RG68 | CHECK sur les quantités d'une même ligne, FK et transactions ; contrôler les sommes inter-lignes en service ; verrouillage des références dans ordre stable à étudier ; tout-ou-rien. |
 | RG23, RG52, RG70, RG71 | Historique lié à sortie, contrôle quantités cumulées ; aucun retour ou perte ne recrée automatiquement une réserve. |
-| RG15, RG53, RG56, RG79 | DECIMAL exact pour montants, éviter FLOAT/DOUBLE et calculs financiers en flottant PHP/JS ; montants client à deux décimales. Précision CUMP, taille DECIMAL, arrondis et transport JSON à arbitrer. |
+| RG15, RG53, RG56, RG79 | DECIMAL exact pour montants, éviter FLOAT/DOUBLE et calculs financiers en flottant PHP/JS ; montants client à deux décimales. D38-A–B fixent DECIMAL(15,2)/(19,6) et HALF_UP ; transport JSON à arbitrer. |
 | RG82 | Remplacement, création, suspension et libération cohérents atomiquement. |
 | RG84 | Même situation financière, journal rectifications distinct, concurrence avec paiement/restitution. |
 | RG85 | Validité temporelle serveur, relance complète, traitement expiration/renouvellement à préciser. |
@@ -40,4 +40,6 @@ Ces mécanismes sont des options de conception, non des décisions AT supplémen
 
 ## Consolidation v0.14 — décisions BD
 
-[MLD/MPD et BD-01–BD-12](database-design/README.md) prévalent sur les options initiales : InnoDB, BIGINT/ULID, colonnes générées et FK composites retenues ; paiement invalide_le synchronisé ; compteurs stock ; journal générique D32 ; DATETIME(6) UTC. Les tables de garde alternatives ne sont pas retenues pour BD-05/06. Les expressions exactes restent candidates à prototyper ; aucune taille DECIMAL définitive (D38), aucune cadence/durée par défaut de réservation (D44). Aucune migration.
+[MLD/MPD et BD-01–BD-12](database-design/README.md) prévalent sur les options initiales : InnoDB, BIGINT/ULID, colonnes générées et FK composites retenues ; paiement invalide_le synchronisé ; compteurs stock ; journal générique D32 ; DATETIME(6) UTC. Les tables de garde alternatives ne sont pas retenues pour BD-05/06. Les expressions exactes restent candidates à prototyper ; tailles DECIMAL validées en v0.15 (D38-A), aucune cadence/durée par défaut de réservation (D44). Aucune migration.
+
+D38-A–F validés : DECIMAL(15,2) MAD, DECIMAL(19,6) coûts, Brick Math HALF_UP par poste, CUMP zéro si physique nul, remise fixe hors diagnostic, frais nets sans marge et base de calcul versionnée. [D38](backend-design/06-arbitrages-D38.md).

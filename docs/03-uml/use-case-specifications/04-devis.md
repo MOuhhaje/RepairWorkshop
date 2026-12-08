@@ -272,7 +272,9 @@
 
 **Précisions résiduelles :** Montant fixe ou pourcentage et effet diagnostic à fixer.
 
-**Consolidation v0.11 :** D38/RG79 : montant fixe ou pourcentage et effet sur le diagnostic restent à définir ; aucun des modes proposés n'est imposé. Remise par gérant et nouvelle version après accord restent requis.
+**Consolidation v0.11 :** D38/RG79 complétés en v0.15 : remise fixe MAD hors diagnostic, au plus sous-total réparation ; gérant seul. Remise par gérant et nouvelle version après accord restent requis.
 
-**Complément normatif v0.11 :** D41/RG82 : remise sur brouillon uniquement ; après soumission, nouvelle version et accord requis, même si pas encore accepté. D38/D45 gardent format, portée et arrondis ouverts.
+**Complément normatif v0.11 :** D41/RG82 : remise sur brouillon uniquement ; après soumission, nouvelle version et accord requis, même si pas encore accepté. D38-A–D fixent format, portée et arrondis ; modalités résiduelles D45 ouvertes.
 
+
+**Consolidation v0.15 :** D38-A–F validés : DECIMAL(15,2) MAD, DECIMAL(19,6) coûts, Brick Math HALF_UP par poste, CUMP zéro si physique nul, remise fixe hors diagnostic, frais nets sans marge et base de calcul versionnée. [D38](../../04-architecture/backend-design/06-arbitrages-D38.md).

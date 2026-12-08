@@ -1,6 +1,6 @@
 # Dictionnaire de données — v0.14
 
-Base v0.13 ; décisions BD validées en v0.14. N = NOT NULL, Y = NULL permis. Tous les identifiants internes sont BIGINT UNSIGNED sauf singleton parametres_atelier ; public_id est ULID sur les ressources principales identifiées. Texte libre utf8mb4 ; codes métier et ULID collation binaire ASCII validée. Aucun DEFAULT implicite hors indiqué. DATETIME(6) UTC, horloge serveur ; tailles DECIMAL reportées, autres longueurs candidates à vérifier. Les champs calculés ne sont pas éditables.
+Base v0.13 ; décisions BD validées en v0.14. N = NOT NULL, Y = NULL permis. Tous les identifiants internes sont BIGINT UNSIGNED sauf singleton parametres_atelier ; public_id est ULID sur les ressources principales identifiées. Texte libre utf8mb4 ; codes métier et ULID collation binaire ASCII validée. Aucun DEFAULT implicite hors indiqué. DATETIME(6) UTC, horloge serveur ; tailles DECIMAL validées par D38-A, autres longueurs candidates à vérifier. Les champs calculés ne sont pas éditables.
 
 ## utilisateurs — Utilisateur
 
@@ -163,7 +163,7 @@ Dossiers : Une remise réelle et historique
 | id | BIGINT UNSIGNED | N | PK AUTO_INCREMENT |
 | restitue_le | DATETIME(6) | N |  |
 | resultat_conserve | VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin | N | Domaine ResultatTechnique |
-| solde_au_moment | DECIMAL(p,2) [D38] | N | Snapshot du solde à la remise |
+| solde_au_moment | DECIMAL(15,2) | N | Snapshot du solde à la remise |
 | dossier_id | BIGINT UNSIGNED | N | FK → dossiers_reparation.id ;  |
 | remis_par_id | BIGINT UNSIGNED | N | FK → utilisateurs.id ;  |
 
@@ -176,7 +176,7 @@ Diagnostic : Tarif courant par catégorie
 | Colonne | Type SQL candidat | Nullable | Sémantique |
 | --- | --- | --- | --- |
 | id | BIGINT UNSIGNED | N | PK AUTO_INCREMENT |
-| montant | DECIMAL(p,2) [D38] | N |  |
+| montant | DECIMAL(15,2) | N |  |
 | modifie_le | DATETIME(6) | N |  |
 | categorie_id | BIGINT UNSIGNED | N | FK → categories_appareil.id ;  |
 | modifie_par_id | BIGINT UNSIGNED | N | FK → utilisateurs.id ;  |
@@ -191,7 +191,7 @@ Diagnostic : Consentement immuable horodaté
 | --- | --- | --- | --- |
 | id | BIGINT UNSIGNED | N | PK AUTO_INCREMENT |
 | public_id | CHAR(26) CHARACTER SET ascii COLLATE ascii_bin | N | ULID canonique ; UNIQUE ; généré par application |
-| montant_accepte | DECIMAL(p,2) [D38] | N |  |
+| montant_accepte | DECIMAL(15,2) | N |  |
 | accepte_le | DATETIME(6) | N |  |
 | version_conditions | VARCHAR(128) | Y | Nullable UML ; version conservée si applicable, sinon snapshot dans preuve |
 | preuve_accord | TEXT | N | Preuve immuable : référence/snapshot des conditions et confirmation ; format 4.7 ouvert |
@@ -274,8 +274,8 @@ Quotes : Version historique ; courante si remplacee_le NULL
 | soumise_le | DATETIME(6) | Y | Contenu figé dès soumission |
 | expire_le | DATETIME(6) | Y | Échéance de décision figée |
 | remplacee_le | DATETIME(6) | Y |  |
-| montant_diagnostic | DECIMAL(p,2) [D38] | N | Snapshot |
-| remise | DECIMAL(p,2) [D38] | N | Montant ; forme exacte D38 ouverte |
+| montant_diagnostic | DECIMAL(15,2) | N | Snapshot |
+| remise | DECIMAL(15,2) | N | Remise fixe MAD hors diagnostic (D38-D) |
 | devis_en_vigueur_id | BIGINT UNSIGNED | Y | GENERATED VIRTUAL: CASE WHEN remplacee_le IS NULL THEN devis_id ELSE NULL END ; UNIQUE |
 | devis_id | BIGINT UNSIGNED | N | FK → devis.id ;  |
 | dossier_id | BIGINT UNSIGNED | N | FK → dossiers_reparation.id ; Redondance contrôlée pour FK composites, même dossier que devis |
@@ -294,7 +294,7 @@ Quotes : Prix et libellé commerciaux historiques
 | type | VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin | N | Domaine TypeLigneDevis |
 | libelle | VARCHAR(255) | N |  |
 | quantite | INT UNSIGNED | N |  |
-| prix_unitaire | DECIMAL(p,2) [D38] | N |  |
+| prix_unitaire | DECIMAL(15,2) | N |  |
 | version_id | BIGINT UNSIGNED | N | FK → versions_devis.id ;  |
 | piece_id | BIGINT UNSIGNED | Y | FK → pieces.id ;  |
 
@@ -361,7 +361,7 @@ Stock : Référence et stock physique ; CUMP courant
 | designation | VARCHAR(180) | N |  |
 | seuil_minimal | INT UNSIGNED | N |  |
 | stock_physique | INT UNSIGNED | N | Valeur matérialisée ; initial 0 proposé |
-| cump | DECIMAL(p,s) [D38] | N | Précision candidate D38 ; initial 0 proposé |
+| cump | DECIMAL(19,6) | N | 6 décimales HALF_UP ; zéro si physique nul (D38-C) |
 | stock_reserve | INT UNSIGNED | N | Projection matérialisée transactionnelle ; initial 0 proposé |
 | stock_disponible | INT UNSIGNED | N | GENERATED VIRTUAL: stock_physique - stock_reserve |
 
@@ -430,7 +430,7 @@ Stock : Journal physique, retour et perte liés à sortie origine
 | type | VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin | N | Domaine TypeMouvementStock |
 | quantite | INT UNSIGNED | N |  |
 | date_mouvement | DATETIME(6) | N |  |
-| cout_unitaire_historique | DECIMAL(p,s) [D38] | Y | Coût historique ; précision D38 ouverte |
+| cout_unitaire_historique | DECIMAL(19,6) | Y | Coût historique à 6 décimales (D38-A/B) |
 | motif | TEXT | Y |  |
 | piece_id | BIGINT UNSIGNED | N | FK → pieces.id ;  |
 | responsable_id | BIGINT UNSIGNED | N | FK → utilisateurs.id ;  |
@@ -451,7 +451,7 @@ Finance : Frais hors diagnostic, preuve autorisation et dépense
 | public_id | CHAR(26) CHARACTER SET ascii COLLATE ascii_bin | N | ULID canonique ; UNIQUE ; généré par application |
 | nature | VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin | N | Domaine NatureFrais |
 | libelle | VARCHAR(255) | N |  |
-| montant | DECIMAL(p,2) [D38] | N |  |
+| montant | DECIMAL(15,2) | N |  |
 | engage_le | DATETIME(6) | N |  |
 | justificatif | TEXT | N | Format et stockage privé à définir 4.7 |
 | preuve_autorisation | TEXT | N |  |
@@ -471,7 +471,7 @@ Finance : Absente avant finalisation ; montant courant et base historique
 | --- | --- | --- | --- |
 | id | BIGINT UNSIGNED | N | PK AUTO_INCREMENT |
 | public_id | CHAR(26) CHARACTER SET ascii COLLATE ascii_bin | N | ULID canonique ; UNIQUE ; généré par application |
-| montant_final | DECIMAL(p,2) [D38] | N |  |
+| montant_final | DECIMAL(15,2) | N |  |
 | finalise_le | DATETIME(6) | N |  |
 | base_calcul | TEXT | N | Snapshot technique du calcul ; format à préciser ; mis à jour uniquement avec rectification tracée |
 | dossier_id | BIGINT UNSIGNED | N | FK → dossiers_reparation.id ;  |
@@ -488,7 +488,7 @@ Finance : Encaissements historiques, espèces uniquement
 | --- | --- | --- | --- |
 | id | BIGINT UNSIGNED | N | PK AUTO_INCREMENT |
 | public_id | CHAR(26) CHARACTER SET ascii COLLATE ascii_bin | N | ULID canonique ; UNIQUE ; généré par application |
-| montant | DECIMAL(p,2) [D38] | N |  |
+| montant | DECIMAL(15,2) | N |  |
 | encaisse_le | DATETIME(6) | N |  |
 | mode | VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin | N | Domaine ModePaiement (ESPECES) |
 | reference_recu | VARCHAR(64) | N | Référence technique ; reçu réel seulement |
@@ -508,7 +508,7 @@ Finance : Correction fictive ou remboursement réel intégral
 | id | BIGINT UNSIGNED | N | PK AUTO_INCREMENT |
 | public_id | CHAR(26) CHARACTER SET ascii COLLATE ascii_bin | N | ULID canonique ; UNIQUE ; généré par application |
 | type | VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin | N | Domaine TypeCorrection |
-| montant | DECIMAL(p,2) [D38] | N |  |
+| montant | DECIMAL(15,2) | N |  |
 | motif | TEXT | N |  |
 | decision_dette | VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin | N | Domaine DecisionDette |
 | corrige_le | DATETIME(6) | N |  |
@@ -525,8 +525,8 @@ Finance : Journal financier distinct, immuable
 | --- | --- | --- | --- |
 | id | BIGINT UNSIGNED | N | PK AUTO_INCREMENT |
 | public_id | CHAR(26) CHARACTER SET ascii COLLATE ascii_bin | N | ULID canonique ; UNIQUE ; généré par application |
-| ancien_montant | DECIMAL(p,2) [D38] | N |  |
-| nouveau_montant | DECIMAL(p,2) [D38] | N |  |
+| ancien_montant | DECIMAL(15,2) | N |  |
+| nouveau_montant | DECIMAL(15,2) | N |  |
 | rectifie_le | DATETIME(6) | N |  |
 | motif | TEXT | N |  |
 | justificatifs | TEXT | N |  |
@@ -539,7 +539,7 @@ Finance : Journal financier distinct, immuable
 
 ## Montants — BD-08 / D38
 
-DECIMAL(p,2) pour MAD : échelle 2 imposée par D22, précision totale p ouverte. DECIMAL(p,s) pour CUMP/coûts internes : p et s ouverts. Notation documentaire symbolique, non DDL. Aucune taille définitive, aucun arrondi, barème ou précision CUMP imposés. Ne pas utiliser DECIMAL sans paramètres, FLOAT/DOUBLE ou arrondi silencieux. Fixer tailles, plages et calcul intermédiaire avec D38 avant migration.
+DECIMAL(15,2) pour MAD et DECIMAL(19,6) pour CUMP/coûts unitaires historiques (D38-A). Brick Math exact, HALF_UP : six décimales au CUMP, deux par poste facturable puis somme exacte. Pas de FLOAT/DOUBLE ou arrondi implicite. Plages métier, limites quantités et compatibilité réelle à tester.
 
 ## Dates — BD-09
 
@@ -552,3 +552,8 @@ La table journal_technique remplace la table dédiée aux investigations. Elle n
 Pour D32 : type_entite=DIAGNOSTIC, entite_id=diagnostics.id, type_evenement=INVESTIGATION_DIAGNOSTIC, origine=MANUELLE, auteur_id et dossier_id obligatoires. Le workflow vérifie diagnostic du même dossier, affectation unique, technicien actif et autorisé, absence de fin incompatible, payload valide (constats non vides ; conclusion complémentaire facultative). Écriture append-only dans la même transaction ; auteur et instant serveur UTC. Constats initiaux et conclusion historique finalisée intacts, tarif unique. Aucun événement différé comme preuve de l'investigation.
 
 La cible polymorphe n'a pas de FK SQL universelle : contrôler type, existence et appartenance sous verrou approprié ; interdire suppression laissant une trace orpheline. Les FK auteur/dossier RESTRICT sont réelles. Lecture filtrée selon droits. Aucun mot de passe, jeton ou secret dans le payload. Liste des événements, schéma/version payload, contrôle append-only, accès, rétention et protection de preuve à préciser 4.7–4.8 ; ne jamais purger une preuve métier requise. Le journal n'est pas une seconde source d'état.
+
+## Consolidation v0.15 — D38-A–F
+
+DECIMAL(15,2) pour MAD et DECIMAL(19,6) pour CUMP/coûts unitaires historiques (D38-A). Brick Math exact, HALF_UP : six décimales au CUMP, deux par poste facturable puis somme exacte. Pas de FLOAT/DOUBLE ou arrondi implicite. Plages métier, limites quantités et compatibilité réelle à tester.
+La base_calcul existante doit conserver une version de politique, sources, postes, autorisations, durée effective en minutes et taux historique lorsqu'applicable, coûts, arrondis et plafond ; rectification conserve avant/après. Les colonnes supplémentaires duree_minutes, taux_horaire_snapshot et unite_tarification restent candidates ; choix entre colonnes et preuves structurées non validé. 31 tables et 256 colonnes inchangées ; aucune migration. [Politique D38](../backend-design/06-arbitrages-D38.md).

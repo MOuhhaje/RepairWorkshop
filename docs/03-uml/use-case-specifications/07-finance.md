@@ -39,7 +39,7 @@
 
 ---
 
-**Consolidation v0.11 :** D38/RG79 : catégories, barèmes, calcul détaillé et arrondis restent ouverts. D27 et D30 maintenus ; pas de forfait ou marge supplémentaire automatiquement imposés. INTERROMPU suit le parcours frais admissibles si travaux commencés.
+**Consolidation v0.11 :** D38/RG79 complétés par D38-A–F ; taux chiffrés et modalités résiduelles ouverts. D27 et D30 maintenus ; pas de forfait ou marge supplémentaire automatiquement imposés. INTERROMPU suit le parcours frais admissibles si travaux commencés.
 
 ## CU-29 — Finaliser ou rectifier le montant dû
 
@@ -79,7 +79,7 @@
 
 **Consolidation v0.11 :** D36/RG77 : avant première finalisation réussie aucune SituationFinanciere. Créer une seule instance atomiquement au montant calculé (y compris zéro), date et base historique conservées. Relance/concurrence ne duplique pas ; échec laisse absence. D37 : INTERROMPU est une issue connue distincte d'ECHEC, frais autorisés sous plafond si travaux commencés.
 
-**Complément normatif v0.11 :** D40/RG81 — sous-parcours distinct préalable : gérant/réceptionniste constate fin explicite avant premier début, refus/expiration ou réparation non pertinente, motif et état admissibles ; système préserve issue établie sinon NON_REALISE, bloque décisions/travaux incompatibles, arrête planifiées, libère non-sorti inutile et trace ; finalisation normale ensuite. Après début arrêt définitif uniquement CU-42. D43/RG84 — sous-parcours de rectification (après première finalisation) : gérant actif sélectionne situation, saisit motif, preuves et base de recalcul ; système recontrôle absence de tout paiement historique, de restitution/clôture et admissibilité montant (issue, frais, plafond et accord), enregistre ancien/nouveau/date/auteur/preuves dans journal distinct, actualise même situation et solde atomiquement ; zéro/positif admis. Refus si réceptionniste, paiement même corrigé, restitution, clôture, preuves insuffisantes, calcul non conforme ou conflit. Aucun second objet ni CorrectionPaiement. Après paiement seules corrections CU-31 selon D29. D45 : barèmes et modalités ouverts.
+**Complément normatif v0.11 :** D40/RG81 — sous-parcours distinct préalable : gérant/réceptionniste constate fin explicite avant premier début, refus/expiration ou réparation non pertinente, motif et état admissibles ; système préserve issue établie sinon NON_REALISE, bloque décisions/travaux incompatibles, arrête planifiées, libère non-sorti inutile et trace ; finalisation normale ensuite. Après début arrêt définitif uniquement CU-42. D43/RG84 — sous-parcours de rectification (après première finalisation) : gérant actif sélectionne situation, saisit motif, preuves et base de recalcul ; système recontrôle absence de tout paiement historique, de restitution/clôture et admissibilité montant (issue, frais, plafond et accord), enregistre ancien/nouveau/date/auteur/preuves dans journal distinct, actualise même situation et solde atomiquement ; zéro/positif admis. Refus si réceptionniste, paiement même corrigé, restitution, clôture, preuves insuffisantes, calcul non conforme ou conflit. Aucun second objet ni CorrectionPaiement. Après paiement seules corrections CU-31 selon D29. D45 : taux chiffrés, représentation du temps et preuves, dépenses avant début et pertes non atelier ouverts.
 
 ## CU-30 — Enregistrer un paiement intégral en espèces
 
@@ -240,3 +240,5 @@
 
 **Complément normatif v0.11 :** D43/D44/RG84,RG86 : contrôler tous tests requis si succès ; recontrôler solde courant contre rectification concurrente avant remise et écriture ; aucune rectification après restitution/clôture.
 
+
+**Consolidation normative v0.15 :** D38-A–F validés : DECIMAL(15,2) MAD, DECIMAL(19,6) coûts, Brick Math HALF_UP par poste, CUMP zéro si physique nul, remise fixe hors diagnostic, frais nets sans marge et base de calcul versionnée. Frais de main-d’œuvre = minutes effectives × taux horaire historique autorisé / 60 ; pièces nettes au coût historique, retours et pertes atelier exclus. Pas de seconde remise automatique ; dernier devis effectivement accepté comme plafond, dépassement bloquant. Sans devis accepté seul diagnostic réalisé accepté. D43 inchangée. [D38](../../04-architecture/backend-design/06-arbitrages-D38.md).

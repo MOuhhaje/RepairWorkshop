@@ -67,3 +67,7 @@ D38/D45/O10–O12 : CUMP, arrondis, remises, barèmes, SGBD MySQL 8.4 LTS et mod
 ## Suite architecture v0.12
 
 [AT-01–AT-16](../../04-architecture/01-technology-decisions.md) · [Implications MySQL](../../04-architecture/02-mysql-design-implications.md) · [Arbitrages résiduels](../../04-architecture/04-open-architecture-decisions.md). Les invariants sont inchangés, les modalités de transactions et de relance D44 restent ouvertes.
+
+## Consolidation v0.15 — architecture backend et D38
+
+[BK-01–10 et D38-A–F](../04-architecture/backend-design/07-traceabilite-et-validation.md) sont validés. Les mentions historiques de report de D38 sont désormais résolues pour les choix A–F : DECIMAL(15,2) MAD, DECIMAL(19,6) coûts, Brick Math HALF_UP, CUMP zéro si physique nul, remise fixe hors diagnostic, frais nets sans marge et base calcul versionnée. D27/D43 inchangés. Les modalités résiduelles restent ouvertes ; aucun nouveau modèle métier, aucun test exécuté.

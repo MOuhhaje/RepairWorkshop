@@ -154,3 +154,7 @@ La multiplicité `0..*` ne suffit pas à imposer « au plus un actif/valide » ;
 | CI-10/11/15 | RG84 | Rectification avant tout paiement historique et restitution/clôture uniquement ; gérant, preuve distincte, même situation ; concurrence. |
 | CI-07/08/09 | RG85 | Réserve valide avant sortie ou travaux si nécessaire, durée configurable ; renouvellement/relance ouverts ; réserve complète. |
 | CI-05/08/10 | RG87 | D38/D45 : aucun détail tarifaire ni technique non validé imposé. |
+
+## Consolidation v0.15 — architecture backend et D38
+
+[BK-01–10 et D38-A–F](../04-architecture/backend-design/07-traceabilite-et-validation.md) sont validés. Les mentions historiques de report de D38 sont désormais résolues pour les choix A–F : DECIMAL(15,2) MAD, DECIMAL(19,6) coûts, Brick Math HALF_UP, CUMP zéro si physique nul, remise fixe hors diagnostic, frais nets sans marge et base calcul versionnée. D27/D43 inchangés. Les modalités résiduelles restent ouvertes ; aucun nouveau modèle métier, aucun test exécuté.

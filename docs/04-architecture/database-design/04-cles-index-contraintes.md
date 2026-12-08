@@ -250,3 +250,8 @@ Les expressions ci-dessous touchent des FK ; elles ne sont pas proposées comme 
 ## Journal générique
 
 CHECK origine IN ('MANUELLE','AUTOMATIQUE') candidat. Lien logique D32 vers diagnostics (type_entite, entite_id) ; pas de FK polymorphe, pas d'AS supplémentaire. FK auteur/dossier réelles ; guards d'appartenance, type et payload dans le workflow. Voir dictionnaire. Tailles DECIMAL ouvertes, DATETIME(6) UTC. Aucun DDL testé.
+
+## Consolidation v0.15 — D38-A–F
+
+DECIMAL(15,2) pour MAD et DECIMAL(19,6) pour CUMP/coûts unitaires historiques (D38-A). Brick Math exact, HALF_UP : six décimales au CUMP, deux par poste facturable puis somme exacte. Pas de FLOAT/DOUBLE ou arrondi implicite. Plages métier, limites quantités et compatibilité réelle à tester.
+La base_calcul existante doit conserver une version de politique, sources, postes, autorisations, durée effective en minutes et taux historique lorsqu'applicable, coûts, arrondis et plafond ; rectification conserve avant/après. Les colonnes supplémentaires duree_minutes, taux_horaire_snapshot et unite_tarification restent candidates ; choix entre colonnes et preuves structurées non validé. 31 tables et 256 colonnes inchangées ; aucune migration. [Politique D38](../backend-design/06-arbitrages-D38.md).

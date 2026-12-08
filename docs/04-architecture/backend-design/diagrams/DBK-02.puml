@@ -1,0 +1,42 @@
+@startuml
+left to right direction
+skinparam shadowing false
+title DBK-02 — Dépendances de packages (v0.15)
+component "Application / Workflows" as APP
+component "ReadModels / Reporting / Documents" as READ
+component "HTTP / Jobs / Console" as HTTP
+component "Shared : types / erreurs / horloge / audit" as SH
+component "Identity" as Identity
+component "Reception" as Reception
+component "Dossiers" as Dossiers
+component "Diagnostic" as Diagnostic
+component "Quotes" as Quotes
+component "Stock" as Stock
+component "Interventions" as Interventions
+component "Finance" as Finance
+component "Settings" as Settings
+HTTP --> APP : commandes
+HTTP --> READ : lectures
+APP --> Identity : contrat
+APP --> Reception : contrat
+APP --> Dossiers : contrat
+APP --> Diagnostic : contrat
+APP --> Quotes : contrat
+APP --> Stock : contrat
+APP --> Interventions : contrat
+APP --> Finance : contrat
+APP --> Settings : contrat
+READ --> Dossiers : projection
+READ --> Quotes : projection
+READ --> Stock : projection
+READ --> Finance : projection
+Identity --> SH : types
+Reception --> SH : types
+Dossiers --> SH : types
+Diagnostic --> SH : types
+Quotes --> SH : types
+Stock --> SH : types
+Interventions --> SH : types
+Finance --> SH : types
+Settings --> SH : types
+@enduml

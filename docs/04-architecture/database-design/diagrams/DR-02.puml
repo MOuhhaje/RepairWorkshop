@@ -2,10 +2,10 @@
 hide methods
 skinparam shadowing false
 left to right direction
-title DR-02 — Diagnostic, journal générique et devis (v0.14)
+title DR-02 — Diagnostic, journal générique et devis (v0.15)
 entity "tarifs_diagnostic" as tarifs_diagnostic {
   *id : BIGINT UNSIGNED [PK]
-  *montant : DECIMAL(p,2) [D38]
+  *montant : DECIMAL(15,2)
   *modifie_le : DATETIME(6)
   *categorie_id : BIGINT UNSIGNED [FK]
   *modifie_par_id : BIGINT UNSIGNED [FK]
@@ -13,7 +13,7 @@ entity "tarifs_diagnostic" as tarifs_diagnostic {
 entity "accords_diagnostic" as accords_diagnostic {
   *id : BIGINT UNSIGNED [PK]
   *public_id : CHAR(26) CHARACTER SET ascii COLLATE ascii_bin
-  *montant_accepte : DECIMAL(p,2) [D38]
+  *montant_accepte : DECIMAL(15,2)
   *accepte_le : DATETIME(6)
    version_conditions : VARCHAR(128)
   *preuve_accord : TEXT
@@ -61,8 +61,8 @@ entity "versions_devis" as versions_devis {
    soumise_le : DATETIME(6)
    expire_le : DATETIME(6)
    remplacee_le : DATETIME(6)
-  *montant_diagnostic : DECIMAL(p,2) [D38]
-  *remise : DECIMAL(p,2) [D38]
+  *montant_diagnostic : DECIMAL(15,2)
+  *remise : DECIMAL(15,2)
    devis_en_vigueur_id : BIGINT UNSIGNED [G]
   *devis_id : BIGINT UNSIGNED [FK]
   *dossier_id : BIGINT UNSIGNED [FK]
@@ -74,7 +74,7 @@ entity "lignes_devis" as lignes_devis {
   *type : VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin
   *libelle : VARCHAR(255)
   *quantite : INT UNSIGNED
-  *prix_unitaire : DECIMAL(p,2) [D38]
+  *prix_unitaire : DECIMAL(15,2)
   *version_id : BIGINT UNSIGNED [FK]
    piece_id : BIGINT UNSIGNED [FK]
 }
@@ -110,7 +110,7 @@ entity "pieces" as pieces {
   *designation : VARCHAR(180)
   *seuil_minimal : INT UNSIGNED
   *stock_physique : INT UNSIGNED
-  *cump : DECIMAL(p,s) [D38]
+  *cump : DECIMAL(19,6)
   *stock_reserve : INT UNSIGNED
   *stock_disponible : INT UNSIGNED [G]
 }
@@ -148,7 +148,7 @@ devis ..> versions_devis : AS-27 / devis_en_vigueur_id (générée) (logique)
 diagnostics ..> journal_technique : D32 / type_entite, entite_id (logique)
 legend bottom
   PK = primaire, FK = étrangère, G = générée ; * = NOT NULL
-  DECIMAL(p,2) / DECIMAL(p,s) : tailles ouvertes D38
+  DECIMAL(15,2) / DECIMAL(19,6) : tailles validées D38-A
   DATETIME(6) UTC, horloge serveur
   AS-27 et D32 : liens logiques, pas de FK
 endlegend

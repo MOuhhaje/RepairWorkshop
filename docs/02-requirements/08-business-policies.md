@@ -1,6 +1,6 @@
 # Politiques métier et matrice des permissions — v0.11
 
-D15–D45 sont validées, dont D38/D45 comme reports et D44 dont les modalités restent ouvertes. Les modalités détaillées ci-dessous qui dépassent le choix explicite sont des conventions de conception proposées, identifiées comme telles ; elles ne sont pas des règles légales ou fiscales vérifiées.
+D15–D45 sont validées, dont D45 comme report et D38 complétée en v0.15 et D44 dont les modalités restent ouvertes. Les modalités détaillées ci-dessous qui dépassent le choix explicite sont des conventions de conception proposées, identifiées comme telles ; elles ne sont pas des règles légales ou fiscales vérifiées.
 
 ## Tarification et frais
 
@@ -8,7 +8,7 @@ D15–D45 sont validées, dont D38/D45 comme reports et D44 dont les modalités 
 - Succès : total du devis accepté, diagnostic inclus.
 - Refus avant réparation après diagnostic : diagnostic dû. Avant diagnostic sans frais : zéro.
 - Échec : diagnostic + frais effectivement engagés, justifiés, autorisés et distincts, plafonnés au dernier devis effectivement accepté (D27), même après refus de révision ; sans devis accepté seul diagnostic réalisé accepté facturable. Dépassement bloque la finalisation jusqu'à correction conforme.
-- Convention proposée : pièces consommées non récupérables au coût historique, main-d'œuvre réelle au tarif convenu, frais externes préautorisés ; pas de marge supplémentaire sur frais d'échec, pas de facturation de pièces retournées. Le coût réel et les catégories exactes doivent être confirmés.
+- Convention proposée : pièces consommées non récupérables au coût historique, main-d'œuvre réelle au tarif convenu, frais externes préautorisés ; pas de marge supplémentaire sur frais d'échec, pas de facturation de pièces retournées. Les catégories et le calcul net sont validés par D38-E ; les taux chiffrés, preuves détaillées et cas résiduels restent ouverts.
 - Remises gérant uniquement, nouvelle version dès modification d'un contenu soumis (D41), MAD deux décimales, aucun calcul TVA. Devis et reçus imprimables ; pas de garantie de conformité fiscale.
 
 ## Réservation, sortie et CUMP
@@ -24,7 +24,7 @@ Physique = unités présentes en stock. Réservé = unités engagées non sortie
 
 D28 validée : réserver toutes les références requises atomiquement après acceptation ; si une manque, attendre sans réservation partielle. Les réservations sont liées à une version et un dossier ; lors du remplacement, libérer le non sorti et réserver le besoin restant après nouvel accord ; ne jamais réattribuer les quantités déjà sorties. Libérer aussi le non sorti en cas d'annulation et clôture. D30 : sortie présumée consommée ; retour et perte liés diminuent la consommation présumée. Cumul retours + pertes ≤ sortie. Retour réel réintègre le physique sans recréer automatiquement la réserve ; perte déjà sortie ne décrémente pas à nouveau le physique. Perte non automatiquement facturable. Mouvements : entrée, sortie, retour, perte, ajustement motivé ; pertes/ajustements respectent les réservations restantes.
 
-CUMP après entrée = (valeur stock physique avant entrée + valeur entrée) / (quantité physique avant entrée + quantité entrée). Exemple : 10×100 + 10×120 = 2 200 / 20 = 110 MAD. Sortie au CUMP courant, coût figé historiquement ; retour au coût historique de sortie, traité comme entrée valorisée (convention proposée). Précision interne CUMP, arrondis et coût de correction à fixer en architecture.
+CUMP après entrée = (valeur stock physique avant entrée + valeur entrée) / (quantité physique avant entrée + quantité entrée). Exemple : 10×100 + 10×120 = 2 200 / 20 = 110 MAD. Sortie au CUMP courant, coût figé historiquement ; retour au coût historique de sortie, traité comme entrée valorisée. D38-A–C : six décimales HALF_UP, CUMP zéro si physique nul, ajustements positifs au coût justifié et négatifs au coût courant.
 
 ## Paiement et restitution
 
@@ -83,7 +83,7 @@ La permission de rattachement présente dans l'ancienne matrice est neutralisée
 
 ## Compléments D32–D38
 
-Diagnostic logique unique ; investigations tracées sans double facturation. Affectation unique et non remplaçable ; indisponibilité du technicien bloque ses actions, aucune substitution. Plusieurs interventions du même technicien possibles, planification après accord avant sortie, début effectif distinct ; nouvelle autorisation peut créer nouvelle intervention. Situation financière créée uniquement à finalisation réussie, même zéro. Annulation sans conclusion après début = INTERROMPU, avant travaux sans résultat établi = NON_REALISE ; ECHEC établi conservé. D38 : précision CUMP interne, arrondi, type/portée des remises et frais détaillés restent ouverts ; les conventions tarifaires proposées ci-dessus ne deviennent pas des décisions validées. D19/D22/D27 s'appliquent.
+Diagnostic logique unique ; investigations tracées sans double facturation. Affectation unique et non remplaçable ; indisponibilité du technicien bloque ses actions, aucune substitution. Plusieurs interventions du même technicien possibles, planification après accord avant sortie, début effectif distinct ; nouvelle autorisation peut créer nouvelle intervention. Situation financière créée uniquement à finalisation réussie, même zéro. Annulation sans conclusion après début = INTERROMPU, avant travaux sans résultat établi = NON_REALISE ; ECHEC établi conservé. D38-A–F sont validés en v0.15 ; voir consolidation normative ci-dessous. D19/D22/D27 s'appliquent.
 
 
 ## Compléments D39–D45 (normatifs)
@@ -96,4 +96,10 @@ Diagnostic logique unique ; investigations tracées sans double facturation. Aff
 - **D44** : ET-O06 — Durée de réservation configurable et relance automatique à détailler en phase 4 ; tests requis validés avant succès.
 - **D45** : ET-O07 — Reporter les choix techniques en phase 4 et maintenir explicitement ouverts les détails métier/opérationnels non résolus.
 
-D44 : durée configurable distincte de validité du devis. Une réservation non valide ne peut autoriser une sortie ; expiration, libération, renouvellement, traitement des travaux en cours, valeur par défaut et déclencheur de relance automatique à arbitrer en phase 4. Aucune perte d'accord ni double sortie, réservation complète seulement. D43 ne remplace pas CorrectionPaiement ; preuve historique distincte. D40 est une étape de fin explicite dans le parcours de CU-29, distincte de CU-42 et CU-33. D45 conserve D38, O10–O12, catalogue des tests par catégorie, délais d'abandon, droits de lecture détaillés, protection dernier gérant, changement d'adresse et rapprochement physique ouverts.
+D44 : durée configurable distincte de validité du devis. Une réservation non valide ne peut autoriser une sortie ; expiration, libération, renouvellement, traitement des travaux en cours, valeur par défaut et déclencheur de relance automatique à arbitrer en phase 4. Aucune perte d'accord ni double sortie, réservation complète seulement. D43 ne remplace pas CorrectionPaiement ; preuve historique distincte. D40 est une étape de fin explicite dans le parcours de CU-29, distincte de CU-42 et CU-33. D45 conserve les modalités résiduelles de D38, O10–O12, catalogue des tests par catégorie, délais d'abandon, droits de lecture détaillés, protection dernier gérant, changement d'adresse et rapprochement physique ouverts.
+
+## Consolidation tarifaire normative v0.15
+
+D38-A–F validés en v0.15 : MAD DECIMAL(15,2), CUMP/coûts DECIMAL(19,6), Brick Math exact et HALF_UP (coût 6 décimales, poste MAD 2 puis somme), CUMP zéro si physique nul, ajustement positif au coût justifié/négatif au coût courant, remise fixe hors diagnostic par gérant sans seconde déduction automatique des frais réels, frais nets sans marge (pièces nettes au coût historique, main-d’œuvre effective en minutes au taux historique autorisé, pertes atelier non facturables), base de calcul détaillée versionnée. Plafond D27 et rectification D43 inchangés.
+
+Aucun plafond automatique tronqué : si frais admissibles > dernier accepté, finalisation bloquée. Sans devis accepté, seul diagnostic réalisé accepté. Perte hors atelier non automatiquement facturable. Les règles ci-dessus prévalent sur conventions antérieures ; aucun nouveau taux horaire ni frais avant début imposé. [D38-A–F](../04-architecture/backend-design/06-arbitrages-D38.md).
