@@ -1,5 +1,11 @@
 # Historique des modifications
 
+## UX/UI — proposition v0.4 (2026-12-08)
+
+- Revue documentaire basée sur v0.15 ; matrice 42 CU / 46 EF, 13 constats et variantes restantes.
+- Synchronisation WF-14/18/20 avec D38-A–F ; charte v1.1 avec dimensions métier indépendantes et contrôle arithmétique des contrastes.
+- Contrat d'états UI et responsive ; trois croquis mobiles 360 px et quatre états d'une liste. Pas de validation utilisateur, contrôle visuel exhaustif, code applicatif ou test exécuté.
+
 ## UX/UI — proposition v0.3 (2026-12-08)
 
 - Ajout des 17 croquis restants WF-10–16 et WF-18–27 ; 27/27 gabarits desktop basse fidélité dessinés, données fictives.
