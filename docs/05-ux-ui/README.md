@@ -10,7 +10,7 @@ Consolidation : [v0.15](https://github.com/MOuhhaje/RepairWorkshop/tree/aed95c37
 | 5.4 | Wireframes basse fidélité | [Galerie et spécifications](wireframes/README.md) ; 27/27 premiers croquis desktop ; variantes à compléter |
 | 5.5 | [Revue UX](04-ux-validation.md), [traçabilité](05-traceability-matrix.md), [états et responsive](06-ui-states-responsive.md) | Revue documentaire publiée ; validation utilisateur et variantes restantes ouvertes |
 | 5.6 | [Galerie haute fidélité et bibliothèque visuelle](mockups/README.md) | 27/27 gabarits desktop ; validation et variantes ouvertes |
-| 5.7 | Prototype interactif | À faire |
+| 5.7 | [Propositions du prototype PT-01–10 et scénarios PX](07-prototype-proposals.md) | À valider avant réalisation |
 
 Charte : [v1.1](../02-design/charte-graphique.md), synchronisée avec les [codes v0.14](../04-architecture/database-design/03-domaines-enumerations.md), à approuver ; maquettes provisoires réalisées. La phase 4.5–4.9 continue en parallèle. Les routes, props, données API, états d'erreur détaillés et permissions fines sont provisoires. O11 (taille MVP) reste ouvert ; 27 gabarits ne constituent pas un engagement de livraison.
 
