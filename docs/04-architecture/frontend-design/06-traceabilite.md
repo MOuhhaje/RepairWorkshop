@@ -1,4 +1,4 @@
-# Traçabilité écrans ↔ CU ↔ API (proposition)
+# Traçabilité écrans ↔ CU ↔ API — v0.17
 
 Les liens UX viennent de la matrice CU↔WF v0.4, un MF par WF. Les opérations sont reprises de la spécification v0.17 ; la relation écran/opération peut servir de lecture d’appui et n’étend jamais le rôle. CU-39 interne et CU-40 facultatif.
 
@@ -81,7 +81,7 @@ Les liens UX viennent de la matrice CU↔WF v0.4, un MF par WF. Les opérations 
 ## Traçabilité académique
 | CT | Conception / preuve future |
 |---|---|
-| 01–02 | 93 endpoints Laravel ; clients, appareils, dossiers, pièces et relations MPD |
+| 01–02 | 93 opérations HTTP du contrat Laravel ; clients, appareils, dossiers, pièces et relations MPD |
 | 03 | Clients CRUD conditionnel existant ; pièces DELETE conditionnel API-E93 validé FE-11 ; preuve CRUD à exécuter |
 | 04 | Dossier actif unique, paiement montant exact, devis figé, stock insuffisant/invalidité : messages Problem |
 | 05–07 | 13 slices, configureStore, Provider et hooks Redux, thunks trois phases |

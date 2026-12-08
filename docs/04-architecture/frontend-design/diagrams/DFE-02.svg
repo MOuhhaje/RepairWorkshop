@@ -9,7 +9,7 @@
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 321)">
 <title>G</title>
 <polygon fill="white" stroke="transparent" points="-18,18 -18,-321 1643,-321 1643,18 -18,18"/>
-<text text-anchor="middle" x="812.5" y="-287.8" font-family="DejaVu Sans" font-size="14.00">DFE&#45;02 — Arbre des routes et guards</text>
+<text text-anchor="middle" x="812.5" y="-287.8" font-family="DejaVu Sans" font-size="14.00">DFE&#45;02 — Arbre des routes et guards — v0.17</text>
 <!-- R -->
 <g id="node1" class="node">
 <title>R</title>

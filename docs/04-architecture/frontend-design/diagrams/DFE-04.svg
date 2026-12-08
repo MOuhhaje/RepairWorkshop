@@ -9,7 +9,7 @@
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 199)">
 <title>G</title>
 <polygon fill="white" stroke="transparent" points="-18,18 -18,-199 1896,-199 1896,18 -18,18"/>
-<text text-anchor="middle" x="939" y="-165.8" font-family="DejaVu Sans" font-size="14.00">DFE&#45;04 — Session et commandes critiques</text>
+<text text-anchor="middle" x="939" y="-165.8" font-family="DejaVu Sans" font-size="14.00">DFE&#45;04 — Session et commandes critiques — v0.17</text>
 <!-- BOOT -->
 <g id="node1" class="node">
 <title>BOOT</title>
@@ -79,7 +79,7 @@
 <title>CMD&#45;&gt;WAIT</title>
 <path fill="none" stroke="#566f81" d="M839.08,-79C861.07,-79 884.02,-79 904.67,-79"/>
 <polygon fill="#566f81" stroke="#566f81" points="904.92,-82.5 914.92,-79 904.92,-75.5 904.92,-82.5"/>
-<text text-anchor="middle" x="877" y="-81.8" font-family="DejaVu Sans" font-size="9.00">thunk</text>
+<text text-anchor="middle" x="877" y="-81.8" font-family="DejaVu Sans" font-size="9.00">appel</text>
 </g>
 <!-- OK -->
 <g id="node7" class="node">

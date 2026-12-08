@@ -1,13 +1,13 @@
 @startuml
 left to right direction
 skinparam shadowing false
-title DFE-01 — Architecture feature-based (proposition)
+title DFE-01 — Architecture feature-based — v0.17
 component "React pages / composants" as UI
 component "app / router + store" as APP
 component "features (13 domaines)" as F
 component "shared / api + hooks + types" as S
 component "Axios même origine" as A
-component "Laravel API v0.16" as API
+component "Laravel API v0.17" as API
 component "assets / styles Bootstrap" as AS
 APP --> F : compose
 APP --> S : utilise

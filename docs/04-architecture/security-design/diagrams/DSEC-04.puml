@@ -1,0 +1,16 @@
+@startuml
+top to bottom direction
+skinparam shadowing false
+title DSEC-04 — Production et conservation des preuves (v0.18)
+component "Décision / commande" as DEC
+component "Policy / garde / auteur serveur" as CHECK
+component "Snapshot versionné / UTC" as SNAP
+component "Écriture métier + preuve" as WRITE
+component "Commit / résultat confirmé" as COMMIT
+component "Échec / rollback sans succès" as FAIL
+DEC --> CHECK : contrôle
+CHECK --> SNAP : autorisé
+SNAP --> WRITE : transaction
+WRITE --> COMMIT : succès
+WRITE --> FAIL : échec
+@enduml

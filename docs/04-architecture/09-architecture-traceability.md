@@ -42,3 +42,6 @@ Contributions documentaires et tests existants, pas preuve de réalisation. Matr
 ## Architecture frontend v0.17
 
 [FE-01–12, 27 MF, 42 CU, 93 opérations et CT](frontend-design/06-traceabilite.md). FE-11 ajoute API-E93 ↔ CU-23/EF-17/CA-17/RG05/RG26/CT-03 ; suppression uniquement sans historique ni dépendance et compteurs nuls. Cas serveur à spécifier ; FET-11 candidat. CT-09 et FE-O02–12 ouverts, aucune preuve d’exécution. Les maquettes et autres décisions sont conservées.
+
+## Sécurité et preuves v0.18
+[SEC-01–12 ↔ CU/API/ENF/CT/T et SEC-T](security-design/09-traceability-matrix.md). Aucune modification des référentiels, 20 scénarios locaux candidats, aucune preuve d’exécution.

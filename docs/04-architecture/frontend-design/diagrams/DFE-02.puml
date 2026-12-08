@@ -1,7 +1,7 @@
 @startuml
 left to right direction
 skinparam shadowing false
-title DFE-02 — Arbre des routes et guards (proposition)
+title DFE-02 — Arbre des routes et guards — v0.17
 component "BrowserRouter / Routes" as R
 component "Public : login/register" as P
 component "Verify-email : client non vérifié" as V

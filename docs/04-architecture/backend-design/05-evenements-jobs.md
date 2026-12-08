@@ -24,3 +24,6 @@ AT-13 Database Queue + Scheduler + Mailpit local. Dispatch après commit (Larave
 
 ## Consolidation v0.15
 BK-01–BK-10 et D38-A–F validés. Noms de classes/méthodes et détails non arbitrés restent indicatifs. [Politique tarifaire normative](06-arbitrages-D38.md) prévaut sur les mentions antérieures de report D38. Aucun code ou test exécuté.
+
+## Consolidation sécurité v0.18
+[SEC-02/05/07/11/12](../security-design/README.md) : révocation toutes sessions en désactivation, preuve atomique et journal append-only. Le jeton opaque brut ne doit pas persister dans la queue/failed_jobs ; stratégie de génération/livraison, courses, outbox et idempotence à spécifier 4.8. Aucun job créé.

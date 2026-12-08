@@ -1,0 +1,18 @@
+@startuml
+top to bottom direction
+skinparam shadowing false
+title DSEC-01 — Architecture de sécurité (v0.18)
+component "React SPA / guards" as UI
+component "Apache / HTTPS" as WEB
+component "Sanctum / session / CSRF / limites" as AUTH
+component "Policy / scope / DTO" as POL
+component "Workflow / transaction" as TX
+component "MySQL / faits et preuves" as DB
+component "Audit et logs séparés" as LOG
+UI --> WEB : requête
+WEB --> AUTH : même origine
+AUTH --> POL : acteur vérifié
+POL --> TX : commande autorisée
+TX --> DB : commit atomique
+TX --> LOG : trace filtrée
+@enduml

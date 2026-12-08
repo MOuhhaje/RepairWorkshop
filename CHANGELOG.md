@@ -1,5 +1,11 @@
 # Historique des modifications
 
+## 0.18 — 2026-12-08
+
+- Phase 4.7 : SEC-01–12 validées ; Database Session Driver, 30 min inactivité/8 h absolues, rotation/révocation, Argon2id 15–128, Sanctum sans replay, jeton opaque haché 24 h usage unique, limitation anti-abus (seuils candidats), dernier gérant, RBAC/scope/Policies, projections minimales, défense multicouche, preuves versionnées atomiques et journal append-only.
+- 11 documents, quatre diagrammes DSEC (PlantUML/SVG), matrice SEC ↔ référentiel et 20 scénarios SEC-T candidats. 137 décisions et compléments ; 100 T et 16 FET inchangés. Aucune compilation PlantUML ni test exécuté.
+- Structures techniques sessions/jetons à spécifier ; MPD métier, 93 opérations OpenAPI v0.17, permissions, D38/D44/D45 et FE-O02–12 conservés. Aucun changement API, aucun code, migration ou installation. Seuils anti-abus, rétention chiffrée, droits fins, formats de preuve et courses de révocation restent ouverts. Prochaine étape 4.8.
+
 ## UX/UI — proposition v0.5 (2026-12-08)
 
 - Phase 5.6 : 27 maquettes haute fidélité desktop SVG 1440 × 900 MF-01–27, alignées sur les wireframes, charte v1.1 et D38-A–F ; une planche de bibliothèque visuelle et galerie avec liens WF ↔ MF.
@@ -38,8 +44,9 @@
 ## 0.17 — 2026-12-08
 
 - FE-01–FE-12 validées : feature-based, 13 slices, routes SPA anglaises, guards, cache par requête et projection, thunks/requestId/epoch, sélecteurs et URL, Axios/Sanctum, types depuis OpenAPI, debounce 300 ms, Bootstrap et états UI, 16 scénarios FET ; 27 MF, 42 CU, quatre diagrammes DFE (PlantUML/SVG).
-- FE-11 : ajout unique API-E93 DeleteUnusedPart, DELETE /api/v1/parts/{part} ; G/S actifs, sans historique ni dépendance et compteurs physique/réservé nuls, 204 sinon 409, session/CSRF et RESTRICT, contrôle atomique. 93 opérations, 74 chemins, 118 schémas ; 92 opérations préexistantes et composants inchangés. 86 opérations candidates pour thunks et 7 transports dédiés.
+- FE-11 : ajout unique API-E93 DeleteUnusedPart, DELETE /api/v1/parts/{part} ; G/S actifs, sans historique ni dépendance et compteurs physique/réservé nuls, 204 sinon 409, session/CSRF et RESTRICT, contrôle atomique. 93 opérations, 74 chemins, 118 schémas ; 92 opérations préexistantes et composants inchangés. 85 opérations candidates pour thunks et 8 transports dédiés (création interne avec mot de passe en transport local).
 - FE-O01 résolu contractuellement, preuve CT-03 à produire ; FE-O02–12 dont CT-09, charte, droits fins, preuves, D44, idempotence et O11/O12 restent ouverts. T41 concerne la libération de réserve et non la suppression de pièce ; cas serveur de suppression à spécifier, FET-11 complété sans nouveau numéro T.
+- Harmonisation documentaire DFE-01–04 v0.17 (sources/SVG), distinction thunks sans secrets et transports locaux, cohérence du debounce validé ; aucune modification API supplémentaire ni résolution d’arbitrage.
 - 125 décisions et compléments validés ; D/D38/AT/AG/BD/BK/API-01–12, MPD, maquettes, exigences et 100 scénarios métier préservés. Aucun code, migration, génération de types, installation ni test exécuté. SVG XML contrôlés ; PlantUML non compilé. Prochaine étape 4.7.
 
 ## 0.16 — 2026-12-08

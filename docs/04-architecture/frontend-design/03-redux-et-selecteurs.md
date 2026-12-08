@@ -75,6 +75,6 @@ Actions sync : clearSession/resetDomains, markReadStale, clearCommandError, dism
 | Paramètre/tarif | paramètres et tarifs ; ne pas recalculer accords historiques |
 La mutation d'une autre session n'est pas poussée automatiquement : relecture au retour focus/navigation ou manuelle (cadence à valider). Pas d'appel aux endpoints d'un autre rôle pour invalider ; invalider localement et relire uniquement les vues autorisées montées. Les guards affichage ne sont pas garanties de sécurité.
 
-Les formulaires login/inscription/vérification appellent des adaptateurs locaux (pas de secret dans createAsyncThunk.meta.arg), puis GetSession hydrate le store. Références de preuves opaques à contrôler 4.7 ; aucun document brut dans Redux.
+Les formulaires login/inscription/vérification appellent des adaptateurs locaux (pas de secret dans createAsyncThunk.meta.arg), puis GetSession hydrate le store. La création de compte interne (API-E09, CompteInterne) utilise également un adaptateur local ; seul le résultat autorisé ou une erreur nettoyée entre dans Redux, puis invalidation des lectures comptes. Ne pas remplacer la session du gérant. Références de preuves opaques à contrôler 4.7 ; aucun document brut dans Redux.
 
 FE-11 : après DELETE confirmé (204), invalider liste/détail de la pièce et lectures stock autorisées ; aucun retrait optimiste ; en cas de 409 conserver la référence.
