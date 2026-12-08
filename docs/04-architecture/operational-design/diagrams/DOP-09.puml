@@ -1,0 +1,20 @@
+@startuml
+top to bottom direction
+title DOP-09 — Observabilité (v0.20)
+skinparam shadowing false
+rectangle "Gateway / backend / DB / jobs" as N0
+rectangle "Logs nettoyés" as N1
+rectangle "Métriques" as N2
+rectangle "Healthchecks / heartbeat" as N3
+rectangle "Alertes calibrées" as N4
+rectangle "Diagnostic / incident" as N5
+rectangle "Récupération / bilan" as N6
+N0 --> N1
+N0 --> N2
+N0 --> N3
+N1 --> N4
+N2 --> N4
+N3 --> N4
+N4 --> N5
+N5 --> N6
+@enduml

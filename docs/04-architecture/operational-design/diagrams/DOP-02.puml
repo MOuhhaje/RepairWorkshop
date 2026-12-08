@@ -1,0 +1,15 @@
+@startuml
+top to bottom direction
+title DOP-02 — Validation contractuelle (v0.20)
+skinparam shadowing false
+rectangle "OpenAPI v0.19" as N0
+rectangle "Validation / lint candidat" as N1
+rectangle "Laravel / tests HTTP" as N2
+rectangle "Types TS / Axios / tests UI" as N3
+rectangle "Quality Gate" as N4
+N0 --> N1
+N1 --> N2
+N1 --> N3
+N2 --> N4
+N3 --> N4
+@enduml

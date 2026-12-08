@@ -48,7 +48,7 @@ Conserver R01–R08. Risques spécifiques : surréservation, coûts historiques 
 
 ## Statut
 
-Référentiel métier v0.11 ; UML documenté et publié (séquences et états-transitions inclus) ; choix technologiques v0.12, architecture globale v0.13 et modèle relationnel v0.14 et architecture backend v0.15 et API REST v0.16 validés, architecture frontend v0.17 validée, phase 4.7 à concevoir. Aucun test exécuté, aucune fonctionnalité implémentée. Word/Markdown v0.2 historiques.
+Référentiel métier v0.11 ; UML documenté et publié (séquences et états-transitions inclus) ; choix technologiques v0.12, architecture globale v0.13 et modèle relationnel v0.14 et architecture backend v0.15 et API REST v0.16 validés, architecture frontend v0.17, sécurité v0.18, transactions v0.19 et conception opérationnelle v0.20 validées. Aucun test applicatif exécuté, aucune fonctionnalité de production implémentée. Prototype UX/UI v0.6 distinct. Word/Markdown v0.2 historiques.
 
 
 ## Compléments D39–D45 (normatifs)
@@ -61,7 +61,7 @@ Référentiel métier v0.11 ; UML documenté et publié (séquences et états-tr
 - **D44** : ET-O06 — Durée de réservation configurable et relance automatique à détailler en phase 4 ; tests requis validés avant succès.
 - **D45** : ET-O07 — Reporter les choix techniques en phase 4 et maintenir explicitement ouverts les détails métier/opérationnels non résolus.
 
-D44 : durée configurable distincte de validité du devis. Une réservation non valide ne peut autoriser une sortie ; expiration, libération, renouvellement, traitement des travaux en cours, valeur par défaut et déclencheur de relance automatique à arbitrer en phase 4. Aucune perte d'accord ni double sortie, réservation complète seulement. D43 ne remplace pas CorrectionPaiement ; preuve historique distincte. D40 est une étape de fin explicite dans le parcours de CU-29, distincte de CU-42 et CU-33. D45 conserve D38, O10–O12, catalogue des tests par catégorie, délais d'abandon, droits de lecture détaillés, protection dernier gérant, changement d'adresse et rapprochement physique ouverts.
+D44-A–F (v0.19) : 48 h par défaut configurable, échéance UTC depuis création effective du lot, expiration/libération, nouveau lot, relance chaque minute et reprise explicite ; catalogue tests requis et modalités résiduelles ouvertes. Aucune perte d'accord ni double sortie, réservation complète seulement. D43 ne remplace pas CorrectionPaiement ; preuve historique distincte. D40 est une étape de fin explicite dans le parcours de CU-29, distincte de CU-42 et CU-33. D45 conserve D38, O10–O12, catalogue des tests par catégorie, délais d'abandon, droits de lecture détaillés, protection dernier gérant, changement d'adresse et rapprochement physique ouverts.
 
 ## Architecture v0.12
 
@@ -76,3 +76,6 @@ D44 : durée configurable distincte de validité du devis. Une réservation non 
 [Conception API REST v0.17](../04-architecture/api-design/README.md). Périmètre et priorités métier inchangés.
 
 [Conception frontend v0.17](../04-architecture/frontend-design/README.md). Périmètre et priorités inchangés ; seul complément API-E93.
+
+
+[Conception transactionnelle v0.19](../04-architecture/transaction-design/README.md) et [opérationnelle v0.20](../04-architecture/operational-design/README.md). O10 partiellement résolu au niveau documentaire ; O11 taille MVP/équipe/planning et O12 périodes/populations KPI, rétention et objectifs chiffrés demeurent ouverts. Aucune modification des priorités ni des exigences.

@@ -110,3 +110,6 @@
 Unitaires : calculs MAD, CUMP, consommation présumée, plafond et dette/KPI. Intégration Laravel : accords numériques, compte vérifié, permissions selon phase, concurrence, rollback, réservations complètes, corrections et transitions. E2E : succès, refus, échec, annulation avant/après travaux, zéro dû, abandon et restitution. Minimum académique six tests réussis, non un plafond.
 
 [Vecteurs D38 complémentaires (sans nouveau numéro T)](../04-architecture/backend-design/07-traceabilite-et-validation.md).
+
+## Consolidation opérationnelle v0.20
+Le catalogue officiel T01–100 est conservé. [FET](../04-architecture/frontend-design/07-ecarts-tests.md) (16), [SEC-T](../04-architecture/security-design/08-security-tests.md) (20), [TRT](../04-architecture/transaction-design/12-concurrency-tests.md) (27) et [OPT](../04-architecture/operational-design/17-operational-test-plan.md) (28) sont des scénarios locaux candidats, soit 191 entrées avec recouvrements. [Stratégie OP-04/06](../04-architecture/operational-design/04-testing-strategy.md), [recette CT](../04-architecture/operational-design/16-academic-delivery.md). D44-A–F précise les paramètres T97/98 (48 h, UTC, relance minute) ; T99 catalogue requis reste ouvert. Aucun test applicatif exécuté ; huit groupes d'assertions prototype distincts.

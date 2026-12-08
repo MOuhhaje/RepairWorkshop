@@ -1,0 +1,21 @@
+@startuml
+top to bottom direction
+title DOP-03 — Docker développement (v0.20)
+skinparam shadowing false
+rectangle "Navigateur localhost" as N0
+rectangle "Gateway Apache (edge)" as N1
+rectangle "Vite frontend (edge)" as N2
+rectangle "Laravel backend (edge + application)" as N3
+rectangle "MySQL privé (application)" as N4
+rectangle "Scheduler (application)" as N5
+rectangle "Worker (application)" as N6
+rectangle "Mailpit SMTP (application)" as N7
+N0 --> N1
+N1 --> N2 : HMR
+N1 --> N3 : API
+N3 --> N4 : SQL
+N5 --> N4 : SQL
+N6 --> N4 : SQL
+N3 --> N7 : SMTP
+N6 --> N7 : SMTP
+@enduml

@@ -39,3 +39,6 @@ Architecture globale v0.13 : [AG-01–AG-12 et traçabilité](../04-architecture
 
 ## Consolidation frontend v0.17
 [FE-01–12 et CT](../04-architecture/frontend-design/06-traceabilite.md). CT-03 : deux CRUD conditionnels documentés (API-E85 et API-E93) ; preuve applicative attendue. CT-09 : sélecteur de critères URL + filtrage global serveur ; conformité pédagogique à confirmer. CT-15/20/21–26 non réputées satisfaites. Aucun test exécuté.
+
+## Consolidation opérationnelle v0.20
+[OP-20 et matrice CT-01–26](../04-architecture/operational-design/16-academic-delivery.md), [stratégie tests](../04-architecture/operational-design/04-testing-strategy.md). E94 et dix headers TR-10 n'altèrent pas les exigences. CT-09 et acceptation pédagogique TypeScript à confirmer ; CT-24/O11 autorisation individuelle non obtenue dans ce référentiel. Aucune contrainte réputée satisfaite sans preuve ; prototype HTML/JS v0.6 distinct, aucun test applicatif exécuté.

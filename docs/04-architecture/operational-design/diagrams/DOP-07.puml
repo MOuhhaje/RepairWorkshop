@@ -1,0 +1,19 @@
+@startuml
+top to bottom direction
+title DOP-07 — Déploiement et récupération (v0.20)
+skinparam shadowing false
+rectangle "Release approuvée / verrou" as N0
+rectangle "Sauvegarde / maintenance" as N1
+rectangle "Drainer requêtes et jobs / arrêter scheduler" as N2
+rectangle "Migration unique / artefacts" as N3
+rectangle "Readiness / smoke tests" as N4
+rectangle "Réouverture supervisée" as N5
+rectangle "Échec : maintenance / récupération" as N6
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+N4 --> N5 : OK
+N3 --> N6 : échec
+N4 --> N6 : échec
+@enduml

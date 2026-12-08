@@ -1,5 +1,12 @@
 # Historique des modifications
 
+## 0.20 — 2026-12-08
+
+- Phase 4.9 : OP-01–20 validées ; phase 4 clôturée au niveau documentaire, 179 décisions et compléments métier/techniques hors PT. Lockfiles, qualité, DoD, stratégie de tests, contrat, sept services dev, environnements, GitHub Flow/SemVer, GitHub Actions, sécurité CI, VPS recommandé, routage TLS, migration contrôlée, jobs, sauvegarde/restauration, observabilité, performance et recette académique.
+- 20 documents, DOP-01–09 en PlantUML/SVG, 28 OPT candidats et matrices OP/CT. Total 191 scénarios documentés avec recouvrements ; 100 T, 16 FET, 20 SEC-T, 27 TRT préservés. Aucun test applicatif exécuté.
+- OpenAPI v0.19 (94 opérations, 75 chemins, 119 schémas), MPD (31 tables/256 colonnes), 25 TX et prototype UX/UI v0.6 préservés. Aucune modification de contrat, migration, code, installation, configuration exécutable, activation de pipeline ou réglage GitHub.
+- Versions exactes, images, outils candidats, fournisseur, paramètres workers/anti-abus, couverture, RPO/RTO, rétention, seuils de monitoring/performance et O11/O12 restent ouverts. CT-09, D38/D44/D45 résiduels, FE/SEC/TR et recette UX non clos. Contrôle documentaire ciblé des statuts et références ; pas de compilation PlantUML, validation OpenAPI spécialisée ni exécution technique.
+
 ## 0.19 — 2026-12-08
 
 - Phase 4.8 : TR-01–16 et D44-A–F validées, 159 décisions et compléments ; READ COMMITTED, verrous ordonnés, rollback/retry borné, lot complet, CUMP atomique, finance, rapprochement humain, outbox, jobs, révocation génération et aucun replay automatique. 25 TX préservées.

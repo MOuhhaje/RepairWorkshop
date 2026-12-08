@@ -58,6 +58,9 @@ RepairWorkshop/
 ├── README.md
 └── CHANGELOG.md
 ```
-Accolades : groupes de sous-dossiers, pas noms littéraux. Un module complexe peut contenir Models, Actions, Services, Contracts, DTOs, Enums, Exceptions selon nécessité ; pas d'abstraction systématique. app assemble, features porte pages/composants/hooks/api/store/types, shared ne dépend pas des features. Exemple dossiers : dossiersSlice.ts, dossiersThunks.ts, dossiersSelectors.ts. Thunks explicites, client Axios central, selectors externes, données filtrées non stockées, URL recherche + deux filtres. Pagination API-07, stratégie Redux/URL FE-04–06 et KPI serveur FE-12 validés ; CT-09 et périodes KPI à confirmer. Document académique JS commenté malgré TS strict. Conventions détaillées, lockfiles, branches, CI/CD, secrets et répartition des commits restent ouverts. Aucun fichier exécutable ajouté.
+Accolades : groupes de sous-dossiers, pas noms littéraux. Un module complexe peut contenir Models, Actions, Services, Contracts, DTOs, Enums, Exceptions selon nécessité ; pas d'abstraction systématique. app assemble, features porte pages/composants/hooks/api/store/types, shared ne dépend pas des features. Exemple dossiers : dossiersSlice.ts, dossiersThunks.ts, dossiersSelectors.ts. Thunks explicites, client Axios central, selectors externes, données filtrées non stockées, URL recherche + deux filtres. Pagination API-07, stratégie Redux/URL FE-04–06 et KPI serveur FE-12 validés ; CT-09 et périodes KPI à confirmer. Document académique JS commenté malgré TS strict. OP-01/02/09–12 (v0.20) fixent les principes lockfiles, qualité, GitHub Flow, CI/CD et sécurité ; configurations et répartition O11 restent ouvertes. Aucun fichier exécutable ajouté.
 
 [Architecture frontend validée v0.17](frontend-design/README.md). Arborescence cible, pas de dossier applicatif créé.
+
+
+[Conception opérationnelle v0.20](operational-design/README.md) ; aucun fichier exécutable ajouté.

@@ -48,3 +48,6 @@ Contributions documentaires et tests existants, pas preuve de réalisation. Matr
 
 ## Transactions v0.19
 [TR-01–16/D44-A–F ↔ TX/API/RG/EF/T/CT](transaction-design/13-traceability-matrix.md). 25 TX conservées ; 27 TRT candidats ; aucun test. E94 et en-tête sur dix opérations seuls compléments API.
+
+## Conception opérationnelle v0.20
+[OP-01–20 ↔ AT/AG/ENF/CT et OPT](operational-design/18-traceability-matrix.md) et [recette CT-01–26](operational-design/16-academic-delivery.md). 28 OPT candidats ; 191 scénarios au total avec recouvrements. Aucun test applicatif exécuté. Les chiffres et reports des sections précédentes sont des instantanés ; référentiel actuel 94 opérations OpenAPI v0.19, 31 tables/256 colonnes, 25 TX, D38-A–F et D44-A–F validés ; modalités résiduelles ouvertes. Phase 4 clôturée au niveau documentaire seulement.

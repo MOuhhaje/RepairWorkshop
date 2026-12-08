@@ -40,10 +40,10 @@ Conserver hôte/protocole d'origine selon trusted proxies à définir, en-têtes
 | Healthchecks | DB/backend prêts ; surveillance scheduler/worker ; gérer indisponibilités après démarrage |
 | Release | Même code Laravel/dépendances pour backend/scheduler/worker ; redémarrage coordonné des workers, migrations compatibles à concevoir |
 
-D44 : scheduler déclenche, worker traite ; recontrôler autorisation, validité réserve et besoins restants ; lot atomique complet ou rien. Cadence, expiration, renouvellement, libération, gestion travaux actifs, idempotence et retries ouverts en 4.8. Jobs dépendants d'une mutation après commit, mécanisme fiable à préciser. Aucun démarrage automatique de réparation.
+D44 : scheduler déclenche, worker traite ; recontrôler autorisation, validité réserve et besoins restants ; lot atomique complet ou rien. D44-A–F et TR-01–16 v0.19 fixent 48 h par défaut, expiration/libération, nouveau lot, relance chaque minute, suspension/reprise explicite et outbox durable pour livraison requise ; paramètres retry/lease/worker restent candidats. Aucun démarrage automatique de réparation.
 
 ## Production
-HTTPS 443 → Apache cible distribuant dist/ et proxy vers backend Laravel/PHP privé (HTTP interne si séparation retenue). Scheduler/worker supervisés, même release ; MySQL privé, stockage durable, sauvegardes protégées séparées, SMTP réel. Pas de Vite ni Mailpit en production, debug off. Node nécessaire au build, pas runtime SPA statique. Fournisseur, TLS/DNS, SAPI, topologie matérielle, supervision et observabilité ouverts. Vérifier PHP 8.5, MySQL 8.4, HTTPS, F5, scheduler, worker compatible, stockage privé, SMTP et sauvegardes avant sélection.
+HTTPS 443 → Apache cible distribuant dist/ et proxy vers backend Laravel/PHP privé (HTTP interne si séparation retenue). Scheduler/worker supervisés, même release ; MySQL privé, stockage durable, sauvegardes protégées séparées, SMTP réel. Pas de Vite ni Mailpit en production, debug off. Node nécessaire au build, pas runtime SPA statique. OP-13–18 (v0.20) retiennent VPS Compose recommandé, TLS et supervision ; fournisseur, DNS, SAPI, capacité, configuration et seuils restent ouverts. Vérifier PHP 8.5, MySQL 8.4, HTTPS, F5, scheduler, worker compatible, stockage privé, SMTP et sauvegardes avant sélection.
 
 ## Environnements
 | Environnement | Isolation et usage |
@@ -52,8 +52,11 @@ HTTPS 443 → Apache cible distribuant dist/ et proxy vers backend Laravel/PHP p
 | Testing | MySQL 8.4 dédié, secrets/volumes distincts, fixtures ; PHPUnit, Vitest, RTL puis Playwright ; vrai moteur pour concurrence |
 | Production | Données réelles protégées, TLS, SMTP réel, sauvegardes ; aucun test sur production |
 
-Staging facultatif non imposé. Aucune installation, migration, configuration Compose ou test exécuté.
+Staging isolé recommandé par OP-08, non provisionné. Aucune installation, migration, configuration Compose ou test exécuté.
 ## Références
 - [Apache mod_proxy](https://httpd.apache.org/docs/2.4/mod/mod_proxy.html), [mod_rewrite](https://httpd.apache.org/docs/2.4/mod/mod_rewrite.html).
 - [PHP image officielle](https://hub.docker.com/_/php), [Docker Compose](https://docs.docker.com/compose/), [réseaux](https://docs.docker.com/compose/how-tos/networking/).
 - [Laravel deployment](https://laravel.com/docs/13.x/deployment), [Sanctum](https://laravel.com/docs/13.x/sanctum), [queue](https://laravel.com/docs/13.x/queues), [scheduler](https://laravel.com/docs/13.x/scheduling).
+
+
+[Docker OP-07](operational-design/06-docker-architecture.md) · [Environnements](operational-design/07-environments.md) · [Production OP-13/14](operational-design/10-deployment-topology.md) · [Migration et récupération](operational-design/11-migrations-rollback.md). Ces références précisent les chemins réels FE/API, les anciennes routes illustratives n'étant pas des contrats.

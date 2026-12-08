@@ -1,0 +1,18 @@
+@startuml
+top to bottom direction
+title DOP-08 — Sauvegarde et restauration (v0.20)
+skinparam shadowing false
+rectangle "MySQL + stockage privé" as N0
+rectangle "Sauvegarde cohérente" as N1
+rectangle "Chiffrement / intégrité" as N2
+rectangle "Copie locale protégée" as N3
+rectangle "Copie hors serveur" as N4
+rectangle "Restauration isolée / contrôle" as N5
+rectangle "Réconciliation avant reprise" as N6
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N2 --> N4
+N4 --> N5
+N5 --> N6
+@enduml

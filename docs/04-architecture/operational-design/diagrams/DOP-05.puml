@@ -1,0 +1,21 @@
+@startuml
+top to bottom direction
+title DOP-05 — CI/CD (v0.20)
+skinparam shadowing false
+rectangle "PR / push main" as N0
+rectangle "Backend CI" as N1
+rectangle "Frontend CI" as N2
+rectangle "Contrat / sécurité / intégration" as N3
+rectangle "Quality Gate" as N4
+rectangle "Release approuvée / artefacts" as N5
+rectangle "Déploiement approuvé" as N6
+rectangle "Blocage" as N7
+N0 --> N1
+N0 --> N2
+N1 --> N3
+N2 --> N3
+N3 --> N4
+N4 --> N5 : OK
+N5 --> N6
+N4 --> N7 : échec
+@enduml

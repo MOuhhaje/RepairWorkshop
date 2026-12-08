@@ -1,6 +1,6 @@
-# Arbitrages ouverts — après phase 4.8 (v0.19)
+# Arbitrages ouverts — après phase 4.9 (v0.20)
 
-AT-01–AT-16, AG-01–AG-12, BD-01–BD-12, BK-01–BK-10, D38-A–F API-01–API-12 FE-01–FE-12 SEC-01–SEC-12, TR-01–16 et D44-A–F validés. O10 partiellement résolu (branches, SGBD, mode authentification, outils, même origine, modules, monorepo, Apache/PHP, réseaux, environnements, identifiants hybrides, modèle relationnel, stratégies contraintes et dates UTC) ; aucun autre arbitrage validé implicitement. D38, D44, D45, O11 et O12 restent applicables.
+AT-01–AT-16, AG-01–AG-12, BD-01–BD-12, BK-01–BK-10, D38-A–F API-01–API-12 FE-01–FE-12 SEC-01–SEC-12, TR-01–16, D44-A–F et OP-01–20 validés. O10 partiellement résolu (branches, SGBD, mode authentification, outils, même origine, modules, monorepo, Apache/PHP, réseaux, environnements, identifiants hybrides, modèle relationnel, stratégies contraintes et dates UTC) ; aucun autre arbitrage validé implicitement. D38, D44, D45, O11 et O12 restent applicables.
 
 | Phase | Arbitrage à traiter | Limite |
 | --- | --- | --- |
@@ -10,16 +10,16 @@ AT-01–AT-16, AG-01–AG-12, BD-01–BD-12, BK-01–BK-10, D38-A–F API-01–A
 | 4.4 / 4.7 | BK-01–10 validés ; détails des méthodes, historique, preuves et sécurité à préciser | Architecture validée ; ne pas réouvrir D01–45. |
 | 4.5 / 4.7–4.9 | API-01–12 validées ; restent références preuves/taux, droits fins de lecture, limites texte/export, affichage local, normalisation e-mail, sécurité et contrôle contractuel réel | 94 opérations ; 75 chemins anglais ; aucun endpoint implémenté. |
 | 4.6 / 4.7–4.9 | FE-01–12 validées ; FE-O01 résolu au contrat par API-E93 ; FE-O02–04 et FE-O06–12, FE-O05 résolu au contrat, CT-09 à confirmer pédagogiquement, charte/variantes, outillage types, cache et KPI O12 ouverts | Aucun test ni implémentation ; CT-03 à démontrer. |
-| 4.7 / 4.8–4.9 | SEC-01–12 validées ; DDL sessions/jetons, paramètres cookies/Argon2id, seuils anti-abus, renvoi et courses révocation, changement adresse, auto-désactivation hors dernier G, droits fins, format preuves/journal, liste événements et rétention chiffrée ouverts | API v0.17 et MPD métier inchangés ; voir registre SEC-O. |
+| 4.7 / 4.8–4.9 | SEC-01–12 validées ; DDL sessions/jetons, paramètres cookies/Argon2id, seuils anti-abus, renvoi et courses révocation, changement adresse, auto-désactivation hors dernier G, droits fins, format preuves/journal, liste événements et rétention chiffrée ouverts | API v0.17 préservée lors de 4.7 ; v0.19 actuelle après TR-10/D44-F, MPD métier inchangé ; registre SEC-O. |
 | 4.8 / 4.9 | D44-A–F validés : 48h, lot UTC, expiration/libération, relance chaque minute, suspension/reprise explicite, E94 | Bornes métier, stockage de priorité, catalogue de tests requis et paramètres exploitation ouverts. |
 | 4.8 / 4.9 | TR-01–16 validés ; DDL infrastructure, retry/backoff, rétention idempotence, garde de geste et ETag/If-Match, outbox/queue paramètres ouverts | Aucune transaction pendant geste ; aucun replay automatique. |
-| 4.9 | Tests, versions correctives, peerDependencies, build, CI/CD, sauvegardes et restauration, performances, sécurité et observabilité | O12 : objectifs et environnement de mesure à confirmer ; aucun test exécuté. |
+| 4.9 / initialisation et recette | OP-01–20 validées ; versions, peerDependencies, configurations, fournisseur, paramètres workers, RPO/RTO, rétention et seuils de couverture/performance/alertes candidats | O12 ouvert ; aucun test applicatif exécuté. |
 | Validation métier | Catalogue de tests requis par catégorie, motifs de perte/retour, justificatifs/dette, abandon exceptionnel, droits lecture fins, conformité fiscale et droit de rétention | Ne pas substituer une décision technique à l'accord métier. |
 | Phase 6 / O11 | Taille MVP, répartition, autorisation individuelle, Gantt, PERT et Scrum | Le cahier des charges reste applicable. |
 | O12 | Périodes KPI, fuseau, seuils et population, rétention et environnement de test | Aucun seuil nouveau validé. |
 
 
-Les vérifications de compatibilité et d'environnement (PHP/extensions, Composer, Node/npm, React/TypeScript, Vite/Vitest, MySQL et Docker) restent à faire. Pas de fallback vers une autre branche sans accord. Le choix d'un hébergeur devra permettre HTTPS, PHP 8.5/MySQL 8.4, cron/scheduler, worker ou solution compatible, stockage, SMTP et sauvegardes. Prochaine étape : 4.9, conception uniquement. [Registre BD](database-design/06-arbitrages.md). [Topologie](08-deployment-topology.md) et [ADR](adr/README.md).
+Les vérifications de compatibilité et d'environnement (PHP/extensions, Composer, Node/npm, React/TypeScript, Vite/Vitest, MySQL et Docker) restent à faire. Pas de fallback vers une autre branche sans accord. Le choix d'un hébergeur devra permettre HTTPS, PHP 8.5/MySQL 8.4, cron/scheduler, worker ou solution compatible, stockage, SMTP et sauvegardes. Phase 4 clôturée au niveau documentaire ; recette UX/UI et planification O11 avant initialisation autorisée. [Registre BD](database-design/06-arbitrages.md). [Topologie](08-deployment-topology.md) et [ADR](adr/README.md).
 
 D38-A–F validés : DECIMAL(15,2) MAD, DECIMAL(19,6) coûts, Brick Math HALF_UP par poste, CUMP zéro si physique nul, remise fixe hors diagnostic, frais nets sans marge et base de calcul versionnée. [Registre](backend-design/06-arbitrages-D38.md). Version de Brick Math, formats de preuve API résiduels, test des bornes, modalités résiduelles D44, réconciliation physique, idempotence et outbox restent ouvertes (principes validés).
 
@@ -30,3 +30,5 @@ D38-A–F validés : DECIMAL(15,2) MAD, DECIMAL(19,6) coûts, Brick Math HALF_UP
 [Registre SEC-01–12 et SEC-O](security-design/10-security-decisions.md) : principes validés, modalités candidates conservées ouvertes ; aucun nouveau droit/API/MPD métier.
 
 [Registre TR et D44](transaction-design/14-transaction-decisions.md) ; les autres arbitrages et O11/O12 demeurent.
+
+[Registre OP](operational-design/19-operational-decisions.md) : O10 partiellement résolu, O11/O12 ouverts ; CT-09, D38/D44/D45 résiduels et autres arbitrages maintenus. Aucune nouvelle autorisation métier ni API/MPD.

@@ -1,0 +1,14 @@
+@startuml
+top to bottom direction
+title DOP-04 — GitHub Flow (v0.20)
+skinparam shadowing false
+rectangle "main stable" as N0
+rectangle "Branche courte / commits" as N1
+rectangle "Pull Request" as N2
+rectangle "CI et revue" as N3
+rectangle "Fusion main" as N4
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4 : validé
+@enduml

@@ -1,0 +1,23 @@
+@startuml
+top to bottom direction
+title DOP-06 — Production (v0.20)
+skinparam shadowing false
+rectangle "Internet HTTPS" as N0
+rectangle "Apache Gateway (edge)" as N1
+rectangle "dist React statique" as N2
+rectangle "Laravel privé (edge + application)" as N3
+rectangle "MySQL privé / volume" as N4
+rectangle "Scheduler" as N5
+rectangle "Worker" as N6
+rectangle "SMTP externe" as N7
+rectangle "Sauvegarde hors serveur" as N8
+N0 --> N1
+N1 --> N2 : assets
+N1 --> N3 : API
+N3 --> N4 : SQL
+N5 --> N4 : SQL
+N6 --> N4 : SQL
+N3 --> N7 : SMTP
+N6 --> N7 : SMTP
+N4 --> N8 : backup
+@enduml

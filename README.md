@@ -52,7 +52,7 @@ Les décisions et règles actualisées sont dans la phase 2 v0.11.
 - [Traçabilité des états et invariants](docs/03-uml/state-diagrams/01-traceability-matrix.md)
 - [Arbitrages techniques et opérationnels](docs/03-uml/state-diagrams/02-invariants-et-arbitrages.md)
 
-### Phase 4 — Architecture technique (v0.19)
+### Phase 4 — Architecture technique (v0.20)
 
 - [Index de la phase 4](docs/04-architecture/README.md)
 - [AT-01–AT-16 : choix technologiques validés](docs/04-architecture/01-technology-decisions.md)
@@ -89,13 +89,13 @@ Modèle relationnel MySQL validé (BD-01–BD-12) : 30 tables métier + journal 
 - [Galerie des 27 maquettes haute fidélité](docs/05-ux-ui/mockups/README.md) · [Bibliothèque visuelle](docs/05-ux-ui/mockups/MF-design-system.svg)
 - [Prototype interactif v0.6](docs/05-ux-ui/prototype/README.md) · [PT-01–10 validées](docs/05-ux-ui/07-prototype-proposals.md)
 
-Phase 5 : 27 croquis et 27 maquettes desktop, revue documentaire v0.15, traçabilité 42 CU/46 EF, exemples mobiles basse fidélité et états UI ; propositions à valider, variantes et prototype interactif ouverts.
+Phase 5 : 27 croquis et 27 maquettes desktop, revue documentaire v0.15, traçabilité 42 CU/46 EF, exemples mobiles basse fidélité et états UI ; prototype interactif v0.6 publié ; recette navigateur, variantes et validation finale ouvertes.
 
 ### Identité visuelle — proposition v1.1
 - [Charte graphique RepairFlow](docs/02-design/charte-graphique.md)
 - [Logo horizontal](docs/02-design/assets/logo-horizontal.svg) · [Logotype](docs/02-design/assets/logo-wordmark.svg) · [Symbole](docs/02-design/assets/logo-symbol.svg) · [Version sombre](docs/02-design/assets/logo-dark.svg)
 
-La charte et les maquettes statiques sont des propositions à valider ; variantes et prototype interactif restent ouverts.
+La charte et les maquettes statiques sont des propositions à valider ; variantes et recette du prototype v0.6 restent ouvertes.
 
 ### Documents de conception (instantanés v0.2)
 - [Document de conception (Word)](docs/Document_de_conception.docx)
@@ -104,7 +104,7 @@ La charte et les maquettes statiques sont des propositions à valider ; variante
 
 ## État du projet
 
-Phases 1 et 2 documentées, référentiel métier v0.11 consolidé : D01–D45, 87 RG, 46 EF, 34 ENF. UML v0.11 : 42 CU, huit diagrammes de cas d'utilisation, 42 spécifications textuelles, dix diagrammes d'activités, huit vues du modèle de classes, quinze diagrammes de séquence et huit diagrammes d'états-transitions. Annulation selon phase, compte vérifié, accord numérique, dernier plafond accepté, réservation complète, dette motivée, sortie présumée consommée, décision abandon gérant. Aucun test exécuté. Phase 4.1 : AT-01–AT-16 validés (v0.12). Phase 4.2 : AG-01–AG-12 validés (v0.13). Phase 4.3 : BD-01–BD-12 validées (v0.14). Phase 4.4 : BK-01–BK-10 et D38-A–F validés (v0.15). Phase 4.5 : API-01–API-12 validées (v0.16). Phase 4.6 : FE-01–FE-12 validées (v0.17). Phase 4.7 : SEC-01–SEC-12 validées (v0.18). Phase 4.8 : TR-01–16 et D44-A–F validées (v0.19). Prochaine étape technique : phase 4.9 — qualité, tests et exploitation ; phase 5 UX/UI lancée avec les propositions 5.1–5.3 et 27/27 premiers croquis desktop, revue UX documentaire v0.4 et 27/27 maquettes haute fidélité v0.5 et première version prototype v0.6 (PT-01–10 validées, huit groupes d'assertions du moteur réussis). Aucun développement de production, migration, installation ou test applicatif effectué. D39–D45 validées ; D38-A–F résolvent les arbitrages validés ; D45 préserve les modalités résiduelles, D44-A–F fixent durée 48 h configurable, échéance, libération, relance et reprise explicite ; catalogue des tests requis et paramètres résiduels ouverts. O10 partiellement résolu par AT-01–AT-16, AG-01–AG-12, BD-01–BD-12, BK-01–BK-10 , API-01–API-12 et FE-01–FE-12 ; O11–O12 et précisions résiduelles ouvertes.
+Phases 1 et 2 documentées, référentiel métier v0.11 consolidé : D01–D45, 87 RG, 46 EF, 34 ENF. UML v0.11 : 42 CU, huit diagrammes de cas d'utilisation, 42 spécifications textuelles, dix diagrammes d'activités, huit vues du modèle de classes, quinze diagrammes de séquence et huit diagrammes d'états-transitions. Annulation selon phase, compte vérifié, accord numérique, dernier plafond accepté, réservation complète, dette motivée, sortie présumée consommée, décision abandon gérant. Aucun test applicatif exécuté. Phase 4.1 : AT-01–AT-16 validés (v0.12). Phase 4.2 : AG-01–AG-12 validés (v0.13). Phase 4.3 : BD-01–BD-12 validées (v0.14). Phase 4.4 : BK-01–BK-10 et D38-A–F validés (v0.15). Phase 4.5 : API-01–API-12 validées (v0.16). Phase 4.6 : FE-01–FE-12 validées (v0.17). Phase 4.7 : SEC-01–SEC-12 validées (v0.18). Phase 4.8 : TR-01–16 et D44-A–F validées (v0.19). Phase 4.9 : OP-01–20 validées (v0.20), phase 4 clôturée au niveau documentaire ; prochaines étapes recette UX/UI et planification O11 ; phase 5 UX/UI lancée avec les propositions 5.1–5.3 et 27/27 premiers croquis desktop, revue UX documentaire v0.4 et 27/27 maquettes haute fidélité v0.5 et première version prototype v0.6 (PT-01–10 validées, huit groupes d'assertions du moteur réussis). Aucun développement de production, migration, installation ou test applicatif effectué. D39–D45 validées ; D38-A–F résolvent les arbitrages validés ; D45 préserve les modalités résiduelles, D44-A–F fixent durée 48 h configurable, échéance, libération, relance et reprise explicite ; catalogue des tests requis et paramètres résiduels ouverts. O10 partiellement résolu par AT/AG/BD/BK/API/FE/SEC/TR/OP ; compatibilité et infrastructure effective ouvertes ; O11–O12 et précisions résiduelles ouvertes.
 
 ## Organisation
 
@@ -120,3 +120,6 @@ Architecture sécurité v0.18 : [conception](docs/04-architecture/security-desig
 
 
 Transactions v0.19 : [conception](docs/04-architecture/transaction-design/README.md) · [registre](docs/04-architecture/transaction-design/14-transaction-decisions.md) · [traçabilité](docs/04-architecture/transaction-design/13-traceability-matrix.md). 159 décisions et compléments du référentiel métier/technique (hors PT-01–10 UX) ; 25 TX, 27 TRT candidats, 8 diagrammes. Seuls compléments API : TR-10 et E94. Aucune implémentation de production pour cette phase ; prototype UX v0.6 conservé.
+
+
+Conception opérationnelle v0.20 : [index](docs/04-architecture/operational-design/README.md) · [registre OP-01–20](docs/04-architecture/operational-design/19-operational-decisions.md) · [traçabilité](docs/04-architecture/operational-design/18-traceability-matrix.md). 179 décisions et compléments métier/techniques (hors PT-01–10), 191 scénarios documentés/candidats (100 T, 16 FET, 20 SEC-T, 27 TRT, 28 OPT), avec recouvrements. Aucun test applicatif exécuté ; huit groupes d'assertions du moteur prototype distincts. OpenAPI v0.19, MPD et prototype inchangés. Paramètres opérationnels candidats, CT-09, O11/O12 et autres écarts conservés. Aucun code ni configuration exécutable ajouté.

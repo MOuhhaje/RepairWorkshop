@@ -1,0 +1,10 @@
+@startuml
+top to bottom direction
+title DOP-01 — Pyramide de tests (v0.20)
+skinparam shadowing false
+rectangle "Recette / E2E Playwright" as N0
+rectangle "Feature / HTTP / intégration MySQL" as N1
+rectangle "Unitaires PHPUnit / Vitest / RTL" as N2
+N2 --> N1 : socle
+N1 --> N0 : parcours
+@enduml

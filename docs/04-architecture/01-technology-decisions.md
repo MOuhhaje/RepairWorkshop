@@ -28,14 +28,14 @@ Les 16 décisions AT ci-dessous sont validées explicitement par le porteur du p
 - Frontend : vérifier peerDependencies React 19.2, TypeScript 6 strict, Redux Toolkit 2/React Redux 9, Router 6.30 et React Bootstrap 2 ; compatibilité Vite 8, Vitest et Node 24/npm 11. TypeScript ne remplace pas la validation serveur et le livrable académique conserve l'état global JavaScript commenté. Confirmer acceptation pédagogique TypeScript.
 - Redux : données sources et états de requêtes, thunks explicites, listes filtrées dérivées via sélecteurs ; URL comme source des filtres, état local pour formulaires. Pagination et KPI serveur vs client à décider, pas de KPI global calculé sur une seule page. DevTools pour démonstration sur données de test, politique production à définir.
 - Sanctum SPA : session serveur et cookies, CSRF, contrôles rôle/ressource/phase côté Laravel. Aucun secret serveur dans bundle ; aucun bearer token persistant dans localStorage comme mode SPA. Même domaine, cible même origine ; routes, session store, flags, révocation, durée et topologie à concevoir.
-- Scheduler et Database Queue : distinguer déclenchement et exécution. Prévoir disponibilité du scheduler et du worker, reprise et déduplication ; envoi e-mail local Mailpit uniquement. D44 n'impose encore ni cadence ni durée par défaut.
+- Scheduler et Database Queue : distinguer déclenchement et exécution. Prévoir disponibilité du scheduler et du worker, reprise et déduplication ; envoi e-mail local Mailpit uniquement. D44-A–F (v0.19) fixe 48 h par défaut, expiration/libération et relance chaque minute ; détails exploitation ouverts.
 - MySQL 8.4 LTS : voir [implications](02-mysql-design-implications.md). Tests de concurrence/contraintes sur même moteur, pas de substitution SQLite pour ces tests.
 - Docker Compose : proposition de services PHP/Laravel, MySQL, frontend Node et Mailpit, scheduler/worker selon topologie à définir. Aucune image ni configuration créée. Les dépendances exactes seront verrouillées lors de l'initialisation (composer.lock/package-lock.json).
 - Tests : PHPUnit, Vitest et React Testing Library d'abord, Playwright ensuite ; ≥6 tests réussis pour CT-15 et progression selon le plan T01–T100. Les 100 scénarios sont documentés, pas exécutés.
 
 ## Outils complémentaires non validés par AT
 
-VS Code, Git/GitHub existant, Composer 2, Pint, ESLint, Prettier, Bruno, DBeaver, PlantUML, Figma/Penpot, Jira/GitHub Projects, GitHub Actions, Lucide/Recharts/Sass restent des outils candidats ou déjà utilisés pour la documentation ; leurs versions et choix supplémentaires ne sont pas imposés. Le fournisseur d'hébergement n'est pas choisi.
+OP-02/11 (v0.20) retiennent Pint, PHPStan/Larastan, ESLint, Prettier et GitHub Actions ; leurs versions/configurations restent ouvertes. Redocly CLI, openapi-typescript et Bruno sont candidats OP-05. VS Code, Git/GitHub existant, Composer 2, DBeaver, PlantUML, Figma/Penpot, Jira/GitHub Projects, Lucide/Recharts/Sass restent des outils candidats ou déjà utilisés pour la documentation ; aucun ajout installé. Le fournisseur d'hébergement n'est pas choisi.
 
 ## Références techniques officielles (points d'entrée)
 
@@ -44,3 +44,6 @@ VS Code, Git/GitHub existant, Composer 2, Pint, ESLint, Prettier, Bruno, DBeaver
 - [MySQL 8.4](https://dev.mysql.com/doc/refman/8.4/en/), [Node.js](https://nodejs.org/en/about/previous-releases), [Vite](https://vite.dev/guide/), [Axios](https://axios-http.com/docs/intro), [Vitest](https://vitest.dev/), [Docker Compose](https://docs.docker.com/compose/).
 
 Les branches sont les choix validés, pas une affirmation de compatibilité exhaustive des versions correctives. Vérification pratique ultérieure ; aucun build ni installation exécutés.
+
+
+[OP-01–20](operational-design/19-operational-decisions.md) : branches AT conservées, vérification pratique obligatoire à l'initialisation, aucun fallback sans accord.

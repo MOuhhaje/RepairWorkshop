@@ -1,6 +1,6 @@
 # Organisation Git — RepairWorkshop
 
-Cette convention de travail est proposée pour le mini-projet OFPPT. Le référentiel métier et les exigences validées restent dans docs/02-requirements ; les modèles UML dans docs/03-uml.
+Cette convention de travail est validée dans son principe par OP-09/10 (v0.20) pour le mini-projet OFPPT. Le référentiel métier et les exigences validées restent dans docs/02-requirements ; les modèles UML dans docs/03-uml.
 
 ## Branches
 
@@ -11,12 +11,13 @@ Cette convention de travail est proposée pour le mini-projet OFPPT. Le référe
 - `refactor/<sujet>` : restructuration.
 - `chore/<sujet>` : maintenance et configuration.
 - `test/<sujet>` : tests.
+- `hotfix/<sujet>` : correction urgente en production.
 
 Créer les branches à partir de main à jour, pour une tâche identifiable. Ouvrir une pull request vers main, vérifier le diff, puis fusionner lorsque les critères d'acceptation sont satisfaits. Supprimer la branche temporaire après fusion. Aucune réécriture forcée de main.
 
 ## Commits
 
-Format recommandé : `type(scope): description`. Le scope est facultatif.
+Format retenu : `type(scope): description`. Le scope est facultatif.
 Types : feat, fix, docs, refactor, test, chore, ci, style.
 
 Exemples :
@@ -33,7 +34,7 @@ Utiliser GitHub Issues pour les fonctionnalités, les anomalies et les décision
 
 ## Sécurité et qualité
 
-Ne jamais commiter de secrets, de données personnelles réelles ou de fichiers .env locaux. Utiliser des exemples fictifs pour les démonstrations. Vérifier les droits côté serveur, les règles métier, les états chargement/erreur/vide/rempli, les tests pertinents et la cohérence de la documentation. Les commandes de test, les versions et les pipelines seront définis après validation de l'architecture et initialisation des applications.
+Ne jamais commiter de secrets, de données personnelles réelles ou de fichiers .env locaux. Utiliser des exemples fictifs pour les démonstrations. Vérifier les droits côté serveur, les règles métier, les états chargement/erreur/vide/rempli, les tests pertinents et la cohérence de la documentation. Les principes des contrôles et pipelines sont validés par OP-01–20 ; commandes, versions exactes et configurations seront définies à l'initialisation. Respecter la [Definition of Done](docs/04-architecture/operational-design/03-definition-of-done.md) et la [stratégie Git/versions](docs/04-architecture/operational-design/08-git-workflow-versioning.md). Protection effective de main à configurer selon les possibilités du dépôt privé ; aucun réglage activé par la phase 4.9.
 
 ## Flux de travail local
 
