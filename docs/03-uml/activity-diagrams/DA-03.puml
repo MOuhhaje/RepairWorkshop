@@ -34,7 +34,7 @@ else ([refus / absence])
 |Système|
 :Bloquer le diagnostic , aucun accord implicite;
 |Système|
-:Attente ou fin autorisée via DA-10 / DA-08;
+:Attente ou fin explicite D40 par gérant/réceptionniste via DA-10;
 stop
 endif
 |Système|
@@ -81,9 +81,12 @@ if (Réparation pertinente ?) then ([oui])
 :Facturer le diagnostic une seule fois , préparer DA-04;
 else ([non])
 |Système|
-:Diagnostic réalisé dû , orienter vers issue autorisée et DA-08;
+:Diagnostic réalisé dû ; gérant/réceptionniste constate fin explicite D40 via DA-10 puis DA-08;
 endif
 |Système|
 :Diagnostic tracé , montant historique conservé;
 stop
+note right
+D40 : fin explicite avant travaux par gérant/réceptionniste, sans accord implicite ; diagnostic seulement réalisé facturable.
+end note
 @enduml

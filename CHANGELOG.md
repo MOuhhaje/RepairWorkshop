@@ -7,6 +7,15 @@
 - Correspondance visuelle avec les statuts métier proposés, sans changement des décisions D01–D06.
 - Maquettes différées jusqu'à la finalisation de la conception ; aucune fonctionnalité développée.
 
+## 0.11 — 2026-12-08
+
+- D39–D45 validées ; RG80–87, 46 EF / 34 ENF / 46 CA actualisés, T86–100 ajoutés (100 scénarios proposés, aucun exécuté).
+- Publication DET-01–08 : 8 sources, 8 SVG, 8 fiches, index, invariants et matrice ; 47 états/projections et 113 transitions/événements.
+- CU-04 étendu à activation/désactivation clients et internes ; CU-29 à fin explicite préalable et rectification par gérant avant tout paiement historique et restitution/clôture. 42 CU conservés.
+- Modèle de classes : RectificationMontant proposée, 30 classes, 64 associations dont 20 compositions, 17 énumérations ; synchronisation des CU, DA, DS et matrices concernés.
+- D44 : durée configurable des réservations et relance automatique à détailler ; tous tests requis validés. D38/D45/O10–O12 ouverts.
+- SVG historiques complétés par panneaux de consolidation ; aucune compilation PlantUML ni validation visuelle exhaustive ; aucun test applicatif ni migration. Phase 3 documentée ; phase 4 à commencer.
+
 ## 0.10 — 2026-12-08
 
 - Publication des quinze diagrammes de séquence DS-01–DS-15 : quinze sources PlantUML et quinze SVG originaux, vérifiés par empreinte Git.

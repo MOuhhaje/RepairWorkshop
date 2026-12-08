@@ -14,8 +14,8 @@ C -> I : confirmer acceptation ou refus
 I -> A : décider(version, choix)
 A -> S : vérifier client propriétaire actif vérifié
 group TX09 — décision et état initial de traitement
-S -> P : relire version soumise en vigueur, échéance, dossier et décision
-alt [tiers / expirée / remplacée / décision existante]
+S -> P : relire version soumise en vigueur, instant strictement avant échéance, dossier sans fin explicite et décision
+alt [tiers / à ou après échéance / remplacée / décision existante / fin explicite]
 S --> A : refus sans mutation
 else [décision recevable]
 S -> P : enregistrer décision terminale datée et historique
@@ -26,7 +26,7 @@ S -> K : calculer besoins restants et tenter réservation complète
 K -> P : relire disponibilités et réservations cohérentes
 alt [toutes références disponibles / aucun besoin]
 loop [chaque référence restant à réserver]
-K -> P : créer réservation et événement (physique/CUMP inchangés)
+K -> P : créer réservation et événement avec durée configurable (physique/CUMP inchangés)
 end
 K --> S : complet ou aucun besoin
 else [au moins une référence manque]
@@ -47,4 +47,5 @@ note over C,P : L'insuffisance métier conserve l'accord. L'erreur technique ne 
 opt [accepté en attente, réapprovisionnement ultérieur]
 K -> K : relance autorisée, recontrôler version et besoins (DS-07)
 end
+note over I,P : D41 : décision strictement avant échéance et dossier sans fin explicite ; D44 : durée configurable, relance automatique à préciser.
 @enduml

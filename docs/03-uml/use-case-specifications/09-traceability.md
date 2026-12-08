@@ -1,4 +1,4 @@
-# Matrice des spécifications — v0.9
+# Matrice des spécifications — v0.11
 
 Références officielles de la [matrice EF ↔ CU](../04-traceability-matrix.md). Les cas liés à la préparation d'une opération ne l'exécutent pas nécessairement : CU-42 prépare CU-29 et CU-33 sans finaliser systématiquement le montant ni restituer. EF-02/CA-02 transversal. Les tests ci-dessous sont ciblés, non exhaustifs et non exécutés.
 
@@ -48,7 +48,7 @@ Références officielles de la [matrice EF ↔ CU](../04-traceability-matrix.md)
 | CU-42 | EF-15, EF-34, EF-35, EF-39, EF-45 | CA-15, CA-34, CA-35, CA-39, CA-45 | RG13,RG34,RG35,RG36,RG40,RG48,RG51,RG63,RG64,RG67,RG68 | T57,T58,T59,T69,T72,T73 | [DCU-02](02-reception.md) |
 
 
-## Compléments v0.9
+## Compléments v0.11
 
 D32–D38 validées (D38 = report). Voir [référentiel métier](../../02-requirements/00-decisions-regles-metier.md) et [modèle de classes](../class-diagrams/README.md). D33 interdit la réaffectation ; D36 crée la situation financière à finalisation seulement ; D37 ajoute INTERROMPU. D38 ne valide aucune précision interne, arrondi ou barème nouveau.
 
@@ -63,3 +63,15 @@ D32–D38 validées (D38 = report). Voir [référentiel métier](../../02-requir
 | D36 | RG77 | CU-29, CU-30, CU-33 | DA-08, DA-10 | T80, T81 |
 | D37 | RG78 | CU-42, CU-33, CU-36 | DA-10 | T82, T83 |
 | D38 | RG79 | CU-19, CU-24, CU-28 | DA-04, DA-06, DA-08 | T84 |
+
+## D39–D45 — compléments de traçabilité
+
+| Décision | RG | CU | EF | CA | Tests |
+|---|---|---|---|---|---|
+| D39 | RG80 | CU-01, CU-03, CU-04 | EF-02, EF-03, EF-31 | CA-02, CA-03, CA-31 | T86 |
+| D40 | RG81 | CU-11, CU-12, CU-16, CU-29, CU-33, CU-42 | EF-15, EF-34, EF-35, EF-39, EF-45 | CA-15, CA-34, CA-35, CA-39, CA-45 | T87–88 |
+| D41 | RG82 | CU-14–19, CU-22 | EF-11, EF-12, EF-13, EF-39, EF-41, EF-42 | CA-11, CA-12, CA-13, CA-39, CA-41, CA-42 | T89–91 |
+| D42 | RG83 | CU-26, CU-27 | EF-14, EF-15, EF-16 | CA-14, CA-15, CA-16 | T92 |
+| D43 | RG84 | CU-29–33 | EF-21, EF-23, EF-34, EF-35, EF-43 | CA-21, CA-23, CA-34, CA-35, CA-43 | T93–96 |
+| D44 | RG85, RG86 | CU-21, CU-22, CU-24, CU-26, CU-27 | EF-14, EF-16, EF-18, EF-19, EF-23, EF-38, EF-39 | CA-14, CA-16, CA-18, CA-19, CA-23, CA-38, CA-39 | T97–99 |
+| D45 | RG87 | CU-19, CU-24, CU-29 | EF-34, EF-40, EF-42 | CA-34, CA-40, CA-42 | T100 |

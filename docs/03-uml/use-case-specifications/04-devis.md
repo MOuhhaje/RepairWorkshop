@@ -1,4 +1,4 @@
-# DCU-04 — Devis — v0.9
+# DCU-04 — Devis — v0.11
 
 [Conditions et exceptions communes](00-common-conditions.md) · [Diagramme PlantUML](../use-case-diagrams/04-devis.puml) · [SVG](../use-case-diagrams/04-devis.svg)
 
@@ -38,7 +38,7 @@
 
 ---
 
-**Consolidation v0.9 :** D34/RG75 : créer le devis logique uniquement s'il n'existe pas ; sinon travailler dans la version modifiable ou CU-17. Un devis possède au moins une version ; diagnostic unique.
+**Consolidation v0.11 :** D34/RG75 : créer le devis logique uniquement s'il n'existe pas ; sinon travailler dans la version modifiable ou CU-17. Un devis possède au moins une version ; diagnostic unique.
 
 ## CU-14 — Soumettre un devis
 
@@ -75,6 +75,8 @@
 **Précisions résiduelles :** Convention de fuseau/instant à définir.
 
 ---
+
+**Complément normatif v0.11 :** D41/RG82 : figer contenu commercial dès soumission ainsi que date/échéance ; modification ultérieure impose nouvelle version, même avant décision.
 
 ## CU-15 — Accepter un devis
 
@@ -114,7 +116,9 @@
 
 ---
 
-**Consolidation v0.9 :** D34/RG75 : une décision terminale par version, vérifier atomiquement l'absence d'une décision antérieure.
+**Consolidation v0.11 :** D34/RG75 : une décision terminale par version, vérifier atomiquement l'absence d'une décision antérieure.
+
+**Complément normatif v0.11 :** D41/RG82 : décision strictement avant échéance serveur ; à l'échéance exacte refus. D40 : après fin explicite aucune décision. D44 : réservation à durée configurable ; accord valide conservé.
 
 ## CU-16 — Refuser un devis
 
@@ -152,7 +156,9 @@
 
 ---
 
-**Consolidation v0.9 :** D34/RG75 : une décision terminale par version ; le refus ne peut être remplacé par acceptation sur la même version.
+**Consolidation v0.11 :** D34/RG75 : une décision terminale par version ; le refus ne peut être remplacé par acceptation sur la même version.
+
+**Complément normatif v0.11 :** D40/RG81 : refus n'est pas une clôture automatique ; avant travaux, gérant/réceptionniste peut constater fin explicite (CU-29) ou réviser ; après début arrêt définitif exclusivement CU-42/D24. D41 : échéance exacte exclue.
 
 ## CU-17 — Réviser un devis
 
@@ -191,7 +197,9 @@
 
 ---
 
-**Consolidation v0.9 :** D34/D35/RG75–76 : version numérotée unique au sein du même devis logique ; nouvelle intervention si nouvelle autorisation nécessaire, même technicien ; aucun doublon de sortie.
+**Consolidation v0.11 :** D34/D35/RG75–76 : version numérotée unique au sein du même devis logique ; nouvelle intervention si nouvelle autorisation nécessaire, même technicien ; aucun doublon de sortie.
+
+**Complément normatif v0.11 :** D41/RG82 : création effective de nouvelle version en vigueur, remplacement ancien, suspension concernée et libération non-sorti inutile coordonnés atomiquement ; échec ne confirme pas remplacement. Contenu soumis immuable, accords historiques conservés.
 
 ## CU-18 — Configurer la durée de validité des devis
 
@@ -228,6 +236,8 @@
 
 ---
 
+**Complément normatif v0.11 :** D41/RG82 : échéance serveur exacte exclut décision ; expiration sans décision, jamais rétroactive sur accord acquis.
+
 ## CU-19 — Appliquer une remise
 
 | Champ | Description |
@@ -262,5 +272,7 @@
 
 **Précisions résiduelles :** Montant fixe ou pourcentage et effet diagnostic à fixer.
 
-**Consolidation v0.9 :** D38/RG79 : montant fixe ou pourcentage et effet sur le diagnostic restent à définir ; aucun des modes proposés n'est imposé. Remise par gérant et nouvelle version après accord restent requis.
+**Consolidation v0.11 :** D38/RG79 : montant fixe ou pourcentage et effet sur le diagnostic restent à définir ; aucun des modes proposés n'est imposé. Remise par gérant et nouvelle version après accord restent requis.
+
+**Complément normatif v0.11 :** D41/RG82 : remise sur brouillon uniquement ; après soumission, nouvelle version et accord requis, même si pas encore accepté. D38/D45 gardent format, portée et arrondis ouverts.
 

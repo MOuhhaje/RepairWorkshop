@@ -160,3 +160,17 @@ Liens dérivés des matrices publiées v0.9 ; une classe associée peut être co
 | D36 | DS-02, DS-09, DS-10, DS-11, DS-12, DS-14, DS-15 | Lien de conception, non preuve d’exécution |
 | D37 | DS-08, DS-09, DS-12, DS-14, DS-15 | Lien de conception, non preuve d’exécution |
 | D38 | DS-04, DS-06, DS-07, DS-09 | Détails tarifaires reportés, pas de nouvelle règle |
+
+## Consolidation v0.11 — D39–D45
+
+| Décision | DS | RG | Tests |
+|---|---|---|---|
+| D39 | DS-01 | RG80 | T86 |
+| D40 | DS-03, DS-05, DS-09 | RG81 | T87–88 |
+| D41 | DS-04–06 | RG82 | T89–91 |
+| D42 | DS-08 | RG83 | T92 |
+| D43 | DS-09, DS-10, DS-14 | RG84 | T93–96 |
+| D44 | DS-05, DS-07, DS-08 | RG85, RG86 | T97–99 |
+| D45 | Toutes ; paramètres ouverts | RG87 | T100 |
+
+Les 15 DS sont conservés ; TX02-A, TX16-F et TX16-R sont trois frontières supplémentaires proposées (activation, fin explicite, rectification). Les 22 frontières initiales restent référencées. Les sources concernées ont été modifiées ; les SVG historiques sont complétés par annotations, pas recompilés. Les nouveaux chemins complets sont dans les sources et les fiches DET. D44 durée configurable et relance automatique à spécifier. Aucun test exécuté. [DET v0.11](../state-diagrams/README.md).

@@ -1,4 +1,4 @@
-# Associations — v0.9
+# Associations — v0.11
 
 La multiplicité à gauche indique combien d’instances A sont liées à une instance B, et inversement. Exemple Client (1) — Appareil (0..*) : chaque appareil possède un seul client ; un client peut n’avoir aucun ou plusieurs appareils. Composition : losange plein au tout A. Ne pas déduire de suppression en cascade.
 
@@ -66,7 +66,11 @@ La multiplicité à gauche indique combien d’instances A sont liées à une in
 | AS-60 | Utilisateur | 1 | encaissé par | 0..* | Paiement | Association |
 | AS-61 | Paiement | 1 | correction | 0..1 | CorrectionPaiement | Composition |
 | AS-62 | Utilisateur | 1 | gérant auteur | 0..* | CorrectionPaiement | Association |
+| AS-63 | SituationFinanciere | 1 | journal des rectifications | 0..* | RectificationMontant | Composition |
+| AS-64 | Utilisateur | 1 | gérant auteur | 0..* | RectificationMontant | Association |
 
 Dépendance non associative : VersionDevis → ParametresAtelier (lecture de la durée au moment de soumission ; pas de lien historique nécessaire car échéance figée). Les liens à Utilisateur représentent des rôles d’association ; le rôle autorisé est vérifié au moment de l’événement.
 
 D33 : affectation non remplaçable ; D36 : situation absente jusqu'à finalisation réussie, puis unique. Les 62 liens sont conservés. D35 : toutes interventions d'un dossier partagent cette affectation.
+
+64 associations dont 20 compositions. Les deux nouveaux liens sont des choix de modélisation pour la preuve D43, pas des contraintes SQL fixées.

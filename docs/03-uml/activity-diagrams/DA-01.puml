@@ -46,9 +46,9 @@ repeat while (Envoi abouti ?) is ([non]) not ([oui])
 |Visiteur|
 :Ouvrir le lien reçu;
 |Système|
-:Contrôler authenticité, compte, échéance et usage;
+:Contrôler authenticité, compte actif, échéance et usage;
 |Système|
-if (Lien valide et inutilisé ?) then ([oui])
+if (Lien valide, inutilisé et compte actif ?) then ([oui])
 |Système|
 :Marquer e-mail vérifié et invalider le lien;
 |Visiteur|
@@ -63,4 +63,7 @@ endif
 |Système|
 :Compte vérifié;
 stop
+note right
+D39 : vérification refusée si inactif ; activation/désactivation clients et internes par gérant seul ; réactivation conserve preuve si adresse inchangée.
+end note
 @enduml

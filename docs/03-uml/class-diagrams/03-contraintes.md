@@ -1,4 +1,4 @@
-# Contraintes d’intégrité — v0.9
+# Contraintes d’intégrité — v0.11
 
 Notation textuelle normative pour la proposition (pas du code OCL compilé). Les règles sources sont celles de v0.7 ; les conventions non fixées sont marquées.
 
@@ -141,3 +141,16 @@ La multiplicité `0..*` ne suffit pas à imposer « au plus un actif/valide » ;
 | D36 | CI-10–12, CI-15 | RG77 |
 | D37 | CI-03, CI-10, CI-13, CI-15 | RG78 |
 | D38 | CI-05, CI-08, CI-10 | RG79 |
+
+
+## Compléments normatifs D39–D45
+
+| CI | RG | Contrainte |
+|---|---|---|
+| CI-01/16 | RG80 | Gérant seul pour activation/désactivation ; inactif ne vérifie pas ; historique préservé. |
+| CI-03/04/06/07 | RG81 | Fin sans travaux explicite avant premier début, acteur autorisé, garde terminale, réserves inutiles libérées ; après début CU-42. |
+| CI-05/06 | RG82 | Contenu soumis figé ; remplacement atomique dès création effective ; décision strictement avant échéance. |
+| CI-09 | RG83, RG86 | Intervention terminée/arrêtée non rouverte ; tous tests requis validés ; même technicien. |
+| CI-10/11/15 | RG84 | Rectification avant tout paiement historique et restitution/clôture uniquement ; gérant, preuve distincte, même situation ; concurrence. |
+| CI-07/08/09 | RG85 | Réserve valide avant sortie ou travaux si nécessaire, durée configurable ; renouvellement/relance ouverts ; réserve complète. |
+| CI-05/08/10 | RG87 | D38/D45 : aucun détail tarifaire ni technique non validé imposé. |

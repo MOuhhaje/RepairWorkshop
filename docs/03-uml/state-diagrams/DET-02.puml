@@ -1,0 +1,74 @@
+@startuml
+hide empty description
+skinparam shadowing false
+skinparam state {
+  BackgroundColor #F4F7FB
+  BorderColor #64748B
+  FontColor #172B40
+  ArrowColor #475569
+}
+title DET-02 — DossierReparation | v0.11
+state "Parcours non annulé" as PARCOURS {
+  [*] --> RECU
+  state RECU
+  state ATTENTE_ACCORD_DIAGNOSTIC
+  state DIAGNOSTIC
+  state ATTENTE_DEVIS
+  state ATTENTE_DECISION
+  state ATTENTE_PIECES
+  state PRET_TRAVAUX
+  state EN_REPARATION
+  state SUSPENDU
+  state EN_TEST
+  state A_RESTITUER
+}
+state ANNULE
+state CLOTURE
+[*] --> PARCOURS : T01 / Créer dossier et historique ; résultat NON_DETERMINE, aucune situation financière
+RECU : T02 affecter [gérant/réceptionniste, dossier admissible, technicien actif, aucune affectation OU demande identique déjà satisfaite] / Créer affectation unique si absente ; sinon confirmer la même, jamais remplacer
+RECU --> ATTENTE_ACCORD_DIAGNOSTIC : T03 presenterTarif [tarif valide, dossier ouvert sans issue terminale] / Communiquer montant et conditions
+ATTENTE_ACCORD_DIAGNOSTIC : T04 accepterTarif [client propriétaire actif vérifié, montant actuel, accord explicite, absence accord précédent] / Figer preuve serveur ; aucun début réparation
+ATTENTE_ACCORD_DIAGNOSTIC --> DIAGNOSTIC : T05 demarrerDiagnostic [accord numérique préalable, technicien unique actif, dossier admissible] / Ouvrir diagnostic logique ; tracer commencement
+DIAGNOSTIC : T06 investiguer [même technicien actif, diagnostic non finalisé] / Ajouter constats tracés
+DIAGNOSTIC --> ATTENTE_DEVIS : T07 finaliserDiagnostic [diagnostic réellement effectué, réparation pertinente, dossier admissible] / Tracer réalisation ; tarif dû une seule fois
+DIAGNOSTIC --> A_RESTITUER : T08 constaterFinSansTravaux [gérant/réceptionniste, diagnostic réalisé, réparation non pertinente, jamais de début travaux, dossier admissible] / Préserver issue établie sinon NON_REALISE ; bloquer décisions/travaux ; libérer non-sorti inutile ; préparer CU-29
+ATTENTE_DEVIS --> ATTENTE_DECISION : T09 soumettreDevis [diagnostic réalisé, version valide en vigueur, gérant/réceptionniste] / Figer échéance ; rendre visible
+ATTENTE_DECISION --> ATTENTE_PIECES : T10 accepterDevis [client propriétaire vérifié, version soumise non expirée, aucune décision, besoin insuffisant] / Enregistrer accord ; aucune nouvelle réserve partielle ; attente
+ATTENTE_DECISION --> PRET_TRAVAUX : T11 accepterDevis [client propriétaire actif vérifié, version soumise non expirée, aucune décision, tous besoins réservables ou aucun] / Enregistrer accord et réserve complète ; physique inchangé
+ATTENTE_DECISION : T12 refuserOuExpirer [refus propriétaire admissible OU échéance serveur atteinte sans décision] / Tracer refus ou constater expiration ; bloquer travaux non autorisés ; plafond historique intact
+ATTENTE_DECISION --> ATTENTE_DEVIS : T13 preparerRevision [gérant/réceptionniste, dossier ouvert, version nouvelle admissible, aucune modification directe d'un payé] / Conserver décisions ; suspendre travaux concernés ; créer version du même devis ; libérer non-sorti lors remplacement
+ATTENTE_DECISION --> A_RESTITUER : T14 acterRenoncement [gérant/réceptionniste, refus/expiration, jamais de début travaux, dossier admissible] / Préserver issue établie sinon NON_REALISE ; bloquer décisions/travaux ; libérer réserves inutiles ; préparer montant
+ATTENTE_PIECES --> PRET_TRAVAUX : T15 relancerReservation [version acceptée en vigueur, tous besoins restants disponibles] / Réserver complètement ; modalités relance automatique phase 4
+PRET_TRAVAUX --> EN_REPARATION : T16 demarrerOuReprendre [technicien unique actif, diagnostic réalisé, version acceptée applicable, pièces requises sorties ou réservées valides, état admissible] / Tracer début effectif si premier ; conserver premier début historique
+EN_REPARATION --> EN_TEST : T17 terminerTravaux [travaux autorisés terminés pour tentative, technicien unique actif] / Enregistrer fin de travaux ; préparer tests
+EN_TEST --> A_RESTITUER : T18 validerSucces [tous tests requis validés, résultat admissible, technicien unique actif] / SUCCES ; conserver preuve ; préparer finalisation
+EN_TEST --> A_RESTITUER : T19 constaterEchecDefinitif [échec technique établi, technicien unique actif] / ECHEC ; tracer résultat ; préparer frais réels
+EN_TEST --> PRET_TRAVAUX : T20 autoriserReprise [test échoué mais reprise autorisée, aucune issue terminale, accord et pièces selon étape] / Tracer tentative ; créer nouvelle intervention si précédente terminée, même technicien ; recontrôler démarrage
+EN_REPARATION --> SUSPENDU : T21 suspendre [nouveau besoin hors accord OU indisponibilité technicien OU obstacle admissible] / Arrêter travaux concernés ; préserver premier début et coûts
+PRET_TRAVAUX --> SUSPENDU : T22 bloquerTravaux [autorisation ou technicien indisponible] / Bloquer début ; aucune substitution
+EN_TEST --> SUSPENDU : T23 bloquerTests [technicien indisponible ou nouvelle autorisation nécessaire] / Bloquer opérations concernées ; garder résultats existants
+SUSPENDU --> ATTENTE_DEVIS : T24 reviser [nouvelle autorisation requise, personnel autorisé, dossier non annulé/clos, aucune issue définitive] / Version nouvelle ; libérer réserves inutiles lors remplacement ; conserver sorties et plafond
+SUSPENDU --> ATTENTE_PIECES : T25 attendrePieces [autorisation en vigueur applicable, besoins requis manquants] / Conserver accord, aucune réserve partielle
+SUSPENDU --> PRET_TRAVAUX : T26 retablirConditions [même technicien actif, autorisation toujours applicable, ressources suffisantes, issue non définitive] / Autoriser nouvelle demande de début/reprise ; pas de démarrage implicite
+PRET_TRAVAUX --> ATTENTE_DEVIS : T27 reviserAvantTravaux [révision admissible, personnel autorisé] / Bloquer travaux concernés ; conserver historique et libérer non-sorti lors remplacement
+ATTENTE_PIECES --> ATTENTE_DEVIS : T28 reviserEnAttente [révision admissible, personnel autorisé] / Conserver historique, créer version nouvelle ; traiter réservations lors remplacement
+PARCOURS --> ANNULE : T29 annuler [avant succès/clôture, non déjà annulé, motif ; gérant/réception avant premier début, gérant seul après] / Arrêter interventions ; préserver issue établie sinon NON_REALISE avant début ou INTERROMPU après début ; libérer non-sorti inutile ; tracer ; pas de situation créée
+PARCOURS : T30 signalerOuDeciderAbandon [signalement gérant/réception ; décision motivée gérant seul ; dossier non clos] / Tracer événement distinct ; libérer réserves devenues inutiles si décision ; garder état courant (transition interne)
+ANNULE : T31 signalerOuDeciderAbandon [mêmes droits ; appareil non restitué] / Tracer signalement/décision ; ne pas reprendre ni clôturer
+A_RESTITUER --> CLOTURE : T32 restituer [gérant/réception, issue connue, situation existante, solde zéro, tests validés si succès, aucune restitution antérieure] / Remise réelle confirmée ; libérer réserve inutile ; créer Restitution et historique clôture
+ANNULE --> CLOTURE : T33 restituer [gérant/réception, issue connue, situation existante, solde nul, aucune restitution antérieure, issue conservée] / Tracer restitution/clôture ; préserver annulation et résultat
+CLOTURE : T34 corrigerPaiement [gérant, correction conforme DET-08] / Correction financière indépendante ; conserver clôture, restitution et résultat (transition interne)
+ATTENTE_ACCORD_DIAGNOSTIC : T35 affecter [gérant/réceptionniste, dossier admissible, technicien actif, aucune affectation OU demande identique déjà satisfaite] / Créer affectation unique si absente ; sinon confirmer la même ; conserver accord éventuel
+SUSPENDU --> EN_TEST : T36 reprendreTests [travaux de la tentative terminés, même technicien actif, autorisation applicable et tests seuls à reprendre] / Reprendre tests sans simuler un nouveau début
+ATTENTE_ACCORD_DIAGNOSTIC --> A_RESTITUER : T37 constaterFinSansTravaux [gérant/réceptionniste, refus diagnostic ou renoncement autorisé, jamais de début, dossier admissible] / Préserver issue établie sinon NON_REALISE ; bloquer nouvelles décisions/travaux ; libérer non-sorti inutile ; préparer CU-29
+ATTENTE_DEVIS --> A_RESTITUER : T38 constaterFinSansTravaux [gérant/réceptionniste, réparation non pertinente ou renoncement autorisé, jamais de début, dossier admissible] / Préserver issue établie sinon NON_REALISE ; arrêter planifiées, libérer non-sorti inutile ; préparer CU-29
+legend bottom
+Gardes fausses : refus sans mutation métier incohérente.
+États dérivés et conventions : voir fiche et matrice.
+D40/RG81 : fin explicite par gérant/réceptionniste avant premier début effectif après
+refus/expiration ou réparation non pertinente ; NON_REALISE si aucune issue établie. Après début,
+arrêt définitif via CU-42/D24. D42 : nouvelle intervention après terminaison. D44 : réserve requise
+valide et tous tests requis validés.
+D38/D45 / O10–O12 : arbitrages ouverts.
+endlegend
+@enduml

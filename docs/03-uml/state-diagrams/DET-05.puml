@@ -1,0 +1,37 @@
+@startuml
+hide empty description
+skinparam shadowing false
+skinparam state {
+  BackgroundColor #F4F7FB
+  BorderColor #64748B
+  FontColor #172B40
+  ArrowColor #475569
+}
+title DET-05 — Intervention | v0.11
+state PLANIFIEE
+state EN_COURS
+state SUSPENDUE
+state TERMINEE
+state ARRETEE
+[*] --> PLANIFIEE : T01 / Créer intervention liée à dossier/version/affectation ; aucun debutLe
+PLANIFIEE : T02 sortirPieces [stock autorisé, réservation valide, remise réelle admissible ; réserve valide selon D44] / Tracer sortie liée ; debutLe reste absent
+PLANIFIEE --> EN_COURS : T03 demarrer [technicien unique actif, diagnostic réalisé, accord applicable, pièces requises, dossier non annulé/clos ; réserve requise valide] / Fixer début effectif ; journaliser avancement ; contrôle concurrent annulation
+PLANIFIEE --> SUSPENDUE : T04 bloquer [autorisation devenue inapplicable ou technicien indisponible ; dossier ouvert] / Bloquer démarrage, conserver absence de début
+EN_COURS : T05 enregistrerTravaux [même technicien actif, travaux toujours autorisés] / Tracer observations et opérations ; pas de consommation séparée
+EN_COURS --> SUSPENDUE : T06 suspendre [nouveau besoin hors accord ou indisponibilité ou obstacle admissible] / Arrêter travaux concernés ; préserver debutLe et sorties
+SUSPENDUE --> EN_COURS : T07 reprendre [même version encore applicable, même technicien actif, accord et pièces requis, dossier admissible ; réserve requise valide] / Reprendre même intervention suspendue ; préserver premier début, jamais rouvrir terminée
+SUSPENDUE --> PLANIFIEE : T08 retablirAvantDebut [debutLe absent, même version et affectation, reprise de planification autorisée] / Rendre planifiable sans début implicite
+EN_COURS --> TERMINEE : T09 terminerTravaux [travaux de cette intervention effectivement terminés, technicien unique actif] / Dater fin ; tests nécessaires contrôlés séparément
+PLANIFIEE --> ARRETEE : T10 arreter [annulation admissible OU intervention remplacée devenue inutile] / Tracer arrêt et libérer non-sorti inutile selon événement ; conserver sorties
+EN_COURS --> ARRETEE : T11 arreter [annulation autorisée gérant après début ou fin de travaux concernés autorisée] / Tracer arrêt et historique ; résultat dossier selon D37
+SUSPENDUE --> ARRETEE : T12 arreter [annulation admissible OU nouvelle autorisation nécessite autre intervention] / Conserver ancienne intervention et coûts ; nouvelle intervention séparée seulement si autorisée
+TERMINEE : T13 enregistrerTest [dossier admissible, technicien unique actif, tests autorisés] / Tracer TestTechnique ; reprise des travaux éventuelle dans une nouvelle intervention
+legend bottom
+Gardes fausses : refus sans mutation métier incohérente.
+États dérivés et conventions : voir fiche et matrice.
+D42/RG83 : TERMINEE et ARRETEE non réouvrables ; tests sur terminée sans rouvrir travaux ; nouvelle
+intervention pour reprise admissible, même technicien. Reprise suspendue sous gardes. D44 : réserve
+requise valide.
+D38/D45 / O10–O12 : arbitrages ouverts.
+endlegend
+@enduml

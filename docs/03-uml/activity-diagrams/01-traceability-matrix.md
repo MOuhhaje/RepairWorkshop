@@ -90,3 +90,15 @@ DA-01 et DA-09 restent inchangés. Les sources et aperçus des activités concer
 | D36 | RG77 | DA-08, DA-10 | T80, T81 |
 | D37 | RG78 | DA-10 | T82, T83 |
 | D38 | RG79 | DA-04, DA-06, DA-08 | T84 |
+
+## Compléments v0.11
+
+- DA-01 : D39 : vérification refusée si inactif ; activation/désactivation clients et internes par gérant seul ; réactivation conserve preuve si adresse inchangée.
+- DA-03 : D40 : fin explicite avant travaux par gérant/réceptionniste, sans accord implicite ; diagnostic seulement réalisé facturable.
+- DA-04 : D41 : contenu figé dès soumission, décision strictement avant échéance ; D40 : fin explicite bloque décision.
+- DA-05 : D41 : création effective de nouvelle version, remplacement, suspension et libération non-sorti inutile atomiques ; D40 : arrêt après début via CU-42.
+- DA-06 : D44 : durée configurable, relance automatique à détailler ; réserve valide avant sortie, aucun doublon ou réservation partielle.
+- DA-07 : D42 : nouvelle intervention après terminaison, même technicien ; reprise suspendue sous gardes. D44 : tous tests requis et réserve valide.
+- DA-08 : D43 : rectification gérant avant tout paiement historique et restitution/clôture ; journal ancien/nouveau, même situation, recontrôle concurrent.
+- DA-10 : D40 : fin explicite avant travaux, distincte de CU-42 et restitution. D43 : recontrôler solde courant ; D44 : tous tests requis validés.
+SVG historiques complétés par annotations, PlantUML actualisé ; les nouveaux chemins D40/D43 sont détaillés dans DET et les fiches. Aucun rendu PlantUML exécuté. Voir [états-transitions](../state-diagrams/README.md).

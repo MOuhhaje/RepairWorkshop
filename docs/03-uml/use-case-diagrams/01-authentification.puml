@@ -14,7 +14,7 @@ rectangle "RepairWorkshop" {
   usecase "CU-01\nOuvrir / fermer une session" as CU01
   usecase "CU-02\nS’inscrire" as CU02
   usecase "CU-03\nVérifier son e-mail" as CU03
-  usecase "CU-04\nGérer les comptes internes" as CU04
+  usecase "CU-04\nGérer comptes internes /\nactivation comptes clients" as CU04
   usecase "AUX-01\nEnvoyer le lien de vérification" as AUX01
 }
 U -- CU01
@@ -30,5 +30,6 @@ C --|> U
 CU02 ..> AUX01 : <<include>>
 legend bottom
 D20/D23/D25 : rôle CLIENT unique, e-mail vérifié avant accès métier et nouveau dossier ; aucun rattachement historique.
+D39 : CU-04 étendu à activation/désactivation des comptes clients et internes ; gérant seul.
 endlegend
 @enduml

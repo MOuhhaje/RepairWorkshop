@@ -7,16 +7,16 @@ Application web de gestion des clients, appareils électroniques, interventions,
 
 ### Phase 1 — Analyse métier (instantané v0.3)
 
-Les décisions et règles actualisées sont dans la phase 2 v0.9.
+Les décisions et règles actualisées sont dans la phase 2 v0.11.
 - [Contexte, problématique et objectifs](docs/01-discovery/01-contexte-objectifs.md)
 - [Décisions, acteurs et processus métier](docs/01-discovery/02-acteurs-processus.md)
 - [Catalogue des 38 règles de gestion](docs/01-discovery/03-regles-gestion.md)
 - [Périmètre et exigences préliminaires](docs/01-discovery/04-perimetre-exigences.md)
 - [Indicateurs, risques et scénarios de validation](docs/01-discovery/05-validation-risques.md)
 
-### Phase 2 — Ingénierie des exigences (v0.9 consolidée)
+### Phase 2 — Ingénierie des exigences (v0.11 consolidée)
 
-- [Décisions D01–D38 et règles métier consolidées](docs/02-requirements/00-decisions-regles-metier.md)
+- [Décisions D01–D45 et règles métier consolidées](docs/02-requirements/00-decisions-regles-metier.md)
 - [Exigences fonctionnelles](docs/02-requirements/01-functional-requirements.md)
 - [Exigences non fonctionnelles](docs/02-requirements/02-non-functional-requirements.md)
 - [Contraintes techniques et académiques](docs/02-requirements/03-technical-constraints.md)
@@ -27,7 +27,7 @@ Les décisions et règles actualisées sont dans la phase 2 v0.9.
 
 - [Politiques métier et matrice des permissions](docs/02-requirements/08-business-policies.md)
 
-### Phase 3 — Analyse et conception UML (v0.10)
+### Phase 3 — Analyse et conception UML (v0.11)
 
 - [Index UML et hypothèses](docs/03-uml/README.md)
 - [Diagramme de contexte](docs/03-uml/01-system-context.md)
@@ -42,11 +42,15 @@ Les décisions et règles actualisées sont dans la phase 2 v0.9.
 - [Dix diagrammes d'activités DA-01–DA-10 (SVG et PlantUML)](docs/03-uml/activity-diagrams/README.md)
 - [Matrice de traçabilité des activités](docs/03-uml/activity-diagrams/01-traceability-matrix.md)
 
-- [Modèle de classes (29 classes, 62 associations, 17 énumérations)](docs/03-uml/class-diagrams/README.md)
+- [Modèle de classes (30 classes, 64 associations, 17 énumérations)](docs/03-uml/class-diagrams/README.md)
 - [Traçabilité du modèle de classes](docs/03-uml/class-diagrams/04-traceabilite.md)
 
 - [Quinze diagrammes de séquence DS-01–DS-15 (SVG et PlantUML)](docs/03-uml/sequence-diagrams/README.md)
 - [Matrice de traçabilité des séquences](docs/03-uml/sequence-diagrams/01-traceability-matrix.md)
+
+- [Huit diagrammes d'états-transitions DET-01–DET-08](docs/03-uml/state-diagrams/README.md)
+- [Traçabilité des états et invariants](docs/03-uml/state-diagrams/01-traceability-matrix.md)
+- [Arbitrages techniques et opérationnels](docs/03-uml/state-diagrams/02-invariants-et-arbitrages.md)
 
 ### Identité visuelle — proposition v1.0
 - [Charte graphique RepairFlow](docs/02-design/charte-graphique.md)
@@ -61,7 +65,7 @@ La charte est une proposition à valider. Les maquettes sont différées jusqu'�
 
 ## État du projet
 
-Phases 1 et 2 documentées, référentiel métier v0.9 consolidé : D01–D38, 79 RG, 46 EF, 34 ENF. UML v0.10 : 42 CU, huit diagrammes de cas d'utilisation, 42 spécifications textuelles, dix diagrammes d'activités, huit vues du modèle de classes et quinze diagrammes de séquence. Annulation selon phase, compte vérifié, accord numérique, dernier plafond accepté, réservation complète, dette motivée, sortie présumée consommée, décision abandon gérant. Aucun test exécuté. Prochaine étape : diagrammes d'états-transitions. D32–D38 validées ; D38 reporte les détails tarifaires. O10–O12 et précisions résiduelles ouvertes.
+Phases 1 et 2 documentées, référentiel métier v0.11 consolidé : D01–D45, 87 RG, 46 EF, 34 ENF. UML v0.11 : 42 CU, huit diagrammes de cas d'utilisation, 42 spécifications textuelles, dix diagrammes d'activités, huit vues du modèle de classes, quinze diagrammes de séquence et huit diagrammes d'états-transitions. Annulation selon phase, compte vérifié, accord numérique, dernier plafond accepté, réservation complète, dette motivée, sortie présumée consommée, décision abandon gérant. Aucun test exécuté. Prochaine étape : phase 4 — architecture technique. D39–D45 validées ; D38 et D45 reportent les détails, D44 prévoit durée configurable et relance automatique à préciser. O10–O12 et précisions résiduelles ouvertes.
 
 ## Organisation
 

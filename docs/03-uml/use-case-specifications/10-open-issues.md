@@ -1,4 +1,4 @@
-# Arbitrages et précisions résiduelles — v0.9
+# Arbitrages et précisions résiduelles — v0.11
 
 ## Résolus
 
@@ -37,3 +37,7 @@ Les décisions D24–D38 sont validées (D38 = report des détails tarifaires) ;
 | CL-O05 | D36 | Situation créée à finalisation |
 | CL-O06 | D37 | INTERROMPU |
 | CL-O07 | D38 | Détails tarifaires reportés à conception technique |
+
+## ET-O01–O07 — arbitrages validés ou reportés
+
+D39–D45 validées ; voir [invariants et arbitrages](../state-diagrams/02-invariants-et-arbitrages.md). D44 : durée configurable, relance automatique ; modalités exactes ouvertes. D45 préserve D38/O10–O12, protection dernier gérant, changement e-mail/renvoi, catalogue de tests, délai et procédure d'abandon, droits de lecture, rapprochement physique. Les décisions nouvelles prévalent sur les anciennes conventions ; aucun paramètre technique imposé.

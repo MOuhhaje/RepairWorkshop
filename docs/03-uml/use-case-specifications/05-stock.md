@@ -1,4 +1,4 @@
-# DCU-05 — Stock et réservations — v0.9
+# DCU-05 — Stock et réservations — v0.11
 
 [Conditions et exceptions communes](00-common-conditions.md) · [Diagramme PlantUML](../use-case-diagrams/05-stock.puml) · [SVG](../use-case-diagrams/05-stock.svg)
 
@@ -74,6 +74,8 @@
 
 ---
 
+**Complément normatif v0.11 :** D44/RG85 : durée de réserve configurable distincte du devis ; relance automatique à détailler phase 4, garde version applicable et calcul de tous besoins restants ; concurrence sans doublon ni réserve partielle. Aucun accord perdu par expiration réserve. Valeur par défaut, point de départ, traitement expiration/renouvellement/libération et déclencheur ouverts.
+
 ## CU-22 — Libérer des réservations
 
 | Champ | Description |
@@ -109,6 +111,8 @@
 **Précisions résiduelles :** Journal de réservation à détailler.
 
 ---
+
+**Complément normatif v0.11 :** D40/D44/RG81,RG85 : fin explicite avant travaux libère non-sorti devenu inutile ; réserve non valide inutilisable, traitement du restant à préciser en phase 4 ; aucun mouvement physique ni reprise implicite.
 
 ## CU-23 — Gérer les références des pièces
 
@@ -185,7 +189,9 @@
 
 ---
 
-**Consolidation v0.9 :** D35/RG76 : sortie liée à intervention planifiée ou démarrée du même dossier, même affectation et version acceptée. Planification et sortie ne marquent pas le début effectif. D38 : précision CUMP et arrondi ouverts.
+**Consolidation v0.11 :** D35/RG76 : sortie liée à intervention planifiée ou démarrée du même dossier, même affectation et version acceptée. Planification et sortie ne marquent pas le début effectif. D38 : précision CUMP et arrondi ouverts.
+
+**Complément normatif v0.11 :** D44/RG85 : sortie exige réserve valide au moment du précontrôle et du recontrôle d'écriture ; si non valide, refus et régularisation selon politique à définir, sans second décrément.
 
 ## CU-25 — Consulter les alertes de stock faible
 

@@ -1,4 +1,4 @@
-# Politiques métier et matrice des permissions — v0.9
+# Politiques métier et matrice des permissions — v0.11
 
 D15–D38 sont validées, dont D38 comme report. Les modalités détaillées ci-dessous qui dépassent le choix explicite sont des conventions de conception proposées, identifiées comme telles ; elles ne sont pas des règles légales ou fiscales vérifiées.
 
@@ -80,3 +80,16 @@ La permission de rattachement présente dans l'ancienne matrice est neutralisée
 ## Compléments D32–D38
 
 Diagnostic logique unique ; investigations tracées sans double facturation. Affectation unique et non remplaçable ; indisponibilité du technicien bloque ses actions, aucune substitution. Plusieurs interventions du même technicien possibles, planification après accord avant sortie, début effectif distinct ; nouvelle autorisation peut créer nouvelle intervention. Situation financière créée uniquement à finalisation réussie, même zéro. Annulation sans conclusion après début = INTERROMPU, avant travaux sans résultat établi = NON_REALISE ; ECHEC établi conservé. D38 : précision CUMP interne, arrondi, type/portée des remises et frais détaillés restent ouverts ; les conventions tarifaires proposées ci-dessus ne deviennent pas des décisions validées. D19/D22/D27 s'appliquent.
+
+
+## Compléments D39–D45 (normatifs)
+
+- **D39** : ET-O01 — Gérant seul pour activation/désactivation des comptes internes et clients ; conserver historique et vérification si adresse inchangée.
+- **D40** : ET-O02 — Gérant ou réceptionniste constate explicitement la fin sans réparation avant début effectif ; après début, arrêt définitif via CU-42 et D24.
+- **D41** : ET-O03 — Remplacement atomique dès création effective de nouvelle version en vigueur ; contenu commercial figé dès soumission.
+- **D42** : ET-O04 — Intervention terminée ou arrêtée non réouvrable ; nouvelle intervention pour reprise admissible après terminaison ; même intervention après suspension admissible, même technicien.
+- **D43** : ET-O05 — Gérant seul rectifie montant finalisé avec motif et preuves, avant tout paiement historique et avant restitution/clôture ; situation unique et historique des rectifications conservés.
+- **D44** : ET-O06 — Durée de réservation configurable et relance automatique à détailler en phase 4 ; tests requis validés avant succès.
+- **D45** : ET-O07 — Reporter les choix techniques en phase 4 et maintenir explicitement ouverts les détails métier/opérationnels non résolus.
+
+D44 : durée configurable distincte de validité du devis. Une réservation non valide ne peut autoriser une sortie ; expiration, libération, renouvellement, traitement des travaux en cours, valeur par défaut et déclencheur de relance automatique à arbitrer en phase 4. Aucune perte d'accord ni double sortie, réservation complète seulement. D43 ne remplace pas CorrectionPaiement ; preuve historique distincte. D40 est une étape de fin explicite dans le parcours de CU-29, distincte de CU-42 et CU-33. D45 conserve D38, O10–O12, catalogue des tests par catégorie, délais d'abandon, droits de lecture détaillés, protection dernier gérant, changement d'adresse et rapprochement physique ouverts.

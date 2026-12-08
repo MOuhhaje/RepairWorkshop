@@ -1,6 +1,6 @@
-# Dictionnaire des classes — v0.9
+# Dictionnaire des classes — v0.11
 
-Source canonique [PlantUML intégral](DCL-COMPLET.puml). 29 classes, 17 énumérations. Identifiant et Instant abstraits ; MontantMAD décimal exact à deux décimales côté client ; Decimal : précision interne ouverte D38. `/` dérivé, `[0..1]` facultatif. Opérations métier indicatives, non signatures Eloquent.
+Source canonique [PlantUML intégral](DCL-COMPLET.puml). 30 classes, 17 énumérations. Identifiant et Instant abstraits ; MontantMAD décimal exact à deux décimales côté client ; Decimal : précision interne ouverte D38. `/` dérivé, `[0..1]` facultatif. Opérations métier indicatives, non signatures Eloquent.
 
 ## Utilisateur
 
@@ -445,3 +445,8 @@ Correction unique, motif et dette maintenue/abandonnée.
 | DecisionDette | MAINTIEN, ABANDON_INTEGRAL |
 
 `NON_FINALISE` est un état de lecture dérivé de l'absence de SituationFinanciere, pas un état persisté dans une instance créée. INTERROMPU distinct de ECHEC. Voir [CI](03-contraintes.md).
+
+
+## RectificationMontant
+
+Preuve métier distincte de CorrectionPaiement, proposée pour D43/RG84. Attributs : id Identifiant ; ancienMontant et nouveauMontant MontantMAD ; rectifieLe Instant ; motif, justificatifs et referenceBaseCalcul Texte (représentation technique ouverte). Opération enregistrerRectification(). Une situation possède 0..* rectifications, chacune un auteur gérant. SituationFinanciere.rectifierMontant() conserve la même instance et recalcule le solde ; aucune modification après tout paiement historique ou restitution/clôture. ReservationStock.estValideA(instant) est une opération conceptuelle ; durée configurable D44, représentation/échéance/relance à définir. HistoriqueStatut porte la fin explicite D40 ; aucune nouvelle classe de fin imposée.

@@ -5,6 +5,26 @@ title DA-08 — Calcul des frais et encaissement
 |Gérant / réceptionniste|
 start
 |Gérant / réceptionniste|
+if (Demande de rectification D43 ?) then ([oui])
+|Système|
+:Contrôler gérant actif, situation existante, aucun paiement historique, aucune restitution/clôture;
+if (Gardes satisfaites ?) then ([oui])
+|Gérant|
+:Saisir motif, preuves et données de recalcul;
+|Système|
+:Recalculer selon issue, frais autorisés et plafond applicable;
+if (Montant admissible ?) then ([oui])
+:Recontrôler gardes en transaction ; tracer ancien/nouveau, auteur/date/preuves ; actualiser même situation et solde;
+else ([non])
+:Refuser rectification non conforme;
+endif
+else ([non])
+:Refuser sans mutation;
+endif
+stop
+else ([non])
+endif
+|Gérant / réceptionniste|
 :Ouvrir dossier dont l'issue est connue;
 |Système|
 :Contrôler droit, issue (INTERROMPU inclus), données historiques et absence de modification directe d'un payé;
@@ -65,7 +85,7 @@ if (Règlement intégral en espèces ?) then ([oui])
 |Gérant / réceptionniste|
 :Confirmer montant effectivement reçu;
 |Système|
-:Contrôler situation existante, montant exact, espèces, unicité et dette exigible;
+:Recontrôler situation existante, montant courant après rectification éventuelle, espèces, unicité et dette exigible;
 |Système|
 if (Encaissement admissible ?) then ([oui])
 |Système|
@@ -91,4 +111,7 @@ endif
 |Système|
 :Conditions financières de DA-10 satisfaites sous autres gardes;
 stop
+note right
+D43 : rectification gérant avant tout paiement historique et restitution/clôture ; journal ancien/nouveau, même situation, recontrôle concurrent.
+end note
 @enduml

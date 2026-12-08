@@ -19,7 +19,7 @@ stop
 endif
 repeat
 |Système|
-:Conserver version et accord historiques , suspendre travaux concernés;
+:Préparer nouvelle version sans écraser ancien accord ; bloquer travaux concernés si autorisation inapplicable;
 |Gérant / réceptionniste|
 :Créer version numérotée unique du même devis et actualiser lignes;
 |Gérant / réceptionniste|
@@ -40,15 +40,15 @@ else ([non])
 stop
 endif
 |Système|
-:Lors du remplacement, libérer non-sorti (CU-22) , conserver sorties et plafond historique;
+:Créer effectivement nouvelle version en vigueur, remplacer ancienne, suspendre concernés et libérer non-sorti inutile atomiquement ; conserver sorties/plafond;
 |Gérant / réceptionniste|
 :Soumettre nouvelle version;
 |Système|
-:Fixer nouvelle échéance et rendre version visible;
+:Figer contenu, nouvelle échéance et rendre version visible;
 |Client|
 :Consulter et décider;
 |Système|
-:Contrôler propriétaire, version, statut, échéance et décision absente;
+:Contrôler propriétaire, version, statut, instant avant échéance, décision absente et absence de fin explicite;
 |Système|
 if (Acceptation admissible ?) then ([oui])
 |Système|
@@ -77,4 +77,7 @@ repeat while (Fin de révision ?) is ([non : nouvelle version]) not ([oui])
 |Système|
 :Aucun nouvel accord , plafond historique conservé;
 stop
+note right
+D41 : création effective de nouvelle version, remplacement, suspension et libération non-sorti inutile atomiques ; D40 : arrêt après début via CU-42.
+end note
 @enduml

@@ -5,6 +5,19 @@ title DA-10 — Annulation, abandon, restitution et clôture
 |Gérant / réceptionniste|
 start
 |Gérant / réceptionniste|
+if (Fin explicite sans travaux D40 ?) then ([oui])
+|Système|
+:Contrôler rôle, motif, jamais de début effectif et dossier admissible;
+if (Gardes valides ?) then ([oui])
+:Tracer fin ; préserver issue établie sinon NON_REALISE ; bloquer opérations incompatibles;
+:Arrêter interventions planifiées ; libérer non-sorti inutile ; préparer DA-08;
+else ([non])
+:Refuser ; après début appliquer CU-42 selon D24;
+endif
+stop
+else ([non])
+endif
+|Gérant / réceptionniste|
 :Sélectionner dossier et type de demande;
 |Gérant / réceptionniste|
 if (Annulation ?) then ([oui])
@@ -63,7 +76,7 @@ endif
 |Système|
 if (Succès déclaré ?) then ([oui])
 |Système|
-if (Tests validés ?) then ([oui])
+if (Tous tests requis validés ?) then ([oui])
 else ([non])
 |Système|
 :Refuser : succès sans tests validés;
@@ -76,7 +89,7 @@ else ([non])
 :Conserver résultat non réussi;
 endif
 |Système|
-:Vérifier situation financière existante, montant final et dette réglée ou nulle;
+:Vérifier situation financière existante, montant courant et dette réglée ou nulle ; recontrôler contre rectification;
 |Système|
 if (Conditions financières remplies ?) then ([oui])
 |Système|
@@ -97,4 +110,7 @@ stop
 endif
 endif
 endif
+note right
+D40 : fin explicite avant travaux, distincte de CU-42 et restitution. D43 : recontrôler solde courant ; D44 : tous tests requis validés.
+end note
 @enduml

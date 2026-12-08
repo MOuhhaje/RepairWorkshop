@@ -1,0 +1,37 @@
+@startuml
+hide empty description
+skinparam shadowing false
+skinparam state {
+  BackgroundColor #F4F7FB
+  BorderColor #64748B
+  FontColor #172B40
+  ArrowColor #475569
+}
+title DET-01 — Utilisateur | v0.11
+state CLIENT_NON_VERIFIE
+state CLIENT_VERIFIE
+state CLIENT_INACTIF_NON_VERIFIE
+state CLIENT_INACTIF_VERIFIE
+state INTERNE_ACTIF
+state INTERNE_INACTIF
+state C_CREATION <<choice>>
+[*] --> C_CREATION
+C_CREATION --> CLIENT_NON_VERIFIE : T01 [e-mail unique, données valides, rôle CLIENT] / Créer compte et nouvelle fiche atomiquement ; aucun rattachement historique ; envoyer lien après commit
+C_CREATION --> INTERNE_ACTIF : T02 [gérant autorisé, e-mail unique, rôle interne unique ; création active] / Créer compte interne selon politique d'activation
+CLIENT_NON_VERIFIE --> CLIENT_VERIFIE : T03 verifierEmail [lien valide, non utilisé, non expiré, lié au compte actif] / Horodater vérification et invalider lien atomiquement
+CLIENT_NON_VERIFIE : T04 renvoyerLien [compte admissible, modalité de renvoi à définir] / Conserver compte non vérifié ; échec messagerie sans suppression
+CLIENT_NON_VERIFIE --> CLIENT_INACTIF_NON_VERIFIE : T05 desactiver [gérant actif autorisé] / Bloquer accès ; conserver données et historique
+CLIENT_VERIFIE --> CLIENT_INACTIF_VERIFIE : T06 desactiver [gérant actif autorisé] / Bloquer accès sans effacer vérification
+CLIENT_INACTIF_NON_VERIFIE --> CLIENT_NON_VERIFIE : T07 activer [gérant actif autorisé] / Réactiver sans accorder de vérification
+CLIENT_INACTIF_VERIFIE --> CLIENT_VERIFIE : T08 activer [gérant actif autorisé] / Réactiver en conservant preuve e-mail si adresse inchangée
+INTERNE_ACTIF --> INTERNE_INACTIF : T09 desactiver [gérant autorisé] / Bloquer accès protégé ; si technicien, bloquer actions des dossiers affectés sans remplacement
+INTERNE_INACTIF --> INTERNE_ACTIF : T10 activer [gérant autorisé] / Restaurer accès selon rôle et ressource ; pas de reprise automatique des travaux
+legend bottom
+Gardes fausses : refus sans mutation métier incohérente.
+États dérivés et conventions : voir fiche et matrice.
+D39/RG80 : gérant seul active/désactive comptes clients et internes. Compte inactif ne vérifie pas
+son e-mail ; réactivation conserve preuve si adresse inchangée. Historique, affectation et dette
+préservés.
+D38/D45 / O10–O12 : arbitrages ouverts.
+endlegend
+@enduml

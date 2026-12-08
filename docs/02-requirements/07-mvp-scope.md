@@ -1,4 +1,4 @@
-# MVP, KPI et arbitrages — v0.9
+# MVP, KPI et arbitrages — v0.11
 
 ## Priorités
 
@@ -48,4 +48,17 @@ Conserver R01–R08. Risques spécifiques : surréservation, coûts historiques 
 
 ## Statut
 
-Référentiel consolidé v0.9 ; modèle de classes v0.9 ; séquences à faire. Aucun test exécuté, aucune fonctionnalité implémentée. Word/Markdown v0.2 historiques.
+Référentiel consolidé v0.11 ; modèle de classes v0.11 ; séquences à faire. Aucun test exécuté, aucune fonctionnalité implémentée. Word/Markdown v0.2 historiques.
+
+
+## Compléments D39–D45 (normatifs)
+
+- **D39** : ET-O01 — Gérant seul pour activation/désactivation des comptes internes et clients ; conserver historique et vérification si adresse inchangée.
+- **D40** : ET-O02 — Gérant ou réceptionniste constate explicitement la fin sans réparation avant début effectif ; après début, arrêt définitif via CU-42 et D24.
+- **D41** : ET-O03 — Remplacement atomique dès création effective de nouvelle version en vigueur ; contenu commercial figé dès soumission.
+- **D42** : ET-O04 — Intervention terminée ou arrêtée non réouvrable ; nouvelle intervention pour reprise admissible après terminaison ; même intervention après suspension admissible, même technicien.
+- **D43** : ET-O05 — Gérant seul rectifie montant finalisé avec motif et preuves, avant tout paiement historique et avant restitution/clôture ; situation unique et historique des rectifications conservés.
+- **D44** : ET-O06 — Durée de réservation configurable et relance automatique à détailler en phase 4 ; tests requis validés avant succès.
+- **D45** : ET-O07 — Reporter les choix techniques en phase 4 et maintenir explicitement ouverts les détails métier/opérationnels non résolus.
+
+D44 : durée configurable distincte de validité du devis. Une réservation non valide ne peut autoriser une sortie ; expiration, libération, renouvellement, traitement des travaux en cours, valeur par défaut et déclencheur de relance automatique à arbitrer en phase 4. Aucune perte d'accord ni double sortie, réservation complète seulement. D43 ne remplace pas CorrectionPaiement ; preuve historique distincte. D40 est une étape de fin explicite dans le parcours de CU-29, distincte de CU-42 et CU-33. D45 conserve D38, O10–O12, catalogue des tests par catégorie, délais d'abandon, droits de lecture détaillés, protection dernier gérant, changement d'adresse et rapprochement physique ouverts.

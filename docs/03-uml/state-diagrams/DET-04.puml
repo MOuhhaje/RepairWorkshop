@@ -1,0 +1,36 @@
+@startuml
+hide empty description
+skinparam shadowing false
+skinparam state {
+  BackgroundColor #F4F7FB
+  BorderColor #64748B
+  FontColor #172B40
+  ArrowColor #475569
+}
+title DET-04 — VersionDevis | v0.11
+state BROUILLON
+state SOUMIS
+state ACCEPTE
+state REFUSE
+state EXPIRE
+state REMPLACE
+[*] --> BROUILLON : T01 / Créer devis logique si absent et version ; calculer diagnostic une fois
+BROUILLON : T02 modifierBrouillon [version modifiable, lignes valides, remise gérant uniquement] / Recalculer total MAD, sans réservation
+BROUILLON --> SOUMIS : T03 soumettre [version en vigueur, données valides, personnel autorisé] / Figer contenu commercial, soumission et échéance configurable
+SOUMIS --> ACCEPTE : T04 accepter [propriétaire actif vérifié, version en vigueur, non expirée, sans décision ; avant échéance serveur, dossier sans fin explicite] / Tracer décision unique ; lancer réservation complète ; si insuffisance conserver accord
+SOUMIS --> REFUSE : T05 refuser [propriétaire actif vérifié, version en vigueur, non expirée, sans décision ; avant échéance serveur, dossier sans fin explicite] / Tracer décision unique ; aucun nouveau travail autorisé
+SOUMIS --> EXPIRE : T06 constaterEcheance [échéance serveur atteinte, sans décision, version non remplacée] / État dérivé EXPIRE ; aucune décision ni accord automatique
+BROUILLON --> REMPLACE : T07 remplacer [révision admissible, nouvelle version effective] / Remplacer atomiquement dès création effective de nouvelle version en vigueur ; conserver historique
+SOUMIS --> REMPLACE : T08 remplacer [révision admissible, nouvelle version effective] / Remplacer atomiquement dès création effective ; ancienne non décisionnable
+ACCEPTE --> REMPLACE : T09 remplacer [révision admissible, pas de modification directe d'un payé, nouvelle version effective] / Remplacer atomiquement dès création effective ; préserver accord/plafond ; suspendre travaux concernés et libérer non-sorti inutile
+REFUSE --> REMPLACE : T10 remplacer [nouvelle proposition admissible] / Remplacement atomique dès création effective ; conserver refus
+EXPIRE --> REMPLACE : T11 remplacer [nouvelle proposition admissible] / Remplacement atomique dès création effective ; conserver expiration
+legend bottom
+Gardes fausses : refus sans mutation métier incohérente.
+États dérivés et conventions : voir fiche et matrice.
+D41/RG82 : contenu figé dès soumission ; remplacement atomique dès création effective de nouvelle
+version en vigueur ; décision strictement avant échéance serveur. Accord historique conservé ; fin
+explicite bloque nouvelle décision.
+D38/D45 / O10–O12 : arbitrages ouverts.
+endlegend
+@enduml

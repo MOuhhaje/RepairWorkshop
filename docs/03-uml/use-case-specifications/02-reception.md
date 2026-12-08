@@ -1,4 +1,4 @@
-# DCU-02 — Clients, appareils, réception et annulation — v0.9
+# DCU-02 — Clients, appareils, réception et annulation — v0.11
 
 [Conditions et exceptions communes](00-common-conditions.md) · [Diagramme PlantUML](../use-case-diagrams/02-reception.puml) · [SVG](../use-case-diagrams/02-reception.svg)
 
@@ -110,7 +110,7 @@
 
 ---
 
-**Consolidation v0.9 :** D36/RG77 : ne pas créer de situation financière à l'ouverture du dossier ; absence de montant finalisé distincte de zéro.
+**Consolidation v0.11 :** D36/RG77 : ne pas créer de situation financière à l'ouverture du dossier ; absence de montant finalisé distincte de zéro.
 
 ## CU-08 — Consulter les dossiers de réparation
 
@@ -184,7 +184,7 @@
 
 ---
 
-**Consolidation v0.9 :** D33/RG74 : première affectation seulement, unique pour tout le dossier. Contrôler atomiquement l'absence d'affectation ; autre technicien refusé, répétition sans doublon. Si inactif après attribution, bloquer les opérations techniques et suspendre sans remplacement.
+**Consolidation v0.11 :** D33/RG74 : première affectation seulement, unique pour tout le dossier. Contrôler atomiquement l'absence d'affectation ; autre technicien refusé, répétition sans doublon. Si inactif après attribution, bloquer les opérations techniques et suspendre sans remplacement.
 
 ## CU-42 — Annuler un dossier de réparation
 
@@ -222,5 +222,7 @@
 
 **Précisions résiduelles :** Convention : travaux = réparation effective, non diagnostic ; état annulé et issue technique exacte à modéliser.
 
-**Consolidation v0.9 :** D37/RG78 : si résultat établi, le préserver (succès interdit à l'annulation) ; sinon NON_REALISE avant travaux ou INTERROMPU après début effectif. D36 : préparer finalisation CU-29 sans créer SituationFinanciere dans CU-42 ; aucune restitution implicite.
+**Consolidation v0.11 :** D37/RG78 : si résultat établi, le préserver (succès interdit à l'annulation) ; sinon NON_REALISE avant travaux ou INTERROMPU après début effectif. D36 : préparer finalisation CU-29 sans créer SituationFinanciere dans CU-42 ; aucune restitution implicite.
+
+**Complément normatif v0.11 :** D40/RG81 : fin sans travaux explicite n'est pas CU-42 et ne permet pas de contourner D24 ; après début sans issue, arrêt définitif seulement CU-42.
 

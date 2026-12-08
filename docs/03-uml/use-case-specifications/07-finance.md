@@ -1,4 +1,4 @@
-# DCU-07 — Finance et restitution — v0.9
+# DCU-07 — Finance et restitution — v0.11
 
 [Conditions et exceptions communes](00-common-conditions.md) · [Diagramme PlantUML](../use-case-diagrams/07-finance.puml) · [SVG](../use-case-diagrams/07-finance.svg)
 
@@ -39,9 +39,9 @@
 
 ---
 
-**Consolidation v0.9 :** D38/RG79 : catégories, barèmes, calcul détaillé et arrondis restent ouverts. D27 et D30 maintenus ; pas de forfait ou marge supplémentaire automatiquement imposés. INTERROMPU suit le parcours frais admissibles si travaux commencés.
+**Consolidation v0.11 :** D38/RG79 : catégories, barèmes, calcul détaillé et arrondis restent ouverts. D27 et D30 maintenus ; pas de forfait ou marge supplémentaire automatiquement imposés. INTERROMPU suit le parcours frais admissibles si travaux commencés.
 
-## CU-29 — Finaliser le montant dû
+## CU-29 — Finaliser ou rectifier le montant dû
 
 | Champ | Description |
 | --- | --- |
@@ -77,7 +77,9 @@
 
 ---
 
-**Consolidation v0.9 :** D36/RG77 : avant première finalisation réussie aucune SituationFinanciere. Créer une seule instance atomiquement au montant calculé (y compris zéro), date et base historique conservées. Relance/concurrence ne duplique pas ; échec laisse absence. D37 : INTERROMPU est une issue connue distincte d'ECHEC, frais autorisés sous plafond si travaux commencés.
+**Consolidation v0.11 :** D36/RG77 : avant première finalisation réussie aucune SituationFinanciere. Créer une seule instance atomiquement au montant calculé (y compris zéro), date et base historique conservées. Relance/concurrence ne duplique pas ; échec laisse absence. D37 : INTERROMPU est une issue connue distincte d'ECHEC, frais autorisés sous plafond si travaux commencés.
+
+**Complément normatif v0.11 :** D40/RG81 — sous-parcours distinct préalable : gérant/réceptionniste constate fin explicite avant premier début, refus/expiration ou réparation non pertinente, motif et état admissibles ; système préserve issue établie sinon NON_REALISE, bloque décisions/travaux incompatibles, arrête planifiées, libère non-sorti inutile et trace ; finalisation normale ensuite. Après début arrêt définitif uniquement CU-42. D43/RG84 — sous-parcours de rectification (après première finalisation) : gérant actif sélectionne situation, saisit motif, preuves et base de recalcul ; système recontrôle absence de tout paiement historique, de restitution/clôture et admissibilité montant (issue, frais, plafond et accord), enregistre ancien/nouveau/date/auteur/preuves dans journal distinct, actualise même situation et solde atomiquement ; zéro/positif admis. Refus si réceptionniste, paiement même corrigé, restitution, clôture, preuves insuffisantes, calcul non conforme ou conflit. Aucun second objet ni CorrectionPaiement. Après paiement seules corrections CU-31 selon D29. D45 : barèmes et modalités ouverts.
 
 ## CU-30 — Enregistrer un paiement intégral en espèces
 
@@ -117,7 +119,9 @@
 
 ---
 
-**Consolidation v0.9 :** D36/RG77 : situation financière existante avec montant finalisé positif obligatoire ; absence n'est pas zéro et bloque l'encaissement.
+**Consolidation v0.11 :** D36/RG77 : situation financière existante avec montant finalisé positif obligatoire ; absence n'est pas zéro et bloque l'encaissement.
+
+**Complément normatif v0.11 :** D43/RG84 : consulter solde courant avant remise, recontrôler montant et concurrence rectification à l'écriture ; refus montant périmé, rapprochement physique à définir.
 
 ## CU-31 — Corriger un paiement ou enregistrer un remboursement intégral
 
@@ -157,6 +161,8 @@
 
 ---
 
+**Complément normatif v0.11 :** D43/RG84 : correction de paiement ne permet jamais de rectifier montant finalisé, même après annulation fictive ou remboursement.
+
 ## CU-32 — Consulter l'historique des corrections financières
 
 | Champ | Description |
@@ -193,6 +199,8 @@
 
 ---
 
+**Complément normatif v0.11 :** D43/RG84 : présenter distinctement rectifications de montant (ancien/nouveau, auteur, date, motif, preuve selon droits) et corrections de paiement ; aucun droit d'écriture supplémentaire.
+
 ## CU-33 — Restituer un appareil et clôturer son dossier
 
 | Champ | Description |
@@ -228,5 +236,7 @@
 
 **Précisions résiduelles :** Procédure physique de remise à préciser.
 
-**Consolidation v0.9 :** D36/D37/RG77–78 : situation financière existante, solde exigible nul et issue connue obligatoires. INTERROMPU admissible sous autres conditions ; absence de situation bloque restitution même si aucun paiement n'est présent.
+**Consolidation v0.11 :** D36/D37/RG77–78 : situation financière existante, solde exigible nul et issue connue obligatoires. INTERROMPU admissible sous autres conditions ; absence de situation bloque restitution même si aucun paiement n'est présent.
+
+**Complément normatif v0.11 :** D43/D44/RG84,RG86 : contrôler tous tests requis si succès ; recontrôler solde courant contre rectification concurrente avant remise et écriture ; aucune rectification après restitution/clôture.
 

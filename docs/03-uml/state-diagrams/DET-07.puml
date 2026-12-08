@@ -1,0 +1,43 @@
+@startuml
+hide empty description
+skinparam shadowing false
+skinparam state {
+  BackgroundColor #F4F7FB
+  BorderColor #64748B
+  FontColor #172B40
+  ArrowColor #475569
+}
+title DET-07 — SituationFinanciere | v0.11
+state NON_FINALISE
+state NON_FACTURABLE
+state A_REGLER
+state REGLE
+state DETTE_ABANDONNEE
+[*] --> NON_FINALISE : T01 / Ne pas créer SituationFinanciere
+NON_FINALISE --> NON_FACTURABLE : T02 finaliserMontant [issue connue, acteur autorisé, frais admissibles, montant calculé = 0] / Créer situation unique atomiquement, date et montant zéro ; aucun paiement
+NON_FINALISE --> A_REGLER : T03 finaliserMontant [issue connue, acteur autorisé, montant admissible > 0, plafond respecté] / Créer situation unique et montant/date ; dette initiale positive
+NON_FINALISE : T04 refuserFinalisation [issue inconnue OU frais non admissibles OU dépassement] / Aucune situation créée ; afficher motif ; corriger conformément
+A_REGLER --> REGLE : T05 encaisser [gérant/réception, espèces réellement reçues, montant exact du solde > 0, aucun paiement valide ; recontrôler montant courant et concurrence rectification] / Créer paiement unique ; recalculer net et solde
+REGLE --> A_REGLER : T06 annulerErreur [gérant, original sans correction, argent jamais reçu, motif] / Tracer correction intégrale fictive, exclure encaissement, maintenir dette
+REGLE --> A_REGLER : T07 rembourserMaintien [gérant, original sans correction, remise réelle intégrale, motif et maintien] / Tracer remboursement ; net diminue ; dette rétablie
+REGLE --> DETTE_ABANDONNEE : T08 rembourserAbandon [gérant, original sans correction, espèces rendues intégralement, abandon intégral motivé] / Tracer remboursement et décision ; net et dette recalculés
+NON_FACTURABLE : T09 relireOuRejouer [demande identique de finalisation déjà confirmée] / Retourner situation existante, aucun doublon
+A_REGLER : T10 relireOuRejouer [demande identique de finalisation déjà confirmée] / Retourner situation existante, sans modifier historique
+REGLE : T11 restituer [conditions techniques et de remise satisfaites, acteur autorisé] / Restitution distincte ; aucune mutation financière
+NON_FACTURABLE : T12 restituer [mêmes conditions applicables] / Restitution distincte, aucun paiement zéro
+DETTE_ABANDONNEE : T13 restituer [mêmes conditions applicables, solde zéro] / Restitution distincte, historique de dette préservé
+REGLE : T14 relireOuRejouer [demande identique de finalisation déjà confirmée] / Retourner situation existante, pas de duplication
+DETTE_ABANDONNEE : T15 relireOuRejouer [demande identique de finalisation déjà confirmée] / Retourner situation existante, pas de duplication
+NON_FACTURABLE --> A_REGLER : T16 rectifierMontant [gérant actif, motif/preuves, aucun paiement historique ni restitution/clôture, recalcul admissible positif] / Même situation ; tracer ancien/nouveau, date/auteur/preuves ; recalculer solde
+A_REGLER --> NON_FACTURABLE : T17 rectifierMontant [mêmes gardes, montant admissible zéro] / Même situation ; tracer rectification ; solde zéro
+A_REGLER : T18 rectifierMontant [mêmes gardes, montant admissible positif] / Tracer rectification et recalculer solde
+NON_FACTURABLE : T19 rectifierMontant [mêmes gardes, montant admissible zéro, correction justifiée] / Tracer preuve ; aucune seconde situation ni paiement
+legend bottom
+Gardes fausses : refus sans mutation métier incohérente.
+États dérivés et conventions : voir fiche et matrice.
+D43/RG84 : rectification motivée par gérant, avant tout paiement historique et restitution/clôture,
+même situation, ancien/nouveau montant, date, auteur et preuves ; recalcul conforme à issue/plafond,
+concurrence recontrôlée.
+D38/D45 / O10–O12 : arbitrages ouverts.
+endlegend
+@enduml

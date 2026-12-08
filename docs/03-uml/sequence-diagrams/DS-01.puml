@@ -5,6 +5,7 @@ skinparam sequenceMessageAlign center
 hide footbox
 title DS-01 — Inscription, vérification et session
 actor "Visiteur" as V
+actor "Gérant" as G
 boundary "Interface" as I
 participant "API / Auth" as A
 participant "Utilisateur + Client" as U
@@ -40,7 +41,7 @@ V -> I : ouvrir lien reçu
 I -> A : vérifier(lien)
 group TX02 — vérification
 A -> P : vérifier compte cible, authenticité, délai, usage
-alt [lien valide et non utilisé]
+alt [lien valide et non utilisé, compte actif]
 A -> U : marquer e-mail vérifié
 U -> P : enregistrer vérification et invalider usage
 P --> A : commit
@@ -61,4 +62,18 @@ opt [déconnexion]
 I -> A : fermerSession()
 A --> I : session invalidée
 end
+opt [activation / désactivation distincte D39]
+G -> I : demander changement d'activité
+I -> A : changerActivite(compte)
+group TX02-A — frontière logique proposée
+A -> P : recontrôler gérant actif et cible
+alt [gérant autorisé]
+A -> P : changer activité, tracer ; historique et vérification préservés si e-mail inchangé
+P --> A : commit ou rollback
+else [acteur interdit]
+A --> I : refus
+end
+end
+end
+note over I,P : D39 : gérant seul pour activation/désactivation clients/internes ; vérifier compte actif avant vérification e-mail ; réactivation conserve preuve si adresse inchangée.
 @enduml

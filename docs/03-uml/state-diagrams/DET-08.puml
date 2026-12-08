@@ -1,0 +1,24 @@
+@startuml
+hide empty description
+skinparam shadowing false
+skinparam state {
+  BackgroundColor #F4F7FB
+  BorderColor #64748B
+  FontColor #172B40
+  ArrowColor #475569
+}
+title DET-08 — Paiement | v0.11
+state VALIDE
+state ANNULE_ERREUR
+state REMBOURSE
+[*] --> VALIDE : T01 / Créer paiement, auteur/date et reçu ; transaction atomique
+VALIDE --> ANNULE_ERREUR : T02 annulerErreur [gérant, motif, argent jamais reçu, aucune correction antérieure] / Créer CorrectionPaiement intégrale, exclure net, dette maintenue ; original conservé
+VALIDE --> REMBOURSE : T03 rembourser [gérant, motif, aucune correction antérieure, remise réelle intégrale, décision de dette explicite] / Créer CorrectionPaiement intégrale, recalculer net et dette ; préserver original et clôture
+legend bottom
+Gardes fausses : refus sans mutation métier incohérente.
+États dérivés et conventions : voir fiche et matrice.
+D43/RG84 : dès premier paiement historique, même corrigé, rectification montant interdite.
+Encaissement recontrôle montant courant ; correction de paiement distincte.
+D38/D45 / O10–O12 : arbitrages ouverts.
+endlegend
+@enduml

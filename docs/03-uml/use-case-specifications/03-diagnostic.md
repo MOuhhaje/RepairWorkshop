@@ -1,4 +1,4 @@
-# DCU-03 — Diagnostics et tarification — v0.9
+# DCU-03 — Diagnostics et tarification — v0.11
 
 [Conditions et exceptions communes](00-common-conditions.md) · [Diagramme PlantUML](../use-case-diagrams/03-diagnostic.puml) · [SVG](../use-case-diagrams/03-diagnostic.svg)
 
@@ -75,6 +75,8 @@
 
 ---
 
+**Complément normatif v0.11 :** D40/RG81 : absence ou refus d'accord bloque diagnostic ; personnel autorisé peut constater fin explicite sans travaux via CU-29. Aucun accord implicite ni validation après fin.
+
 ## CU-12 — Réaliser et enregistrer un diagnostic
 
 | Champ | Description |
@@ -110,5 +112,7 @@
 
 **Précisions résiduelles :** Champs de diagnostic à définir.
 
-**Consolidation v0.9 :** D32/RG73 : un diagnostic logique au plus par dossier ; investigations complémentaires dans ce diagnostic, observation complémentaire tracée sans écraser résultat historique ni nouveau tarif. D33 : même technicien.
+**Consolidation v0.11 :** D32/RG73 : un diagnostic logique au plus par dossier ; investigations complémentaires dans ce diagnostic, observation complémentaire tracée sans écraser résultat historique ni nouveau tarif. D33 : même technicien.
+
+**Complément normatif v0.11 :** D40/RG81 : diagnostic réellement réalisé non pertinent pour réparation peut conduire à fin explicite CU-29 ; diagnostic seulement commencé non facturable comme réalisé. Après fin, aucune investigation incompatible.
 

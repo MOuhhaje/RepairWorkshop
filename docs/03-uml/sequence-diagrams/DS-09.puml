@@ -47,4 +47,40 @@ end
 end
 S --> A : résultat réel, montant positif ou zéro si confirmé
 A --> I : montant / absence de montant / erreur
+opt [commande séparée : fin explicite sans travaux D40]
+R -> I : constaterFinSansTravaux(dossier, motif)
+I -> A : demander fin explicite
+A -> S : contrôler rôle gérant/réception et admissibilité
+group TX16-F — frontière logique proposée
+S -> P : recontrôler absence de premier début effectif et issue
+alt [avant travaux, dossier admissible, motif conforme]
+S -> P : tracer fin, préserver résultat établi sinon NON_REALISE
+S -> P : bloquer décisions/travaux, arrêter planifiées, libérer non-sorti inutile
+P --> S : commit ou rollback
+else [après début ou état interdit]
+S --> A : refus ; CU-42/D24 après début
+end
+end
+end
+opt [commande séparée : rectifier montant D43]
+R -> I : saisir motif, preuves, nouveau calcul
+I -> A : rectifierMontant(dossier, preuves)
+A -> S : contrôler gérant actif
+group TX16-R — frontière logique proposée
+S -> P : relire situation, historique paiements, restitution et clôture
+alt [gérant, situation créée, aucun paiement historique ni restitution/clôture]
+S -> D : recalculer selon issue, accord/plafond et frais admissibles
+alt [montant admissible et gardes recontrôlées]
+S -> P : tracer RectificationMontant ancien/nouveau, date/auteur/preuves
+S -> P : actualiser même situation et solde
+P --> S : commit ou rollback
+else [calcul invalide ou conflit]
+S --> A : refus, aucune mutation
+end
+else [garde fausse]
+S --> A : refus, historique inchangé
+end
+end
+end
+note over I,P : D40 : fin explicite avant travaux distincte de CU-42. D43 : rectification motivée par gérant, avant tout paiement historique et restitution/clôture ; même situation, journal et recontrôle.
 @enduml

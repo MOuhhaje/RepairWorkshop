@@ -236,6 +236,7 @@ class ReservationStock {
   --
   + calculerRestant(): Integer
   + liberer(qte)
+  + estValideA(instant: Instant): Boolean
 }
 class EvenementReservation {
   - id: Identifiant
@@ -285,6 +286,7 @@ class SituationFinanciere {
   + creerAuMontantFinalise()
   + calculerNet(): MontantMAD
   + calculerSolde(): MontantMAD
+  + rectifierMontant()
 }
 class Paiement {
   - id: Identifiant
@@ -478,5 +480,23 @@ note bottom of DossierReparation
   D32–D38 : diagnostic/devis uniques, affectation non remplaçable.
   Situation financière absente avant finalisation ; INTERROMPU distinct d'ECHEC.
   Détails tarifaires ouverts. Voir contraintes CI et dictionnaire.
+end note
+class RectificationMontant {
+  - id: Identifiant
+  - ancienMontant: MontantMAD
+  - nouveauMontant: MontantMAD
+  - rectifieLe: Instant
+  - motif: Texte
+  - justificatifs: Texte
+  - referenceBaseCalcul: Texte
+  --
+  + enregistrerRectification()
+}
+SituationFinanciere "1" *-- "0..*" RectificationMontant : journal des rectifications
+Utilisateur "1" -- "0..*" RectificationMontant : gérant auteur
+
+note right of RectificationMontant
+D43 : gérant seul, aucun paiement historique ni restitution.
+Même situation ; conserver preuves et ancien/nouveau montant.
 end note
 @enduml

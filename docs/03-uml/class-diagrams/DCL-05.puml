@@ -38,6 +38,7 @@ class ReservationStock {
   --
   + calculerRestant(): Integer
   + liberer(qte)
+  + estValideA(instant: Instant): Boolean
 }
 class EvenementReservation {
   - id: Identifiant
@@ -89,5 +90,8 @@ note bottom of DossierReparation
   D32–D38 : diagnostic/devis uniques, affectation non remplaçable.
   Situation financière absente avant finalisation ; INTERROMPU distinct d'ECHEC.
   Détails tarifaires ouverts. Voir contraintes CI et dictionnaire.
+end note
+note right of ReservationStock
+D44 : durée configurable ; modalités expiration / relance phase 4.
 end note
 @enduml

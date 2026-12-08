@@ -20,11 +20,11 @@ S --> A : refus, historique inchangé
 else [révision admissible]
 S -> P : suspendre travaux concernés
 S -> S : valider lignes, total et remise gérant si nécessaire
-alt [nouvelle version valide]
+alt [nouvelle version valide, création effective et remplacement atomiques]
 S -> P : créer version numérotée du même devis, sans écraser ancienne
 S -> K : libérer restant non sorti au remplacement effectif
 K -> P : libérer réserves devenues inutiles, tracer, conserver sorties
-S -> P : marquer ancienne version remplacée, conserver décisions
+S -> P : marquer ancienne remplacée dès création effective de nouvelle version en vigueur ; conserver décisions
 P --> S : commit ou rollback complet
 else [brouillon invalide]
 S --> A : correction nécessaire, aucun remplacement confirmé
@@ -41,4 +41,5 @@ else [refus / expiration / attente]
 S --> I : travaux concernés bloqués ; dernier accepté reste plafond historique
 end
 end
+note over I,P : D41 : nouvelle version en vigueur et remplacement atomiques dès création effective ; suspension et libération non-sorti inutile ; historique préservé.
 @enduml

@@ -1,6 +1,6 @@
-# Plan de validation — v0.9
+# Plan de validation — v0.11
 
-85 scénarios proposés, aucun exécuté. T01–73 conservés/actualisés, T74–85 nouveaux. T84 inclut une revue documentaire ; les tests de précision détaillée restent à définir après D38.
+100 scénarios proposés, aucun exécuté. T01–73 conservés/actualisés, T74–85 conservés ; T86–100 nouveaux. T84 inclut une revue documentaire ; les tests de précision détaillée restent à définir après D38.
 
 | Test | Exigences | Scénario | Résultat attendu |
 | --- | --- | --- | --- |
@@ -89,6 +89,21 @@
 | T83 | EF-45, EF-15 | Annuler avant travaux sans résultat établi ; annuler après ECHEC établi. | NON_REALISE pour premier, ECHEC préservé pour second ; règles D24 respectées. |
 | T84 | EF-40, EF-42, EF-33, ENF-17 | Vérifier spécification de précision et règles tarifaires avant implémentation. | MAD deux décimales, CUMP historique, remise gérant, plafond et justification respectés ; précision/arrondis/barèmes marqués à définir, aucun 6 décimales/HALF_UP imposé. |
 | T85 | EF-07, EF-14, EF-09 | Technicien unique désactivé ou indisponible après affectation. | Aucune substitution ; actions techniques bloquées, dossier suspendu/traitement autorisé sans réaffectation. |
+| T86 | EF-03, EF-02, EF-31 | Gérant désactive client vérifié ; réceptionniste tente réactiver ; gérant réactive sans changement adresse. | Accès/vérification bloqués pendant inactivité, réceptionniste refusé, vérification historique conservée. |
+| T87 | EF-15, EF-34, EF-35, EF-39 | Refus diagnostic ou devis expiré/refusé avant travaux ; personnel constate fin. | Fin explicite NON_REALISE si pas d'issue établie, réserves inutiles libérées, aucune nouvelle acceptation, montant selon historique. |
+| T88 | EF-15, EF-45 | Réceptionniste tente fin sans réparation après début. | Refus ; arrêt définitif seulement CU-42 selon D24. |
+| T89 | EF-11, EF-13, EF-42 | Modifier contenu d'un devis soumis non décidé. | Refus modification directe ; nouvelle version requise. |
+| T90 | EF-13, EF-39, ENF-16, ENF-26 | Créer nouvelle version et simuler conflit/échec de remplacement. | Ancienne version remplacée dès nouvelle création réussie ; sinon rollback, aucun état partiel ni réserve incohérente. |
+| T91 | EF-12, EF-41 | Décider exactement à échéance ; devis déjà accepté dépasse échéance. | Première décision refusée ; accord historique valide conservé. |
+| T92 | EF-14, EF-16, EF-15 | Test échoué après intervention terminée ; reprise admissible. | Nouvelle intervention même technicien, précédente non réouverte ; reprise suspendue distincte. |
+| T93 | EF-34, EF-43, ENF-18 | Montant finalisé 850, jamais payé ni restitué ; gérant rectifie à 750 avec preuves conformes. | Même situation, ancien/nouveau, motif, auteur/date et preuve conservés ; solde 750. |
+| T94 | EF-34, EF-43 | Réceptionniste rectifie ; gérant rectifie après paiement corrigé ou restitution. | Tous refusés, historique inchangé. |
+| T95 | EF-34, EF-21, EF-35, ENF-26 | Rectification concurrente avec paiement ou restitution. | Gardes recontrôlées atomiquement, aucune rectification après paiement/remise confirmée ni montant périmé encaissé. |
+| T96 | EF-34, EF-43 | Rectifier montant nul vers positif, puis positif vers zéro, avant paiement/remise. | Transitions NON_FACTURABLE/A_REGLER conformes, historique complet, aucun paiement zéro. |
+| T97 | EF-38, EF-39, EF-14, EF-18 | Réserve devenue non valide selon durée configurée ; tenter sortie/démarrage puis relance. | Refus si réserve requise non valide ; relance atomique besoins restants, accord conservé, aucun double décrément. Paramètres à définir en phase 4. |
+| T98 | EF-38, ENF-16, ENF-26 | Deux relances automatiques concurrentes et une référence indisponible. | Aucune nouvelle réserve partielle/doublon ; attente, accord conservé ; déclencheur à définir. |
+| T99 | EF-16, EF-23 | Un test requis manque ou échoue ; tenter succès. | Succès refusé jusqu'à validation de tous tests requis ; catalogue à confirmer. |
+| T100 | EF-34, EF-40, EF-42 | Revue des arbitrages D38/D45 avant implémentation. | Détails ouverts explicitement recensés, aucun barème/arrondi ou mécanisme technique non validé imposé. |
 
 ## Stratégie
 

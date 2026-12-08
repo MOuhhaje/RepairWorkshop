@@ -16,7 +16,7 @@ A -> S : contrôler technicien unique actif
 group TX13 — planification
 S -> P : relire dossier, diagnostic, version acceptée, affectation
 alt [autorisation valide, dossier non annulé/clos]
-S -> D : créer ou retrouver intervention planifiée compatible
+S -> D : créer nouvelle intervention planifiée après terminaison ou retrouver planifiée/suspendue compatible
 D -> P : enregistrer sans date de début effectif
 P --> S : commit ou rollback
 else [non autorisé]
@@ -32,7 +32,7 @@ T -> I : demander démarrage effectif
 I -> A : démarrer(intervention)
 A -> S : contrôler rôle et ressource
 group TX14 — concurrence démarrage / annulation
-S -> P : relire état, affectation unique active, version, diagnostic et pièces
+S -> P : relire état non terminé/arrêté, affectation unique active, version, diagnostic et pièces requises sorties ou réservées valides
 alt [toutes gardes satisfaites]
 S -> D : demarrer(), préserver premier début historique
 D -> P : tracer début/avancement
@@ -56,12 +56,12 @@ I -> A : enregistrerTests()
 A -> S : recontrôler état et technicien
 group TX15 — résultats techniques
 S -> D : enregistrerResultat() et évaluer tests nécessaires
-alt [tests requis réussis]
+alt [tous tests requis validés]
 D -> P : tracer SUCCES
 else [échec définitif établi]
 D -> P : tracer ECHEC
-else [test échoué, reprise possible]
-D -> P : tracer tentative sans déclarer succès ni échec définitif
+else [test échoué ou manquant, reprise possible]
+D -> P : tracer tentative sans résultat définitif ; si reprise travaux admissible, nouvelle intervention, même technicien
 end
 P --> S : commit ou rollback
 end
@@ -71,4 +71,5 @@ S --> I : refus, pas de reprise d'un annulé
 end
 end
 end
+note over I,P : D42 : nouvelle intervention après terminaison, même technicien ; reprise suspendue admissible ; D44 : tous tests requis validés et réserve valide.
 @enduml

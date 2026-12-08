@@ -22,9 +22,9 @@ S --> I : montant exact et espèces uniquement
 C -> R : remettre intégralement les espèces
 R -> I : confirmer montant effectivement reçu
 I -> S : enregistrerEncaissement()
-group TX17 — encaissement
+group TX17 — encaissement (concurrence rectification)
 S -> P : recontrôler droit, situation, montant exact, espèces et unicité
-alt [toutes gardes valides]
+alt [toutes gardes valides, montant courant exact, aucune rectification concurrente incompatible]
 S -> D : enregistrerEncaissement() et calculer solde
 D -> P : conserver original, auteur, date et référence reçu
 P --> S : commit ou rollback
@@ -41,4 +41,5 @@ end
 else [encaissement déjà valide]
 S --> I : refus doublon
 end
+note over I,P : D43 : recontrôler solde courant avant encaissement et écriture ; concurrence avec rectification ; tout paiement historique bloque rectification future.
 @enduml

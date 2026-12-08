@@ -1,4 +1,4 @@
-# Traçabilité du modèle de classes — v0.9
+# Traçabilité du modèle de classes — v0.11
 
 Correspondances de conception, pas preuve de couverture d’implémentation. Les services/lectures sont des responsabilités proposées, pas des classes persistantes imposées. Voir la [matrice EF ↔ CU](https://github.com/MOuhhaje/RepairWorkshop/blob/b3bf5034a01d84dabeb8c5d3d1f6db1e6a7f8dde/docs/03-uml/04-traceability-matrix.md) et la [matrice des activités](https://github.com/MOuhhaje/RepairWorkshop/blob/b3bf5034a01d84dabeb8c5d3d1f6db1e6a7f8dde/docs/03-uml/activity-diagrams/01-traceability-matrix.md). EF-02 transversal.
 
@@ -49,7 +49,7 @@ Correspondances de conception, pas preuve de couverture d’implémentation. Les
 | CU-41 | Abandon, DossierReparation, ReservationStock | ServiceCloture | DA-10 |
 | CU-42 | Annulation, DossierReparation, Intervention, ReservationStock, SituationFinanciere | ServiceCloture | DA-10 |
 
-## Décisions D01–D38 → modèle
+## Décisions D01–D45 → modèle
 
 | Décision | Classes ou contrainte |
 | --- | --- |
@@ -91,6 +91,13 @@ Correspondances de conception, pas preuve de couverture d’implémentation. Les
 | D36 | SituationFinanciere, DossierReparation ; CI-11/15 |
 | D37 | ResultatTechnique, Annulation, HistoriqueStatut ; CI-13 |
 | D38 | MontantMAD, Decimal, Piece, VersionDevis, FraisReel ; CI-05/08/10, arbitrage différé |
+| D39 | Utilisateur ; CI-01/16 |
+| D40 | DossierReparation, HistoriqueStatut ; CI-03 |
+| D41 | VersionDevis, DecisionDevis, ReservationStock ; CI-06 |
+| D42 | Intervention, TestTechnique ; CI-09 |
+| D43 | SituationFinanciere, RectificationMontant, Paiement ; CI-10/11/15 |
+| D44 | ReservationStock, ParametresAtelier, TestTechnique ; CI-07/09 |
+| D45 | Tous domaines ; arbitrages ouverts |
 
 ## DA → vue
 
@@ -120,3 +127,15 @@ Les contrôles CI-01–CI-16 détaillent les règles principales ; les contraint
 | D36 | CU-29–30, CU-33 | DA-08, DA-10 | EF-34, EF-21, EF-35 | T80–81 |
 | D37 | CU-42, CU-33, CU-36 | DA-10 | EF-45, EF-15, EF-25 | T82–83 |
 | D38 | CU-19, CU-24, CU-28 | DA-04, DA-06, DA-08 | EF-40, EF-42, EF-33 | T84 |
+
+## Tests D39–D45
+
+| Décision | CU | Tests |
+|---|---|---|
+| D39 | CU-03, CU-04 | T86 |
+| D40 | CU-12, CU-16, CU-29, CU-33, CU-42 | T87–88 |
+| D41 | CU-14–19 | T89–91 |
+| D42 | CU-26, CU-27 | T92 |
+| D43 | CU-29, CU-30, CU-32, CU-33 | T93–96 |
+| D44 | CU-21, CU-22, CU-24, CU-26, CU-27 | T97–99 |
+| D45 | CU-19, CU-24, CU-29 | T100 |

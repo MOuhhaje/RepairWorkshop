@@ -37,6 +37,8 @@
 
 ---
 
+**Complément normatif v0.11 :** D39/RG80 : compte inactif interdit d'accès protégé ; révocation technique des sessions à définir.
+
 ## CU-02 — S'inscrire
 
 | Champ | Description |
@@ -109,7 +111,9 @@
 
 ---
 
-## CU-04 — Gérer les comptes internes
+**Complément normatif v0.11 :** D39/RG80 : compte actif requis même pour vérification ; lien valide sur compte inactif refusé ; réactivation sans changement d'adresse conserve la vérification.
+
+## CU-04 — Gérer les comptes internes et l'activation des comptes clients
 
 | Champ | Description |
 | --- | --- |
@@ -142,4 +146,6 @@
 **Tests proposés :** T10, T47.
 
 **Précisions résiduelles :** Protection du dernier gérant actif à préciser.
+
+**Complément normatif v0.11 :** D39/RG80 : gérant seul active/désactive comptes internes et clients. Sélectionne compte, contrôle acteur actif et rôle, enregistre changement et trace ; aucune suppression. Client existant conserve historique/dette, technicien affectation inchangée. Autres rôles refusés. Création interne et rôle unique inchangés. Protection dernier gérant, changement d'e-mail et sessions restent ouverts.
 

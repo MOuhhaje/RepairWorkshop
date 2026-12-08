@@ -1,0 +1,30 @@
+@startuml
+hide empty description
+skinparam shadowing false
+skinparam state {
+  BackgroundColor #F4F7FB
+  BorderColor #64748B
+  FontColor #172B40
+  ArrowColor #475569
+}
+title DET-03 — Diagnostic | v0.11
+state ABSENT
+state ACCORD_ACQUIS
+state EN_COURS
+state REALISE
+[*] --> ABSENT : T01 / Aucun diagnostic facturable
+ABSENT : T02 presenterOuRefuserTarif [tarif communiqué ; pas d'accord valide] / Conserver absence d'accord ; aucune réalisation ni facturation
+ABSENT --> ACCORD_ACQUIS : T03 accepterTarif [client propriétaire actif vérifié, accord explicite, tarif applicable et dossier admissible ; dossier sans fin explicite] / Créer AccordDiagnostic, montant et horodatage figés
+ACCORD_ACQUIS --> EN_COURS : T04 commencerDiagnostic [technicien unique actif affecté, dossier non annulé/clos, accord antérieur ; dossier sans fin explicite] / Créer ou démarrer unique diagnostic logique, dater commencement
+EN_COURS : T05 ajouterInvestigation [même technicien actif, dossier admissible ; dossier sans fin explicite] / Tracer constats supplémentaires, pas de second diagnostic
+EN_COURS --> REALISE : T06 finaliserDiagnostic [prestation effectivement réalisée, auteur autorisé, dossier non annulé/clos ; dossier sans fin explicite] / Dater réalisation ; figer résultat historique ; tarif facturable une fois
+REALISE : T07 ajouterObservation [dossier ouvert, même technicien actif, observation complémentaire autorisée] / Tracer sans écraser constats historiques ni facturer à nouveau
+ACCORD_ACQUIS : T08 modifierTarifCourant [gérant modifie configuration catégorie] / Accord historique inchangé (événement externe au diagnostic)
+legend bottom
+Gardes fausses : refus sans mutation métier incohérente.
+États dérivés et conventions : voir fiche et matrice.
+D40/RG81 : fin explicite du dossier interdit accord, début ou finalisation ultérieure incompatible ;
+diagnostic seulement commencé non facturable. D39 : client et technicien actifs.
+D38/D45 / O10–O12 : arbitrages ouverts.
+endlegend
+@enduml

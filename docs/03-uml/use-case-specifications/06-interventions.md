@@ -1,4 +1,4 @@
-# DCU-06 — Interventions techniques — v0.9
+# DCU-06 — Interventions techniques — v0.11
 
 [Conditions et exceptions communes](00-common-conditions.md) · [Diagramme PlantUML](../use-case-diagrams/06-interventions.puml) · [SVG](../use-case-diagrams/06-interventions.svg)
 
@@ -40,7 +40,9 @@
 
 ---
 
-**Consolidation v0.9 :** D33/D35/RG74,RG76 : planifier une intervention après acceptation avant sortie si nécessaire ; toutes interventions liées au technicien unique. Distinguer planification, remise des pièces et début effectif. Nouvelle intervention pour nouvelle autorisation si nécessaire, sans réaffectation ni double sortie. Technicien inactif : bloquer/suspendre sans remplacement.
+**Consolidation v0.11 :** D33/D35/RG74,RG76 : planifier une intervention après acceptation avant sortie si nécessaire ; toutes interventions liées au technicien unique. Distinguer planification, remise des pièces et début effectif. Nouvelle intervention pour nouvelle autorisation si nécessaire, sans réaffectation ni double sortie. Technicien inactif : bloquer/suspendre sans remplacement.
+
+**Complément normatif v0.11 :** D42/RG83 : après TERMINEE/ARRETEE, pas de réouverture ; nouvelle intervention pour reprise admissible après terminaison ; même intervention suspendue seulement si conditions rétablies, même technicien. D44 : réserve requise valide, sinon blocage ; modalités de reprise/expiration phase 4.
 
 ## CU-27 — Effectuer et enregistrer les tests techniques
 
@@ -76,5 +78,7 @@
 
 **Précisions résiduelles :** Critères de tests par catégorie à définir.
 
-**Consolidation v0.9 :** D37/RG78 : ECHEC uniquement si résultat technique définitif établi ; INTERROMPU est réservé à l'arrêt sans conclusion après début effectif, jamais assimilé à un test échoué.
+**Consolidation v0.11 :** D37/RG78 : ECHEC uniquement si résultat technique définitif établi ; INTERROMPU est réservé à l'arrêt sans conclusion après début effectif, jamais assimilé à un test échoué.
+
+**Complément normatif v0.11 :** D42/D44/RG83,RG86 : test sur intervention terminée sans réouverture ; tous tests requis validés avant SUCCES. Test manquant/échoué interdit succès ; reprise admissible nouvelle intervention. Catalogue précis par catégorie à confirmer.
 

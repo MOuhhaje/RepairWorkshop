@@ -25,7 +25,7 @@ repeat
 |Système|
 if (Toutes les références disponibles ?) then ([oui / aucun besoin])
 |Système|
-:Réserver tous les besoins restants , physique et CUMP inchangés;
+:Réserver tous besoins restants avec durée configurable ; physique et CUMP inchangés;
 else ([non])
 |Système|
 :Aucune nouvelle réserve partielle , attente, accord conservé;
@@ -35,7 +35,7 @@ if (Réapprovisionnement disponible ?) then ([oui])
 :Enregistrer entrée valorisée selon le parcours mouvement ci-dessous, puis relancer;
 else ([non])
 |Système|
-:Attente pièces , relance lors d'un événement ultérieur;
+:Attente pièces ; relance automatique D44 à détailler phase 4;
 stop
 endif
 endif
@@ -50,7 +50,7 @@ else ([non : mouvement / libération])
 |Gérant / stock|
 if (Sortie pour réparation ?) then ([oui])
 |Système|
-:Vérifier reste réservé, physique, accord et intervention planifiée ou active;
+:Vérifier reste réservé, validité selon durée configurée, physique, accord et intervention planifiée/active;
 |Système|
 if (Sortie admissible ?) then ([oui])
 |Gérant / stock|
@@ -129,4 +129,7 @@ endif
 :Opération stock tracée , autres opérations possibles ultérieurement;
 stop
 endif
+note right
+D44 : durée configurable, relance automatique à détailler ; réserve valide avant sortie, aucun doublon ou réservation partielle.
+end note
 @enduml

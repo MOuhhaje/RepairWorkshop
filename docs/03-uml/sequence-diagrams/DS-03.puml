@@ -37,10 +37,10 @@ S --> I : refus ou preuve existante, aucune réécriture
 end
 end
 end
-note over C,T : Absence/refus d'accord : diagnostic bloqué. Aucun accord saisi par personnel.
+note over C,T : Absence/refus d'accord : diagnostic bloqué. Fin explicite D40 via DS-09 ; jamais de validation par personnel.
 T -> I : demander accès au diagnostic
 I -> S : préparerDiagnostic(dossier)
-S -> P : contrôler accord historique, état et technicien unique actif
+S -> P : contrôler accord historique, état sans fin explicite et technicien unique actif
 alt [conditions valides]
 S --> I : diagnostic autorisé
 note over T,I : Examen physique hors transaction, puis saisie des constats.
@@ -62,4 +62,5 @@ S --> I : tarif historique dû une seule fois si réalisé
 else [conditions invalides]
 S --> I : refus, aucun diagnostic facturable
 end
+note over I,P : D40 : refus/absence accord bloque diagnostic ; fin explicite avant travaux par gérant/réceptionniste, via DS-09, sans accord implicite.
 @enduml

@@ -6,9 +6,9 @@ title DA-07 — Intervention et tests techniques
 start
 repeat
 |Technicien|
-:Ouvrir dossier du technicien unique pour démarrer ou reprendre intervention planifiée;
+:Ouvrir dossier du technicien unique ; nouvelle intervention après terminaison ou reprise suspendue admissible;
 |Système|
-:Recontrôler atomiquement même technicien actif, diagnostic, version acceptée, état et pièces requises;
+:Recontrôler atomiquement même technicien actif, diagnostic, version acceptée, état et pièces requises sorties ou réservées valides;
 |Système|
 if (Travaux autorisés ?) then ([oui])
 else ([non])
@@ -38,7 +38,7 @@ if (Retour / perte d'une pièce sortie ?) then ([oui])
 else ([non])
 endif
 |Technicien|
-:Terminer les travaux et réaliser les tests;
+:Terminer intervention définitivement ; réaliser tests;
 |Technicien|
 :Saisir résultats techniques;
 |Système|
@@ -53,7 +53,7 @@ else ([non])
 stop
 endif
 |Système|
-if (Tests réussis ?) then ([oui])
+if (Tous tests requis validés ?) then ([oui])
 |Système|
 :Tracer résultat technique succès;
 |Système|
@@ -61,13 +61,28 @@ if (Tests réussis ?) then ([oui])
 stop
 else ([non])
 |Système|
-:Tracer tests échoués;
+:Tracer test manquant/échoué ; ne pas déclarer succès;
 endif
 |Technicien|
-repeat while (Échec définitif ?) is ([non : reprise sous conditions]) not ([oui])
+if (Échec définitif établi ?) then ([oui])
 |Système|
 :Enregistrer résultat échec, sans le déclarer réparé;
-|Système|
 :DA-08 : frais réels admissibles;
 stop
+else ([non])
+endif
+|Système|
+if (Reprise des travaux admissible ?) then ([oui])
+:Créer nouvelle intervention planifiée du même technicien ; recontrôler ressources;
+else ([non])
+:Attendre tests manquants ou régularisation ; aucun résultat définitif implicite;
+stop
+endif
+repeat while (Nouvelle intervention prête ?) is ([oui]) not ([non])
+|Système|
+:Attente de conditions admissibles;
+stop
+note right
+D42 : nouvelle intervention après terminaison, même technicien ; reprise suspendue sous gardes. D44 : tous tests requis et réserve valide.
+end note
 @enduml

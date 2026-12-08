@@ -16,7 +16,7 @@ I -> S : enregistrerBesoin()
 S -> P : contrôler technicien unique, dossier, références et quantité
 S --> I : besoin tracé ou refus, aucun mouvement
 end
-opt [relance de réservation après acceptation]
+opt [relance de réservation après acceptation, déclencheur automatique à définir]
 G -> I : relancer besoins restants
 I -> S : réserverTout(dossier, version)
 group TX11 — réservation complète
@@ -24,7 +24,7 @@ S -> P : recontrôler version acceptée et disponibilités de toutes référence
 alt [toutes disponibles]
 loop [besoins restants]
 S -> D : engager quantité sans toucher physique/CUMP
-D -> P : enregistrer réserves et événements
+D -> P : enregistrer réserves et événements, durée configurable
 end
 P --> S : commit ou rollback intégral
 else [insuffisance]
@@ -44,7 +44,7 @@ G -> I : confirmer fait réel ou libération autorisée
 I -> S : enregistrerOperation()
 group TX12 — mouvement / libération
 S -> P : relire droits, origine, réserves, version, intervention et invariants applicables
-alt [sortie autorisée, intervention planifiée/active, quantité admissible]
+alt [sortie autorisée, réserve valide, intervention planifiée/active, quantité admissible]
 S -> D : figer coût historique, diminuer physique et réservé ensemble
 D -> P : tracer sortie liée, sans début effectif implicite
 else [retour réel utilisable lié, cumul valide]
@@ -75,4 +75,5 @@ S --> I : résultat confirmé, ou régularisation nécessaire
 else [précontrôle défavorable]
 S --> I : refus, aucune opération physique autorisée
 end
+note over I,P : D44 : réserve valide à sortie, durée configurable ; relance automatique à préciser ; lot complet, aucune double sortie.
 @enduml

@@ -158,3 +158,17 @@ Vue de lecture sans transaction d’écriture. Source de vérité serveur, séle
 - Preuve d’accord, durée des liens de vérification, durée de réservation, gestion exceptionnelle de technicien indisponible sans réaffectation, délais et procédure d’abandon, champs d’accès documentaire et motifs de dette restent à préciser.
 - Les chemins de lecture et de configuration sont représentatifs ; CU-04/05/06/10/18/23/39/40 restent détaillés dans les spécifications. Aucun nouveau droit, tarif ou politique de remplacement.
 - Limites : sources PlantUML non compilées ; SVG générés par un rendu indépendant de la même description. Contrôle structurel uniquement, aucun test applicatif exécuté.
+
+## Consolidation v0.11 — D39–D45
+
+| Décision | DS | RG | Tests |
+|---|---|---|---|
+| D39 | DS-01 | RG80 | T86 |
+| D40 | DS-03, DS-05, DS-09 | RG81 | T87–88 |
+| D41 | DS-04–06 | RG82 | T89–91 |
+| D42 | DS-08 | RG83 | T92 |
+| D43 | DS-09, DS-10, DS-14 | RG84 | T93–96 |
+| D44 | DS-05, DS-07, DS-08 | RG85, RG86 | T97–99 |
+| D45 | Toutes ; paramètres ouverts | RG87 | T100 |
+
+Les 15 DS sont conservés ; TX02-A, TX16-F et TX16-R sont trois frontières supplémentaires proposées (activation, fin explicite, rectification). Les 22 frontières initiales restent référencées. Les sources concernées ont été modifiées ; les SVG historiques sont complétés par annotations, pas recompilés. Les nouveaux chemins complets sont dans les sources et les fiches DET. D44 durée configurable et relance automatique à spécifier. Aucun test exécuté. [DET v0.11](../state-diagrams/README.md).

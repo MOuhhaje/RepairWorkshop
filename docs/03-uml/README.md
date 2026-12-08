@@ -1,6 +1,6 @@
-# Phase 3 — Analyse et conception UML (v0.10)
+# Phase 3 — Analyse et conception UML (v0.11)
 
-Référentiel courant [v0.9](../02-requirements/00-decisions-regles-metier.md), 38 décisions validées, 79 RG, 46 EF, 34 ENF, 46 CA, 85 scénarios de validation proposés. Le modèle v0.6 est conservé dans l'historique du commit `6ab165762190fbbbee513d2b6eb0383d9c32d81b`. D24–D38 intégrées ; aucun test applicatif exécuté.
+Référentiel courant [v0.11](../02-requirements/00-decisions-regles-metier.md), 45 décisions validées, 87 RG, 46 EF, 34 ENF, 46 CA, 100 scénarios de validation proposés. Le modèle v0.6 est conservé dans l'historique du commit `6ab165762190fbbbee513d2b6eb0383d9c32d81b`. D24–D38 intégrées ; aucun test applicatif exécuté.
 
 - [Contexte](01-system-context.md)
 - [Acteurs](02-actors.md)
@@ -19,8 +19,15 @@ Référentiel courant [v0.9](../02-requirements/00-decisions-regles-metier.md), 
 - [Quinze diagrammes de séquence DS-01–DS-15](sequence-diagrams/README.md)
 - [Traçabilité des séquences](sequence-diagrams/01-traceability-matrix.md)
 
-10/11 livrables UML documentés : frontière, contexte, acteurs, catalogue, traçabilité, cas d'utilisation, spécifications textuelles, activités, classes et séquences. Restent les états-transitions. Les 20 AUX sont des choix de modélisation. Sources PlantUML non exécutées ; SVG de cas d'utilisation reconstruits ; SVG d'activités actualisés sur géométries d'origine ; vues de classes publiées. Les points UML et CL-O sont arbitrés selon D24–D38, avec détails techniques et conventions résiduelles signalés. O10–O12 inchangés ; Word/Markdown v0.2 historiques.
+- [Huit diagrammes d'états-transitions DET-01–DET-08](state-diagrams/README.md)
+- [Traçabilité des états](state-diagrams/01-traceability-matrix.md)
+- [Invariants et arbitrages](state-diagrams/02-invariants-et-arbitrages.md)
 
-D38 valide le report des détails tarifaires ; les 29 classes, 62 associations et 17 énumérations sont des choix de conception. Les sources PlantUML ne sont pas compilées. Aucun test exécuté.
+11/11 livrables UML documentés : frontière, contexte, acteurs, catalogue, traçabilité, cas d'utilisation, spécifications textuelles, activités, classes séquences et états-transitions. Prochaine phase : architecture technique. Les 20 AUX sont des choix de modélisation. Sources PlantUML non exécutées ; SVG de cas d'utilisation reconstruits ; SVG d'activités actualisés sur géométries d'origine ; vues de classes publiées. Les points UML et CL-O sont arbitrés selon D24–D38, avec détails techniques et conventions résiduelles signalés. O10–O12 inchangés ; Word/Markdown v0.2 historiques.
 
-Phase 3.6 : 15 diagrammes, 22 frontières logiques transactionnelles proposées, 34 CU principaux et 8 CU de support ou textuels ; 42 CU référencés. D01–D38 et le référentiel métier v0.9 sont inchangés ; D38/O10–O12 restent ouverts. Les SVG originaux sont issus d'un rendu indépendant ; aucune compilation PlantUML ni test applicatif exécutés.
+D38 valide le report des détails tarifaires ; les 30 classes, 64 associations et 17 énumérations sont des choix de conception. Les sources PlantUML ne sont pas compilées. Aucun test exécuté.
+
+Phase 3.6 : 15 diagrammes, 22 frontières logiques transactionnelles proposées, 34 CU principaux et 8 CU de support ou textuels ; 42 CU référencés. D01–D38 demeurent et sont complétées par D39–D45 ; D38/O10–O12 restent ouverts. Les SVG originaux sont issus d'un rendu indépendant ; aucune compilation PlantUML ni test applicatif exécutés.
+
+
+Phase 3.7 : 8 DET, 47 états/projections et 113 transitions/événements. D39–D45 validées, 87 RG et 100 tests proposés. RectificationMontant est un choix de modélisation pour D43. Les sources et fiches prévalent ; SVG adaptés avec panneaux de compléments, pas de compilation PlantUML. Les modalités D44, D38, D45 et O10–O12 restent ouvertes. Aucun test applicatif ni migration.

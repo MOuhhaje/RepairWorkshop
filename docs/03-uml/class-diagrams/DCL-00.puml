@@ -74,4 +74,12 @@ VersionDevis "0..1" -- "0..1" SituationFinanciere : base de finalisation
 SituationFinanciere "1" *-- "0..*" Paiement : encaissements
 Paiement "1" *-- "0..1" CorrectionPaiement : correction
 VersionDevis ..> ParametresAtelier : durée à la soumission
+class RectificationMontant
+SituationFinanciere "1" *-- "0..*" RectificationMontant : rectifications
+Utilisateur "1" -- "0..*" RectificationMontant : auteur
+
+note right of RectificationMontant
+D43 : gérant seul, aucun paiement historique ni restitution.
+Même situation ; conserver preuves et ancien/nouveau montant.
+end note
 @enduml

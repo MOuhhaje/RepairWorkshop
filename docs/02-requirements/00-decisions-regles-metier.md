@@ -1,6 +1,6 @@
-# Décisions et règles métier — v0.9
+# Décisions et règles métier — v0.11
 
-Référentiel courant. D01–D38 validées, identifiants conservés. D24–D31 résolvent UML-O01–O08. D30 remplace l'obligation de consommation séparée ; D25/D26 remplacent le parcours nouveau dossier sans compte. D32–D38 intègrent les choix CL-O01–O07 ; D38 valide le report, non les détails tarifaires. Les détails explicitement marqués proposés restent à confirmer.
+Référentiel courant. D01–D45 validées, identifiants conservés. D24–D31 résolvent UML-O01–O08. D30 remplace l'obligation de consommation séparée ; D25/D26 remplacent le parcours nouveau dossier sans compte. D32–D38 intègrent les choix CL-O01–O07 ; D38 valide le report, non les détails tarifaires. Les détails explicitement marqués proposés restent à confirmer.
 
 ## Décisions
 
@@ -44,6 +44,13 @@ Référentiel courant. D01–D38 validées, identifiants conservés. D24–D31 r
 | D36 | CL-O05 — Situation financière créée uniquement à la finalisation du montant, y compris zéro ; aucune situation financière avant finalisation. |
 | D37 | CL-O06 — INTERROMPU si travaux commencés et arrêtés sans conclusion technique ; préserver résultat établi, NON_REALISE si travaux jamais commencés sans résultat établi. |
 | D38 | CL-O07 — Détails tarifaires (précision interne CUMP, arrondis, remises, frais et barèmes) reportés à la conception technique ; D19/D22/D27 et contraintes existantes demeurent. |
+| D39 | ET-O01 — Gérant seul pour activation/désactivation des comptes internes et clients ; conserver historique et vérification si adresse inchangée. |
+| D40 | ET-O02 — Gérant ou réceptionniste constate explicitement la fin sans réparation avant début effectif ; après début, arrêt définitif via CU-42 et D24. |
+| D41 | ET-O03 — Remplacement atomique dès création effective de nouvelle version en vigueur ; contenu commercial figé dès soumission. |
+| D42 | ET-O04 — Intervention terminée ou arrêtée non réouvrable ; nouvelle intervention pour reprise admissible après terminaison ; même intervention après suspension admissible, même technicien. |
+| D43 | ET-O05 — Gérant seul rectifie montant finalisé avec motif et preuves, avant tout paiement historique et avant restitution/clôture ; situation unique et historique des rectifications conservés. |
+| D44 | ET-O06 — Durée de réservation configurable et relance automatique à détailler en phase 4 ; tests requis validés avant succès. |
+| D45 | ET-O07 — Reporter les choix techniques en phase 4 et maintenir explicitement ouverts les détails métier/opérationnels non résolus. |
 
 ## Règles consolidées
 
@@ -51,7 +58,7 @@ Référentiel courant. D01–D38 validées, identifiants conservés. D24–D31 r
 | --- | --- |
 | RG01 | Chaque utilisateur possède une adresse e-mail unique. |
 | RG02 | Un utilisateur possède un seul rôle ; droits par rôle, ressource et phase de travaux ; annulation conditionnelle D24, décision d'abandon D31. |
-| RG03 | Un utilisateur désactivé ne peut pas se connecter. |
+| RG03 | Un utilisateur désactivé ne peut pas se connecter. D39 : activation/désactivation gérant seul. |
 | RG04 | Un client ne peut accéder qu'à ses propres données. |
 | RG05 | Un client avec historique ne peut être supprimé définitivement. Aucune suppression de fiche liée à un compte ou dépendance bloquante ; anciennes fiches conservées sans rattachement MVP. |
 | RG06 | Chaque appareil appartient à un client. |
@@ -60,13 +67,13 @@ Référentiel courant. D01–D38 validées, identifiants conservés. D24–D31 r
 | RG09 | Une réparation nécessite un technicien actif affecté initialement par gérant/réceptionniste ; unique et non remplaçable dans le dossier (D10,D33). |
 | RG10 | Diagnostic logique unique après accord numérique horodaté du propriétaire ; investigations complémentaires sans double tarif ; diagnostic réalisé avant soumission du devis (D15,D26,D32). |
 | RG11 | Le démarrage ou la reprise des travaux concernés exige le devis en vigueur accepté dans sa période de validité ; une version expirée non acceptée ne peut être acceptée (D03,D09,D21). |
-| RG12 | Une réparation ne peut être déclarée réussie sans validation des tests techniques. |
+| RG12 | Une réparation ne peut être déclarée réussie sans validation des tests techniques. Tous tests requis validés (D44). |
 | RG13 | Dossier clôturé non modifiable directement ; correction financière distincte et tracée autorisée au gérant sans réouverture technique (D29). |
 | RG14 | Un dossier possède au plus un devis logique, avec versions successives (D34). |
 | RG15 | Total du devis = diagnostic accepté + pièces + main-d'œuvre et autres lignes autorisées − remises autorisées ; diagnostic inclus une seule fois, montants MAD à deux décimales, sans calcul TVA (D15,D22). |
 | RG16 | Les prix sont positifs ou nuls ; les quantités sont des entiers strictement positifs. |
 | RG17 | Seul le client concerné peut accepter ou refuser son devis. |
-| RG18 | Un devis accepté est immuable ; sa modification requiert une nouvelle version et une nouvelle acceptation. Les travaux concernés sont suspendus jusqu'à réacceptation (D09,D21). |
+| RG18 | Un devis accepté est immuable ; sa modification requiert une nouvelle version et une nouvelle acceptation. Les travaux concernés sont suspendus jusqu'à réacceptation (D09,D21). Contenu figé dès soumission (D41). |
 | RG19 | Une version de devis en vigueur par dossier ; numéros uniques par devis et une décision terminale par version ; historique conservé. Un devis payé ne se modifie pas directement. |
 | RG20 | Chaque pièce possède une référence unique. |
 | RG21 | Le stock physique, le stock réservé et le stock disponible ne peuvent être négatifs ; réservé ≤ physique et disponible = physique − réservé (D19). |
@@ -99,11 +106,11 @@ Référentiel courant. D01–D38 validées, identifiants conservés. D24–D31 r
 | RG48 | Après refus, annulation ou échec, restitution possible avec résultat technique conservé, montant dû intégralement réglé ou nul ; un diagnostic non réalisé sans autres frais autorisés ne donne lieu à aucun paiement (D17). |
 | RG49 | Gérant configure tarif par catégorie ; accord numérique du client conserve identifiant, dossier, montant, date/heure serveur et version des conditions présentées (détail de preuve proposé). Personnel ne valide pas à sa place. |
 | RG50 | Après acceptation, réservation atomique complète des besoins restants ; si une référence insuffisante aucune nouvelle réservation partielle, dossier en attente, accord conservé ; nouvelle tentative autorisée (D28). |
-| RG51 | Réservations liées à dossier/version ; annulation, abandon validé si devenues inutiles, remplacement ou clôture libèrent les quantités non sorties ; nouvelle réservation sur nouveau devis accepté, sans dupliquer sorties historiques. |
+| RG51 | Réservations liées à dossier/version ; annulation, abandon validé si devenues inutiles, remplacement ou clôture libèrent les quantités non sorties ; nouvelle réservation sur nouveau devis accepté, sans dupliquer sorties historiques. Fin explicite D40 et durée configurable D44 ; expiration/relance à détailler. |
 | RG52 | Retour réel d'une pièce utilisable déjà sortie, lié à sortie d'origine ; quantité cumulée retournée + perdue ≤ quantité sortie ; réintègre physique sans recréer automatiquement une réservation (D30). |
 | RG53 | Les entrées valorisent le stock par CUMP ; la sortie conserve son coût unitaire historique ; le retour reprend le coût de sortie. Une réservation n'affecte pas le CUMP. Précision interne et arrondi à fixer en architecture. |
-| RG54 | Tout devis soumis enregistre une date d'expiration calculée à partir de sa durée configurable (15 jours par défaut) ; seules les versions en vigueur, soumises et non expirées peuvent être acceptées. Une acceptation valide reste valable pour les travaux convenus. |
-| RG55 | Seul le gérant applique une remise ; après acceptation, toute remise exige une nouvelle version et un nouvel accord. Le total ne peut être négatif ; la remise ne supprime pas le diagnostic dû en cas de refus/échec sans politique explicite. |
+| RG54 | Tout devis soumis enregistre une date d'expiration calculée à partir de sa durée configurable (15 jours par défaut) ; seules les versions en vigueur, soumises et non expirées peuvent être acceptées. Une acceptation valide reste valable pour les travaux convenus. Décision strictement avant échéance serveur ; D41. |
+| RG55 | Seul le gérant applique une remise ; après acceptation, toute remise exige une nouvelle version et un nouvel accord. Le total ne peut être négatif ; la remise ne supprime pas le diagnostic dû en cas de refus/échec sans politique explicite. Toute remise après soumission exige nouvelle version. |
 | RG56 | Montants client en MAD, deux décimales ; aucun calcul automatique de TVA dans le MVP. Les devis et reçus sont imprimables ; le reçu est un document interne, non une garantie de conformité fiscale. |
 | RG57 | Une inscription publique vérifie l'e-mail avant accès aux données métier ; un e-mail de compte déjà utilisé ne crée pas un deuxième compte ; aucune ancienne fiche n'est automatiquement liée. |
 | RG58 | Les comptes internes sont gérés par le gérant ; technicien limité aux dossiers affectés, stock limité aux données nécessaires aux pièces, client limité à ses propres ressources ; aucune exception pour l'accord du devis. |
@@ -124,10 +131,18 @@ Référentiel courant. D01–D38 validées, identifiants conservés. D24–D31 r
 | RG73 | Au plus un diagnostic logique par dossier, complété par investigations sans nouvelle facturation ; après finalisation, observations complémentaires tracées sans écraser l'historique ni créer de nouveau tarif (D32). |
 | RG74 | Au plus une affectation par dossier ; technicien actif à l'affectation initiale, attribuée par gérant/réceptionniste ; aucun remplacement ni seconde affectation pendant ce dossier. Si indisponible, suspendre les opérations techniques et traiter selon parcours autorisé sans substitution (D33). |
 | RG75 | Au plus un devis logique par dossier ; au moins une version dès création du devis, numéros uniques par devis, une décision terminale au plus par version ; versions et accords historiques conservés (D34). |
-| RG76 | Plusieurs interventions possibles, toutes du même dossier et de son unique affectation, chacune rattachée à la version acceptée autorisant ses travaux ; planification avant sortie autorisée sans démarrage effectif ; nouvelle intervention si nouvelle autorisation nécessaire, aucun double comptage des sorties (D35). |
-| RG77 | Situation financière absente avant finalisation réussie du montant, puis créée atomiquement et unique par dossier, montant non nul au sens de présence (zéro autorisé). Absence distincte de zéro : aucun paiement ni restitution avant finalisation. Après création, réutiliser la même situation sans duplication et préserver montant historique après paiement (D36). |
+| RG76 | Plusieurs interventions possibles, toutes du même dossier et de son unique affectation, chacune rattachée à la version acceptée autorisant ses travaux ; planification avant sortie autorisée sans démarrage effectif ; nouvelle intervention si nouvelle autorisation nécessaire, aucun double comptage des sorties (D35). TERMINEE/ARRETEE non réouvrables (D42). |
+| RG77 | Situation financière absente avant finalisation réussie du montant, puis créée atomiquement et unique par dossier, montant non nul au sens de présence (zéro autorisé). Absence distincte de zéro : aucun paiement ni restitution avant finalisation. Après création, réutiliser la même situation sans duplication et préserver montant historique après paiement (D36). Rectification D43 avant tout paiement historique et restitution/clôture uniquement. |
 | RG78 | Annulation avant travaux sans résultat établi : NON_REALISE ; après début effectif sans conclusion : INTERROMPU ; ECHEC établi conservé ; succès/clôture interdits à l'annulation. INTERROMPU est une issue distincte, ni succès ni échec technique, admissible à finalisation et restitution sous conditions (D37). |
 | RG79 | D38 reporte précision CUMP interne, modes d'arrondi, format/portée de remise et catégories/barèmes de frais à la conception technique. Conserver MAD deux décimales, CUMP historique, remises gérant et frais réels justifiés autorisés plafonnés ; aucun nouveau barème ni remise fixe imposés. |
+| RG80 | Gérant seul active/désactive comptes clients et internes ; accès protégé et vérification bloqués si inactif ; historique et vérification conservés à réactivation si adresse inchangée. Aucun remplacement de technicien, aucune suppression de dette (D39). |
+| RG81 | Fin sans travaux explicite par gérant/réceptionniste avant premier début effectif, après refus/expiration ou réparation non pertinente et dossier admissible ; conserver issue établie sinon NON_REALISE, bloquer nouvelles décisions/travaux incompatibles, arrêter interventions planifiées et libérer non-sorti inutile ; préparer CU-29 puis CU-33. Après début, arrêt définitif via CU-42/D24, jamais via cette fin (D40). |
+| RG82 | Contenu commercial figé dès soumission ; toute modification ultérieure impose nouvelle version. Nouvelle version en vigueur et remplacement de l'ancienne, suspension des travaux concernés et libération des réserves non sorties inutiles coordonnés atomiquement dès création effective ; décision historique conservée. Décision seulement avant échéance serveur, expiration à échéance sans décision, accord valide jamais rétroactivement expiré (D41). |
+| RG83 | Intervention TERMINEE ou ARRETEE non réouvrable ; tests autorisés sur terminée sans reprise de travaux ; nouvelle intervention pour reprise admissible après terminaison, même affectation/version applicable ou nouvelle autorisation ; reprise de SUSPENDUE seulement sous gardes, sans effacer premier début ni dupliquer sorties (D42). |
+| RG84 | Rectification du montant finalisé par gérant seul, motif/justificatifs et recalcul selon issue, accord historique/plafond et frais admissibles ; aucun paiement historique (même corrigé) ni restitution/clôture. Conserver ancien/nouveau montant, date, auteur, preuves ; même situation, zéro ou positif, recalcul solde ; recontrôler atomiquement contre encaissement/restitution ; après paiement, CU-31 seulement selon règles (D43). |
+| RG85 | Réservations à durée configurable ; une réserve non valide ne permet ni sortie ni démarrage/reprise si nécessaire. Expiration/renouvellement/libération et relance automatique à spécifier phase 4 ; préserver sorties, accord historique, invariants, aucune réservation partielle ou reprise implicite. Relance recontrôle autorisation et tous besoins restants ; aucune double réservation (D44). |
+| RG86 | SUCCES exige tous tests requis validés par technicien unique actif ; résultat technique établi distinct de l'interruption ; catalogue par catégorie à valider avant implémentation (D44). |
+| RG87 | D45 reporte les choix techniques et conserve les précisions métier/opérationnelles ouvertes ; aucun paramètre tarifaire, délai, catalogue de tests ou mécanisme technique non validé n'est imposé. |
 
 ## Parcours cible (synthèse, pas encore diagramme d'activités UML)
 

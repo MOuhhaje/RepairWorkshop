@@ -1,0 +1,35 @@
+@startuml
+hide empty description
+skinparam shadowing false
+skinparam state {
+  BackgroundColor #F4F7FB
+  BorderColor #64748B
+  FontColor #172B40
+  ArrowColor #475569
+}
+title DET-06 — ReservationStock | v0.11
+state ACTIVE
+state ENTAMEE
+state SOLDEE_SORTIES
+state SOLDEE_LIBERATION
+state SOLDEE_MIXTE
+[*] --> ACTIVE : T01 / Créer toutes réservations dans transaction ; physique/CUMP inchangés
+ACTIVE --> ENTAMEE : T02 sortirOuLibererPartie [sortie effective liée admissible OU libération de non-sorti inutile, 0 < q < restant ; si sortie, réserve valide] / Sortie : diminuer physique et réservé, coût figé ; libération : réservé seul ; tracer
+ENTAMEE : T03 sortirOuLibererPartie [mêmes gardes, 0 < q < restant ; si sortie, réserve valide] / Tracer variation cohérente ; recalculer restant
+ACTIVE --> SOLDEE_SORTIES : T04 sortirTout [remise effective admissible, q = restant ; réserve valide] / Diminuer physique et réservé ; tracer coût historique
+ACTIVE --> SOLDEE_LIBERATION : T05 libererTout [événement autorisé, restant devenu inutile] / Diminuer réservé seul, tracer libération
+ENTAMEE --> SOLDEE_SORTIES : T06 solderParSortie [sortie admissible q = restant, total libéré = 0 ; réserve valide] / Tracer dernière sortie, restant 0
+ENTAMEE --> SOLDEE_LIBERATION : T07 solderParLiberation [libération autorisée q = restant, total sorti = 0] / Tracer dernière libération, restant 0
+ENTAMEE --> SOLDEE_MIXTE : T08 solder [sortie ou libération admissible q = restant ; sorties et libérations cumulées > 0 après mouvement ; si sortie, réserve valide] / Tracer opération, restant 0, préserver sorties historiques
+ENTAMEE : T09 retourOuPerte [sortie d'origine valide, cumul retour + perte ≤ sortie] / Retour : physique augmente au coût historique ; perte : pas de deuxième décrément ; réservé inchangé
+SOLDEE_SORTIES : T10 retourOuPerte [mêmes gardes, opération autorisée] / Tracer retour/perte, pas de réouverture ni réserve automatique
+SOLDEE_MIXTE : T11 retourOuPerte [mêmes gardes, opération autorisée] / Tracer retour/perte, pas de réouverture ni réserve automatique
+legend bottom
+Gardes fausses : refus sans mutation métier incohérente.
+États dérivés et conventions : voir fiche et matrice.
+D44/RG85 : durée configurable distincte du devis ; réserve requise non valide interdit
+sortie/démarrage. Expiration, renouvellement, libération et relance automatique à préciser en phase
+4 ; aucune réserve partielle ni perte d'accord.
+D38/D45 / O10–O12 : arbitrages ouverts.
+endlegend
+@enduml

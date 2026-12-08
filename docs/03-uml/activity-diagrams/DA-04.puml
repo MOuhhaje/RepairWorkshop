@@ -52,7 +52,7 @@ else ([non])
 stop
 endif
 |Système|
-:Marquer soumis et rendre visible au propriétaire;
+:Figer contenu commercial, marquer soumis et rendre visible;
 |Client|
 :Consulter la version soumise;
 |Client|
@@ -67,7 +67,7 @@ else ([non])
 stop
 endif
 |Système|
-:Vérifier propriétaire, version en vigueur, statut, échéance et absence de décision;
+:Vérifier propriétaire, version en vigueur, statut, instant strictement avant échéance, absence de décision et de fin explicite;
 |Système|
 if (Décision admissible ?) then ([oui])
 else ([non])
@@ -100,4 +100,7 @@ endif
 |Système|
 :Décision tracée , aucune sortie physique implicite;
 stop
+note right
+D41 : contenu figé dès soumission, décision strictement avant échéance ; D40 : fin explicite bloque décision.
+end note
 @enduml

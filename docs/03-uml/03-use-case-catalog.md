@@ -1,4 +1,4 @@
-# Catalogue des cas d'utilisation — v0.9
+# Catalogue des cas d'utilisation — v0.11
 
 42 cas : 37 M, 3 S, 2 C. CU-01–41 conservés ; CU-42 ajouté à DCU-02. AUX-01–19 conservés, AUX-20 contrôle l'annulation ; les AUX sont des comportements auxiliaires, pas de nouveaux objectifs utilisateur.
 
@@ -9,7 +9,7 @@
 | CU-01 | Ouvrir et fermer une session | Tous les utilisateurs inscrits | M |
 | CU-02 | S'inscrire | Visiteur | M |
 | CU-03 | Vérifier son adresse e-mail | Client inscrit | M |
-| CU-04 | Gérer les comptes internes | Gérant | M |
+| CU-04 | Gérer les comptes internes et l'activation des comptes clients | Gérant | M |
 
 ## 02 — Clients, appareils, réception et annulation
 
@@ -65,7 +65,7 @@
 | ID | Cas d'utilisation | Acteurs | Priorité |
 | --- | --- | --- | --- |
 | CU-28 | Enregistrer les frais réellement engagés | Gérant, réceptionniste | M |
-| CU-29 | Finaliser le montant dû | Gérant, réceptionniste (personnel autorisé) | M |
+| CU-29 | Finaliser ou rectifier le montant dû | Gérant/réceptionniste (finalisation) ; gérant seul (rectification) | M |
 | CU-30 | Enregistrer un paiement intégral en espèces | Gérant, réceptionniste | M |
 | CU-31 | Corriger un paiement ou enregistrer un remboursement intégral | Gérant | M |
 | CU-32 | Consulter l'historique des corrections financières | Gérant, réceptionniste en lecture | M |
@@ -90,3 +90,6 @@ EF-02 transversal ; rôle, ressource et phase vérifiés côté serveur. CU-07 r
 
 
 D32–D38 : catalogue CU-01–42 et EF-01–46 inchangés en identifiants ; affectation initiale unique, diagnostic/devis logiques uniques, interventions multiples même technicien, situation créée à finalisation, INTERROMPU, détails tarifaires ouverts. Voir [modèle de classes](class-diagrams/README.md).
+
+
+D39–D45 : 42 CU inchangés en identifiants ; CU-04 étendu à activation/désactivation des clients ; CU-29 étendu à fin explicite préalable avant travaux et rectification distincte par gérant. Voir [spécifications](use-case-specifications/README.md) et [DET](state-diagrams/README.md).
