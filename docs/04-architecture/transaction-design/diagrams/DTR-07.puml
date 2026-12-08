@@ -1,0 +1,19 @@
+@startuml
+top to bottom direction
+title DTR-07 — Cycle D44 (v0.19)
+skinparam shadowing false
+rectangle "Lot créé / durée snapshot" as N0
+rectangle "Valide avant échéance" as N1
+rectangle "Expiration : inutilisable" as N2
+rectangle "TX12 libérer restant / accord préservé" as N3
+rectangle "Attente / suspension si nécessaire" as N4
+rectangle "TX11 relance complète" as N5
+rectangle "Nouveau lot / reprise T explicite" as N6
+N0 --> N1
+N1 --> N2 : échéance
+N2 --> N3
+N3 --> N4
+N4 --> N5
+N5 --> N6 : suffisant
+N5 --> N4 : insuffisant
+@enduml

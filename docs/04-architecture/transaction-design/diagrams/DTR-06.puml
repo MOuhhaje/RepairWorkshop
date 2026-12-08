@@ -1,0 +1,19 @@
+@startuml
+top to bottom direction
+title DTR-06 — Transactional Outbox (v0.19)
+skinparam shadowing false
+rectangle "Fait + preuve + outbox" as N0
+rectangle "COMMIT commun" as N1
+rectangle "Dispatcher / claim" as N2
+rectangle "Database Queue" as N3
+rectangle "Worker / déduplication / garde" as N4
+rectangle "Traitement" as N5
+rectangle "Panne : reprise durable" as N6
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+N4 --> N5
+N2 --> N6 : panne
+N6 --> N2 : retry
+@enduml

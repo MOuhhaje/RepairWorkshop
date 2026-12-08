@@ -41,3 +41,6 @@ La base_calcul existante doit conserver une version de politique, sources, poste
 
 ## Consolidation sécurité v0.18
 [SEC-01/05/11/12](../security-design/README.md) : Database Session Driver et jeton opaque haché 24 h usage unique ; structures infrastructure distinctes à spécifier, journal append-only et preuves versionnées dans les structures existantes. 31 tables et 256 colonnes du MPD métier inchangées, aucun DDL. Formats exacts, privilèges et rétention ouverts.
+
+## Consolidation v0.19 — TR-01–16 / D44-A–F
+[Conception transactionnelle](../transaction-design/README.md) : 25 TX préservées, READ COMMITTED/verrous explicites, clés d'intention, outbox, rapprochement et révocation par génération. 48h par défaut, lot UTC, expiration/libération et relance chaque minute. Seuls compléments API : E30/E39/E48/E49/E54/E64/E68/E69/E70/E72 avec Idempotency-Key et E94. Paramètres candidats et autres arbitrages ouverts. Aucun code/test.

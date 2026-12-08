@@ -1,0 +1,17 @@
+@startuml
+top to bottom direction
+title DTR-08 — Rapprochement et révocation (v0.19)
+skinparam shadowing false
+rectangle "Précontrôle" as N0
+rectangle "Geste humain hors SQL" as N1
+rectangle "Confirmation / transaction" as N2
+rectangle "Commit confirmé ou incertain" as N3
+rectangle "Relecture / rapprochement si incertain" as N4
+rectangle "Désactivation : garde + génération" as N5
+rectangle "Ancienne session refusée / purge" as N6
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4 : incertain
+N5 --> N6 : TX02-A
+@enduml

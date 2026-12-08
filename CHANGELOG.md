@@ -1,5 +1,12 @@
 # Historique des modifications
 
+## 0.19 — 2026-12-08
+
+- Phase 4.8 : TR-01–16 et D44-A–F validées, 159 décisions et compléments ; READ COMMITTED, verrous ordonnés, rollback/retry borné, lot complet, CUMP atomique, finance, rapprochement humain, outbox, jobs, révocation génération et aucun replay automatique. 25 TX préservées.
+- D44 : 48h (172800 s) par défaut, UTC à la création effective du lot, libération restant et nouveau lot, scheduler chaque minute, priorité attente, suspension/reprise explicite. Catalogue tests requis ouvert.
+- OpenAPI v0.19 : Idempotency-Key obligatoire sur E30/39/48/49/54/64/68/69/70/72 ; API-E94 PATCH reservation-duration G seul ; 94 opérations, 75 chemins, 119 schémas. 83 anciens blocs identiques, 10 seuls modifiés par paramètre ; aucun ETag/If-Match. FE-O05 résolu contractuellement.
+- 15 documents, DTR-01–08 PlantUML/SVG, 27 TRT candidats ; 31 tables/256 colonnes, 42 CU, 100 T, 16 FET et 20 SEC-T préservés ; structures techniques et bornes/rétention/paramètres d'exploitation ouverts. Pas de parseur YAML/validation OpenAPI complète, compilation PlantUML, code, migration, installation ou test. Prochaine phase 4.9.
+
 ## UX/UI — prototype v0.6 (2026-12-08)
 
 - PT-01–10 explicitement validées ; première version autonome HTML/CSS/JS sous docs/05-ux-ui/prototype, 27 gabarits nominaux, cinq comptes démo, données en mémoire, navigation par fragments FE-02.

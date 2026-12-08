@@ -23,3 +23,6 @@ API-01–12 inchangées ; API-E93 approuvée comme exception strictement conditi
 
 ## Consolidation sécurité v0.18
 [SEC-01–12](../security-design/10-security-decisions.md) validées : principes session, preuve, autorisation et audit. Aucun changement OpenAPI v0.17 ni nouvelle route ; droits fins, changement e-mail, représentation preuves, limites chiffrées et modalités techniques restent ouverts. Les mentions de report 4.7 sont précisées par le registre SEC, sans réouvrir API-01–12/FE-11.
+
+## Consolidation v0.19 — TR-01–16 / D44-A–F
+[Conception transactionnelle](../transaction-design/README.md) : 25 TX, READ COMMITTED et verrous explicites, clés d'intention, outbox, réconciliation, révocation génération. 48h par défaut, lot UTC, expiration/libération et relance chaque minute. Seuls compléments API : E30, E39, E48, E49, E54, E64, E68, E69, E70, E72 avec Idempotency-Key et E94. Autres arbitrages ouverts. Aucun code/test.

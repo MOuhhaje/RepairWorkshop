@@ -22,3 +22,6 @@ Références : [Sanctum 13](https://laravel.com/docs/13.x/sanctum), [OpenAPI 3.1
 
 ## Complément FE-11
 API-E93 DELETE /api/v1/parts/{part} : ULID, session et CSRF, aucun corps ; G/S actifs ; 204 sans corps uniquement si aucun historique ni dépendance et physique/réservé nuls. 409 sinon ; 403 rôle incompatible, 404 absent/confidentiel. Vérification atomique + RESTRICT, aucun effacement en cascade. Aucun replay automatique ; relecture après succès, conflit ou résultat réseau incertain.
+
+## v0.19 — TR-10/D44-F
+Idempotency-Key requis sur E30, E39, E48, E49, E54, E64, E68, E69, E70, E72 seulement ; clé opaque par intention (1–128 caractères, choix de forme), 422 si absente/invalide, 409 si empreinte différente ou résultat ancien indisponible ; même clé/même commande renvoie le résultat initial autorisé si disponible. Aucun replay automatique. [Idempotence](../transaction-design/06-idempotency.md). E94 PATCH durée réserve (entier positif, secondes, 48 h par défaut, nouveaux lots), G actif, Settings 200. Bornes métier et rétention ouvertes ; aucun ETag/If-Match.

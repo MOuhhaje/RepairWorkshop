@@ -1,0 +1,26 @@
+# Phase 4.8 — Transactions, concurrence et fiabilité v0.19
+TR-01–16 et D44-A–F validées explicitement le 8 décembre 2026. 159 décisions et compléments (137 + 22). Base [v0.18](https://github.com/MOuhhaje/RepairWorkshop/tree/d33fc6d9be4135cebc8e4e9c4604f85e2df85416), export ultérieur conservé. 25 TX, 42 CU, 31 tables/256 colonnes métier et support, 17 enums, 87 RG, 100 T, 16 FET et 20 SEC-T conservés ; 27 TRT candidats. API v0.19 : 94 opérations, 75 chemins, 119 schémas ; dix headers Idempotency-Key et E94 exclusivement.
+- [01-transaction-architecture](01-transaction-architecture.md)
+- [02-isolation-locking](02-isolation-locking.md)
+- [03-transaction-boundaries](03-transaction-boundaries.md)
+- [04-stock-concurrency](04-stock-concurrency.md)
+- [05-reservation-policy-D44](05-reservation-policy-D44.md)
+- [06-idempotency](06-idempotency.md)
+- [07-financial-concurrency](07-financial-concurrency.md)
+- [08-physical-reconciliation](08-physical-reconciliation.md)
+- [09-outbox-jobs](09-outbox-jobs.md)
+- [10-session-concurrency](10-session-concurrency.md)
+- [11-errors-recovery](11-errors-recovery.md)
+- [12-concurrency-tests](12-concurrency-tests.md)
+- [13-traceability-matrix](13-traceability-matrix.md)
+- [14-transaction-decisions](14-transaction-decisions.md)
+## Diagrammes
+- DTR-01 — Cycle transactionnel : [PlantUML](diagrams/DTR-01.puml) · [SVG](diagrams/DTR-01.svg)
+- DTR-02 — Ordre des verrous : [PlantUML](diagrams/DTR-02.puml) · [SVG](diagrams/DTR-02.svg)
+- DTR-03 — Réservation complète : [PlantUML](diagrams/DTR-03.puml) · [SVG](diagrams/DTR-03.svg)
+- DTR-04 — Idempotence : [PlantUML](diagrams/DTR-04.puml) · [SVG](diagrams/DTR-04.svg)
+- DTR-05 — Finance : [PlantUML](diagrams/DTR-05.puml) · [SVG](diagrams/DTR-05.svg)
+- DTR-06 — Outbox : [PlantUML](diagrams/DTR-06.puml) · [SVG](diagrams/DTR-06.svg)
+- DTR-07 — Cycle D44 : [PlantUML](diagrams/DTR-07.puml) · [SVG](diagrams/DTR-07.svg)
+- DTR-08 — Rapprochement et révocation : [PlantUML](diagrams/DTR-08.puml) · [SVG](diagrams/DTR-08.svg)
+Sources : [BK](../backend-design/03-frontieres-et-dependances.md), [BD](../database-design/05-integrite-et-projections.md), [D38](../backend-design/06-arbitrages-D38.md), [SEC](../security-design/10-security-decisions.md), [API](../api-design/README.md), [règles](../../02-requirements/00-decisions-regles-metier.md), [tests](../../02-requirements/06-test-plan.md). Aucun code, DDL, compilation PlantUML ou test exécuté. Prochaine phase 4.9.

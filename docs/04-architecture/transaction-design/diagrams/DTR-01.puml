@@ -1,0 +1,17 @@
+@startuml
+top to bottom direction
+title DTR-01 — Cycle transactionnel (v0.19)
+skinparam shadowing false
+rectangle "Requête et contrôle initial" as N0
+rectangle "BEGIN / verrous / relecture" as N1
+rectangle "Gardes valides ?" as N2
+rectangle "Écritures + preuve + outbox" as N3
+rectangle "COMMIT / succès" as N4
+rectangle "ROLLBACK / refus ou panne" as N5
+N0 --> N1
+N1 --> N2
+N2 --> N3 : oui
+N3 --> N4 : succès
+N2 --> N5 : non
+N3 --> N5 : erreur
+@enduml

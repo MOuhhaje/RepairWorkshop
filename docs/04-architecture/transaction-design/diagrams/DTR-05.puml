@@ -1,0 +1,16 @@
+@startuml
+top to bottom direction
+title DTR-05 — Concurrence financière (v0.19)
+skinparam shadowing false
+rectangle "Deux commandes même dossier" as N0
+rectangle "Verrou dossier / situation / paiement" as N1
+rectangle "A relit dette 850" as N2
+rectangle "A paiement / COMMIT" as N3
+rectangle "B obtient verrou / dette 0" as N4
+rectangle "B refus : aucun second paiement" as N5
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4 : libération
+N4 --> N5
+@enduml

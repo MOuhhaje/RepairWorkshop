@@ -45,3 +45,6 @@ Contributions documentaires et tests existants, pas preuve de réalisation. Matr
 
 ## Sécurité et preuves v0.18
 [SEC-01–12 ↔ CU/API/ENF/CT/T et SEC-T](security-design/09-traceability-matrix.md). Aucune modification des référentiels, 20 scénarios locaux candidats, aucune preuve d’exécution.
+
+## Transactions v0.19
+[TR-01–16/D44-A–F ↔ TX/API/RG/EF/T/CT](transaction-design/13-traceability-matrix.md). 25 TX conservées ; 27 TRT candidats ; aucun test. E94 et en-tête sur dix opérations seuls compléments API.

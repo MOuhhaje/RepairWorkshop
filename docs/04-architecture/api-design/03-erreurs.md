@@ -41,3 +41,11 @@
 | 503 | SERVICE_UNAVAILABLE | Indisponibilité ; pas de retry aveugle sur geste réel |
 
 Les conflits d’unicité email/référence peuvent être 409 `DUPLICATE_REFERENCE` ou `DUPLICATE_EMAIL` (proposition ; ne pas divulguer existence du compte dans parcours publics au-delà du besoin métier). 405 méthode non admise, 415 type de contenu non admis : réponses Problem Details gérées globalement, pas répétées dans chaque opération.
+
+## v0.19 — TR-10
+| HTTP | Code | Signification |
+|---|---|---|
+| 409 | IDEMPOTENCY_KEY_REUSED | Même acteur/opération/clé, cible ou contenu différent |
+| 409 | IDEMPOTENCY_RESULT_UNAVAILABLE | Résultat connu mais non restituable techniquement ; rapprochement, pas de réexécution |
+| 422 | VALIDATION_FAILED | Idempotency-Key manquante/invalide sur les dix opérations, ou durée E94 invalide |
+Droits courants contrôlés avant restitution ; 401/403/404 existants. Aucun nouveau code HTTP ; réponses Error409/422 existantes.

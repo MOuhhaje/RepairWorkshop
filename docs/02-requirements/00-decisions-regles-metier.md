@@ -179,3 +179,6 @@ Annulation CU-42 : avant travaux gérant/réceptionniste ; après démarrage gé
 D38-A–F validés en v0.15 : MAD DECIMAL(15,2), CUMP/coûts DECIMAL(19,6), Brick Math exact et HALF_UP (coût 6 décimales, poste MAD 2 puis somme), CUMP zéro si physique nul, ajustement positif au coût justifié/négatif au coût courant, remise fixe hors diagnostic par gérant sans seconde déduction automatique des frais réels, frais nets sans marge (pièces nettes au coût historique, main-d’œuvre effective en minutes au taux historique autorisé, pertes atelier non facturables), base de calcul détaillée versionnée. Plafond D27 et rectification D43 inchangés.
 
 [Registre détaillé](../04-architecture/backend-design/06-arbitrages-D38.md). D38 historique conservée ; aucune autre décision D modifiée.
+
+## Complément D44-A–F validé en v0.19
+D44 et RG85–86 sont précisés par la [politique de réservation](../04-architecture/transaction-design/05-reservation-policy-D44.md) : 48 h par défaut configurable G en secondes, début à création effective du lot, échéance stricte UTC, libération restant sans perte de l'accord ni des sorties, nouveau lot, relance chaque minute et après disponibilité, priorité attente, suspension si nécessaire et reprise T explicite. E94 autorisé. Catalogue tests requis, bornes métier et autres arbitrages restent ouverts. Aucun nouvel identifiant D/RG.

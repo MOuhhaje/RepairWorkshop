@@ -1,4 +1,4 @@
-# Catalogue des opérations REST — v0.17
+# Catalogue des opérations REST — v0.19
 
 Base [v0.15](https://github.com/MOuhhaje/RepairWorkshop/tree/aed95c372f9faa00f71b47f2feda8e391936a355). Les chemins sont complets, pas de DELETE générique ; exceptions CU05 pour fiche strictement sans compte, historique ni dépendance et CU23/FE-11 pour pièce inutilisée, sans historique ni dépendance, compteurs nuls. Codes API-E stables dans ce dossier ; priorité CU M/S/C. Les rôles sont des restrictions, jamais une garantie d’autorisation. Les requêtes sans corps ne transmettent aucun attribut autoritaire.
 
@@ -46,6 +46,7 @@ Base [v0.15](https://github.com/MOuhhaje/RepairWorkshop/tree/aed95c372f9faa00f71
 | API-E40 | POST | `/api/v1/quotes/{quote}/versions` | 17 | GR | ReviseQuote | RevisionInput | Version / 201 | Remplacement atomique D41 ; suspendre travaux concernés, libérer restant. | M |
 | API-E41 | GET | `/api/v1/workshop-settings` | 18 | G | GetWorkshopSettings | — | Settings / 200 |  | M |
 | API-E42 | PATCH | `/api/v1/workshop-settings/quote-validity` | 18 | G | SetQuoteValidity | ValiditeInput | Settings / 200 | Aucune modification historique ; durée réserve D44 ouverte. | M |
+| API-E94 | PATCH | `/api/v1/workshop-settings/reservation-duration` | 21 (support) | G | SetReservationDuration | ReservationDurationInput | Settings / 200 | D44-A/F ; positif en secondes, nouveaux lots uniquement, trace. | M |
 | API-E43 | PUT | `/api/v1/quote-versions/{version}/discount` | 19 | G | ApplyQuoteDiscount | RemiseInput | Version / 200 | Brouillon uniquement ; sinon créer nouvelle version. Hors diagnostic, plafond sous-total. | M |
 | API-E44 | GET | `/api/v1/parts/catalog` | 20 | T | ListPartsForRequest | — | PieceLimitée[] / 200 | Projection minimale ; demandes seulement sur dossier affecté. | M |
 | API-E45 | POST | `/api/v1/repair-cases/{repair_case}/part-requests` | 20 | T | RequestParts | DemandeInput | Demande / 201 | T affecté ; pas de sortie. | M |
@@ -185,3 +186,5 @@ Les anciens chemins sont retirés du contrat, sans alias de compatibilité ni re
 | `/api/v1/portail/profil` | `/api/v1/portal/profile` |
 | `/api/v1/portail/appareils` | `/api/v1/portal/devices` |
 | `/api/v1/portail/dossiers/{dossier}/paiements` | `/api/v1/portal/repair-cases/{repair_case}/payments` |
+
+TR-10 : Idempotency-Key obligatoire uniquement E30, E39, E48, E49, E54, E64, E68, E69, E70, E72 ; [sémantique](../transaction-design/06-idempotency.md). E42 reste limité à la validité des devis ; sa mention historique D44 ouverte est précisée par E94.

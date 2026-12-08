@@ -1,0 +1,19 @@
+@startuml
+top to bottom direction
+title DTR-04 — Idempotence (v0.19)
+skinparam shadowing false
+rectangle "Commande + clé / acteur autorisé" as N0
+rectangle "UNIQUE acteur / opération / clé" as N1
+rectangle "Nouvelle clé ?" as N2
+rectangle "Écritures + résultat / commit" as N3
+rectangle "Même empreinte et accès courant ?" as N4
+rectangle "Retour résultat autorisé" as N5
+rectangle "409 / rapprochement" as N6
+N0 --> N1
+N1 --> N2
+N2 --> N3 : oui
+N2 --> N4 : non
+N3 --> N5 : commit
+N4 --> N5 : oui
+N4 --> N6 : non
+@enduml

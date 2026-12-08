@@ -244,7 +244,7 @@ Settings : Singleton atelier ; identifiant technique
 | --- | --- | --- | --- |
 | id | TINYINT UNSIGNED | N | PK fixe 1, sans AUTO_INCREMENT |
 | duree_validite_devis_jours | INT UNSIGNED | N | DEFAULT 15 |
-| duree_reservation_secondes | INT UNSIGNED | Y | Unité candidate, aucune valeur par défaut ; doit être configurée avant réservation |
+| duree_reservation_secondes | INT UNSIGNED | Y | Secondes ; DEFAULT 172800 (48 h) D44-A ; NULL historique non configuré à régulariser avant réservation |
 
 **UNIQUE :** —. **Index candidats :** FK indexées ; PK.
 
@@ -395,7 +395,7 @@ Stock : Quantité réservée historiquement ; lot commun
 | quantite_initiale | INT UNSIGNED | N |  |
 | creee_le | DATETIME(6) | N |  |
 | reference_operation | VARCHAR(64) | N | Identifiant lot, non unique seul ; idempotence 4.8 |
-| expire_le | DATETIME(6) | N | Échéance candidate D44, politique à confirmer |
+| expire_le | DATETIME(6) | N | Échéance UTC du lot : creee_le + durée snapshot D44-B ; non modifiable rétroactivement |
 | version_id | BIGINT UNSIGNED | N | FK → versions_devis.id ;  |
 | dossier_id | BIGINT UNSIGNED | N | FK → dossiers_reparation.id ;  |
 | piece_id | BIGINT UNSIGNED | N | FK → pieces.id ;  |
@@ -557,3 +557,6 @@ La cible polymorphe n'a pas de FK SQL universelle : contrôler type, existence e
 
 DECIMAL(15,2) pour MAD et DECIMAL(19,6) pour CUMP/coûts unitaires historiques (D38-A). Brick Math exact, HALF_UP : six décimales au CUMP, deux par poste facturable puis somme exacte. Pas de FLOAT/DOUBLE ou arrondi implicite. Plages métier, limites quantités et compatibilité réelle à tester.
 La base_calcul existante doit conserver une version de politique, sources, postes, autorisations, durée effective en minutes et taux historique lorsqu'applicable, coûts, arrondis et plafond ; rectification conserve avant/après. Les colonnes supplémentaires duree_minutes, taux_horaire_snapshot et unite_tarification restent candidates ; choix entre colonnes et preuves structurées non validé. 31 tables et 256 colonnes inchangées ; aucune migration. [Politique D38](../backend-design/06-arbitrages-D38.md).
+
+
+[Politique D44-A–F](../transaction-design/05-reservation-policy-D44.md). 31 tables et 256 colonnes conservées ; structures techniques hors MPD, aucun DDL.

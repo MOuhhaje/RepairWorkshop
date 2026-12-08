@@ -34,3 +34,6 @@ Validation explicite le 8 décembre 2026. Les détails ci-dessous non repris dan
 | SEC-O11 | CT-09, charte/variantes, O11/O12, fiscalité et autres modalités D45 | inchangés |
 
 D38-A–F, D39–45, AT, AG, BD, BK, API et FE validés préservés. Aucune extension API ou MPD métier validée.
+
+## Consolidation v0.19 — TR-01–16 / D44-A–F
+[Conception transactionnelle](../transaction-design/README.md) : 25 TX préservées, READ COMMITTED/verrous explicites, clés d'intention, outbox, rapprochement et révocation par génération. 48h par défaut, lot UTC, expiration/libération et relance chaque minute. Seuls compléments API : E30/E39/E48/E49/E54/E64/E68/E69/E70/E72 avec Idempotency-Key et E94. Paramètres candidats et autres arbitrages ouverts. Aucun code/test.

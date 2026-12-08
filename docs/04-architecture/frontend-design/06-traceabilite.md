@@ -94,3 +94,6 @@ Les liens UX viennent de la matrice CU↔WF v0.4, un MF par WF. Les opérations 
 | 21–26 | Git, README, conception 3–6 pages (état JS et tableau inclus ici), équipe et bilan à finaliser phases 6/10 ; aucun droit d'individualisation présumé |
 
 FE-11 : API-E93 couvre CU-23 / EF-17 / CA-17 / RG05/RG26 / CT-03 ; FET-11 complété par cas 204/409/403/404 ; tests serveur à spécifier. T41 concerne une libération de réservation et ne couvre pas cette suppression. Aucun test exécuté.
+
+## v0.19
+E94 ↔ MF-11 / settings / CU-21 support / RG85 / EF-38/39 / T97/98. 94 opérations, 86 thunks candidats + 8 transports locaux. TR-10 sur dix opérations, FET-07 et TRT20/21 ; aucune implémentation.

@@ -1,0 +1,19 @@
+@startuml
+top to bottom direction
+title DTR-03 — Réservation complète (v0.19)
+skinparam shadowing false
+rectangle "TX09 accord valide" as N0
+rectangle "Verrou dossier / version / pièces" as N1
+rectangle "Preuve / besoins complets" as N2
+rectangle "Toutes références suffisantes ?" as N3
+rectangle "Lot complet / prêt si admissible" as N4
+rectangle "Aucun nouveau lot / attente" as N5
+rectangle "COMMIT accord et résultat" as N6
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4 : oui
+N3 --> N5 : non
+N4 --> N6
+N5 --> N6
+@enduml

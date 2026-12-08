@@ -1,9 +1,9 @@
 openapi: 3.1.2
 info:
   title: RepairWorkshop — API REST
-  version: '0.17'
+  version: '0.19'
   description: Phase 4.5 validée (API-01–API-12). Base v0.15 aed95c3. Routes anglaises kebab-case, propriétés JSON snake_case
-    (vocabulaire métier conservé), aucune implémentation. Preuves, sécurité, idempotence et politiques D44 restent ouvertes. Complément FE-11 - API-E93 DELETE conditionnel des pièces.
+    (vocabulaire métier conservé), aucune implémentation. Compléments FE-11 (API-E93), TR-10 (Idempotency-Key sur dix opérations) et D44-F (API-E94). Formats de preuves et modalités résiduelles ouverts.
 servers:
 - url: /
   description: Même origine (AG-07), pas de domaine imposé
@@ -1664,6 +1664,7 @@ paths:
         '503':
           $ref: '#/components/responses/Error503'
       parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
       - name: repair_case
         in: path
         required: true
@@ -2198,6 +2199,7 @@ paths:
         '503':
           $ref: '#/components/responses/Error503'
       parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
       - name: repair_case
         in: path
         required: true
@@ -2435,6 +2437,58 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/ValiditeInput'
+  /api/v1/workshop-settings/reservation-duration:
+    patch:
+      operationId: SetReservationDuration
+      summary: SetReservationDuration
+      description: Gérant actif. D44-A/F, durée positive en secondes (48 h par défaut), nouveaux lots uniquement ; changement tracé.
+      x-endpoint-id: API-E94
+      x-cu:
+      - CU-21
+      x-priority: M
+      x-policy-scope: Gérant actif
+      security:
+      - sessionCookie: []
+        csrfHeader: []
+      responses:
+        '200':
+          description: Opération confirmée / lecture
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Settings'
+                required:
+                - data
+                additionalProperties: false
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '419':
+          $ref: '#/components/responses/Error419'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReservationDurationInput'
   /api/v1/quote-versions/{version}/discount:
     put:
       operationId: ApplyQuoteDiscount
@@ -2823,6 +2877,7 @@ paths:
         '503':
           $ref: '#/components/responses/Error503'
       parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
       - name: repair_case
         in: path
         required: true
@@ -2880,6 +2935,7 @@ paths:
         '503':
           $ref: '#/components/responses/Error503'
       parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
       - name: reservation
         in: path
         required: true
@@ -3209,6 +3265,8 @@ paths:
           $ref: '#/components/responses/Error500'
         '503':
           $ref: '#/components/responses/Error503'
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
       requestBody:
         required: true
         content:
@@ -3881,6 +3939,7 @@ paths:
         '503':
           $ref: '#/components/responses/Error503'
       parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
       - name: repair_case
         in: path
         required: true
@@ -4120,6 +4179,7 @@ paths:
         '503':
           $ref: '#/components/responses/Error503'
       parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
       - name: financial_situation
         in: path
         required: true
@@ -4178,6 +4238,7 @@ paths:
         '503':
           $ref: '#/components/responses/Error503'
       parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
       - name: financial_situation
         in: path
         required: true
@@ -4236,6 +4297,7 @@ paths:
         '503':
           $ref: '#/components/responses/Error503'
       parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
       - name: payment
         in: path
         required: true
@@ -4341,6 +4403,7 @@ paths:
         '503':
           $ref: '#/components/responses/Error503'
       parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
       - name: repair_case
         in: path
         required: true
@@ -5275,7 +5338,28 @@ paths:
           default: desc
           description: Ordre sur clé métier fixe par collection ; tie-break interne.
 components:
+  parameters:
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      description: Clé opaque par intention, non secrète. Même acteur/opération/clé et même cible/corps normalisés retourne le résultat initial autorisé si disponible ; contenu différent ou résultat ancien indisponible donne 409. Absence ou forme invalide donne 422. Aucun replay automatique ni second geste physique.
+      schema:
+        type: string
+        minLength: 1
+        maxLength: 128
   schemas:
+    ReservationDurationInput:
+      type: object
+      properties:
+        duree_reservation_secondes:
+          type: integer
+          minimum: 1
+          maximum: 4294967295
+          description: Secondes, 172800 par défaut pour les nouveaux lots ; borne métier à confirmer, échéance représentable requise.
+      required:
+      - duree_reservation_secondes
+      additionalProperties: false
     ULID:
       type: string
       pattern: ^[0-7][0-9A-HJKMNP-TV-Z]{25}$

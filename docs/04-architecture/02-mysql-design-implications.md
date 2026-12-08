@@ -43,3 +43,6 @@ Ces mécanismes sont des options de conception, non des décisions AT supplémen
 [MLD/MPD et BD-01–BD-12](database-design/README.md) prévalent sur les options initiales : InnoDB, BIGINT/ULID, colonnes générées et FK composites retenues ; paiement invalide_le synchronisé ; compteurs stock ; journal générique D32 ; DATETIME(6) UTC. Les tables de garde alternatives ne sont pas retenues pour BD-05/06. Les expressions exactes restent candidates à prototyper ; tailles DECIMAL validées en v0.15 (D38-A), aucune cadence/durée par défaut de réservation (D44). Aucune migration.
 
 D38-A–F validés : DECIMAL(15,2) MAD, DECIMAL(19,6) coûts, Brick Math HALF_UP par poste, CUMP zéro si physique nul, remise fixe hors diagnostic, frais nets sans marge et base de calcul versionnée. [D38](backend-design/06-arbitrages-D38.md).
+
+## Consolidation v0.19
+[TR-02–05](transaction-design/02-isolation-locking.md) : READ COMMITTED, verrous explicites ordonnés, rollback complet et retry technique borné ; paramètres et validation MySQL réelle ouverts. D44-A–F fixent 48h (172800 s), lots et relances ; [politique](transaction-design/05-reservation-policy-D44.md).

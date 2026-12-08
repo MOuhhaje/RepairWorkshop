@@ -148,3 +148,9 @@ AUTH ne donne aucun accès métier. C_NV limité à vérification. DOC : autres 
 
 
 FE-11 : API-E93 ↔ CU-23 / EF-17 / CA-17 / RG05, RG26 / CT-03 ; tests serveur à spécifier ; aucun nouveau TX numéroté. Vérification et suppression atomiques, concurrence détaillée en 4.8.
+
+## v0.19 — E94 et TR-10
+| API | CU / module | D / RG / EF | TX | Tests | Rôle |
+|---|---|---|---|---|---|
+| API-E94 | CU-21 support, Settings / MF-11 | D44-A/F, RG85, EF-38/39 | locale | T97/T98 | G seul |
+E30, E39, E48, E49, E54, E64, E68, E69, E70, E72 : TR-09/10, API-10, TRT20/21, FET-07, garde de rôle inchangée. E94 complète D44 sans nouveau CU ; CU-18 reste validité devis. 94 opérations / 75 chemins. Aucun test.

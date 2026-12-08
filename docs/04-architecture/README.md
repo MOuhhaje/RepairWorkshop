@@ -1,4 +1,4 @@
-# Phase 4 — Architecture technique (v0.18)
+# Phase 4 — Architecture technique (v0.19)
 
 Phase 4.1 validée le 8 décembre 2026 : AT-01–AT-16, sur la base du [référentiel v0.11](https://github.com/MOuhhaje/RepairWorkshop/tree/4695101f6147eb47e02d99189a13650eef638093/docs). Phase 4.2 validée le 8 décembre 2026 : AG-01–AG-12, base [v0.12](https://github.com/MOuhhaje/RepairWorkshop/tree/6c1bf3163bbd03027fcf9ebf6c770aa32c461aab/docs). Phase 4.3 validée le 8 décembre 2026 : BD-01–BD-12, base [v0.13](https://github.com/MOuhhaje/RepairWorkshop/tree/add303705e59da2583aba139d013879d2077055e/docs). Les 45 décisions métier, 87 RG, 46 EF, 34 ENF, 26 CT, 46 CA, 100 scénarios et 42 CU restent inchangés.
 
@@ -25,16 +25,16 @@ Phase 4.1 validée le 8 décembre 2026 : AT-01–AT-16, sur la base du [référe
 | 4.5 | API REST, contrats, erreurs | Validés et publiés — API-01–12 |
 | 4.6 | Architecture React/Redux | Validée et publiée — FE-01–12 |
 | 4.7 | Sécurité et preuve | Validée et publiée — SEC-01–12 ; détails ouverts |
-| 4.8 | Transactions, concurrence, stock et relances | À concevoir |
+| 4.8 | Transactions, concurrence, stock et relances | Validée et publiée — TR-01–16, D44-A–F |
 | 4.9 | Qualité, tests, sauvegardes, CI/CD | À concevoir |
 
-Aucun code, migration, Dockerfile, compose.yaml, workflow ou installation créé. Les choix de détail et versions correctives ne sont pas validés ; aucun test exécuté. L'architecture globale est validée ; Apache + PHP retenu. La topologie précise, images et configurations restent à spécifier. Modèle MySQL validé, 31 tables dont journal technique générique ; DATETIME(6) UTC et tailles DECIMAL validées. Contrats API validés en v0.16 et complétés uniquement par API-E93 en v0.17 ; architecture frontend validée. SEC-01–12 validées en v0.18 ; API v0.17 et MPD métier inchangés. Prochaine étape : 4.8 — transactions, concurrence et fiabilité.
+Aucun code, migration, Dockerfile, compose.yaml, workflow ou installation créé. Les choix de détail et versions correctives ne sont pas validés ; aucun test exécuté. L'architecture globale est validée ; Apache + PHP retenu. La topologie précise, images et configurations restent à spécifier. Modèle MySQL validé, 31 tables dont journal technique générique ; DATETIME(6) UTC et tailles DECIMAL validées. Contrats API validés en v0.16 et complétés uniquement par API-E93 en v0.17 ; architecture frontend validée. SEC-01–12 validées en v0.18 ; API v0.17 et MPD métier inchangés. TR-01–16 et D44-A–F validées v0.19 ; OpenAPI v0.19 (94 opérations, 75 chemins). Prochaine étape : 4.9 — qualité, tests, déploiement et exploitation.
 
 - [Architecture backend v0.15](backend-design/README.md)
 - [Arbitrages D38-A–F](backend-design/06-arbitrages-D38.md)
 - [Traçabilité BK](backend-design/07-traceabilite-et-validation.md)
 
-- [API REST v0.17](api-design/README.md)
+- [API REST v0.19](api-design/README.md)
 - [OpenAPI 3.1.2](api-design/openapi.yaml)
 - [Traçabilité API](api-design/04-traceabilite.md)
 
@@ -45,3 +45,7 @@ Aucun code, migration, Dockerfile, compose.yaml, workflow ou installation créé
 - [Sécurité et preuves v0.18](security-design/README.md)
 - [Registre SEC et écarts](security-design/10-security-decisions.md)
 - [Traçabilité SEC](security-design/09-traceability-matrix.md)
+
+- [Transactions et fiabilité v0.19](transaction-design/README.md)
+- [Registre TR/D44](transaction-design/14-transaction-decisions.md)
+- [Traçabilité TR](transaction-design/13-traceability-matrix.md)

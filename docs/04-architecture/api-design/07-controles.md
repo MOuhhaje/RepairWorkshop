@@ -11,3 +11,6 @@
 
 ## Contrôle différentiel v0.17
 93 opérations, 74 chemins, 118 schémas, 17 enums ; 1293 références internes résolues. Comparaison structurelle YAML : les 92 opérations précédentes et tous les composants sont identiques ; ajout unique DELETE sur chemin existant. Aucun test HTTP ni validateur OpenAPI spécialisé exécuté.
+
+## Contrôle différentiel v0.19
+Contrôle textuel automatisé des blocs opérations : 93 → 94, 74 → 75 chemins, dix blocs modifiés uniquement par ajout de référence paramètre IdempotencyKey ; 83 blocs préexistants identiques. Ajout E94 et schéma ReservationDurationInput (119 schémas), paramètre partagé ; projection Settings et composants antérieurs préservés. Aucun parseur YAML/validateur OpenAPI spécialisé ni test HTTP exécuté pour cette version. Références nouvelles définies ; validation complète à faire.
