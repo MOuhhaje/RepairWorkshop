@@ -1,6 +1,8 @@
-# Galerie basse fidélité — premier lot (v0.2)
+# Galerie basse fidélité — 27 gabarits (v0.3)
 
 Croquis SVG desktop 1200 × 780, en niveaux de gris, données entièrement fictives. Les actions et éléments de navigation sont statiques. Les droits, préconditions et erreurs sont revalidés côté Laravel ; aucun nouveau droit métier. Sources : [DCU-01](../../03-uml/use-case-specifications/01-authentification.md), [DCU-02](../../03-uml/use-case-specifications/02-reception.md), [DCU-05](../../03-uml/use-case-specifications/05-stock.md), [DCU-08](../../03-uml/use-case-specifications/08-pilotage.md), [dictionnaire BD](../../04-architecture/database-design/02-dictionnaire.md), [KPI](../../02-requirements/07-mvp-scope.md).
+
+Sources complémentaires : [DCU-03 Diagnostic](../../03-uml/use-case-specifications/03-diagnostic.md), [DCU-04 Devis](../../03-uml/use-case-specifications/04-devis.md), [DCU-06 Interventions](../../03-uml/use-case-specifications/06-interventions.md), [DCU-07 Finance](../../03-uml/use-case-specifications/07-finance.md), [domaines et énumérations](../../04-architecture/database-design/03-domaines-enumerations.md).
 
 ## État du catalogue
 
@@ -14,10 +16,27 @@ Croquis SVG desktop 1200 × 780, en niveaux de gris, données entièrement ficti
 | WF-06 | Fiche client et appareils | [SVG](WF-06-fiche-client.svg) | Gérant, réceptionniste |
 | WF-07 | Liste des dossiers | [SVG](WF-07-liste-dossiers.svg) | Gérant, réceptionniste ; variante T WF-12 |
 | WF-08 | Nouveau dossier | [SVG](WF-08-nouveau-dossier.svg) | Gérant, réceptionniste |
-| WF-17 | Références pièces | [SVG](WF-17-pieces.svg) | Gérant, gestionnaire stock |
 | WF-09 | Workspace dossier | [SVG](WF-09-dossier.svg) | Réception (variantes G/T à faire) |
+| WF-10 | Comptes utilisateurs | [SVG](WF-10-utilisateurs.svg) | Gérant |
+| WF-11 | Paramètres et tarifs | [SVG](WF-11-parametres.svg) | Gérant |
+| WF-12 | Mes dossiers | [SVG](WF-12-mes-dossiers.svg) | Technicien affecté |
+| WF-13 | Diagnostic | [SVG](WF-13-diagnostic.svg) | Technicien affecté |
+| WF-14 | Devis et versions | [SVG](WF-14-devis.svg) | Gérant, réceptionniste |
+| WF-15 | Intervention | [SVG](WF-15-intervention.svg) | Technicien affecté |
+| WF-16 | Tests techniques | [SVG](WF-16-tests.svg) | Technicien affecté |
+| WF-17 | Références pièces | [SVG](WF-17-pieces.svg) | Gérant, gestionnaire stock |
+| WF-18 | Pièce et mouvements | [SVG](WF-18-mouvements.svg) | Gérant, gestionnaire stock |
+| WF-19 | Demandes et réservations | [SVG](WF-19-reservations.svg) | Gérant, gestionnaire stock |
+| WF-20 | Situation financière | [SVG](WF-20-finance.svg) | Gérant, réceptionniste |
+| WF-21 | Corrections financières | [SVG](WF-21-corrections.svg) | Gérant ; réceptionniste lecture autorisée |
+| WF-22 | Restitution | [SVG](WF-22-restitution.svg) | Gérant, réceptionniste |
+| WF-23 | Accueil client et appareils | [SVG](WF-23-portail.svg) | Client actif vérifié, propriétaire |
+| WF-24 | Suivi client | [SVG](WF-24-suivi-client.svg) | Client propriétaire |
+| WF-25 | Accord diagnostic | [SVG](WF-25-accord-diagnostic.svg) | Client propriétaire |
+| WF-26 | Décision sur le devis | [SVG](WF-26-decision-devis.svg) | Client propriétaire |
+| WF-27 | Documents et reçus | [SVG](WF-27-documents.svg) | Client propriétaire ; personnel autorisé |
 
-10/27 gabarits avec premier croquis ; lot A complet au niveau esquisse, WF-02 et WF-03 anticipés. Les autres variantes ne sont pas comptées comme réalisées.
+27/27 gabarits ont un premier croquis SVG desktop. Les variantes mobiles, erreurs, dialogues et déclinaisons par rôle ne sont pas comptées comme réalisées. Le catalogue reste une proposition, pas une validation utilisateur ni un engagement MVP.
 
 ## Spécifications
 
@@ -105,6 +124,159 @@ Croquis SVG desktop 1200 × 780, en niveaux de gris, données entièrement ficti
 ### WF-09 — Dossier
 
 Voir [spécification et croquis](WF-09-dossier.md).
+
+### WF-10 — Comptes utilisateurs
+
+![Comptes utilisateurs](WF-10-utilisateurs.svg)
+
+- **Traçabilité :** CU-04 / EF-03 / CA-03.
+- **Acteurs :** Gérant.
+- **Contenu et actions :** Liste comptes internes et clients ; création/modification interne, rôle interne unique ; activation/désactivation des deux types de comptes par gérant.
+- **Gardes et variantes :** Aucune suppression de compte ni choix multi-rôle. Compte désactivé : accès interdit, historique et affectation conservés. Protection dernier gérant et méthode de création du secret restent ouvertes.
+
+### WF-11 — Paramètres et tarifs
+
+![Paramètres et tarifs](WF-11-parametres.svg)
+
+- **Traçabilité :** CU-10,18 / EF-36,41,38 / CA-36,41,38.
+- **Acteurs :** Gérant.
+- **Contenu et actions :** Tarif positif par catégorie ; validité devis en jours (15 par défaut) ; durée réservation configurable distincte.
+- **Gardes et variantes :** Tarifs/durées modifiés sans altérer accords et échéances historiques. D44 : unité, défaut, expiration/relance à préciser ; aucune valeur inventée.
+
+### WF-12 — Mes dossiers
+
+![Mes dossiers](WF-12-mes-dossiers.svg)
+
+- **Traçabilité :** CU-08,37 / EF-08,26 / CA-08,26.
+- **Acteurs :** Technicien affecté.
+- **Contenu et actions :** Liste des seuls dossiers affectés ; recherche et avancement ; détail et prochaine action.
+- **Gardes et variantes :** Pas de création, réaffectation ou filtre sur d'autres techniciens. Le serveur contrôle périmètre et activité ; le double filtre académique statut/technicien est illustré dans WF-07.
+
+### WF-13 — Diagnostic
+
+![Diagnostic](WF-13-diagnostic.svg)
+
+- **Traçabilité :** CU-12 / EF-09,32 / CA-09,32.
+- **Acteurs :** Technicien affecté.
+- **Contenu et actions :** Accord propriétaire en lecture, tarif historique, constats, conclusion, investigations tracées, finaliser diagnostic logique unique.
+- **Gardes et variantes :** Sans accord, technicien non affecté/inactif, fin incompatible : refus ; commencé ≠ réalisé. Pas de double facturation. La communication du tarif est distincte dans WF-09/25.
+
+### WF-14 — Devis et versions
+
+![Devis et versions](WF-14-devis.svg)
+
+- **Traçabilité :** CU-13,14,17,19,35 / EF-10,11,13,42,28 / CA-10,11,13,42,28.
+- **Acteurs :** Gérant, réceptionniste.
+- **Contenu et actions :** Brouillon de version courante, diagnostic inclus une fois, lignes, total, remise gérant seul, soumission et historique ; impression via WF-27.
+- **Gardes et variantes :** Diagnostic préalable ; contenu commercial figé dès soumission. Révision = nouvelle version du même devis, remplacement atomique et accord renouvelé. Dernier accepté conservé comme plafond. Format de remise et précision D38 ouverts. Réceptionniste sans contrôle remise.
+
+### WF-15 — Intervention
+
+![Intervention](WF-15-intervention.svg)
+
+- **Traçabilité :** CU-20,26 / EF-14,19,15 / CA-14,19,15.
+- **Acteurs :** Technicien affecté.
+- **Contenu et actions :** Planification, demande de pièces, contrôles accord/diagnostic/affectation/réserves/sorties, début effectif explicite, observations, suspension et terminaison.
+- **Gardes et variantes :** Pas de début implicite après planification ou sortie. Reprise suspendue sous gardes ; nouvelle intervention si terminée et reprise admissible ; même technicien. Aucun acte technique après annulation ; nouvelle demande hors accord déclenche révision.
+
+### WF-16 — Tests techniques
+
+![Tests techniques](WF-16-tests.svg)
+
+- **Traçabilité :** CU-27 / EF-16 / CA-16.
+- **Acteurs :** Technicien affecté.
+- **Contenu et actions :** Tests requis par catégorie (libellés fictifs), résultats, succès ou reprise ou échec définitif.
+- **Gardes et variantes :** Tous tests requis réussis avant SUCCES ; test échoué n'est pas ECHEC définitif ; INTERROMPU distinct. Intervention terminée non réouverte par test ; catalogue ouvert.
+
+### WF-18 — Pièce et mouvements
+
+![Pièce et mouvements](WF-18-mouvements.svg)
+
+- **Traçabilité :** CU-24,25 / EF-18,40,46,20 / CA-18,40,46,20.
+- **Acteurs :** Gérant, gestionnaire stock.
+- **Contenu et actions :** Quantités physique/réservé/disponible, CUMP, mouvements historiques, formulaire contextuel entrée/sortie/retour/perte/ajustement.
+- **Gardes et variantes :** Sortie liée à réserve valide et intervention autorisée ; retour/perte liée à sortie originale. Retour utilisable réintègre physique ; perte déjà sortie ne décrémente pas une seconde fois. Coût historique immuable, précision D38 ouverte.
+
+### WF-19 — Demandes et réservations
+
+![Demandes et réservations](WF-19-reservations.svg)
+
+- **Traçabilité :** CU-20,21,22 / EF-19,38,39 / CA-19,38,39.
+- **Acteurs :** Gérant, gestionnaire stock.
+- **Contenu et actions :** Demandes de pièces, lot complet, disponibilité par référence, relance, réservations et reste non sorti, sortie et libération contextuelles.
+- **Gardes et variantes :** Demande seule ne modifie pas stock. Si une référence manque, aucune nouvelle réserve partielle ; accord conservé. Réserve valide pour sortie/démarrage, aucun changement physique à réservation/libération. D44 reste à préciser.
+
+### WF-20 — Situation financière
+
+![Situation financière](WF-20-finance.svg)
+
+- **Traçabilité :** CU-28,29,30 / EF-33,34,21 / CA-33,34,21.
+- **Acteurs :** Gérant, réceptionniste.
+- **Contenu et actions :** État illustré : situation finalisée positive ; base historique, diagnostic et frais admissibles, solde exigible, paiement intégral en espèces. Variante avant finalisation : issue connue, frais justifiés, plafond et action finaliser.
+- **Gardes et variantes :** Avant finalisation, absence de situation ≠ zéro et encaissement interdit. Montant final nul : aucune transaction. Échec/interruption : frais admissibles sous dernier accepté ; diagnostic seul si aucun devis accepté. Pas de paiement partiel, acompte, excédent, en ligne ou double paiement. Recontrôle avant remise puis écriture.
+
+### WF-21 — Corrections financières
+
+![Corrections financières](WF-21-corrections.svg)
+
+- **Traçabilité :** CU-29,31,32 / EF-34,22,43 / CA-34,22,43.
+- **Acteurs :** Gérant ; réceptionniste lecture autorisée.
+- **Contenu et actions :** Deux historiques distincts : rectification montant et correction paiement. Rectification G seul avant tout historique paiement/restitution/clôture avec ancien/nouveau, motif et preuves ; correction G seul sur original.
+- **Gardes et variantes :** Annulation fictive sans sortie espèces et dette maintenue ; remboursement réel intégral avec maintien/abandon intégral motivé. Aucun double remboursement ni rectification après paiement corrigé. Clôture/résultat/restitution préservés. Variante réceptionniste sans actions.
+
+### WF-22 — Restitution
+
+![Restitution](WF-22-restitution.svg)
+
+- **Traçabilité :** CU-33 / EF-23,35 / CA-23,35.
+- **Acteurs :** Gérant, réceptionniste.
+- **Contenu et actions :** Contrôle issue connue, situation créée, solde nul, tests requis si succès, réserves non sorties inutiles, confirmation de remise réelle et clôture.
+- **Gardes et variantes :** Refus si dette, situation absente, issue inconnue, tests manquants si succès ou déjà restitué. Zéro finalisé sans paiement admis. Concurrence rectification à recontrôler ; pas de remise fictive.
+
+### WF-23 — Accueil client et appareils
+
+![Accueil client et appareils](WF-23-portail.svg)
+
+- **Traçabilité :** CU-34 / EF-24 / CA-24.
+- **Acteurs :** Client actif vérifié, propriétaire.
+- **Contenu et actions :** Appareils/dossiers propres, décision en attente, accès au suivi.
+- **Gardes et variantes :** Aucun compte tiers ni ancien historique non lié ; aucun dossier : état vide informatif ; aucune création d'appareil/dossier par client.
+
+### WF-24 — Suivi client
+
+![Suivi client](WF-24-suivi-client.svg)
+
+- **Traçabilité :** CU-34,39 / EF-24,29 / CA-24,29.
+- **Acteurs :** Client propriétaire.
+- **Contenu et actions :** Avancement, résultat, finance et restitution distincts, chronologie client proposée, devis et paiements en lecture.
+- **Gardes et variantes :** Ne pas exposer journal interne, coût CUMP, frais privés ou données d'autrui ; droits de lecture précis à valider. Notification facultative. Pas de paiement en ligne ni changement de statut.
+
+### WF-25 — Accord diagnostic
+
+![Accord diagnostic](WF-25-accord-diagnostic.svg)
+
+- **Traçabilité :** CU-11 / EF-37,32 / CA-37,32.
+- **Acteurs :** Client propriétaire.
+- **Contenu et actions :** Montant présenté, conditions, confirmation numérique explicite, horodatage serveur et preuve immuable après succès.
+- **Gardes et variantes :** Aucun accord par tiers/personnel, après fin explicite ou montant périmé. Tarif changé : re-présenter et demander nouvel accord. Retour sans accord ne déclenche aucun diagnostic ni clôture automatique.
+
+### WF-26 — Décision sur le devis
+
+![Décision sur le devis](WF-26-decision-devis.svg)
+
+- **Traçabilité :** CU-15,16 / EF-12,41 / CA-12,41.
+- **Acteurs :** Client propriétaire.
+- **Contenu et actions :** Version en vigueur soumise, détail, total et échéance, confirmation accepter/refuser. Après décision, lecture seule avec état ; impression si autorisée.
+- **Gardes et variantes :** Une décision terminale par version strictement avant échéance serveur. Expiré/remplacé/déjà décidé/fin explicite/inactif : refus. Accord conservé si stock incomplet ; refus ne clôture pas le dossier.
+
+### WF-27 — Documents et reçus
+
+![Documents et reçus](WF-27-documents.svg)
+
+- **Traçabilité :** CU-35 / EF-28 / CA-28.
+- **Acteurs :** Client propriétaire ; personnel autorisé.
+- **Contenu et actions :** Liste et aperçu imprimable des devis/versions et reçus historiques, état des corrections, MAD deux décimales.
+- **Gardes et variantes :** Pas de reçu sans encaissement, y compris zéro dû ; document corrigé garde original et état actuel. Droits fins et modèle documentaire ouverts, aucune garantie fiscale.
 
 ## États UI communs (spécification, pas encore planches)
 
