@@ -1,5 +1,11 @@
 # Historique des modifications
 
+## UX/UI — prototype v0.6 (2026-12-08)
+
+- PT-01–10 explicitement validées ; première version autonome HTML/CSS/JS sous docs/05-ux-ui/prototype, 27 gabarits nominaux, cinq comptes démo, données en mémoire, navigation par fragments FE-02.
+- Parcours nominal simulé, gardes et confirmations, filtres URL, quatre états de listes et option de réponse incertaine ; huit groupes d'assertions du moteur réussis. Aucune recette navigateur ni test de production.
+- Couverture PX partielle, CRUD et variantes critiques à compléter ; charte et validation UX finale ouvertes. Aucune modification API, MPD, architecture ou règles métier de production.
+
 ## 0.18 — 2026-12-08
 
 - Phase 4.7 : SEC-01–12 validées ; Database Session Driver, 30 min inactivité/8 h absolues, rotation/révocation, Argon2id 15–128, Sanctum sans replay, jeton opaque haché 24 h usage unique, limitation anti-abus (seuils candidats), dernier gérant, RBAC/scope/Policies, projections minimales, défense multicouche, preuves versionnées atomiques et journal append-only.
