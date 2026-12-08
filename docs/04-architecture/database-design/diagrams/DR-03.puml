@@ -1,0 +1,163 @@
+@startuml
+hide methods
+skinparam shadowing false
+left to right direction
+title DR-03 — Stock et interventions (v0.14)
+entity "pieces" as pieces {
+  *id : BIGINT UNSIGNED [PK]
+  *public_id : CHAR(26) CHARACTER SET ascii COLLATE ascii_bin
+  *reference : VARCHAR(64)
+  *designation : VARCHAR(180)
+  *seuil_minimal : INT UNSIGNED
+  *stock_physique : INT UNSIGNED
+  *cump : DECIMAL(p,s) [D38]
+  *stock_reserve : INT UNSIGNED
+  *stock_disponible : INT UNSIGNED [G]
+}
+entity "demandes_piece" as demandes_piece {
+  *id : BIGINT UNSIGNED [PK]
+  *public_id : CHAR(26) CHARACTER SET ascii COLLATE ascii_bin
+  *quantite : INT UNSIGNED
+  *demandee_le : DATETIME(6)
+   motif : TEXT
+  *dossier_id : BIGINT UNSIGNED [FK]
+  *piece_id : BIGINT UNSIGNED [FK]
+  *demandeur_id : BIGINT UNSIGNED [FK]
+}
+entity "reservations_stock" as reservations_stock {
+  *id : BIGINT UNSIGNED [PK]
+  *public_id : CHAR(26) CHARACTER SET ascii COLLATE ascii_bin
+  *quantite_initiale : INT UNSIGNED
+  *creee_le : DATETIME(6)
+  *reference_operation : VARCHAR(64)
+  *expire_le : DATETIME(6)
+  *version_id : BIGINT UNSIGNED [FK]
+  *dossier_id : BIGINT UNSIGNED [FK]
+  *piece_id : BIGINT UNSIGNED [FK]
+}
+entity "evenements_reservation" as evenements_reservation {
+  *id : BIGINT UNSIGNED [PK]
+  *type : VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin
+  *quantite : INT UNSIGNED
+  *survenu_le : DATETIME(6)
+  *origine : VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin
+   motif : TEXT
+  *reservation_id : BIGINT UNSIGNED [FK]
+   initiateur_id : BIGINT UNSIGNED [FK]
+}
+entity "mouvements_stock" as mouvements_stock {
+  *id : BIGINT UNSIGNED [PK]
+  *public_id : CHAR(26) CHARACTER SET ascii COLLATE ascii_bin
+  *type : VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin
+  *quantite : INT UNSIGNED
+  *date_mouvement : DATETIME(6)
+   cout_unitaire_historique : DECIMAL(p,s) [D38]
+   motif : TEXT
+  *piece_id : BIGINT UNSIGNED [FK]
+  *responsable_id : BIGINT UNSIGNED [FK]
+   reservation_id : BIGINT UNSIGNED [FK]
+   intervention_id : BIGINT UNSIGNED [FK]
+   dossier_id : BIGINT UNSIGNED [FK]
+   sortie_origine_id : BIGINT UNSIGNED [FK]
+}
+entity "interventions" as interventions {
+  *id : BIGINT UNSIGNED [PK]
+  *public_id : CHAR(26) CHARACTER SET ascii COLLATE ascii_bin
+   debut_le : DATETIME(6)
+   fin_le : DATETIME(6)
+  *etat : VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin
+  *operations_realisees : TEXT
+   observations : TEXT
+  *dossier_id : BIGINT UNSIGNED [FK]
+  *version_id : BIGINT UNSIGNED [FK]
+  *affectation_id : BIGINT UNSIGNED [FK]
+}
+entity "tests_techniques" as tests_techniques {
+  *id : BIGINT UNSIGNED [PK]
+  *libelle : VARCHAR(255)
+  *realise_le : DATETIME(6)
+  *resultat : VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin
+   observations : TEXT
+  *intervention_id : BIGINT UNSIGNED [FK]
+  *realise_par_id : BIGINT UNSIGNED [FK]
+}
+entity "dossiers_reparation" as dossiers_reparation {
+  *id : BIGINT UNSIGNED [PK]
+  *public_id : CHAR(26) CHARACTER SET ascii COLLATE ascii_bin
+  *reference : VARCHAR(64)
+  *recu_le : DATETIME(6)
+  *motif_depot : TEXT
+  *avancement : VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin
+  *resultat : VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin
+   fin_sans_travaux_le : DATETIME(6)
+   appareil_actif_id : BIGINT UNSIGNED [G]
+  *appareil_id : BIGINT UNSIGNED [FK]
+  *receptionne_par_id : BIGINT UNSIGNED [FK]
+}
+entity "versions_devis" as versions_devis {
+  *id : BIGINT UNSIGNED [PK]
+  *public_id : CHAR(26) CHARACTER SET ascii COLLATE ascii_bin
+  *numero : INT UNSIGNED
+  *creee_le : DATETIME(6)
+   soumise_le : DATETIME(6)
+   expire_le : DATETIME(6)
+   remplacee_le : DATETIME(6)
+  *montant_diagnostic : DECIMAL(p,2) [D38]
+  *remise : DECIMAL(p,2) [D38]
+   devis_en_vigueur_id : BIGINT UNSIGNED [G]
+  *devis_id : BIGINT UNSIGNED [FK]
+  *dossier_id : BIGINT UNSIGNED [FK]
+  *createur_id : BIGINT UNSIGNED [FK]
+   gerant_remise_id : BIGINT UNSIGNED [FK]
+}
+entity "affectations_technicien" as affectations_technicien {
+  *id : BIGINT UNSIGNED [PK]
+  *affecte_le : DATETIME(6)
+  *dossier_id : BIGINT UNSIGNED [FK]
+  *technicien_id : BIGINT UNSIGNED [FK]
+  *auteur_id : BIGINT UNSIGNED [FK]
+}
+entity "utilisateurs" as utilisateurs {
+  *id : BIGINT UNSIGNED [PK]
+  *public_id : CHAR(26) CHARACTER SET ascii COLLATE ascii_bin
+  *email : VARCHAR(254)
+  *mot_de_passe_hash : VARCHAR(255)
+  *nom : VARCHAR(120)
+  *prenom : VARCHAR(120)
+  *actif : TINYINT UNSIGNED
+  *role : VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin
+   email_verifie_le : DATETIME(6)
+}
+utilisateurs ||--o{ dossiers_reparation : AS-05 / receptionne_par_id
+dossiers_reparation ||--o| affectations_technicien : AS-06 / dossier_id
+utilisateurs ||--o{ affectations_technicien : AS-07 / technicien_id
+utilisateurs ||--o{ affectations_technicien : AS-08 / auteur_id
+dossiers_reparation ||--o{ versions_devis : technique / dossier_id
+utilisateurs ||--o{ versions_devis : AS-28 / createur_id
+utilisateurs |o--o{ versions_devis : AS-29 / gerant_remise_id
+dossiers_reparation ||--o{ interventions : AS-34 / dossier_id
+versions_devis ||--o{ interventions : AS-35 / version_id
+affectations_technicien ||--o{ interventions : AS-36 / affectation_id
+interventions ||--o{ tests_techniques : AS-37 / intervention_id
+utilisateurs ||--o{ tests_techniques : AS-38 / realise_par_id
+dossiers_reparation ||--o{ demandes_piece : AS-39 / dossier_id
+pieces ||--o{ demandes_piece : AS-40 / piece_id
+utilisateurs ||--o{ demandes_piece : AS-41 / demandeur_id
+versions_devis ||--o{ reservations_stock : AS-42 / version_id
+dossiers_reparation ||--o{ reservations_stock : AS-43 / dossier_id
+pieces ||--o{ reservations_stock : AS-44 / piece_id
+reservations_stock ||--|{ evenements_reservation : AS-45 / reservation_id
+utilisateurs |o--o{ evenements_reservation : AS-46 / initiateur_id
+pieces ||--o{ mouvements_stock : AS-47 / piece_id
+utilisateurs ||--o{ mouvements_stock : AS-48 / responsable_id
+reservations_stock |o--o{ mouvements_stock : AS-49 / reservation_id
+interventions |o--o{ mouvements_stock : AS-50 / intervention_id
+dossiers_reparation |o--o{ mouvements_stock : AS-51 / dossier_id
+mouvements_stock |o--o{ mouvements_stock : AS-52 / sortie_origine_id
+legend bottom
+  PK = primaire, FK = étrangère, G = générée ; * = NOT NULL
+  DECIMAL(p,2) / DECIMAL(p,s) : tailles ouvertes D38
+  DATETIME(6) UTC, horloge serveur
+  AS-27 et D32 : liens logiques, pas de FK
+endlegend
+@enduml

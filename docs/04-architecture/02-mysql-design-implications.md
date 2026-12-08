@@ -37,3 +37,7 @@ Tests sur MySQL 8.4 réel avec connexions concurrentes, pas uniquement SQLite : 
 - [Types DECIMAL](https://dev.mysql.com/doc/refman/8.4/en/fixed-point-types.html)
 
 Ces mécanismes sont des options de conception, non des décisions AT supplémentaires. Aucun script SQL écrit ni exécuté.
+
+## Consolidation v0.14 — décisions BD
+
+[MLD/MPD et BD-01–BD-12](database-design/README.md) prévalent sur les options initiales : InnoDB, BIGINT/ULID, colonnes générées et FK composites retenues ; paiement invalide_le synchronisé ; compteurs stock ; journal générique D32 ; DATETIME(6) UTC. Les tables de garde alternatives ne sont pas retenues pour BD-05/06. Les expressions exactes restent candidates à prototyper ; aucune taille DECIMAL définitive (D38), aucune cadence/durée par défaut de réservation (D44). Aucune migration.

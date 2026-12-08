@@ -1,0 +1,148 @@
+@startuml
+hide methods
+skinparam shadowing false
+left to right direction
+title DR-04 — Finance (v0.14)
+entity "frais_reels" as frais_reels {
+  *id : BIGINT UNSIGNED [PK]
+  *public_id : CHAR(26) CHARACTER SET ascii COLLATE ascii_bin
+  *nature : VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin
+  *libelle : VARCHAR(255)
+  *montant : DECIMAL(p,2) [D38]
+  *engage_le : DATETIME(6)
+  *justificatif : TEXT
+  *preuve_autorisation : TEXT
+   quantite_imputee : INT UNSIGNED
+  *dossier_id : BIGINT UNSIGNED [FK]
+  *version_id : BIGINT UNSIGNED [FK]
+   sortie_id : BIGINT UNSIGNED [FK]
+  *saisi_par_id : BIGINT UNSIGNED [FK]
+}
+entity "situations_financieres" as situations_financieres {
+  *id : BIGINT UNSIGNED [PK]
+  *public_id : CHAR(26) CHARACTER SET ascii COLLATE ascii_bin
+  *montant_final : DECIMAL(p,2) [D38]
+  *finalise_le : DATETIME(6)
+  *base_calcul : TEXT
+  *dossier_id : BIGINT UNSIGNED [FK]
+   version_base_id : BIGINT UNSIGNED [FK]
+  *finalise_par_id : BIGINT UNSIGNED [FK]
+}
+entity "paiements" as paiements {
+  *id : BIGINT UNSIGNED [PK]
+  *public_id : CHAR(26) CHARACTER SET ascii COLLATE ascii_bin
+  *montant : DECIMAL(p,2) [D38]
+  *encaisse_le : DATETIME(6)
+  *mode : VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin
+  *reference_recu : VARCHAR(64)
+   invalide_le : DATETIME(6)
+   situation_valide_id : BIGINT UNSIGNED [G]
+  *situation_id : BIGINT UNSIGNED [FK]
+  *encaisse_par_id : BIGINT UNSIGNED [FK]
+}
+entity "corrections_paiement" as corrections_paiement {
+  *id : BIGINT UNSIGNED [PK]
+  *public_id : CHAR(26) CHARACTER SET ascii COLLATE ascii_bin
+  *type : VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin
+  *montant : DECIMAL(p,2) [D38]
+  *motif : TEXT
+  *decision_dette : VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin
+  *corrige_le : DATETIME(6)
+  *paiement_id : BIGINT UNSIGNED [FK]
+  *auteur_id : BIGINT UNSIGNED [FK]
+}
+entity "rectifications_montant" as rectifications_montant {
+  *id : BIGINT UNSIGNED [PK]
+  *public_id : CHAR(26) CHARACTER SET ascii COLLATE ascii_bin
+  *ancien_montant : DECIMAL(p,2) [D38]
+  *nouveau_montant : DECIMAL(p,2) [D38]
+  *rectifie_le : DATETIME(6)
+  *motif : TEXT
+  *justificatifs : TEXT
+  *reference_base_calcul : TEXT
+  *base_calcul_avant : TEXT
+  *situation_id : BIGINT UNSIGNED [FK]
+  *auteur_id : BIGINT UNSIGNED [FK]
+}
+entity "dossiers_reparation" as dossiers_reparation {
+  *id : BIGINT UNSIGNED [PK]
+  *public_id : CHAR(26) CHARACTER SET ascii COLLATE ascii_bin
+  *reference : VARCHAR(64)
+  *recu_le : DATETIME(6)
+  *motif_depot : TEXT
+  *avancement : VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin
+  *resultat : VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin
+   fin_sans_travaux_le : DATETIME(6)
+   appareil_actif_id : BIGINT UNSIGNED [G]
+  *appareil_id : BIGINT UNSIGNED [FK]
+  *receptionne_par_id : BIGINT UNSIGNED [FK]
+}
+entity "versions_devis" as versions_devis {
+  *id : BIGINT UNSIGNED [PK]
+  *public_id : CHAR(26) CHARACTER SET ascii COLLATE ascii_bin
+  *numero : INT UNSIGNED
+  *creee_le : DATETIME(6)
+   soumise_le : DATETIME(6)
+   expire_le : DATETIME(6)
+   remplacee_le : DATETIME(6)
+  *montant_diagnostic : DECIMAL(p,2) [D38]
+  *remise : DECIMAL(p,2) [D38]
+   devis_en_vigueur_id : BIGINT UNSIGNED [G]
+  *devis_id : BIGINT UNSIGNED [FK]
+  *dossier_id : BIGINT UNSIGNED [FK]
+  *createur_id : BIGINT UNSIGNED [FK]
+   gerant_remise_id : BIGINT UNSIGNED [FK]
+}
+entity "mouvements_stock" as mouvements_stock {
+  *id : BIGINT UNSIGNED [PK]
+  *public_id : CHAR(26) CHARACTER SET ascii COLLATE ascii_bin
+  *type : VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin
+  *quantite : INT UNSIGNED
+  *date_mouvement : DATETIME(6)
+   cout_unitaire_historique : DECIMAL(p,s) [D38]
+   motif : TEXT
+  *piece_id : BIGINT UNSIGNED [FK]
+  *responsable_id : BIGINT UNSIGNED [FK]
+   reservation_id : BIGINT UNSIGNED [FK]
+   intervention_id : BIGINT UNSIGNED [FK]
+   dossier_id : BIGINT UNSIGNED [FK]
+   sortie_origine_id : BIGINT UNSIGNED [FK]
+}
+entity "utilisateurs" as utilisateurs {
+  *id : BIGINT UNSIGNED [PK]
+  *public_id : CHAR(26) CHARACTER SET ascii COLLATE ascii_bin
+  *email : VARCHAR(254)
+  *mot_de_passe_hash : VARCHAR(255)
+  *nom : VARCHAR(120)
+  *prenom : VARCHAR(120)
+  *actif : TINYINT UNSIGNED
+  *role : VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin
+   email_verifie_le : DATETIME(6)
+}
+utilisateurs ||--o{ dossiers_reparation : AS-05 / receptionne_par_id
+dossiers_reparation ||--o{ versions_devis : technique / dossier_id
+utilisateurs ||--o{ versions_devis : AS-28 / createur_id
+utilisateurs |o--o{ versions_devis : AS-29 / gerant_remise_id
+utilisateurs ||--o{ mouvements_stock : AS-48 / responsable_id
+dossiers_reparation |o--o{ mouvements_stock : AS-51 / dossier_id
+mouvements_stock |o--o{ mouvements_stock : AS-52 / sortie_origine_id
+dossiers_reparation ||--o{ frais_reels : AS-53 / dossier_id
+versions_devis ||--o{ frais_reels : AS-54 / version_id
+mouvements_stock |o--o{ frais_reels : AS-55 / sortie_id
+utilisateurs ||--o{ frais_reels : AS-56 / saisi_par_id
+dossiers_reparation ||--o| situations_financieres : AS-57 / dossier_id
+versions_devis |o--o| situations_financieres : AS-58 / version_base_id
+utilisateurs ||--o{ situations_financieres : technique / finalise_par_id
+situations_financieres ||--o{ paiements : AS-59 / situation_id
+utilisateurs ||--o{ paiements : AS-60 / encaisse_par_id
+paiements ||--o| corrections_paiement : AS-61 / paiement_id
+utilisateurs ||--o{ corrections_paiement : AS-62 / auteur_id
+situations_financieres ||--o{ rectifications_montant : AS-63 / situation_id
+utilisateurs ||--o{ rectifications_montant : AS-64 / auteur_id
+legend bottom
+  PK = primaire, FK = étrangère, G = générée ; * = NOT NULL
+  DECIMAL(p,2) / DECIMAL(p,s) : tailles ouvertes D38
+  DATETIME(6) UTC, horloge serveur
+  AS-27 et D32 : liens logiques, pas de FK
+endlegend
+@enduml

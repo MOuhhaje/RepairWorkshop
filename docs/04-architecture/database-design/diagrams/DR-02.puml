@@ -1,0 +1,155 @@
+@startuml
+hide methods
+skinparam shadowing false
+left to right direction
+title DR-02 — Diagnostic, journal générique et devis (v0.14)
+entity "tarifs_diagnostic" as tarifs_diagnostic {
+  *id : BIGINT UNSIGNED [PK]
+  *montant : DECIMAL(p,2) [D38]
+  *modifie_le : DATETIME(6)
+  *categorie_id : BIGINT UNSIGNED [FK]
+  *modifie_par_id : BIGINT UNSIGNED [FK]
+}
+entity "accords_diagnostic" as accords_diagnostic {
+  *id : BIGINT UNSIGNED [PK]
+  *public_id : CHAR(26) CHARACTER SET ascii COLLATE ascii_bin
+  *montant_accepte : DECIMAL(p,2) [D38]
+  *accepte_le : DATETIME(6)
+   version_conditions : VARCHAR(128)
+  *preuve_accord : TEXT
+  *dossier_id : BIGINT UNSIGNED [FK]
+  *client_signataire_id : BIGINT UNSIGNED [FK]
+}
+entity "diagnostics" as diagnostics {
+  *id : BIGINT UNSIGNED [PK]
+  *public_id : CHAR(26) CHARACTER SET ascii COLLATE ascii_bin
+   commence_le : DATETIME(6)
+   realise_le : DATETIME(6)
+  *constats : TEXT
+   conclusion : TEXT
+  *dossier_id : BIGINT UNSIGNED [FK]
+  *accord_id : BIGINT UNSIGNED [FK]
+  *technicien_id : BIGINT UNSIGNED [FK]
+}
+entity "journal_technique" as journal_technique {
+  *id : BIGINT UNSIGNED [PK]
+  *type_entite : VARCHAR(64) CHARACTER SET ascii COLLATE ascii_bin
+  *entite_id : BIGINT UNSIGNED
+  *type_evenement : VARCHAR(64) CHARACTER SET ascii COLLATE ascii_bin
+  *survenu_le : DATETIME(6)
+  *origine : VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin
+   auteur_id : BIGINT UNSIGNED [FK]
+   dossier_id : BIGINT UNSIGNED [FK]
+  *donnees : JSON
+}
+entity "parametres_atelier" as parametres_atelier {
+  *id : TINYINT UNSIGNED [PK]
+  *duree_validite_devis_jours : INT UNSIGNED
+   duree_reservation_secondes : INT UNSIGNED
+}
+entity "devis" as devis {
+  *id : BIGINT UNSIGNED [PK]
+  *public_id : CHAR(26) CHARACTER SET ascii COLLATE ascii_bin
+  *reference : VARCHAR(64)
+  *dossier_id : BIGINT UNSIGNED [FK]
+}
+entity "versions_devis" as versions_devis {
+  *id : BIGINT UNSIGNED [PK]
+  *public_id : CHAR(26) CHARACTER SET ascii COLLATE ascii_bin
+  *numero : INT UNSIGNED
+  *creee_le : DATETIME(6)
+   soumise_le : DATETIME(6)
+   expire_le : DATETIME(6)
+   remplacee_le : DATETIME(6)
+  *montant_diagnostic : DECIMAL(p,2) [D38]
+  *remise : DECIMAL(p,2) [D38]
+   devis_en_vigueur_id : BIGINT UNSIGNED [G]
+  *devis_id : BIGINT UNSIGNED [FK]
+  *dossier_id : BIGINT UNSIGNED [FK]
+  *createur_id : BIGINT UNSIGNED [FK]
+   gerant_remise_id : BIGINT UNSIGNED [FK]
+}
+entity "lignes_devis" as lignes_devis {
+  *id : BIGINT UNSIGNED [PK]
+  *type : VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin
+  *libelle : VARCHAR(255)
+  *quantite : INT UNSIGNED
+  *prix_unitaire : DECIMAL(p,2) [D38]
+  *version_id : BIGINT UNSIGNED [FK]
+   piece_id : BIGINT UNSIGNED [FK]
+}
+entity "decisions_devis" as decisions_devis {
+  *id : BIGINT UNSIGNED [PK]
+  *choix : VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin
+  *decide_le : DATETIME(6)
+  *version_id : BIGINT UNSIGNED [FK]
+  *client_decideur_id : BIGINT UNSIGNED [FK]
+}
+entity "dossiers_reparation" as dossiers_reparation {
+  *id : BIGINT UNSIGNED [PK]
+  *public_id : CHAR(26) CHARACTER SET ascii COLLATE ascii_bin
+  *reference : VARCHAR(64)
+  *recu_le : DATETIME(6)
+  *motif_depot : TEXT
+  *avancement : VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin
+  *resultat : VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin
+   fin_sans_travaux_le : DATETIME(6)
+   appareil_actif_id : BIGINT UNSIGNED [G]
+  *appareil_id : BIGINT UNSIGNED [FK]
+  *receptionne_par_id : BIGINT UNSIGNED [FK]
+}
+entity "categories_appareil" as categories_appareil {
+  *id : BIGINT UNSIGNED [PK]
+  *public_id : CHAR(26) CHARACTER SET ascii COLLATE ascii_bin
+  *libelle : VARCHAR(150)
+}
+entity "pieces" as pieces {
+  *id : BIGINT UNSIGNED [PK]
+  *public_id : CHAR(26) CHARACTER SET ascii COLLATE ascii_bin
+  *reference : VARCHAR(64)
+  *designation : VARCHAR(180)
+  *seuil_minimal : INT UNSIGNED
+  *stock_physique : INT UNSIGNED
+  *cump : DECIMAL(p,s) [D38]
+  *stock_reserve : INT UNSIGNED
+  *stock_disponible : INT UNSIGNED [G]
+}
+entity "utilisateurs" as utilisateurs {
+  *id : BIGINT UNSIGNED [PK]
+  *public_id : CHAR(26) CHARACTER SET ascii COLLATE ascii_bin
+  *email : VARCHAR(254)
+  *mot_de_passe_hash : VARCHAR(255)
+  *nom : VARCHAR(120)
+  *prenom : VARCHAR(120)
+  *actif : TINYINT UNSIGNED
+  *role : VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin
+   email_verifie_le : DATETIME(6)
+}
+utilisateurs ||--o{ dossiers_reparation : AS-05 / receptionne_par_id
+categories_appareil ||--o| tarifs_diagnostic : AS-18 / categorie_id
+utilisateurs ||--o{ tarifs_diagnostic : AS-19 / modifie_par_id
+dossiers_reparation ||--o| accords_diagnostic : AS-20 / dossier_id
+utilisateurs ||--o{ accords_diagnostic : AS-21 / client_signataire_id
+dossiers_reparation ||--o| diagnostics : AS-22 / dossier_id
+accords_diagnostic ||--o| diagnostics : AS-23 / accord_id
+utilisateurs ||--o{ diagnostics : AS-24 / technicien_id
+dossiers_reparation |o--o{ journal_technique : technique / dossier_id
+utilisateurs |o--o{ journal_technique : technique / auteur_id
+dossiers_reparation ||--o| devis : AS-25 / dossier_id
+devis ||--|{ versions_devis : AS-26 / devis_id
+dossiers_reparation ||--o{ versions_devis : technique / dossier_id
+utilisateurs ||--o{ versions_devis : AS-28 / createur_id
+utilisateurs |o--o{ versions_devis : AS-29 / gerant_remise_id
+versions_devis ||--o{ lignes_devis : AS-30 / version_id
+pieces |o--o{ lignes_devis : AS-31 / piece_id
+versions_devis ||--o| decisions_devis : AS-32 / version_id
+utilisateurs ||--o{ decisions_devis : AS-33 / client_decideur_id
+devis ..> versions_devis : AS-27 / devis_en_vigueur_id (générée) (logique)
+diagnostics ..> journal_technique : D32 / type_entite, entite_id (logique)
+legend bottom
+  PK = primaire, FK = étrangère, G = générée ; * = NOT NULL
+  DECIMAL(p,2) / DECIMAL(p,s) : tailles ouvertes D38
+  DATETIME(6) UTC, horloge serveur
+  AS-27 et D32 : liens logiques, pas de FK
+endlegend
+@enduml

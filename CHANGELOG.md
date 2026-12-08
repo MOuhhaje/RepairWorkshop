@@ -7,6 +7,15 @@
 - Correspondance visuelle avec les statuts métier proposés, sans changement des décisions D01–D06.
 - Maquettes différées jusqu'à la finalisation de la conception ; aucune fonctionnalité développée.
 
+## 0.14 — 2026-12-08
+
+- Phase 4.3 : BD-01–BD-12 validées (dernière confirmation : DATETIME(6) UTC, horloge serveur). BIGINT interne + ULID public ; InnoDB, utf8mb4, SQL strict ; VARCHAR + CHECK ; colonnes générées uniques, FK composites, invalidation paiement synchronisée et compteurs de stock matérialisés ; RESTRICT et audit.
+- Modèle relationnel : 30 tables métier + journal_technique générique (structure candidate) à la place de la table dédiée aux investigations D32 ; 31 tables, 256 colonnes candidates, 64 AS métier, 17 énumérations. Journal append-only, cible logique contrôlée en service, FK auteur/dossier, historiques métier conservés.
+- D38 / BD-08 : toutes tailles DECIMAL définitives reportées ; notation symbolique DECIMAL(p,2) MAD, DECIMAL(p,s) coûts, pas de précision CUMP/arrondi fixé. D44 : durée configurable sans défaut, modalités ouvertes.
+- Publication MLD, MPD/dictionnaire, domaines, clés/index/contraintes, projections, registre BD, matrice BD et cinq diagrammes DR-00–04 (PlantUML/SVG). SVG reconstruits depuis les données structurées ; PlantUML non compilé, contrôle visuel exhaustif non effectué.
+- D01–D45, AT-01–AT-16, AG-01–AG-12, 87 RG, 46 EF, 34 ENF, 26 CT, 46 CA, 100 tests proposés, 42 CU et 30 classes préservés. O10 partiellement résolu ; D38/D44/D45/O11/O12 et détails techniques ouverts.
+- Aucune migration, DDL exécutable, table réelle, implémentation ni test exécuté. Prochaine étape 4.4.
+
 ## 0.13 — 2026-12-08
 
 - Phase 4.2 : AG-01–AG-12 validés ; monolithe modulaire, multicouche pragmatique, neuf modules et cinq composants transversaux, workflows synchrones, monorepo, feature-based, même origine.

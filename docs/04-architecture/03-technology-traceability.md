@@ -75,3 +75,7 @@ Aucun diagramme UML métier ne change de sens ni d'identifiant.
 ## Architecture globale v0.13
 
 [AG-01–AG-12 ↔ D/AT/ENF/CT/tests et modèles](09-architecture-traceability.md). Apache + PHP validé (AG-08), topologie adaptée ; référentiel métier et technologique inchangé. Liaisons de conception, aucune preuve de tests exécutés.
+
+## Conception relationnelle v0.14
+
+[BD-01–BD-12 ↔ décisions, CI/RG et tests](database-design/07-database-traceability.md) ; 64 AS référencées, 31 tables dont journal technique générique, 17 énumérations préservées. D38 tailles DECIMAL ouvertes ; DATETIME(6) UTC validé. Aucun changement des exigences ou modèles métier, aucune preuve d'exécution.

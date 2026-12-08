@@ -1,0 +1,126 @@
+@startuml
+hide methods
+skinparam shadowing false
+left to right direction
+title DR-01 — Identité, réception et dossiers (v0.14)
+entity "utilisateurs" as utilisateurs {
+  *id : BIGINT UNSIGNED [PK]
+  *public_id : CHAR(26) CHARACTER SET ascii COLLATE ascii_bin
+  *email : VARCHAR(254)
+  *mot_de_passe_hash : VARCHAR(255)
+  *nom : VARCHAR(120)
+  *prenom : VARCHAR(120)
+  *actif : TINYINT UNSIGNED
+  *role : VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin
+   email_verifie_le : DATETIME(6)
+}
+entity "clients" as clients {
+  *id : BIGINT UNSIGNED [PK]
+  *public_id : CHAR(26) CHARACTER SET ascii COLLATE ascii_bin
+  *nom : VARCHAR(120)
+  *prenom : VARCHAR(120)
+   telephone : VARCHAR(32)
+   email_contact : VARCHAR(254)
+   utilisateur_id : BIGINT UNSIGNED [FK]
+}
+entity "categories_appareil" as categories_appareil {
+  *id : BIGINT UNSIGNED [PK]
+  *public_id : CHAR(26) CHARACTER SET ascii COLLATE ascii_bin
+  *libelle : VARCHAR(150)
+}
+entity "appareils" as appareils {
+  *id : BIGINT UNSIGNED [PK]
+  *public_id : CHAR(26) CHARACTER SET ascii COLLATE ascii_bin
+  *designation : VARCHAR(180)
+   marque : VARCHAR(120)
+   modele : VARCHAR(120)
+   numero_serie : VARCHAR(150)
+  *client_id : BIGINT UNSIGNED [FK]
+  *categorie_id : BIGINT UNSIGNED [FK]
+}
+entity "dossiers_reparation" as dossiers_reparation {
+  *id : BIGINT UNSIGNED [PK]
+  *public_id : CHAR(26) CHARACTER SET ascii COLLATE ascii_bin
+  *reference : VARCHAR(64)
+  *recu_le : DATETIME(6)
+  *motif_depot : TEXT
+  *avancement : VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin
+  *resultat : VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin
+   fin_sans_travaux_le : DATETIME(6)
+   appareil_actif_id : BIGINT UNSIGNED [G]
+  *appareil_id : BIGINT UNSIGNED [FK]
+  *receptionne_par_id : BIGINT UNSIGNED [FK]
+}
+entity "affectations_technicien" as affectations_technicien {
+  *id : BIGINT UNSIGNED [PK]
+  *affecte_le : DATETIME(6)
+  *dossier_id : BIGINT UNSIGNED [FK]
+  *technicien_id : BIGINT UNSIGNED [FK]
+  *auteur_id : BIGINT UNSIGNED [FK]
+}
+entity "historiques_statut" as historiques_statut {
+  *id : BIGINT UNSIGNED [PK]
+   avant : VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin
+  *apres : VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin
+   resultat_avant : VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin
+  *resultat_apres : VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin
+  *survenu_le : DATETIME(6)
+  *origine : VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin
+   motif : TEXT
+  *code_action : VARCHAR(64)
+  *dossier_id : BIGINT UNSIGNED [FK]
+   initiateur_id : BIGINT UNSIGNED [FK]
+}
+entity "annulations" as annulations {
+  *id : BIGINT UNSIGNED [PK]
+  *annule_le : DATETIME(6)
+  *motif : TEXT
+  *travaux_commences : TINYINT UNSIGNED
+  *role_auteur_au_moment : VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin
+  *resultat_au_moment : VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin
+  *dossier_id : BIGINT UNSIGNED [FK]
+  *auteur_id : BIGINT UNSIGNED [FK]
+}
+entity "abandons" as abandons {
+  *id : BIGINT UNSIGNED [PK]
+  *signale_le : DATETIME(6)
+  *motif_signalement : TEXT
+   decide_le : DATETIME(6)
+   motif_decision : TEXT
+  *decision : VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin
+  *dossier_id : BIGINT UNSIGNED [FK]
+  *signale_par_id : BIGINT UNSIGNED [FK]
+   decide_par_id : BIGINT UNSIGNED [FK]
+}
+entity "restitutions" as restitutions {
+  *id : BIGINT UNSIGNED [PK]
+  *restitue_le : DATETIME(6)
+  *resultat_conserve : VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin
+  *solde_au_moment : DECIMAL(p,2) [D38]
+  *dossier_id : BIGINT UNSIGNED [FK]
+  *remis_par_id : BIGINT UNSIGNED [FK]
+}
+utilisateurs |o--o| clients : AS-01 / utilisateur_id
+clients ||--o{ appareils : AS-02 / client_id
+categories_appareil ||--o{ appareils : AS-03 / categorie_id
+appareils ||--o{ dossiers_reparation : AS-04 / appareil_id
+utilisateurs ||--o{ dossiers_reparation : AS-05 / receptionne_par_id
+dossiers_reparation ||--o| affectations_technicien : AS-06 / dossier_id
+utilisateurs ||--o{ affectations_technicien : AS-07 / technicien_id
+utilisateurs ||--o{ affectations_technicien : AS-08 / auteur_id
+dossiers_reparation ||--|{ historiques_statut : AS-09 / dossier_id
+utilisateurs |o--o{ historiques_statut : AS-10 / initiateur_id
+dossiers_reparation ||--o| annulations : AS-11 / dossier_id
+utilisateurs ||--o{ annulations : AS-12 / auteur_id
+dossiers_reparation ||--o{ abandons : AS-13 / dossier_id
+utilisateurs ||--o{ abandons : AS-14 / signale_par_id
+utilisateurs |o--o{ abandons : AS-15 / decide_par_id
+dossiers_reparation ||--o| restitutions : AS-16 / dossier_id
+utilisateurs ||--o{ restitutions : AS-17 / remis_par_id
+legend bottom
+  PK = primaire, FK = étrangère, G = générée ; * = NOT NULL
+  DECIMAL(p,2) / DECIMAL(p,s) : tailles ouvertes D38
+  DATETIME(6) UTC, horloge serveur
+  AS-27 et D32 : liens logiques, pas de FK
+endlegend
+@enduml

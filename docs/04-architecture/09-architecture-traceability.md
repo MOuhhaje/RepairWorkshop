@@ -26,3 +26,7 @@ Contributions documentaires et tests existants, pas preuve de réalisation. Matr
 | Lecture et documents | EF-24,25,26,27,28 | DS-15, CU-34–38 | T14,T15,T16,T17 |
 
 [Catalogue](06-module-catalog.md) : 42 CU, 30 classes, 17 énumérations répartis une fois. [Architecture](05-global-architecture.md) : workflows ↔ TX. [CT-01–26 ↔ AT](03-technology-traceability.md) maintenue ; CT-24 et autorisation individuelle restent O11. Aucun test exécuté.
+
+## Conception relationnelle v0.14
+
+[BD-01–BD-12 ↔ décisions, CI/RG et tests](database-design/07-database-traceability.md) ; 64 AS référencées, 31 tables dont journal technique générique, 17 énumérations préservées. D38 tailles DECIMAL ouvertes ; DATETIME(6) UTC validé. Aucun changement des exigences ou modèles métier, aucune preuve d'exécution.
