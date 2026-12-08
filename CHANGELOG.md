@@ -1,5 +1,11 @@
 # Historique des modifications
 
+## UX/UI — proposition v0.3 (2026-12-08)
+
+- Ajout des 17 croquis restants WF-10–16 et WF-18–27 ; 27/27 gabarits desktop basse fidélité dessinés, données fictives.
+- Galerie complète avec spécifications, acteurs, CU/EF/CA, gardes et variantes. Aucun nouveau droit ni décision métier.
+- Validation UX, variantes mobiles, dialogues détaillés, états d'erreur dessinés et maquettes haute fidélité restent à faire ; aucun code applicatif ni test exécuté.
+
 ## UX/UI — proposition v0.2 (2026-12-08)
 
 - Neuf nouveaux croquis SVG WF-01–08 et WF-17 ; avec WF-09, 10/27 gabarits dessinés (lot A + inscription/vérification anticipées).
