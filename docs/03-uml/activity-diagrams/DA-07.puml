@@ -1,0 +1,73 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+title DA-07 — Intervention et tests techniques
+|Technicien|
+start
+repeat
+|Technicien|
+:Ouvrir dossier affecté pour démarrer ou reprendre;
+|Système|
+:Recontrôler atomiquement affectation, diagnostic, devis accepté, état et pièces requises;
+|Système|
+if (Travaux autorisés ?) then ([oui])
+else ([non])
+|Système|
+:Refuser démarrage/reprise , attente pièces ou nouvel accord selon cause;
+|Système|
+:Reprendre après régularisation , jamais reprendre un annulé;
+stop
+endif
+|Système|
+:Tracer début effectif et avancement;
+|Technicien|
+:Réaliser les travaux autorisés , saisir observations;
+|Technicien|
+if (Nouveau besoin hors accord ?) then ([oui])
+|Système|
+:Suspendre les travaux concernés;
+|Système|
+:DA-05 puis DA-06 avant reprise autorisée;
+stop
+else ([non])
+endif
+|Technicien|
+if (Retour / perte d'une pièce sortie ?) then ([oui])
+|Technicien|
+:Signaler l'exception au stock pour DA-06;
+else ([non])
+endif
+|Technicien|
+:Terminer les travaux et réaliser les tests;
+|Technicien|
+:Saisir résultats techniques;
+|Système|
+:Vérifier droit, état et validité des résultats;
+|Système|
+if (Résultats enregistrables ?) then ([oui])
+else ([non])
+|Système|
+:Refuser résultat invalide , ne pas déclarer succès;
+|Système|
+:Tests à régulariser;
+stop
+endif
+|Système|
+if (Tests réussis ?) then ([oui])
+|Système|
+:Tracer résultat technique succès;
+|Système|
+:DA-08 : montant du devis accepté;
+stop
+else ([non])
+|Système|
+:Tracer tests échoués;
+endif
+|Technicien|
+repeat while (Échec définitif ?) is ([non : reprise sous conditions]) not ([oui])
+|Système|
+:Enregistrer résultat échec, sans le déclarer réparé;
+|Système|
+:DA-08 : frais réels admissibles;
+stop
+@enduml

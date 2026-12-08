@@ -1,0 +1,211 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1441 5602" width="1441" height="5602" role="img"><title>DA-04 — Création et décision sur un devis</title><defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 1 L9 5 L0 9" fill="#52667c"/></marker></defs><rect width="1441" height="5602" fill="#fff"/>
+<text x="24" y="30" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#315b84" >REPAIRWORKSHOP  /  DA-04</text>
+<text x="24" y="57" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="bold" text-anchor="start" fill="#22334a" >Création et décision sur un devis</text>
+<text x="24" y="79" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#52667c" >Référentiel v0.7 · diagramme d’activités · partitions par responsable</text>
+<rect x="24" y="88" width="280" height="5448" fill="#f6f9fc" stroke="#d1dbe5"/>
+<rect x="24" y="88" width="280" height="25" fill="#e3ebf4" stroke="#c4d3e3"/>
+<text x="164.0" y="106" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22334a" >Gérant / réceptionniste</text>
+<rect x="304" y="88" width="280" height="5448" fill="#ffffff" stroke="#d1dbe5"/>
+<rect x="304" y="88" width="280" height="25" fill="#e3ebf4" stroke="#c4d3e3"/>
+<text x="444.0" y="106" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22334a" >Système</text>
+<rect x="584" y="88" width="280" height="5448" fill="#f6f9fc" stroke="#d1dbe5"/>
+<rect x="584" y="88" width="280" height="25" fill="#e3ebf4" stroke="#c4d3e3"/>
+<text x="724.0" y="106" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22334a" >Gérant</text>
+<rect x="864" y="88" width="280" height="5448" fill="#ffffff" stroke="#d1dbe5"/>
+<rect x="864" y="88" width="280" height="25" fill="#e3ebf4" stroke="#c4d3e3"/>
+<text x="1004.0" y="106" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22334a" >Client</text>
+<path d="M164.0 142 V176.0 H164.0 V210" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M164.0 278 V300.0 H444.0 V322" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M444.0 390 V409.0 H444.0 V428" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M444.0 508 V527.0 H444.0 V546" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="453.0" y="510.0" width="40.0" height="16" rx="2" fill="white"/>
+<text x="456.0" y="522.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="start" fill="#345d86" >[non]</text>
+<path d="M444.0 614 V636.0 H444.0 V658" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M444.0 726 V760.0 H444.0 V794" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M570.0 468 H1324 V858.0 H164.0 V906" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="573.0" y="449" width="40.0" height="16" rx="2" fill="white"/>
+<text x="576.0" y="461" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="start" fill="#345d86" >[oui]</text>
+<path d="M164.0 926 V960.0 H164.0 V994" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M164.0 1062 V1081.0 H164.0 V1100" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M164.0 1180 V1199.0 H724.0 V1218" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="424.0" y="1182.0" width="40.0" height="16" rx="2" fill="white"/>
+<text x="444.0" y="1194.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#345d86" >[oui]</text>
+<path d="M724.0 1286 V1320.0 H164.0 V1354" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M290.0 1140 H1324 V1306.0 H164.0 V1354" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="293.0" y="1121" width="40.0" height="16" rx="2" fill="white"/>
+<text x="296.0" y="1133" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="start" fill="#345d86" >[non]</text>
+<path d="M164.0 1374 V1408.0 H444.0 V1442" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M444.0 1510 V1529.0 H444.0 V1548" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M444.0 1628 V1647.0 H444.0 V1666" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="453.0" y="1630.0" width="40.0" height="16" rx="2" fill="white"/>
+<text x="456.0" y="1642.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="start" fill="#345d86" >[oui]</text>
+<path d="M570.0 1588 H1324 V1754.0 H444.0 V1778" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="573.0" y="1569" width="40.0" height="16" rx="2" fill="white"/>
+<text x="576.0" y="1581" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="start" fill="#345d86" >[non]</text>
+<path d="M444.0 1734 V1764.0 H1347 V1866.0 H444.0 V1914" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M444.0 1846 V1880.0 H444.0 V1914" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M444.0 1934 V1965.0 H444.0 V1996" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M570.0 2036 H1370 V858.0 H164.0 V906" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="573.0" y="2017" width="40.0" height="16" rx="2" fill="white"/>
+<text x="576.0" y="2029" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="start" fill="#345d86" >[non]</text>
+<path d="M444.0 2076 V2095.0 H164.0 V2114" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="284.0" y="2078.0" width="40.0" height="16" rx="2" fill="white"/>
+<text x="304.0" y="2090.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#345d86" >[oui]</text>
+<path d="M164.0 2182 V2204.0 H444.0 V2226" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M444.0 2294 V2313.0 H444.0 V2332" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M444.0 2412 V2431.0 H444.0 V2450" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="453.0" y="2414.0" width="40.0" height="16" rx="2" fill="white"/>
+<text x="456.0" y="2426.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="start" fill="#345d86" >[non]</text>
+<path d="M444.0 2518 V2540.0 H444.0 V2562" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M444.0 2630 V2664.0 H444.0 V2698" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M570.0 2372 H1324 V2762.0 H444.0 V2786" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="573.0" y="2353" width="40.0" height="16" rx="2" fill="white"/>
+<text x="576.0" y="2365" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="start" fill="#345d86" >[oui]</text>
+<path d="M444.0 2854 V2876.0 H1004.0 V2898" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M1004.0 2966 V2985.0 H1004.0 V3004" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M1004.0 3084 V3103.0 H1004.0 V3122" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="1013.0" y="3086.0" width="40.0" height="16" rx="2" fill="white"/>
+<text x="1016.0" y="3098.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="start" fill="#345d86" >[oui]</text>
+<path d="M1130.0 3044 H1324 V3210.0 H444.0 V3234" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="1133.0" y="3025" width="40.0" height="16" rx="2" fill="white"/>
+<text x="1136.0" y="3037" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="start" fill="#345d86" >[non]</text>
+<path d="M444.0 3302 V3324.0 H444.0 V3346" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M444.0 3414 V3448.0 H444.0 V3482" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M1004.0 3190 V3220.0 H1347 V3546.0 H444.0 V3570" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M444.0 3638 V3657.0 H444.0 V3676" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M444.0 3756 V3775.0 H444.0 V3794" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="453.0" y="3758.0" width="40.0" height="16" rx="2" fill="white"/>
+<text x="456.0" y="3770.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="start" fill="#345d86" >[non]</text>
+<path d="M444.0 3862 V3884.0 H444.0 V3906" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M444.0 3974 V4008.0 H444.0 V4042" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M570.0 3716 H1324 V4106.0 H1004.0 V4124" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="573.0" y="3697" width="40.0" height="16" rx="2" fill="white"/>
+<text x="576.0" y="3709" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="start" fill="#345d86" >[oui]</text>
+<path d="M1004.0 4204 V4223.0 H444.0 V4242" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="678.4" y="4206.0" width="91.2" height="16" rx="2" fill="white"/>
+<text x="724.0" y="4218.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#345d86" >[acceptation]</text>
+<path d="M444.0 4310 V4332.0 H444.0 V4354" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M444.0 4422 V4441.0 H444.0 V4460" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M444.0 4540 V4559.0 H444.0 V4578" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="453.0" y="4542.0" width="136.0" height="16" rx="2" fill="white"/>
+<text x="456.0" y="4554.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="start" fill="#345d86" >[oui / aucun besoin]</text>
+<path d="M570.0 4500 H1324 V4666.0 H444.0 V4690" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="573.0" y="4481" width="40.0" height="16" rx="2" fill="white"/>
+<text x="576.0" y="4493" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="start" fill="#345d86" >[non]</text>
+<path d="M444.0 4646 V4676.0 H1347 V4778.0 H444.0 V4826" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M444.0 4758 V4792.0 H444.0 V4826" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M1130.0 4164 H1370 V4890.0 H444.0 V4914" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="1133.0" y="4145" width="52.800000000000004" height="16" rx="2" fill="white"/>
+<text x="1136.0" y="4157" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="start" fill="#345d86" >[refus]</text>
+<path d="M444.0 4982 V5004.0 H444.0 V5026" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M444.0 4846 V4900.0 H1324 V5114.0 H1004.0 V5162" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M444.0 5094 V5128.0 H1004.0 V5162" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M1004.0 5182 V5216.0 H444.0 V5250" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M444.0 5318 V5352.0 H444.0 V5386" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<circle cx="164.0" cy="132" r="9" fill="#24364b"/>
+<rect x="40.0" y="210" width="248" height="68" rx="12" fill="#f0f4f6" stroke="#8a9bab" stroke-width="1.25"/>
+<text x="164.0" y="248.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Ouvrir le dossier diagnostiqué</text>
+<rect x="320.0" y="322" width="248" height="68" rx="12" fill="#e8f0f9" stroke="#7695b6" stroke-width="1.25"/>
+<text x="444.0" y="353.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Contrôler diagnostic réalisé, droit</text>
+<text x="444.0" y="366.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >et dossier ouvert</text>
+<path d="M444.0 428 L570.0 468 L444.0 508 L318.0 468 Z" fill="#fff9e9" stroke="#a78947" stroke-width="1.3"/>
+<text x="444.0" y="472.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#22334a" >Dossier admissible ?</text>
+<rect x="320.0" y="546" width="248" height="68" rx="12" fill="#e8f0f9" stroke="#7695b6" stroke-width="1.25"/>
+<text x="444.0" y="584.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Refuser la création</text>
+<rect x="320.0" y="658" width="248" height="68" rx="12" fill="#eef3e8" stroke="#87997c" stroke-width="1.25"/>
+<text x="444.0" y="696.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="bold" text-anchor="middle" fill="#22334a" >Dossier non modifié</text>
+<circle cx="444.0" cy="804" r="10" fill="white" stroke="#24364b" stroke-width="1.6"/><circle cx="444.0" cy="804" r="6" fill="#24364b"/>
+<path d="M164.0 906 L178.0 916 L164.0 926 L150.0 916 Z" fill="white" stroke="#64748b"/>
+<rect x="40.0" y="994" width="248" height="68" rx="12" fill="#f0f4f6" stroke="#8a9bab" stroke-width="1.25"/>
+<text x="164.0" y="1025.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Saisir pièces, quantités et</text>
+<text x="164.0" y="1038.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >prestations</text>
+<path d="M164.0 1100 L290.0 1140 L164.0 1180 L38.0 1140 Z" fill="#fff9e9" stroke="#a78947" stroke-width="1.3"/>
+<text x="164.0" y="1144.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#22334a" >Remise souhaitée ?</text>
+<rect x="600.0" y="1218" width="248" height="68" rx="12" fill="#f0f4f6" stroke="#8a9bab" stroke-width="1.25"/>
+<text x="724.0" y="1256.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Appliquer remise autorisée (CU-19)</text>
+<path d="M164.0 1354 L178.0 1364 L164.0 1374 L150.0 1364 Z" fill="white" stroke="#64748b"/>
+<rect x="320.0" y="1442" width="248" height="68" rx="12" fill="#e8f0f9" stroke="#7695b6" stroke-width="1.25"/>
+<text x="444.0" y="1467.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Valider lignes, remise et</text>
+<text x="444.0" y="1480.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >diagnostic inclus une fois ;</text>
+<text x="444.0" y="1493.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >calculer MAD</text>
+<path d="M444.0 1548 L570.0 1588 L444.0 1628 L318.0 1588 Z" fill="#fff9e9" stroke="#a78947" stroke-width="1.3"/>
+<text x="444.0" y="1592.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#22334a" >Brouillon valide ?</text>
+<rect x="320.0" y="1666" width="248" height="68" rx="12" fill="#e8f0f9" stroke="#7695b6" stroke-width="1.25"/>
+<text x="444.0" y="1704.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Enregistrer brouillon</text>
+<rect x="320.0" y="1778" width="248" height="68" rx="12" fill="#e8f0f9" stroke="#7695b6" stroke-width="1.25"/>
+<text x="444.0" y="1809.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Afficher erreurs de calcul ou de</text>
+<text x="444.0" y="1822.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >saisie</text>
+<path d="M444.0 1914 L458.0 1924 L444.0 1934 L430.0 1924 Z" fill="white" stroke="#64748b"/>
+<path d="M444.0 1996 L570.0 2036 L444.0 2076 L318.0 2036 Z" fill="#fff9e9" stroke="#a78947" stroke-width="1.3"/>
+<text x="444.0" y="2040.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#22334a" >Brouillon valide ?</text>
+<rect x="40.0" y="2114" width="248" height="68" rx="12" fill="#f0f4f6" stroke="#8a9bab" stroke-width="1.25"/>
+<text x="164.0" y="2152.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Soumettre le devis</text>
+<rect x="320.0" y="2226" width="248" height="68" rx="12" fill="#e8f0f9" stroke="#7695b6" stroke-width="1.25"/>
+<text x="444.0" y="2251.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Recontrôler version et fixer</text>
+<text x="444.0" y="2264.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >échéance (15 jours par défaut,</text>
+<text x="444.0" y="2277.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >configurable)</text>
+<path d="M444.0 2332 L570.0 2372 L444.0 2412 L318.0 2372 Z" fill="#fff9e9" stroke="#a78947" stroke-width="1.3"/>
+<text x="444.0" y="2376.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#22334a" >Soumission valide ?</text>
+<rect x="320.0" y="2450" width="248" height="68" rx="12" fill="#e8f0f9" stroke="#7695b6" stroke-width="1.25"/>
+<text x="444.0" y="2488.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Refuser la soumission</text>
+<rect x="320.0" y="2562" width="248" height="68" rx="12" fill="#eef3e8" stroke="#87997c" stroke-width="1.25"/>
+<text x="444.0" y="2600.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="bold" text-anchor="middle" fill="#22334a" >Brouillon / état existant conservé</text>
+<circle cx="444.0" cy="2708" r="10" fill="white" stroke="#24364b" stroke-width="1.6"/><circle cx="444.0" cy="2708" r="6" fill="#24364b"/>
+<rect x="320.0" y="2786" width="248" height="68" rx="12" fill="#e8f0f9" stroke="#7695b6" stroke-width="1.25"/>
+<text x="444.0" y="2817.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Marquer soumis et rendre visible au</text>
+<text x="444.0" y="2830.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >propriétaire</text>
+<rect x="880.0" y="2898" width="248" height="68" rx="12" fill="#f0f4f6" stroke="#8a9bab" stroke-width="1.25"/>
+<text x="1004.0" y="2936.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Consulter la version soumise</text>
+<path d="M1004.0 3004 L1130.0 3044 L1004.0 3084 L878.0 3044 Z" fill="#fff9e9" stroke="#a78947" stroke-width="1.3"/>
+<text x="1004.0" y="3048.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#22334a" >Décision transmise ?</text>
+<rect x="880.0" y="3122" width="248" height="68" rx="12" fill="#f0f4f6" stroke="#8a9bab" stroke-width="1.25"/>
+<text x="1004.0" y="3160.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Confirmer acceptation ou refus</text>
+<rect x="320.0" y="3234" width="248" height="68" rx="12" fill="#e8f0f9" stroke="#7695b6" stroke-width="1.25"/>
+<text x="444.0" y="3265.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Maintenir attente jusqu&#x27;à décision</text>
+<text x="444.0" y="3278.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >ou expiration</text>
+<rect x="320.0" y="3346" width="248" height="68" rx="12" fill="#eef3e8" stroke="#87997c" stroke-width="1.25"/>
+<text x="444.0" y="3377.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="bold" text-anchor="middle" fill="#22334a" >Aucun accord implicite ; révision</text>
+<text x="444.0" y="3390.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="bold" text-anchor="middle" fill="#22334a" >si expiration</text>
+<circle cx="444.0" cy="3492" r="10" fill="white" stroke="#24364b" stroke-width="1.6"/><circle cx="444.0" cy="3492" r="6" fill="#24364b"/>
+<rect x="320.0" y="3570" width="248" height="68" rx="12" fill="#e8f0f9" stroke="#7695b6" stroke-width="1.25"/>
+<text x="444.0" y="3601.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Vérifier identité, version en</text>
+<text x="444.0" y="3614.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >vigueur, statut et échéance serveur</text>
+<path d="M444.0 3676 L570.0 3716 L444.0 3756 L318.0 3716 Z" fill="#fff9e9" stroke="#a78947" stroke-width="1.3"/>
+<text x="444.0" y="3720.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#22334a" >Décision admissible ?</text>
+<rect x="320.0" y="3794" width="248" height="68" rx="12" fill="#e8f0f9" stroke="#7695b6" stroke-width="1.25"/>
+<text x="444.0" y="3825.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Refuser tiers, version obsolète ou</text>
+<text x="444.0" y="3838.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >expirée ; aucune réparation</text>
+<rect x="320.0" y="3906" width="248" height="68" rx="12" fill="#eef3e8" stroke="#87997c" stroke-width="1.25"/>
+<text x="444.0" y="3937.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="bold" text-anchor="middle" fill="#22334a" >Attente de décision valide ou</text>
+<text x="444.0" y="3950.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="bold" text-anchor="middle" fill="#22334a" >révision DA-05</text>
+<circle cx="444.0" cy="4052" r="10" fill="white" stroke="#24364b" stroke-width="1.6"/><circle cx="444.0" cy="4052" r="6" fill="#24364b"/>
+<path d="M1004.0 4124 L1130.0 4164 L1004.0 4204 L878.0 4164 Z" fill="#fff9e9" stroke="#a78947" stroke-width="1.3"/>
+<text x="1004.0" y="4168.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#22334a" >Décision ?</text>
+<rect x="320.0" y="4242" width="248" height="68" rx="12" fill="#e8f0f9" stroke="#7695b6" stroke-width="1.25"/>
+<text x="444.0" y="4280.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Enregistrer accord immuable et daté</text>
+<rect x="320.0" y="4354" width="248" height="68" rx="12" fill="#e8f0f9" stroke="#7695b6" stroke-width="1.25"/>
+<text x="444.0" y="4385.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Déclencher réservation complète</text>
+<text x="444.0" y="4398.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >(DA-06)</text>
+<path d="M444.0 4460 L570.0 4500 L444.0 4540 L318.0 4500 Z" fill="#fff9e9" stroke="#a78947" stroke-width="1.3"/>
+<text x="444.0" y="4504.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#22334a" >Besoins satisfaits ?</text>
+<rect x="320.0" y="4578" width="248" height="68" rx="12" fill="#e8f0f9" stroke="#7695b6" stroke-width="1.25"/>
+<text x="444.0" y="4609.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Dossier approuvé pour suite sous</text>
+<text x="444.0" y="4622.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >conditions</text>
+<rect x="320.0" y="4690" width="248" height="68" rx="12" fill="#e8f0f9" stroke="#7695b6" stroke-width="1.25"/>
+<text x="444.0" y="4721.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Attente pièces ; accord conservé,</text>
+<text x="444.0" y="4734.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >aucune nouvelle réserve partielle</text>
+<path d="M444.0 4826 L458.0 4836 L444.0 4846 L430.0 4836 Z" fill="white" stroke="#64748b"/>
+<rect x="320.0" y="4914" width="248" height="68" rx="12" fill="#e8f0f9" stroke="#7695b6" stroke-width="1.25"/>
+<text x="444.0" y="4945.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Tracer refus ; interdire travaux</text>
+<text x="444.0" y="4958.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >non autorisés</text>
+<rect x="320.0" y="5026" width="248" height="68" rx="12" fill="#e8f0f9" stroke="#7695b6" stroke-width="1.25"/>
+<text x="444.0" y="5057.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Nouvelle version DA-05 ou fin</text>
+<text x="444.0" y="5070.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >autorisée DA-08 / DA-10</text>
+<path d="M1004.0 5162 L1018.0 5172 L1004.0 5182 L990.0 5172 Z" fill="white" stroke="#64748b"/>
+<rect x="320.0" y="5250" width="248" height="68" rx="12" fill="#eef3e8" stroke="#87997c" stroke-width="1.25"/>
+<text x="444.0" y="5281.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="bold" text-anchor="middle" fill="#22334a" >Décision tracée ; aucune sortie</text>
+<text x="444.0" y="5294.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="bold" text-anchor="middle" fill="#22334a" >physique implicite</text>
+<circle cx="444.0" cy="5396" r="10" fill="white" stroke="#24364b" stroke-width="1.6"/><circle cx="444.0" cy="5396" r="6" fill="#24364b"/>
+<text x="24" y="5563" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#52667c" >CU : CU-13 à CU-16, CU-18–19 ; renvoi CU-21</text>
+<text x="24" y="5582" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#52667c" >RG : RG10–11, RG14–19, RG39, RG50, RG54–56, RG68</text>
+</svg>

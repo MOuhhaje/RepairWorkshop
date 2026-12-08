@@ -1,0 +1,94 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+title DA-08 — Calcul des frais et encaissement
+|Gérant / réceptionniste|
+start
+|Gérant / réceptionniste|
+:Ouvrir dossier dont l'issue est connue;
+|Système|
+:Contrôler droit, issue, données historiques et absence de modification directe d'un payé;
+|Système|
+if (Finalisation admissible ?) then ([oui])
+else ([non])
+|Système|
+:Refuser , motif affiché;
+|Système|
+:Montant non finalisé;
+stop
+endif
+|Système|
+if (Réparation réussie ?) then ([oui])
+|Système|
+:Reprendre total du devis accepté, diagnostic inclus une fois;
+else ([non])
+|Système|
+if (Devis de réparation déjà accepté ?) then ([oui])
+|Gérant / réceptionniste|
+:Renseigner frais réellement engagés, preuves et autorisations historiques;
+|Système|
+:Exclure frais fictifs, retours et pertes non automatiquement imputables;
+|Système|
+:Contrôler diagnostic unique et dernier devis accepté comme plafond;
+|Système|
+if (Frais admissibles et sous plafond ?) then ([oui])
+|Système|
+:Calculer montant admissible;
+else ([non])
+|Système|
+:Bloquer finalisation , corriger frais non conformes, sans plafond automatique;
+|Système|
+:Nouvelle finalisation nécessaire;
+stop
+endif
+else ([non])
+|Système|
+if (Diagnostic réalisé et accepté ?) then ([oui])
+|Système|
+:Montant = tarif historique du diagnostic seul;
+else ([non])
+|Système|
+:Montant = zéro, sans autre frais autorisé dans ce parcours;
+endif
+endif
+endif
+|Système|
+:Figer montant final MAD à deux décimales;
+|Système|
+if (Montant dû positif ?) then ([oui])
+|Gérant / réceptionniste|
+:Présenter le montant exact au client;
+|Client|
+if (Règlement intégral en espèces ?) then ([oui])
+|Client|
+:Remettre les espèces;
+|Gérant / réceptionniste|
+:Confirmer montant effectivement reçu;
+|Système|
+:Contrôler montant exact, espèces, unicité et dette exigible;
+|Système|
+if (Encaissement admissible ?) then ([oui])
+|Système|
+:Enregistrer paiement atomique, auteur et date , reçu disponible;
+else ([non])
+|Système|
+:Refuser écriture invalide ou doublon , vérifier état réel en cas de conflit;
+|Système|
+:Aucun nouveau paiement valide , régularisation nécessaire;
+stop
+endif
+else ([non / autre mode])
+|Système|
+:Aucun paiement partiel ou non espèces , dette reste exigible;
+|Système|
+:Attente de règlement intégral;
+stop
+endif
+else ([non : zéro])
+|Système|
+:Marquer non facturable , ne créer aucune transaction zéro;
+endif
+|Système|
+:Conditions financières de DA-10 satisfaites sous autres gardes;
+stop
+@enduml

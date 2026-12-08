@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1184 3698" width="1184" height="3698" role="img"><title>DA-01 — Inscription et vérification du compte</title><defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 1 L9 5 L0 9" fill="#52667c"/></marker></defs><rect width="1184" height="3698" fill="#fff"/>
+<text x="24" y="30" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#315b84" >REPAIRWORKSHOP  /  DA-01</text>
+<text x="24" y="57" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="bold" text-anchor="start" fill="#22334a" >Inscription et vérification du compte</text>
+<text x="24" y="79" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#52667c" >Référentiel v0.7 · diagramme d’activités · partitions par responsable</text>
+<rect x="24" y="88" width="280" height="3544" fill="#f6f9fc" stroke="#d1dbe5"/>
+<rect x="24" y="88" width="280" height="25" fill="#e3ebf4" stroke="#c4d3e3"/>
+<text x="164.0" y="106" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22334a" >Visiteur</text>
+<rect x="304" y="88" width="280" height="3544" fill="#ffffff" stroke="#d1dbe5"/>
+<rect x="304" y="88" width="280" height="25" fill="#e3ebf4" stroke="#c4d3e3"/>
+<text x="444.0" y="106" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22334a" >Système</text>
+<rect x="584" y="88" width="280" height="3544" fill="#f6f9fc" stroke="#d1dbe5"/>
+<rect x="584" y="88" width="280" height="25" fill="#e3ebf4" stroke="#c4d3e3"/>
+<text x="724.0" y="106" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22334a" >Messagerie</text>
+<path d="M164.0 142 V188.0 H164.0 V234" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M164.0 254 V288.0 H164.0 V322" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M164.0 390 V412.0 H444.0 V434" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M444.0 502 V521.0 H444.0 V540" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M444.0 620 V639.0 H444.0 V658" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="453.0" y="622.0" width="40.0" height="16" rx="2" fill="white"/>
+<text x="456.0" y="634.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="start" fill="#345d86" >[non]</text>
+<path d="M444.0 726 V748.0 H164.0 V770" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M570.0 580 H1044 V858.0 H444.0 V906" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="573.0" y="561" width="40.0" height="16" rx="2" fill="white"/>
+<text x="576.0" y="573" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="start" fill="#345d86" >[oui]</text>
+<path d="M164.0 838 V872.0 H444.0 V906" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M444.0 926 V957.0 H444.0 V988" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M570.0 1028 H1067 V186.0 H164.0 V234" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="573.0" y="1009" width="40.0" height="16" rx="2" fill="white"/>
+<text x="576.0" y="1021" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="start" fill="#345d86" >[non]</text>
+<path d="M444.0 1068 V1087.0 H444.0 V1106" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="453.0" y="1070.0" width="40.0" height="16" rx="2" fill="white"/>
+<text x="456.0" y="1082.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="start" fill="#345d86" >[oui]</text>
+<path d="M444.0 1174 V1208.0 H444.0 V1242" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M444.0 1262 V1296.0 H444.0 V1330" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M444.0 1398 V1420.0 H724.0 V1442" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M724.0 1510 V1529.0 H444.0 V1548" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M444.0 1628 V1647.0 H444.0 V1666" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="453.0" y="1630.0" width="40.0" height="16" rx="2" fill="white"/>
+<text x="456.0" y="1642.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="start" fill="#345d86" >[non]</text>
+<path d="M444.0 1734 V1753.0 H164.0 V1772" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M164.0 1852 V1871.0 H164.0 V1890" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="173.0" y="1854.0" width="40.0" height="16" rx="2" fill="white"/>
+<text x="176.0" y="1866.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="start" fill="#345d86" >[oui]</text>
+<path d="M290.0 1812 H1044 V1978.0 H444.0 V2002" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="293.0" y="1793" width="40.0" height="16" rx="2" fill="white"/>
+<text x="296.0" y="1805" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="start" fill="#345d86" >[non]</text>
+<path d="M444.0 2070 V2104.0 H444.0 V2138" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M570.0 1588 H1067 V2202.0 H444.0 V2250" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="573.0" y="1569" width="40.0" height="16" rx="2" fill="white"/>
+<text x="576.0" y="1581" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="start" fill="#345d86" >[oui]</text>
+<path d="M164.0 1958 V1988.0 H1090 V2202.0 H444.0 V2250" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M444.0 2270 V2301.0 H444.0 V2332" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M570.0 2372 H1113 V1194.0 H444.0 V1242" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="573.0" y="2353" width="40.0" height="16" rx="2" fill="white"/>
+<text x="576.0" y="2365" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="start" fill="#345d86" >[non]</text>
+<path d="M444.0 2412 V2431.0 H164.0 V2450" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="284.0" y="2414.0" width="40.0" height="16" rx="2" fill="white"/>
+<text x="304.0" y="2426.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#345d86" >[oui]</text>
+<path d="M164.0 2518 V2540.0 H444.0 V2562" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M444.0 2630 V2649.0 H444.0 V2668" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M444.0 2748 V2767.0 H444.0 V2786" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="453.0" y="2750.0" width="40.0" height="16" rx="2" fill="white"/>
+<text x="456.0" y="2762.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="start" fill="#345d86" >[oui]</text>
+<path d="M444.0 2854 V2876.0 H164.0 V2898" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M570.0 2708 H1044 V2986.0 H444.0 V3010" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="573.0" y="2689" width="40.0" height="16" rx="2" fill="white"/>
+<text x="576.0" y="2701" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="start" fill="#345d86" >[non]</text>
+<path d="M444.0 3078 V3100.0 H444.0 V3122" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M444.0 3190 V3224.0 H444.0 V3258" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M164.0 2966 V2996.0 H1067 V3322.0 H444.0 V3346" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M444.0 3414 V3448.0 H444.0 V3482" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<circle cx="164.0" cy="132" r="9" fill="#24364b"/>
+<path d="M164.0 234 L178.0 244 L164.0 254 L150.0 244 Z" fill="white" stroke="#64748b"/>
+<rect x="40.0" y="322" width="248" height="68" rx="12" fill="#f0f4f6" stroke="#8a9bab" stroke-width="1.25"/>
+<text x="164.0" y="353.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Saisir les informations</text>
+<text x="164.0" y="366.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >d&#x27;inscription</text>
+<rect x="320.0" y="434" width="248" height="68" rx="12" fill="#e8f0f9" stroke="#7695b6" stroke-width="1.25"/>
+<text x="444.0" y="465.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Valider les données, l&#x27;e-mail</text>
+<text x="444.0" y="478.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >unique et le rôle CLIENT</text>
+<path d="M444.0 540 L570.0 580 L444.0 620 L318.0 580 Z" fill="#fff9e9" stroke="#a78947" stroke-width="1.3"/>
+<text x="444.0" y="584.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#22334a" >Données valides ?</text>
+<rect x="320.0" y="658" width="248" height="68" rx="12" fill="#e8f0f9" stroke="#7695b6" stroke-width="1.25"/>
+<text x="444.0" y="689.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Afficher les erreurs sans créer de</text>
+<text x="444.0" y="702.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >compte</text>
+<rect x="40.0" y="770" width="248" height="68" rx="12" fill="#f0f4f6" stroke="#8a9bab" stroke-width="1.25"/>
+<text x="164.0" y="808.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Corriger les informations</text>
+<path d="M444.0 906 L458.0 916 L444.0 926 L430.0 916 Z" fill="white" stroke="#64748b"/>
+<path d="M444.0 988 L570.0 1028 L444.0 1068 L318.0 1028 Z" fill="#fff9e9" stroke="#a78947" stroke-width="1.3"/>
+<text x="444.0" y="1032.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#22334a" >Données valides ?</text>
+<rect x="320.0" y="1106" width="248" height="68" rx="12" fill="#e8f0f9" stroke="#7695b6" stroke-width="1.25"/>
+<text x="444.0" y="1131.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Créer compte CLIENT non vérifié et</text>
+<text x="444.0" y="1144.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >nouvelle fiche ; aucun rattachement</text>
+<text x="444.0" y="1157.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >historique</text>
+<path d="M444.0 1242 L458.0 1252 L444.0 1262 L430.0 1252 Z" fill="white" stroke="#64748b"/>
+<rect x="320.0" y="1330" width="248" height="68" rx="12" fill="#e8f0f9" stroke="#7695b6" stroke-width="1.25"/>
+<text x="444.0" y="1361.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Déclencher l&#x27;envoi du lien de</text>
+<text x="444.0" y="1374.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >vérification</text>
+<rect x="600.0" y="1442" width="248" height="68" rx="12" fill="#f0f4f6" stroke="#8a9bab" stroke-width="1.25"/>
+<text x="724.0" y="1480.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Acheminer le lien</text>
+<path d="M444.0 1548 L570.0 1588 L444.0 1628 L318.0 1588 Z" fill="#fff9e9" stroke="#a78947" stroke-width="1.3"/>
+<text x="444.0" y="1592.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#22334a" >Envoi abouti ?</text>
+<rect x="320.0" y="1666" width="248" height="68" rx="12" fill="#e8f0f9" stroke="#7695b6" stroke-width="1.25"/>
+<text x="444.0" y="1697.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Signaler l&#x27;échec ; compte non</text>
+<text x="444.0" y="1710.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >vérifié conservé</text>
+<path d="M164.0 1772 L290.0 1812 L164.0 1852 L38.0 1812 Z" fill="#fff9e9" stroke="#a78947" stroke-width="1.3"/>
+<text x="164.0" y="1816.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#22334a" >Demander un renvoi ?</text>
+<rect x="40.0" y="1890" width="248" height="68" rx="12" fill="#f0f4f6" stroke="#8a9bab" stroke-width="1.25"/>
+<text x="164.0" y="1921.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Demander un renvoi (modalité à</text>
+<text x="164.0" y="1934.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >définir)</text>
+<rect x="320.0" y="2002" width="248" height="68" rx="12" fill="#eef3e8" stroke="#87997c" stroke-width="1.25"/>
+<text x="444.0" y="2033.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="bold" text-anchor="middle" fill="#22334a" >Compte non vérifié ; aucun accès</text>
+<text x="444.0" y="2046.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="bold" text-anchor="middle" fill="#22334a" >métier</text>
+<circle cx="444.0" cy="2148" r="10" fill="white" stroke="#24364b" stroke-width="1.6"/><circle cx="444.0" cy="2148" r="6" fill="#24364b"/>
+<path d="M444.0 2250 L458.0 2260 L444.0 2270 L430.0 2260 Z" fill="white" stroke="#64748b"/>
+<path d="M444.0 2332 L570.0 2372 L444.0 2412 L318.0 2372 Z" fill="#fff9e9" stroke="#a78947" stroke-width="1.3"/>
+<text x="444.0" y="2376.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#22334a" >Envoi abouti ?</text>
+<rect x="40.0" y="2450" width="248" height="68" rx="12" fill="#f0f4f6" stroke="#8a9bab" stroke-width="1.25"/>
+<text x="164.0" y="2488.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Ouvrir le lien reçu</text>
+<rect x="320.0" y="2562" width="248" height="68" rx="12" fill="#e8f0f9" stroke="#7695b6" stroke-width="1.25"/>
+<text x="444.0" y="2593.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Contrôler authenticité, compte,</text>
+<text x="444.0" y="2606.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >échéance et usage</text>
+<path d="M444.0 2668 L570.0 2708 L444.0 2748 L318.0 2708 Z" fill="#fff9e9" stroke="#a78947" stroke-width="1.3"/>
+<text x="444.0" y="2712.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#22334a" >Lien valide et inutilisé ?</text>
+<rect x="320.0" y="2786" width="248" height="68" rx="12" fill="#e8f0f9" stroke="#7695b6" stroke-width="1.25"/>
+<text x="444.0" y="2817.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Marquer e-mail vérifié et invalider</text>
+<text x="444.0" y="2830.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >le lien</text>
+<rect x="40.0" y="2898" width="248" height="68" rx="12" fill="#f0f4f6" stroke="#8a9bab" stroke-width="1.25"/>
+<text x="164.0" y="2929.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Accéder après authentification</text>
+<text x="164.0" y="2942.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >(CU-01)</text>
+<rect x="320.0" y="3010" width="248" height="68" rx="12" fill="#e8f0f9" stroke="#7695b6" stroke-width="1.25"/>
+<text x="444.0" y="3041.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Refuser toute nouvelle validation ;</text>
+<text x="444.0" y="3054.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >compte inchangé</text>
+<rect x="320.0" y="3122" width="248" height="68" rx="12" fill="#eef3e8" stroke="#87997c" stroke-width="1.25"/>
+<text x="444.0" y="3153.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="bold" text-anchor="middle" fill="#22334a" >Lien refusé / déjà vérifié : fin</text>
+<text x="444.0" y="3166.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="bold" text-anchor="middle" fill="#22334a" >sans nouvel effet</text>
+<circle cx="444.0" cy="3268" r="10" fill="white" stroke="#24364b" stroke-width="1.6"/><circle cx="444.0" cy="3268" r="6" fill="#24364b"/>
+<rect x="320.0" y="3346" width="248" height="68" rx="12" fill="#eef3e8" stroke="#87997c" stroke-width="1.25"/>
+<text x="444.0" y="3384.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="bold" text-anchor="middle" fill="#22334a" >Compte vérifié</text>
+<circle cx="444.0" cy="3492" r="10" fill="white" stroke="#24364b" stroke-width="1.6"/><circle cx="444.0" cy="3492" r="6" fill="#24364b"/>
+<text x="24" y="3659" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#52667c" >CU : CU-02, CU-03 (CU-01 en sortie)</text>
+<text x="24" y="3678" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#52667c" >RG : RG01–04, RG43–44, RG57–58, RG65</text>
+</svg>

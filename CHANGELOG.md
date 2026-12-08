@@ -7,6 +7,13 @@
 - Correspondance visuelle avec les statuts métier proposés, sans changement des décisions D01–D06.
 - Maquettes différées jusqu'à la finalisation de la conception ; aucune fonctionnalité développée.
 
+## 0.8 — 2026-12-08
+
+- Publication des dix diagrammes d'activités DA-01–DA-10 dans docs/03-uml/activity-diagrams : dix sources PlantUML et dix SVG originaux, vérifiés par empreinte Git.
+- Ajout de l'index des activités et de la matrice DA → CU → EF → RG → tests ; documentation des gardes, couloirs, variantes, exceptions et renvois.
+- Référentiel métier v0.7 inchangé : D01–D31, 72 RG, 46 EF, 34 ENF, 42 CU, 73 tests proposés ; O10–O12 ouvertes.
+- Sources PlantUML non compilées, aucun test applicatif exécuté. Prochaine étape : diagramme de classes métier.
+
 ## 0.7 — 2026-12-07
 
 - D24–D31 validées (UML-O01–O08 résolus) ; référentiel consolidé : 31 décisions, 72 RG, 46 EF, 34 ENF, 46 CA, 26 CT inchangées et 73 scénarios de validation.

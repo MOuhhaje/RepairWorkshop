@@ -1,0 +1,89 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+title DA-03 — Accord numérique et diagnostic
+|Gérant|
+start
+|Gérant|
+if (Tarif à configurer ou modifier ?) then ([oui])
+|Gérant|
+:Configurer un tarif positif par catégorie (CU-10);
+else ([non : existant])
+endif
+|Système|
+:Vérifier tarif disponible et valide , conserver anciens accords;
+|Système|
+if (Configuration valide ?) then ([oui])
+else ([non])
+|Système|
+:Refuser la configuration invalide;
+|Système|
+:Tarif à régulariser;
+stop
+endif
+repeat
+|Personnel|
+:Communiquer le tarif et les conditions;
+|Client|
+:Consulter le tarif dans son espace vérifié;
+|Client|
+if (Accord explicite ?) then ([oui])
+|Client|
+:Confirmer numériquement;
+else ([refus / absence])
+|Système|
+:Bloquer le diagnostic , aucun accord implicite;
+|Système|
+:Attente ou fin autorisée via DA-10 / DA-08;
+stop
+endif
+|Système|
+:Contrôler propriétaire, état, session et tarif présenté;
+|Système|
+if (Identité et état valides ?) then ([oui])
+else ([non])
+|Système|
+:Refuser accord tiers, employé ou état invalide;
+|Système|
+:Aucun accord enregistré;
+stop
+endif
+|Système|
+if (Tarif toujours applicable ?) then ([oui])
+else ([non])
+|Système|
+:Présenter le nouveau tarif , demander un nouvel accord;
+endif
+|Système|
+repeat while (Tarif confirmé encore valide ?) is ([non]) not ([oui])
+|Système|
+:Figer montant, auteur et horodatage serveur (AUX-04);
+|Technicien|
+:Ouvrir son dossier affecté;
+|Système|
+:Vérifier accord historique, affectation et état (AUX-05);
+|Système|
+if (Diagnostic autorisé ?) then ([oui])
+else ([non])
+|Système|
+:Refuser le diagnostic;
+|Système|
+:Aucun diagnostic réalisé enregistré;
+stop
+endif
+|Technicien|
+:Examiner l'appareil et saisir constats / besoins;
+|Système|
+:Tracer le diagnostic réalisé et son résultat;
+|Technicien|
+if (Réparation pertinente ?) then ([oui])
+|Système|
+:Rendre le diagnostic facturable , préparer DA-04;
+else ([non])
+|Système|
+:Diagnostic réalisé dû , orienter vers issue autorisée et DA-08;
+endif
+|Système|
+:Diagnostic tracé , montant historique conservé;
+stop
+@enduml

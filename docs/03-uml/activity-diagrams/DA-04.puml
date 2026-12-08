@@ -1,0 +1,103 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+title DA-04 — Création et décision sur un devis
+|Gérant / réceptionniste|
+start
+|Gérant / réceptionniste|
+:Ouvrir le dossier diagnostiqué;
+|Système|
+:Contrôler diagnostic réalisé, droit et dossier ouvert;
+|Système|
+if (Dossier admissible ?) then ([oui])
+else ([non])
+|Système|
+:Refuser la création;
+|Système|
+:Dossier non modifié;
+stop
+endif
+repeat
+|Gérant / réceptionniste|
+:Saisir pièces, quantités et prestations;
+|Gérant / réceptionniste|
+if (Remise souhaitée ?) then ([oui])
+|Gérant|
+:Appliquer remise autorisée (CU-19);
+else ([non])
+endif
+|Système|
+:Valider lignes, remise et diagnostic inclus une fois , calculer MAD;
+|Système|
+if (Brouillon valide ?) then ([oui])
+|Système|
+:Enregistrer brouillon;
+else ([non])
+|Système|
+:Afficher erreurs de calcul ou de saisie;
+endif
+|Système|
+repeat while (Brouillon valide ?) is ([non]) not ([oui])
+|Gérant / réceptionniste|
+:Soumettre le devis;
+|Système|
+:Recontrôler version et fixer échéance (15 jours par défaut, configurable);
+|Système|
+if (Soumission valide ?) then ([oui])
+else ([non])
+|Système|
+:Refuser la soumission;
+|Système|
+:Brouillon / état existant conservé;
+stop
+endif
+|Système|
+:Marquer soumis et rendre visible au propriétaire;
+|Client|
+:Consulter la version soumise;
+|Client|
+if (Décision transmise ?) then ([oui])
+|Client|
+:Confirmer acceptation ou refus;
+else ([non])
+|Système|
+:Maintenir attente jusqu'à décision ou expiration;
+|Système|
+:Aucun accord implicite , révision si expiration;
+stop
+endif
+|Système|
+:Vérifier identité, version en vigueur, statut et échéance serveur;
+|Système|
+if (Décision admissible ?) then ([oui])
+else ([non])
+|Système|
+:Refuser tiers, version obsolète ou expirée , aucune réparation;
+|Système|
+:Attente de décision valide ou révision DA-05;
+stop
+endif
+|Client|
+if (Décision ?) then ([acceptation])
+|Système|
+:Enregistrer accord immuable et daté;
+|Système|
+:Déclencher réservation complète (DA-06);
+|Système|
+if (Besoins satisfaits ?) then ([oui / aucun besoin])
+|Système|
+:Dossier approuvé pour suite sous conditions;
+else ([non])
+|Système|
+:Attente pièces , accord conservé, aucune nouvelle réserve partielle;
+endif
+else ([refus])
+|Système|
+:Tracer refus , interdire travaux non autorisés;
+|Système|
+:Nouvelle version DA-05 ou fin autorisée DA-08 / DA-10;
+endif
+|Système|
+:Décision tracée , aucune sortie physique implicite;
+stop
+@enduml

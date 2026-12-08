@@ -1,0 +1,80 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+title DA-05 — Révision et nouvelle acceptation
+|Gérant / réceptionniste|
+start
+|Gérant / réceptionniste|
+:Demander la révision (nouvelle panne, besoin, prix);
+|Système|
+:Vérifier droit, dossier ouvert et modification financière autorisée;
+|Système|
+if (Révision autorisée ?) then ([oui])
+else ([non])
+|Système|
+:Refuser écrasement accepté ou modification directe d'un payé;
+|Système|
+:Historique inchangé;
+stop
+endif
+repeat
+|Système|
+:Conserver version et accord historiques , suspendre travaux concernés;
+|Gérant / réceptionniste|
+:Créer une nouvelle version et actualiser lignes;
+|Gérant / réceptionniste|
+if (Remise à modifier ?) then ([oui])
+|Gérant|
+:Modifier la remise autorisée;
+else ([non])
+endif
+|Système|
+:Valider et recalculer total , conserver diagnostic une fois;
+|Système|
+if (Nouvelle version valide ?) then ([oui])
+else ([non])
+|Système|
+:Refuser version invalide , travaux concernés restent suspendus;
+|Système|
+:Corriger le brouillon avant nouvelle tentative;
+stop
+endif
+|Système|
+:Lors du remplacement, libérer non-sorti (CU-22) , conserver sorties et plafond historique;
+|Gérant / réceptionniste|
+:Soumettre nouvelle version;
+|Système|
+:Fixer nouvelle échéance et rendre version visible;
+|Client|
+:Consulter et décider;
+|Système|
+:Contrôler propriétaire, version, statut et échéance;
+|Système|
+if (Acceptation admissible ?) then ([oui])
+|Système|
+:Enregistrer nouvelle acceptation , nouveau plafond historique;
+|Système|
+:Déclencher DA-06 sur besoins restants sans dupliquer sorties;
+|Système|
+:Reprise seulement après contrôles DA-07;
+stop
+else ([non])
+|Système|
+if (Refus valide ?) then ([oui])
+|Système|
+:Tracer refus , conserver dernier accepté comme plafond;
+else ([non / expiration])
+|Système|
+:Refuser décision invalide , conserver historique;
+endif
+endif
+|Gérant / réceptionniste|
+:Décider nouvelle proposition ou fin du parcours de révision;
+|Gérant / réceptionniste|
+repeat while (Fin de révision ?) is ([non : nouvelle version]) not ([oui])
+|Système|
+:Maintenir travaux non autorisés bloqués , si renoncement, DA-08 / DA-10;
+|Système|
+:Aucun nouvel accord , plafond historique conservé;
+stop
+@enduml

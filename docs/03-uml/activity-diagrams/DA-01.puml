@@ -1,0 +1,66 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+title DA-01 — Inscription et vérification du compte
+|Visiteur|
+start
+repeat
+|Visiteur|
+:Saisir les informations d'inscription;
+|Système|
+:Valider les données, l'e-mail unique et le rôle CLIENT;
+|Système|
+if (Données valides ?) then ([oui])
+else ([non])
+|Système|
+:Afficher les erreurs sans créer de compte;
+|Visiteur|
+:Corriger les informations;
+endif
+|Système|
+repeat while (Données valides ?) is ([non]) not ([oui])
+|Système|
+:Créer compte CLIENT non vérifié et nouvelle fiche , aucun rattachement historique;
+repeat
+|Système|
+:Déclencher l'envoi du lien de vérification;
+|Messagerie|
+:Acheminer le lien;
+|Système|
+if (Envoi abouti ?) then ([oui])
+else ([non])
+|Système|
+:Signaler l'échec , compte non vérifié conservé;
+|Visiteur|
+if (Demander un renvoi ?) then ([oui])
+|Visiteur|
+:Demander un renvoi (modalité à définir);
+else ([non])
+|Système|
+:Compte non vérifié , aucun accès métier;
+stop
+endif
+endif
+|Système|
+repeat while (Envoi abouti ?) is ([non]) not ([oui])
+|Visiteur|
+:Ouvrir le lien reçu;
+|Système|
+:Contrôler authenticité, compte, échéance et usage;
+|Système|
+if (Lien valide et inutilisé ?) then ([oui])
+|Système|
+:Marquer e-mail vérifié et invalider le lien;
+|Visiteur|
+:Accéder après authentification (CU-01);
+else ([non])
+|Système|
+:Refuser toute nouvelle validation , compte inchangé;
+|Système|
+:Lien refusé / déjà vérifié : fin sans nouvel effet;
+stop
+endif
+|Système|
+:Compte vérifié;
+stop
+@enduml

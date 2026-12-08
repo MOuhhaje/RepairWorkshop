@@ -1,0 +1,100 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+title DA-10 — Annulation, abandon, restitution et clôture
+|Gérant / réceptionniste|
+start
+|Gérant / réceptionniste|
+:Sélectionner dossier et type de demande;
+|Gérant / réceptionniste|
+if (Annulation ?) then ([oui])
+|Gérant / réceptionniste|
+:Renseigner motif , demande client relayée si besoin;
+|Système|
+:Recontrôler état et début effectif en transaction : gérant seul après début, gérant ou réceptionniste avant (AUX-20);
+|Système|
+if (Avant succès/clôture et rôle autorisé ?) then ([oui])
+|Système|
+:Arrêter travaux , tracer annulation et conserver issue, accords et sorties;
+|Système|
+:Libérer réservations non sorties via CU-22 , préparer montant final (DA-08);
+|Système|
+:Annulé, non repris, non restitué, non clôturé;
+stop
+else ([non])
+|Système|
+:Refuser après succès/clôture ou réceptionniste après démarrage;
+|Système|
+:Dossier inchangé;
+stop
+endif
+else ([non])
+|Gérant / réceptionniste|
+if (Signalement d'abandon ?) then ([oui])
+|Gérant / réceptionniste|
+:Signaler non-récupération de l'appareil;
+|Gérant|
+:Consulter issue, dette, réserves et historique;
+|Gérant|
+if (Décision officielle motivée ?) then ([oui])
+|Système|
+:Tracer décision du gérant , libérer réserves inutiles si nécessaire;
+else ([non])
+|Système|
+:Conserver signalement sans décision officielle;
+endif
+|Système|
+:Dossier ouvert , aucune disposition ou clôture automatique;
+stop
+else ([restitution])
+|Gérant / réceptionniste|
+:Demander restitution physique (y compris après abandon);
+|Système|
+:Contrôler rôle, dossier non restitué, issue connue et état autorisé;
+|Système|
+if (Restitution admissible sur état ?) then ([oui])
+else ([non])
+|Système|
+:Refuser état/issue invalide ou dossier déjà restitué;
+|Système|
+:Aucune restitution enregistrée;
+stop
+endif
+|Système|
+if (Succès déclaré ?) then ([oui])
+|Système|
+if (Tests validés ?) then ([oui])
+else ([non])
+|Système|
+:Refuser : succès sans tests validés;
+|Système|
+:Appareil non restitué dans le système;
+stop
+endif
+else ([non])
+|Système|
+:Conserver résultat non réussi;
+endif
+|Système|
+:Vérifier montant final et dette intégralement réglée ou nulle;
+|Système|
+if (Conditions financières remplies ?) then ([oui])
+|Système|
+:Identifier et libérer réserve non sortie inutile (CU-22);
+|Gérant / réceptionniste|
+:Remettre réellement l'appareil au client;
+|Système|
+:Enregistrer restitution, date, auteur et clôture , préserver résultat technique;
+|Système|
+:Restitué et clôturé , correction financière distincte possible;
+stop
+else ([non])
+|Système|
+:Refuser restitution , orienter DA-08 si dette ou montant non finalisé;
+|Système|
+:Dossier reste ouvert;
+stop
+endif
+endif
+endif
+@enduml

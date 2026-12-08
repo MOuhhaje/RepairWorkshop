@@ -1,0 +1,132 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+title DA-06 — Réservation, mouvements, retours et pertes
+|Système|
+start
+|Système|
+if (Traitement des réservations ?) then ([oui])
+|Technicien|
+:Enregistrer ou consulter besoins existants sans mouvement (CU-20);
+|Système|
+:Contrôler devis en vigueur accepté et besoins restants;
+|Système|
+if (Réservation autorisée ?) then ([oui])
+else ([non])
+|Système|
+:Refuser , aucune nouvelle réservation;
+|Système|
+:Attendre un accord valide;
+stop
+endif
+repeat
+|Système|
+:Contrôler toutes les disponibilités en transaction (AUX-09);
+|Système|
+if (Toutes les références disponibles ?) then ([oui / aucun besoin])
+|Système|
+:Réserver tous les besoins restants , physique et CUMP inchangés;
+else ([non])
+|Système|
+:Aucune nouvelle réserve partielle , attente, accord conservé;
+|Gérant / stock|
+if (Réapprovisionnement disponible ?) then ([oui])
+|Gérant / stock|
+:Enregistrer entrée valorisée selon le parcours mouvement ci-dessous, puis relancer;
+else ([non])
+|Système|
+:Attente pièces , relance lors d'un événement ultérieur;
+stop
+endif
+endif
+|Système|
+repeat while (Réservation complète obtenue ?) is ([non]) not ([oui])
+|Système|
+:Réservation complète , sortie éventuelle lors d'une opération ultérieure;
+stop
+else ([non : mouvement / libération])
+|Gérant / stock|
+:Sélectionner une opération autorisée indépendante;
+|Gérant / stock|
+if (Sortie pour réparation ?) then ([oui])
+|Système|
+:Vérifier restant réservé, physique, accord et état;
+|Système|
+if (Sortie admissible ?) then ([oui])
+|Gérant / stock|
+:Remettre effectivement les pièces;
+|Système|
+:Tracer sortie, figer CUMP, diminuer physique et réservé , présumé consommé augmente;
+else ([non])
+|Système|
+:Refuser sortie excessive ou non autorisée;
+|Système|
+:Aucune sortie enregistrée;
+stop
+endif
+else ([autre])
+|Gérant / stock|
+if (Retour ou perte déjà sortie ?) then ([oui])
+|Système|
+:Vérifier lien à sortie et cumul retour + perte ≤ sortie;
+|Système|
+if (Quantité et justificatif valides ?) then ([oui])
+|Gérant / stock|
+if (Retour réel utilisable ?) then ([oui])
+|Système|
+:Réintégrer physique au coût historique , recalculer CUMP;
+else ([perte déclarée])
+|Système|
+:Tracer perte liée , aucun second décrément physique;
+endif
+|Système|
+:Réduire consommation présumée , aucun frais automatique;
+else ([non])
+|Système|
+:Refuser dépassement ou lien invalide;
+|Système|
+:Historique inchangé;
+stop
+endif
+else ([autre])
+|Gérant / stock|
+if (Libération de réserve ?) then ([oui])
+|Système|
+:Vérifier événement autorisé et quantité non sortie devenue inutile;
+|Système|
+if (Libération admissible ?) then ([oui])
+|Système|
+:Diminuer réservé uniquement , tracer;
+else ([non])
+|Système|
+:Refuser libération injustifiée;
+|Système|
+:Réserve inchangée;
+stop
+endif
+else ([entrée / perte en stock / ajustement])
+|Gérant / stock|
+:Enregistrer quantité effectivement entrée, perdue en stock ou constatée, et motif;
+|Système|
+:Valider variation physique et invariants , préserver réservations , recalculer CUMP si entrée valorisée;
+endif
+endif
+endif
+|Système|
+:Valider atomiquement invariants et mouvement , rollback si échec;
+|Système|
+if (Transaction confirmée ?) then ([oui])
+|Système|
+:Afficher physique, réservé, disponible et présumé consommé;
+else ([non])
+|Système|
+:Annuler écritures liées , signaler erreur, relire état réel;
+|Système|
+:Aucune écriture partielle;
+stop
+endif
+|Système|
+:Opération stock tracée , autres opérations possibles ultérieurement;
+stop
+endif
+@enduml

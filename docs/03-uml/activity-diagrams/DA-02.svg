@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1138 3698" width="1138" height="3698" role="img"><title>DA-02 — Réception et affectation</title><defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 1 L9 5 L0 9" fill="#52667c"/></marker></defs><rect width="1138" height="3698" fill="#fff"/>
+<text x="24" y="30" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#315b84" >REPAIRWORKSHOP  /  DA-02</text>
+<text x="24" y="57" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="bold" text-anchor="start" fill="#22334a" >Réception et affectation</text>
+<text x="24" y="79" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#52667c" >Référentiel v0.7 · diagramme d’activités · partitions par responsable</text>
+<rect x="24" y="88" width="280" height="3544" fill="#f6f9fc" stroke="#d1dbe5"/>
+<rect x="24" y="88" width="280" height="25" fill="#e3ebf4" stroke="#c4d3e3"/>
+<text x="164.0" y="106" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22334a" >Client</text>
+<rect x="304" y="88" width="280" height="3544" fill="#ffffff" stroke="#d1dbe5"/>
+<rect x="304" y="88" width="280" height="25" fill="#e3ebf4" stroke="#c4d3e3"/>
+<text x="444.0" y="106" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22334a" >Gérant / réceptionniste</text>
+<rect x="584" y="88" width="280" height="3544" fill="#f6f9fc" stroke="#d1dbe5"/>
+<rect x="584" y="88" width="280" height="25" fill="#e3ebf4" stroke="#c4d3e3"/>
+<text x="724.0" y="106" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22334a" >Système</text>
+<path d="M164.0 142 V176.0 H164.0 V210" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M164.0 278 V300.0 H444.0 V322" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M444.0 390 V412.0 H724.0 V434" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M724.0 502 V521.0 H724.0 V540" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M724.0 620 V639.0 H724.0 V658" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="733.0" y="622.0" width="40.0" height="16" rx="2" fill="white"/>
+<text x="736.0" y="634.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="start" fill="#345d86" >[non]</text>
+<path d="M724.0 726 V748.0 H164.0 V770" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M164.0 838 V860.0 H164.0 V882" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M164.0 950 V984.0 H164.0 V1018" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M850.0 580 H1044 V1082.0 H444.0 V1106" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="853.0" y="561" width="40.0" height="16" rx="2" fill="white"/>
+<text x="856.0" y="573" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="start" fill="#345d86" >[oui]</text>
+<path d="M444.0 1174 V1196.0 H724.0 V1218" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M724.0 1286 V1305.0 H724.0 V1324" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M724.0 1404 V1423.0 H724.0 V1442" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="733.0" y="1406.0" width="40.0" height="16" rx="2" fill="white"/>
+<text x="736.0" y="1418.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="start" fill="#345d86" >[non]</text>
+<path d="M724.0 1510 V1532.0 H724.0 V1554" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M724.0 1622 V1656.0 H724.0 V1690" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M850.0 1364 H1044 V1754.0 H444.0 V1778" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="853.0" y="1345" width="40.0" height="16" rx="2" fill="white"/>
+<text x="856.0" y="1357" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="start" fill="#345d86" >[oui]</text>
+<path d="M444.0 1846 V1868.0 H724.0 V1890" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M724.0 1958 V1977.0 H724.0 V1996" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M724.0 2076 V2095.0 H724.0 V2114" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="733.0" y="2078.0" width="40.0" height="16" rx="2" fill="white"/>
+<text x="736.0" y="2090.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="start" fill="#345d86" >[oui]</text>
+<path d="M850.0 2036 H1044 V2202.0 H724.0 V2226" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="853.0" y="2017" width="40.0" height="16" rx="2" fill="white"/>
+<text x="856.0" y="2029" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="start" fill="#345d86" >[non]</text>
+<path d="M724.0 2294 V2316.0 H724.0 V2338" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M724.0 2406 V2440.0 H724.0 V2474" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M724.0 2182 V2212.0 H1067 V2538.0 H444.0 V2562" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M444.0 2630 V2652.0 H724.0 V2674" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M724.0 2742 V2761.0 H724.0 V2780" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M724.0 2860 V2879.0 H724.0 V2898" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="733.0" y="2862.0" width="40.0" height="16" rx="2" fill="white"/>
+<text x="736.0" y="2874.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="start" fill="#345d86" >[oui]</text>
+<path d="M850.0 2820 H1044 V2986.0 H724.0 V3010" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="853.0" y="2801" width="40.0" height="16" rx="2" fill="white"/>
+<text x="856.0" y="2813" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="start" fill="#345d86" >[non]</text>
+<path d="M724.0 3078 V3100.0 H724.0 V3122" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M724.0 3190 V3224.0 H724.0 V3258" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M724.0 2966 V2996.0 H1067 V3322.0 H724.0 V3346" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M724.0 3414 V3448.0 H724.0 V3482" fill="none" stroke="#52667c" stroke-width="1.4" marker-end="url(#a)"/>
+<circle cx="164.0" cy="132" r="9" fill="#24364b"/>
+<rect x="40.0" y="210" width="248" height="68" rx="12" fill="#f0f4f6" stroke="#8a9bab" stroke-width="1.25"/>
+<text x="164.0" y="241.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Présenter l&#x27;appareil et son</text>
+<text x="164.0" y="254.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >identité</text>
+<rect x="320.0" y="322" width="248" height="68" rx="12" fill="#f0f4f6" stroke="#8a9bab" stroke-width="1.25"/>
+<text x="444.0" y="360.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Sélectionner la fiche propriétaire</text>
+<rect x="600.0" y="434" width="248" height="68" rx="12" fill="#e8f0f9" stroke="#7695b6" stroke-width="1.25"/>
+<text x="724.0" y="465.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Vérifier compte CLIENT actif,</text>
+<text x="724.0" y="478.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >vérifié et lié</text>
+<path d="M724.0 540 L850.0 580 L724.0 620 L598.0 580 Z" fill="#fff9e9" stroke="#a78947" stroke-width="1.3"/>
+<text x="724.0" y="584.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#22334a" >Compte admissible ?</text>
+<rect x="600.0" y="658" width="248" height="68" rx="12" fill="#e8f0f9" stroke="#7695b6" stroke-width="1.25"/>
+<text x="724.0" y="689.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Refuser l&#x27;ouverture ; préserver les</text>
+<text x="724.0" y="702.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >anciennes fiches</text>
+<rect x="40.0" y="770" width="248" height="68" rx="12" fill="#f0f4f6" stroke="#8a9bab" stroke-width="1.25"/>
+<text x="164.0" y="801.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >S&#x27;inscrire et vérifier son compte</text>
+<text x="164.0" y="814.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >(DA-01), si nécessaire</text>
+<rect x="40.0" y="882" width="248" height="68" rx="12" fill="#eef3e8" stroke="#87997c" stroke-width="1.25"/>
+<text x="164.0" y="913.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="bold" text-anchor="middle" fill="#22334a" >Reprendre la réception après</text>
+<text x="164.0" y="926.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="bold" text-anchor="middle" fill="#22334a" >régularisation</text>
+<circle cx="164.0" cy="1028" r="10" fill="white" stroke="#24364b" stroke-width="1.6"/><circle cx="164.0" cy="1028" r="6" fill="#24364b"/>
+<rect x="320.0" y="1106" width="248" height="68" rx="12" fill="#f0f4f6" stroke="#8a9bab" stroke-width="1.25"/>
+<text x="444.0" y="1137.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Sélectionner ou enregistrer</text>
+<text x="444.0" y="1150.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >l&#x27;appareil (CU-06)</text>
+<rect x="600.0" y="1218" width="248" height="68" rx="12" fill="#e8f0f9" stroke="#7695b6" stroke-width="1.25"/>
+<text x="724.0" y="1249.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Valider données et appartenance au</text>
+<text x="724.0" y="1262.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >client</text>
+<path d="M724.0 1324 L850.0 1364 L724.0 1404 L598.0 1364 Z" fill="#fff9e9" stroke="#a78947" stroke-width="1.3"/>
+<text x="724.0" y="1361.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#22334a" >Appareil valide et</text>
+<text x="724.0" y="1374.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#22334a" >propriétaire correct ?</text>
+<rect x="600.0" y="1442" width="248" height="68" rx="12" fill="#e8f0f9" stroke="#7695b6" stroke-width="1.25"/>
+<text x="724.0" y="1473.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Refuser ; aucune création de</text>
+<text x="724.0" y="1486.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >dossier</text>
+<rect x="600.0" y="1554" width="248" height="68" rx="12" fill="#eef3e8" stroke="#87997c" stroke-width="1.25"/>
+<text x="724.0" y="1585.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="bold" text-anchor="middle" fill="#22334a" >Corriger les données avant nouvelle</text>
+<text x="724.0" y="1598.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="bold" text-anchor="middle" fill="#22334a" >demande</text>
+<circle cx="724.0" cy="1700" r="10" fill="white" stroke="#24364b" stroke-width="1.6"/><circle cx="724.0" cy="1700" r="6" fill="#24364b"/>
+<rect x="320.0" y="1778" width="248" height="68" rx="12" fill="#f0f4f6" stroke="#8a9bab" stroke-width="1.25"/>
+<text x="444.0" y="1816.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Renseigner dépôt et motif</text>
+<rect x="600.0" y="1890" width="248" height="68" rx="12" fill="#e8f0f9" stroke="#7695b6" stroke-width="1.25"/>
+<text x="724.0" y="1921.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Contrôler atomiquement l&#x27;absence de</text>
+<text x="724.0" y="1934.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >dossier actif</text>
+<path d="M724.0 1996 L850.0 2036 L724.0 2076 L598.0 2036 Z" fill="#fff9e9" stroke="#a78947" stroke-width="1.3"/>
+<text x="724.0" y="2033.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#22334a" >Aucun dossier actif</text>
+<text x="724.0" y="2046.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#22334a" >concurrent ?</text>
+<rect x="600.0" y="2114" width="248" height="68" rx="12" fill="#e8f0f9" stroke="#7695b6" stroke-width="1.25"/>
+<text x="724.0" y="2145.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Créer dossier et tracer la</text>
+<text x="724.0" y="2158.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >réception</text>
+<rect x="600.0" y="2226" width="248" height="68" rx="12" fill="#e8f0f9" stroke="#7695b6" stroke-width="1.25"/>
+<text x="724.0" y="2264.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Refuser le deuxième dossier actif</text>
+<rect x="600.0" y="2338" width="248" height="68" rx="12" fill="#eef3e8" stroke="#87997c" stroke-width="1.25"/>
+<text x="724.0" y="2376.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="bold" text-anchor="middle" fill="#22334a" >Dossier existant conservé</text>
+<circle cx="724.0" cy="2484" r="10" fill="white" stroke="#24364b" stroke-width="1.6"/><circle cx="724.0" cy="2484" r="6" fill="#24364b"/>
+<rect x="320.0" y="2562" width="248" height="68" rx="12" fill="#f0f4f6" stroke="#8a9bab" stroke-width="1.25"/>
+<text x="444.0" y="2593.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Consulter et sélectionner un</text>
+<text x="444.0" y="2606.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >technicien actif</text>
+<rect x="600.0" y="2674" width="248" height="68" rx="12" fill="#e8f0f9" stroke="#7695b6" stroke-width="1.25"/>
+<text x="724.0" y="2705.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Vérifier rôle, activité, droit et</text>
+<text x="724.0" y="2718.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >état du dossier</text>
+<path d="M724.0 2780 L850.0 2820 L724.0 2860 L598.0 2820 Z" fill="#fff9e9" stroke="#a78947" stroke-width="1.3"/>
+<text x="724.0" y="2824.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#22334a" >Affectation valide ?</text>
+<rect x="600.0" y="2898" width="248" height="68" rx="12" fill="#e8f0f9" stroke="#7695b6" stroke-width="1.25"/>
+<text x="724.0" y="2936.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Enregistrer l&#x27;affectation</text>
+<rect x="600.0" y="3010" width="248" height="68" rx="12" fill="#e8f0f9" stroke="#7695b6" stroke-width="1.25"/>
+<text x="724.0" y="3041.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Refuser l&#x27;affectation ; dossier</text>
+<text x="724.0" y="3054.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >ouvert sans nouvelle affectation</text>
+<rect x="600.0" y="3122" width="248" height="68" rx="12" fill="#eef3e8" stroke="#87997c" stroke-width="1.25"/>
+<text x="724.0" y="3160.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="bold" text-anchor="middle" fill="#22334a" >Nouvelle affectation nécessaire</text>
+<circle cx="724.0" cy="3268" r="10" fill="white" stroke="#24364b" stroke-width="1.6"/><circle cx="724.0" cy="3268" r="6" fill="#24364b"/>
+<rect x="600.0" y="3346" width="248" height="68" rx="12" fill="#eef3e8" stroke="#87997c" stroke-width="1.25"/>
+<text x="724.0" y="3384.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="bold" text-anchor="middle" fill="#22334a" >Dossier reçu et technicien affecté</text>
+<circle cx="724.0" cy="3492" r="10" fill="white" stroke="#24364b" stroke-width="1.6"/><circle cx="724.0" cy="3492" r="6" fill="#24364b"/>
+<text x="24" y="3659" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#52667c" >CU : CU-05 à CU-09 ; renvoi DA-01</text>
+<text x="24" y="3678" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#52667c" >RG : RG05–09, RG36, RG58, RG65</text>
+</svg>

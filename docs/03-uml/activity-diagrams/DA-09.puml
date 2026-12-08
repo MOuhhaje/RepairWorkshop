@@ -1,0 +1,80 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+title DA-09 — Correction, remboursement et dette
+|Gérant|
+start
+|Gérant|
+:Sélectionner paiement original et motif;
+|Système|
+:Vérifier rôle gérant, original, motif et absence de correction incompatible;
+|Système|
+if (Correction autorisable ?) then ([oui])
+else ([non])
+|Système|
+:Refuser autre rôle, original absent, double correction ou motif manquant;
+|Système|
+:Historique inchangé;
+stop
+endif
+|Gérant|
+if (Type de correction ?) then ([erreur fictive])
+|Système|
+:Vérifier qu'aucun encaissement réel n'est masqué;
+|Système|
+if (Argent jamais encaissé ?) then ([oui])
+|Système|
+:Préparer annulation d'erreur , dette maintenue, aucune sortie d'espèces;
+else ([non])
+|Système|
+:Refuser annulation masquant argent reçu;
+|Système|
+:Utiliser remboursement effectif si autorisé;
+stop
+endif
+else ([remboursement réel])
+|Gérant|
+:Choisir maintien de dette ou abandon intégral motivé;
+|Système|
+:Contrôler motif, original et montant intégral;
+|Système|
+if (Remboursement intégral admissible ?) then ([oui])
+else ([non])
+|Système|
+:Refuser partiel ou décision de dette non motivée;
+|Système|
+:Aucune correction enregistrée;
+stop
+endif
+|Gérant|
+:Remettre effectivement la totalité des espèces et confirmer;
+|Système|
+:Préparer remboursement réel , dette selon décision explicite;
+endif
+|Système|
+:Enregistrer correction unique en transaction , conserver original, motif, auteur, date;
+|Système|
+if (Écriture confirmée ?) then ([oui])
+|Système|
+:Recalculer encaissement net et dette , préserver état technique et restitution;
+else ([non])
+|Système|
+:Rollback des écritures , signaler conflit et relire état réel , vérifier toute remise physique déjà faite;
+|Système|
+:Régularisation nécessaire sans double remboursement;
+stop
+endif
+|Gérant / réceptionniste|
+:Consulter historique et situation financière (lecture);
+|Système|
+if (Dette encore exigible ?) then ([oui])
+|Système|
+:Nouveau paiement intégral possible via CU-30;
+else ([non])
+|Système|
+:Aucun nouvel encaissement autorisé;
+endif
+|Système|
+:Correction tracée , aucune réouverture technique;
+stop
+@enduml

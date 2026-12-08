@@ -27,7 +27,7 @@ Les décisions et règles actualisées sont dans la phase 2 v0.7.
 
 - [Politiques métier et matrice des permissions](docs/02-requirements/08-business-policies.md)
 
-### Phase 3 — Analyse et conception UML (v0.7)
+### Phase 3 — Analyse et conception UML (v0.8)
 
 - [Index UML et hypothèses](docs/03-uml/README.md)
 - [Diagramme de contexte](docs/03-uml/01-system-context.md)
@@ -38,6 +38,9 @@ Les décisions et règles actualisées sont dans la phase 2 v0.7.
 
 - [Spécifications textuelles des 42 CU](docs/03-uml/use-case-specifications/README.md)
 - [Arbitrages résolus et précisions](docs/03-uml/use-case-specifications/10-open-issues.md)
+
+- [Dix diagrammes d'activités DA-01–DA-10 (SVG et PlantUML)](docs/03-uml/activity-diagrams/README.md)
+- [Matrice de traçabilité des activités](docs/03-uml/activity-diagrams/01-traceability-matrix.md)
 
 ### Identité visuelle — proposition v1.0
 - [Charte graphique RepairFlow](docs/02-design/charte-graphique.md)
@@ -52,7 +55,7 @@ La charte est une proposition à valider. Les maquettes sont différées jusqu'�
 
 ## État du projet
 
-Phases 1 et 2 documentées, référentiel métier v0.7 consolidé : D01–D31, 72 RG, 46 EF, 34 ENF. UML v0.7 : 42 CU, huit diagrammes et 42 spécifications textuelles. Annulation selon phase, compte vérifié, accord numérique, dernier plafond accepté, réservation complète, dette motivée, sortie présumée consommée, décision abandon gérant. Aucun test exécuté. Prochaine étape : diagrammes d'activités. O10–O12 et précisions résiduelles ouvertes.
+Phases 1 et 2 documentées, référentiel métier v0.7 consolidé : D01–D31, 72 RG, 46 EF, 34 ENF. UML v0.8 : 42 CU, huit diagrammes de cas d'utilisation, 42 spécifications textuelles et dix diagrammes d'activités. Annulation selon phase, compte vérifié, accord numérique, dernier plafond accepté, réservation complète, dette motivée, sortie présumée consommée, décision abandon gérant. Aucun test exécuté. Prochaine étape : diagramme de classes métier. O10–O12 et précisions résiduelles ouvertes.
 
 Le travail individuel souhaité reste soumis à l’autorisation du formateur.
 

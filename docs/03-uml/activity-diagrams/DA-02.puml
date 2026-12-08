@@ -1,0 +1,70 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+title DA-02 — Réception et affectation
+|Client|
+start
+|Client|
+:Présenter l'appareil et son identité;
+|Gérant / réceptionniste|
+:Sélectionner la fiche propriétaire;
+|Système|
+:Vérifier compte CLIENT actif, vérifié et lié;
+|Système|
+if (Compte admissible ?) then ([oui])
+else ([non])
+|Système|
+:Refuser l'ouverture , préserver les anciennes fiches;
+|Client|
+:S'inscrire et vérifier son compte (DA-01), si nécessaire;
+|Client|
+:Reprendre la réception après régularisation;
+stop
+endif
+|Gérant / réceptionniste|
+:Sélectionner ou enregistrer l'appareil (CU-06);
+|Système|
+:Valider données et appartenance au client;
+|Système|
+if (Appareil valide et propriétaire correct ?) then ([oui])
+else ([non])
+|Système|
+:Refuser , aucune création de dossier;
+|Système|
+:Corriger les données avant nouvelle demande;
+stop
+endif
+|Gérant / réceptionniste|
+:Renseigner dépôt et motif;
+|Système|
+:Contrôler atomiquement l'absence de dossier actif;
+|Système|
+if (Aucun dossier actif concurrent ?) then ([oui])
+|Système|
+:Créer dossier et tracer la réception;
+else ([non])
+|Système|
+:Refuser le deuxième dossier actif;
+|Système|
+:Dossier existant conservé;
+stop
+endif
+|Gérant / réceptionniste|
+:Consulter et sélectionner un technicien actif;
+|Système|
+:Vérifier rôle, activité, droit et état du dossier;
+|Système|
+if (Affectation valide ?) then ([oui])
+|Système|
+:Enregistrer l'affectation;
+else ([non])
+|Système|
+:Refuser l'affectation , dossier ouvert sans nouvelle affectation;
+|Système|
+:Nouvelle affectation nécessaire;
+stop
+endif
+|Système|
+:Dossier reçu et technicien affecté;
+stop
+@enduml
