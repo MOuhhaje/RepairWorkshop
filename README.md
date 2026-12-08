@@ -78,7 +78,7 @@ Modèle relationnel MySQL validé (BD-01–BD-12) : 30 tables métier + journal 
 - [MLD](docs/04-architecture/database-design/01-mld.md) · [MPD et dictionnaire](docs/04-architecture/database-design/02-dictionnaire.md)
 - [Décisions BD](docs/04-architecture/database-design/06-arbitrages.md) · [Traçabilité BD](docs/04-architecture/database-design/07-database-traceability.md)
 
-### Phase 5 — UX/UI (proposition v0.5)
+### Phase 5 — UX/UI (v0.6 — prototype en cours)
 
 - [Index UX/UI](docs/05-ux-ui/README.md)
 - [Architecture de l'information et sitemap](docs/05-ux-ui/01-information-architecture.md)
@@ -87,6 +87,7 @@ Modèle relationnel MySQL validé (BD-01–BD-12) : 30 tables métier + journal 
 - [Galerie des 27 wireframes et spécifications](docs/05-ux-ui/wireframes/README.md)
 - [Revue UX v0.15](docs/05-ux-ui/04-ux-validation.md) · [Matrice CU/EF](docs/05-ux-ui/05-traceability-matrix.md) · [États UI et responsive](docs/05-ux-ui/06-ui-states-responsive.md)
 - [Galerie des 27 maquettes haute fidélité](docs/05-ux-ui/mockups/README.md) · [Bibliothèque visuelle](docs/05-ux-ui/mockups/MF-design-system.svg)
+- [Prototype interactif v0.6](docs/05-ux-ui/prototype/README.md) · [PT-01–10 validées](docs/05-ux-ui/07-prototype-proposals.md)
 
 Phase 5 : 27 croquis et 27 maquettes desktop, revue documentaire v0.15, traçabilité 42 CU/46 EF, exemples mobiles basse fidélité et états UI ; propositions à valider, variantes et prototype interactif ouverts.
 
@@ -103,7 +104,7 @@ La charte et les maquettes statiques sont des propositions à valider ; variante
 
 ## État du projet
 
-Phases 1 et 2 documentées, référentiel métier v0.11 consolidé : D01–D45, 87 RG, 46 EF, 34 ENF. UML v0.11 : 42 CU, huit diagrammes de cas d'utilisation, 42 spécifications textuelles, dix diagrammes d'activités, huit vues du modèle de classes, quinze diagrammes de séquence et huit diagrammes d'états-transitions. Annulation selon phase, compte vérifié, accord numérique, dernier plafond accepté, réservation complète, dette motivée, sortie présumée consommée, décision abandon gérant. Aucun test exécuté. Phase 4.1 : AT-01–AT-16 validés (v0.12). Phase 4.2 : AG-01–AG-12 validés (v0.13). Phase 4.3 : BD-01–BD-12 validées (v0.14). Phase 4.4 : BK-01–BK-10 et D38-A–F validés (v0.15). Phase 4.5 : API-01–API-12 validées (v0.16). Phase 4.6 : FE-01–FE-12 validées (v0.17). Phase 4.7 : SEC-01–SEC-12 validées (v0.18). Prochaine étape technique : phase 4.8 — transactions, concurrence et fiabilité ; phase 5 UX/UI lancée avec les propositions 5.1–5.3 et 27/27 premiers croquis desktop, revue UX documentaire v0.4 et 27/27 maquettes haute fidélité v0.5. Aucun développement, migration, installation ou test effectué. D39–D45 validées ; D38-A–F résolvent les arbitrages validés ; D45 préserve les modalités résiduelles, D44 prévoit durée configurable et relance automatique à préciser. O10 partiellement résolu par AT-01–AT-16, AG-01–AG-12, BD-01–BD-12, BK-01–BK-10 , API-01–API-12 et FE-01–FE-12 ; O11–O12 et précisions résiduelles ouvertes.
+Phases 1 et 2 documentées, référentiel métier v0.11 consolidé : D01–D45, 87 RG, 46 EF, 34 ENF. UML v0.11 : 42 CU, huit diagrammes de cas d'utilisation, 42 spécifications textuelles, dix diagrammes d'activités, huit vues du modèle de classes, quinze diagrammes de séquence et huit diagrammes d'états-transitions. Annulation selon phase, compte vérifié, accord numérique, dernier plafond accepté, réservation complète, dette motivée, sortie présumée consommée, décision abandon gérant. Aucun test exécuté. Phase 4.1 : AT-01–AT-16 validés (v0.12). Phase 4.2 : AG-01–AG-12 validés (v0.13). Phase 4.3 : BD-01–BD-12 validées (v0.14). Phase 4.4 : BK-01–BK-10 et D38-A–F validés (v0.15). Phase 4.5 : API-01–API-12 validées (v0.16). Phase 4.6 : FE-01–FE-12 validées (v0.17). Phase 4.7 : SEC-01–SEC-12 validées (v0.18). Prochaine étape technique : phase 4.8 — transactions, concurrence et fiabilité ; phase 5 UX/UI lancée avec les propositions 5.1–5.3 et 27/27 premiers croquis desktop, revue UX documentaire v0.4 et 27/27 maquettes haute fidélité v0.5 et première version prototype v0.6 (PT-01–10 validées, huit groupes d'assertions du moteur réussis). Aucun développement de production, migration, installation ou test applicatif effectué. D39–D45 validées ; D38-A–F résolvent les arbitrages validés ; D45 préserve les modalités résiduelles, D44 prévoit durée configurable et relance automatique à préciser. O10 partiellement résolu par AT-01–AT-16, AG-01–AG-12, BD-01–BD-12, BK-01–BK-10 , API-01–API-12 et FE-01–FE-12 ; O11–O12 et précisions résiduelles ouvertes.
 
 ## Organisation
 
