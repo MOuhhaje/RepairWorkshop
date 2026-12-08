@@ -1,6 +1,6 @@
 # Charte graphique — RepairFlow
 
-**Version 1.0 — Proposition à valider · 7 décembre 2026**  
+**Version 1.1 — Proposition à valider · 8 décembre 2026**  
 Mini-projet OFPPT M204/C12 — Gestion d'un atelier de réparation.
 
 ![Logo horizontal RepairFlow](assets/logo-horizontal.svg)
@@ -9,7 +9,7 @@ Mini-projet OFPPT M204/C12 — Gestion d'un atelier de réparation.
 
 RepairFlow est le nom commercial proposé pour RepairWorkshop, une application de gestion d'ateliers de réparation d'appareils électroniques. L'identité évoque fiabilité, précision technique, organisation et simplicité. Style : SaaS B2B moderne, minimaliste et fonctionnel.
 
-Utilisateurs : gérant, réceptionniste, technicien, gestionnaire de stock et client authentifié, conformément au [référentiel métier](../01-discovery/02-acteurs-processus.md).
+Utilisateurs : gérant, réceptionniste, technicien, gestionnaire de stock et client authentifié, conformément au [référentiel métier](../02-requirements/08-business-policies.md).
 
 Slogan proposé : **Réparez mieux. Gérez simplement.**
 
@@ -46,24 +46,53 @@ Pour les avertissements sur fond doux, utiliser #92400E en texte. Ne pas utilise
 
 ### 2.3 Statuts métier : correspondance visuelle proposée
 
-La nomenclature reprend le cycle de vie proposé en phase 1 ; cette charte ne modifie aucune transition ni règle métier.
+Synchronisation avec les [énumérations v0.14](../04-architecture/database-design/03-domaines-enumerations.md) et les [invariants métier](../03-uml/state-diagrams/02-invariants-et-arbitrages.md). Les dimensions restent indépendantes ; les couleurs ne changent aucun code, transition ou permission.
 
-| Code | Libellé | Texte | Fond |
-|---|---|---|---|
-| RECEIVED | Reçu | #475569 | #F1F5F9 |
-| DIAGNOSING | En diagnostic | #6D28D9 | #F3E8FF |
-| AWAITING_APPROVAL | En attente de validation | #92400E | #FEF3C7 |
-| APPROVED | Devis accepté | #047857 | #D1FAE5 |
-| REJECTED | Devis refusé | #B91C1C | #FEE2E2 |
-| WAITING_PARTS | En attente de pièces | #92400E | #FEF3C7 |
-| IN_PROGRESS | En réparation | #0369A1 | #E0F2FE |
-| TESTING | En test | #6D28D9 | #F3E8FF |
-| FAILED | Échec technique | #B91C1C | #FEE2E2 |
-| REPAIRED | Réparé | #047857 | #D1FAE5 |
-| DELIVERED | Restitué | #1F6F5C | #E0F2E9 |
-| CANCELLED | Annulé | #B91C1C | #FEE2E2 |
+| Dimension | Code / source | Libellé | Texte | Fond |
+|---|---|---|---|---|
+| Avancement | RECU | Reçu | #475569 | #F1F5F9 |
+| Avancement | ATTENTE_ACCORD_DIAGNOSTIC | Attente accord diagnostic | #92400E | #FEF3C7 |
+| Avancement | DIAGNOSTIC | En diagnostic | #6D28D9 | #F3E8FF |
+| Avancement | ATTENTE_DEVIS | Attente devis | #92400E | #FEF3C7 |
+| Avancement | ATTENTE_DECISION | Attente décision | #92400E | #FEF3C7 |
+| Avancement | ATTENTE_PIECES | Attente pièces | #92400E | #FEF3C7 |
+| Avancement | PRET_TRAVAUX | Prêt pour travaux | #0369A1 | #E0F2FE |
+| Avancement | EN_REPARATION | En réparation | #0369A1 | #E0F2FE |
+| Avancement | SUSPENDU | Suspendu | #92400E | #FEF3C7 |
+| Avancement | EN_TEST | En test | #6D28D9 | #F3E8FF |
+| Avancement | A_RESTITUER | À restituer | #0369A1 | #E0F2FE |
+| Avancement | ANNULE | Annulé | #B91C1C | #FEE2E2 |
+| Avancement | CLOTURE | Clôturé | #1F6F5C | #E0F2E9 |
+| Résultat technique | NON_DETERMINE | Non déterminé | #475569 | #F1F5F9 |
+| Résultat technique | SUCCES | Succès | #047857 | #D1FAE5 |
+| Résultat technique | ECHEC | Échec définitif | #B91C1C | #FEE2E2 |
+| Résultat technique | NON_REALISE | Non réalisé | #475569 | #F1F5F9 |
+| Résultat technique | INTERROMPU | Interrompu | #92400E | #FEF3C7 |
+| Situation financière | NON_FINALISE | Non finalisée | #475569 | #F1F5F9 |
+| Situation financière | NON_FACTURABLE | Non facturable | #475569 | #F1F5F9 |
+| Situation financière | A_REGLER | À régler | #92400E | #FEF3C7 |
+| Situation financière | REGLE | Réglée | #047857 | #D1FAE5 |
+| Situation financière | DETTE_ABANDONNEE | Dette abandonnée | #475569 | #F1F5F9 |
+| Restitution (projection) | Absence | Non restitué | #475569 | #F1F5F9 |
+| Restitution (projection) | Existence | Restitué | #1F6F5C | #E0F2E9 |
+| Version devis | BROUILLON | Brouillon | #475569 | #F1F5F9 |
+| Version devis | SOUMIS | Soumis | #0369A1 | #E0F2FE |
+| Version devis | ACCEPTE | Accepté | #047857 | #D1FAE5 |
+| Version devis | REFUSE | Refusé | #B91C1C | #FEE2E2 |
+| Version devis | EXPIRE | Expiré | #92400E | #FEF3C7 |
+| Version devis | REMPLACE | Remplacé | #475569 | #F1F5F9 |
+| Intervention | PLANIFIEE | Planifiée | #475569 | #F1F5F9 |
+| Intervention | EN_COURS | En cours | #0369A1 | #E0F2FE |
+| Intervention | SUSPENDUE | Suspendue | #92400E | #FEF3C7 |
+| Intervention | TERMINEE | Terminée | #475569 | #F1F5F9 |
+| Intervention | ARRETEE | Arrêtée | #B91C1C | #FEE2E2 |
+| Test | REUSSI | Réussi | #047857 | #D1FAE5 |
+| Test | ECHOUE | Échoué | #B91C1C | #FEE2E2 |
+| Abandon | EN_ATTENTE | En attente | #92400E | #FEF3C7 |
+| Abandon | ABANDON_CONFIRME | Abandon confirmé | #475569 | #F1F5F9 |
+| Abandon | NON_CONFIRME | Non confirmé | #475569 | #F1F5F9 |
 
-Devis : DRAFT (neutre), SUBMITTED (information), ACCEPTED (succès), REJECTED (danger), REPLACED (neutre). Paiement : UNPAID (avertissement), PAID (succès). Aucun statut de paiement partiel ; décision D06 inchangée. Les libellés et exceptions restent à confirmer pendant la conception.
+Restitution : projection du fait historique, pas une nouvelle énumération. Aucun paiement partiel. NON_FINALISE ne signifie pas zéro dû ; NON_FACTURABLE représente une situation finalisée à zéro. Une intervention terminée n'est pas nécessairement un succès. La décision d'abandon ne clôture pas le dossier. Les projections devis et finance restent calculées, pas des colonnes autonomes. Les autres énumérations (types de mouvements, motifs, etc.) restent des libellés de données, pas des statuts de dossier. Les libellés et couleurs restent des propositions graphiques.
 
 ## 3. Typographie
 
@@ -174,6 +203,8 @@ Contrastes calculés selon la formule WCAG (texte normal AA : au moins 4,5:1).
 | Blanc / Warning | 5,02:1 |
 | Blanc / Information | 5,93:1 |
 | Blanc / Success | 5,48:1 |
+
+Les paires texte/fond des statuts ci-dessus ont un contraste calculé minimal de 4,84:1. Contrôle arithmétique des couleurs uniquement, pas audit WCAG complet.
 
 Les bordures nécessaires à l'identification des champs doivent être suffisamment contrastées ; #DCE5E1 est réservé aux séparateurs décoratifs. Prévoir navigation clavier, focus visible, labels associés aux champs et libellés textuels des statuts. La conformité globale et les états interactifs devront être vérifiés sur les écrans réalisés.
 
