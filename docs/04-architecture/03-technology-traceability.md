@@ -71,3 +71,7 @@ Les CT-21, CT-24 relèvent de l'organisation, pas d'un choix de version. L'autor
 
 
 Aucun diagramme UML métier ne change de sens ni d'identifiant.
+
+## Architecture globale v0.13
+
+[AG-01–AG-12 ↔ D/AT/ENF/CT/tests et modèles](09-architecture-traceability.md). Apache + PHP validé (AG-08), topologie adaptée ; référentiel métier et technologique inchangé. Liaisons de conception, aucune preuve de tests exécutés.

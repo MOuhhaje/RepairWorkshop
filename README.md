@@ -52,7 +52,7 @@ Les décisions et règles actualisées sont dans la phase 2 v0.11.
 - [Traçabilité des états et invariants](docs/03-uml/state-diagrams/01-traceability-matrix.md)
 - [Arbitrages techniques et opérationnels](docs/03-uml/state-diagrams/02-invariants-et-arbitrages.md)
 
-### Phase 4 — Architecture technique (v0.12)
+### Phase 4 — Architecture technique (v0.13)
 
 - [Index de la phase 4](docs/04-architecture/README.md)
 - [AT-01–AT-16 : choix technologiques validés](docs/04-architecture/01-technology-decisions.md)
@@ -61,6 +61,16 @@ Les décisions et règles actualisées sont dans la phase 2 v0.11.
 - [Arbitrages ouverts et feuille de route](docs/04-architecture/04-open-architecture-decisions.md)
 
 Stack validée : Laravel 13 / PHP 8.5, React 19.2 / TypeScript 6 strict, Redux Toolkit 2 / React Redux 9 / createAsyncThunk, React Router 6.30, Bootstrap 5.3 / React Bootstrap 2, MySQL 8.4 LTS, Node 24 LTS / npm 11, Vite 8, Axios 1, Sanctum SPA sessions/cookies, Scheduler / Database Queue / Mailpit, PHPUnit / Vitest / React Testing Library puis Playwright, Docker Compose, domaine commun SPA/API (fournisseur ouvert).
+
+Architecture globale validée (AG-01–AG-12) : monolithe modulaire, monorepo backend/frontend, SPA feature-based, Apache + PHP, origine commune, topologie Compose adaptée, environnements isolés.
+
+- [Architecture globale](docs/04-architecture/05-global-architecture.md)
+- [Catalogue des neuf modules](docs/04-architecture/06-module-catalog.md)
+- [Organisation du monorepo](docs/04-architecture/07-repository-organization.md)
+- [Topologie Apache/PHP et Compose](docs/04-architecture/08-deployment-topology.md)
+- [Traçabilité architecturale](docs/04-architecture/09-architecture-traceability.md)
+- [Douze ADR AG-01–AG-12](docs/04-architecture/adr/README.md)
+- [Quatre diagrammes d'architecture](docs/04-architecture/diagrams/README.md)
 
 ### Identité visuelle — proposition v1.0
 - [Charte graphique RepairFlow](docs/02-design/charte-graphique.md)
@@ -75,7 +85,7 @@ La charte est une proposition à valider. Les maquettes sont différées jusqu'�
 
 ## État du projet
 
-Phases 1 et 2 documentées, référentiel métier v0.11 consolidé : D01–D45, 87 RG, 46 EF, 34 ENF. UML v0.11 : 42 CU, huit diagrammes de cas d'utilisation, 42 spécifications textuelles, dix diagrammes d'activités, huit vues du modèle de classes, quinze diagrammes de séquence et huit diagrammes d'états-transitions. Annulation selon phase, compte vérifié, accord numérique, dernier plafond accepté, réservation complète, dette motivée, sortie présumée consommée, décision abandon gérant. Aucun test exécuté. Phase 4.1 : AT-01–AT-16 validés, version documentaire v0.12. Prochaine étape : phase 4.2 — architecture globale. Aucun développement, migration, installation ou test effectué. D39–D45 validées ; D38 et D45 reportent les détails, D44 prévoit durée configurable et relance automatique à préciser. O10 partiellement résolu par AT-01–AT-16 ; O11–O12 et précisions résiduelles ouvertes.
+Phases 1 et 2 documentées, référentiel métier v0.11 consolidé : D01–D45, 87 RG, 46 EF, 34 ENF. UML v0.11 : 42 CU, huit diagrammes de cas d'utilisation, 42 spécifications textuelles, dix diagrammes d'activités, huit vues du modèle de classes, quinze diagrammes de séquence et huit diagrammes d'états-transitions. Annulation selon phase, compte vérifié, accord numérique, dernier plafond accepté, réservation complète, dette motivée, sortie présumée consommée, décision abandon gérant. Aucun test exécuté. Phase 4.1 : AT-01–AT-16 validés (v0.12). Phase 4.2 : AG-01–AG-12 validés, version documentaire v0.13. Prochaine étape : phase 4.3 — conception de la base MySQL. Aucun développement, migration, installation ou test effectué. D39–D45 validées ; D38 et D45 reportent les détails, D44 prévoit durée configurable et relance automatique à préciser. O10 partiellement résolu par AT-01–AT-16 et AG-01–AG-12 ; O11–O12 et précisions résiduelles ouvertes.
 
 ## Organisation
 

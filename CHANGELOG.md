@@ -7,6 +7,14 @@
 - Correspondance visuelle avec les statuts métier proposés, sans changement des décisions D01–D06.
 - Maquettes différées jusqu'à la finalisation de la conception ; aucune fonctionnalité développée.
 
+## 0.13 — 2026-12-08
+
+- Phase 4.2 : AG-01–AG-12 validés ; monolithe modulaire, multicouche pragmatique, neuf modules et cinq composants transversaux, workflows synchrones, monorepo, feature-based, même origine.
+- AG-08 : Apache + PHP remplace la proposition Nginx/PHP-FPM. Variante de référence à sept services : passerelle Apache, backend Apache/PHP privé, Vite, MySQL, scheduler, worker et Mailpit ; réseaux edge/application, ports locaux uniquement pour gateway et UI Mailpit.
+- Douze ADR, catalogue (30 classes, 17 énumérations, 42 CU), arborescence, topologie, quatre diagrammes (PlantUML/SVG) et matrices de traçabilité. SVG adaptés des vues Graphviz précédentes ; pas de compilation PlantUML.
+- Production SPA statique/API/scheduler/worker/MySQL privé, fournisseur ouvert ; dev/test/prod isolés ; persistance, healthchecks et migrations séparées.
+- D01–D45, AT-01–AT-16, 87 RG, 46 EF, 34 ENF, 26 CT, 46 CA, 100 tests proposés préservés. O10 partiellement résolu ; D38/D44/D45, O11/O12, SAPI/images/ports/configurations et hébergement ouverts. Aucun code, Dockerfile, Compose, migration, build ni test exécuté. Prochaine étape 4.3.
+
 ## 0.12 — 2026-12-08
 
 - Phase 4.1 : AT-01–AT-16 explicitement validés ; Laravel 13/PHP 8.5, React 19.2/TS 6 strict, Redux Toolkit 2/React Redux 9/thunks, Router 6.30, Bootstrap 5.3/React Bootstrap 2, MySQL 8.4 LTS, Node 24/npm 11, Vite 8, Axios, Sanctum SPA, Scheduler/Database Queue/Mailpit, PHPUnit/Vitest/RTL puis Playwright, Docker Compose, domaine commun SPA/API.

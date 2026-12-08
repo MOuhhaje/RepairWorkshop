@@ -1,10 +1,10 @@
-# Arbitrages ouverts — après phase 4.1 (v0.12)
+# Arbitrages ouverts — après phase 4.2 (v0.13)
 
-AT-01–AT-16 validés. O10 partiellement résolu (branches, SGBD, mode authentification, outils, domaine commun) ; aucun autre arbitrage validé implicitement. D38, D44, D45, O11 et O12 restent applicables.
+AT-01–AT-16 et AG-01–AG-12 validés. O10 partiellement résolu (branches, SGBD, mode authentification, outils, même origine, modules, monorepo, Apache/PHP, réseaux et environnements) ; aucun autre arbitrage validé implicitement. D38, D44, D45, O11 et O12 restent applicables.
 
 | Phase | Arbitrage à traiter | Limite |
 | --- | --- | --- |
-| 4.2 | Organisation monorepo ou autre, modules, séparation SPA/API, services Compose, proxy, topologie et hébergement | Domaine commun retenu ; fournisseur et configuration non décidés. |
+| 4.2 / 4.9 | Architecture globale validée ; restent version Apache/SAPI PHP, images et configurations Compose, ports effectifs, healthchecks, provisioning, proxy/TLS/DNS, fournisseur et topologie matérielle | Variante de référence à sept services documentée ; pas de configuration effective. |
 | 4.3 | Modèle relationnel MySQL, types, identifiants, clés, index, collation, contraintes conditionnelles, migrations et données de test | Invariants RG08/19/31/73–77 inchangés ; aucune migration. |
 | 4.3–4.4 | D38 : précision CUMP, DECIMAL, arrondi, remises, frais et barèmes | Validation métier requise ; MAD 2 décimales et plafond D27 maintenus. |
 | 4.4 | Services, contrôleurs, policies, règles, historique et preuves de rectification | Découpage non arrêté ; ne pas réouvrir D01–45. |
@@ -19,4 +19,4 @@ AT-01–AT-16 validés. O10 partiellement résolu (branches, SGBD, mode authenti
 | O12 | Périodes KPI, fuseau, seuils et population, rétention et environnement de test | Aucun seuil nouveau validé. |
 
 
-Les vérifications de compatibilité et d'environnement (PHP/extensions, Composer, Node/npm, React/TypeScript, Vite/Vitest, MySQL et Docker) restent à faire. Pas de fallback vers une autre branche sans accord. Le choix d'un hébergeur devra permettre HTTPS, PHP 8.5/MySQL 8.4, cron/scheduler, worker ou solution compatible, stockage, SMTP et sauvegardes. Prochaine étape : 4.2, conception uniquement.
+Les vérifications de compatibilité et d'environnement (PHP/extensions, Composer, Node/npm, React/TypeScript, Vite/Vitest, MySQL et Docker) restent à faire. Pas de fallback vers une autre branche sans accord. Le choix d'un hébergeur devra permettre HTTPS, PHP 8.5/MySQL 8.4, cron/scheduler, worker ou solution compatible, stockage, SMTP et sauvegardes. Prochaine étape : 4.3, conception uniquement. [Topologie](08-deployment-topology.md) et [ADR](adr/README.md).

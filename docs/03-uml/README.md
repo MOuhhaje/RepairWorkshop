@@ -33,3 +33,5 @@ Phase 3.6 : 15 diagrammes, 22 frontières logiques transactionnelles proposées,
 Phase 3.7 : 8 DET, 47 états/projections et 113 transitions/événements. D39–D45 validées, 87 RG et 100 tests proposés. RectificationMontant est un choix de modélisation pour D43. Les sources et fiches prévalent ; SVG adaptés avec panneaux de compléments, pas de compilation PlantUML. Les modalités D44, D38, D45 et O10–O12 restent ouvertes. Aucun test applicatif ni migration.
 
 [Architecture v0.12](../04-architecture/README.md) · [Traçabilité technique et UML](../04-architecture/03-technology-traceability.md). Modèles métier v0.11 conservés, aucun schéma SQL ni code créé.
+
+Phase 4.2 validée en v0.13 : [architecture globale](../04-architecture/05-global-architecture.md), [quatre diagrammes d'architecture](../04-architecture/diagrams/README.md) et [matrice AG](../04-architecture/09-architecture-traceability.md). Les modèles métier v0.11 restent inchangés. Prochaine phase 4.3 : modèle relationnel MySQL.

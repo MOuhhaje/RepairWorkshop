@@ -145,3 +145,7 @@ D32–D38 : catalogue CU-01–42 et EF-01–46 inchangés en identifiants ; affe
 ## Traçabilité vers l'architecture v0.12
 
 Voir [AT ↔ D/RG/EF/ENF/CT/tests et liens UML](../04-architecture/03-technology-traceability.md). AT-08 MySQL 8.4 LTS : aucune syntaxe d'index partiel PostgreSQL ne doit être reprise ; conception en 4.3. Les CU et modèles restent inchangés.
+
+## Architecture globale v0.13
+
+[AG-01–AG-12 ↔ D/AT/ENF/CT/tests et modèles](../04-architecture/09-architecture-traceability.md). Apache + PHP validé (AG-08), topologie adaptée ; référentiel métier et technologique inchangé. Liaisons de conception, aucune preuve de tests exécutés.

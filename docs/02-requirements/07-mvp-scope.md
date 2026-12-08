@@ -30,7 +30,7 @@ O01–O09 validés sous D15–D23 ; UML-O01–O08 validés sous D24–D31 ; CL-O
 
 | ID | Reste à traiter | Phase |
 |---|---|---|
-| O10 | Partiellement résolu : branches, MySQL 8.4 LTS, Sanctum SPA, domaine commun et outils validés sous AT-01–AT-16 ; hébergeur, pagination/sélecteurs et mécanismes transactionnels ouverts. | Architecture |
+| O10 | Partiellement résolu : branches, MySQL 8.4 LTS, Sanctum SPA, domaine commun et outils validés sous AT-01–AT-16 ; architecture globale AG-01–AG-12 validée en v0.13 ; hébergeur, configurations Apache/PHP/Compose, pagination/sélecteurs et mécanismes transactionnels ouverts. | Architecture |
 | O11 | Taille MVP, répartition, planning et autorisation de travail individuel par formateur. | Planification |
 | O12 | Seuils performance, conservation des données, périodes KPI et environnement de test. | Architecture/qualité |
 
@@ -48,7 +48,7 @@ Conserver R01–R08. Risques spécifiques : surréservation, coûts historiques 
 
 ## Statut
 
-Référentiel métier v0.11 ; UML documenté et publié (séquences et états-transitions inclus) ; choix technologiques v0.12 validés, phase 4.2 à concevoir. Aucun test exécuté, aucune fonctionnalité implémentée. Word/Markdown v0.2 historiques.
+Référentiel métier v0.11 ; UML documenté et publié (séquences et états-transitions inclus) ; choix technologiques v0.12 et architecture globale v0.13 validés, phase 4.3 à concevoir. Aucun test exécuté, aucune fonctionnalité implémentée. Word/Markdown v0.2 historiques.
 
 
 ## Compléments D39–D45 (normatifs)
@@ -66,3 +66,5 @@ D44 : durée configurable distincte de validité du devis. Une réservation non 
 ## Architecture v0.12
 
 [Registre AT-01–AT-16](../04-architecture/01-technology-decisions.md) · [Arbitrages ouverts](../04-architecture/04-open-architecture-decisions.md). Aucun périmètre métier modifié.
+
+[Architecture globale v0.13](../04-architecture/05-global-architecture.md) · [Arbitrages ouverts](../04-architecture/04-open-architecture-decisions.md). Périmètre métier inchangé.

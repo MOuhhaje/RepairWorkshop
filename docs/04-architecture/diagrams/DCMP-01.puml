@@ -1,0 +1,42 @@
+@startuml
+ title DCMP-01 — Composants logiques (v0.13)
+skinparam componentStyle uml2
+actor "Personnel / Client" as U
+component "React SPA\nRouter, UI Bootstrap" as SPA
+component "Redux Toolkit\nslices, thunks, selectors" as RED
+component "Axios" as HTTP
+component "Passerelle Apache\norigine commune" as GW
+package "Monolithe Laravel 13" {
+ component "Adaptateurs HTTP\nSanctum, Policies, validation" as API
+ component "Cas d'utilisation\nOrchestrateurs transactionnels" as APP
+ component "Modules métier\ncontrats internes" as MOD
+ component "Infrastructure\nEloquent, mail, queue" as INF
+ component "Projections de lecture\nKPI, documents, espace client" as READ
+ component "Scheduler" as S
+ component "Queue worker" as W
+}
+database "MySQL 8.4 LTS\nDonnées métier + queue" as DB
+cloud "SMTP\nMailpit en dev uniquement" as MAIL
+U --> SPA
+SPA --> RED
+RED --> HTTP
+HTTP --> GW : HTTPS / JSON / cookies
+GW --> API : API et routes Laravel
+GW ..> SPA : distribution assets
+API --> APP
+API --> READ
+APP --> MOD
+APP --> INF : transaction partagée
+MOD --> INF : persistance interne
+READ --> INF : lecture autorisée
+INF --> DB : SQL
+S --> INF : planifier / déposer jobs
+W --> INF : prendre jobs
+W --> APP : mêmes cas d'utilisation
+W --> MAIL : envoi après commit
+INF --> MAIL : envoi direct si retenu
+note bottom of MOD
+Un déploiement Laravel, une base.
+Pas de microservices ni HTTP inter-modules.
+end note
+@enduml

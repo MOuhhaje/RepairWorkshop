@@ -282,3 +282,7 @@ Couverture documentaire ; tests proposés, non exécutés. Les tests non nommés
 ## Choix technologiques v0.12
 
 [AT-01–AT-16 ↔ D/RG/EF/ENF/CT/tests et CT-01–26](../04-architecture/03-technology-traceability.md). Liaisons de contribution documentaire ; aucune exigence ni aucun scénario métier ajouté/modifié. Les 87 RG restent reliées aux EF ; les preuves de réalisation restent à produire.
+
+## Architecture globale v0.13
+
+[AG-01–AG-12 ↔ D/AT/ENF/CT/tests et modèles](../04-architecture/09-architecture-traceability.md). Apache + PHP validé (AG-08), topologie adaptée ; référentiel métier et technologique inchangé. Liaisons de conception, aucune preuve de tests exécutés.

@@ -1,0 +1,33 @@
+@startuml
+title DDEP-02 — Déploiement cible production (fournisseur ouvert)
+node "Navigateur client" as B
+node "Hébergement cible (topologie candidate)" {
+ node "Passerelle HTTPS / Apache" as G {
+  artifact "React dist/\nindex.html + assets" as F
+ }
+ node "Apache / PHP 8.5 / Laravel API" as A
+ node "Scheduler" as S
+ node "Queue worker" as W
+ database "MySQL 8.4 LTS\nréseau privé" as D
+ artifact "Stockage privé persistant" as P
+ artifact "Sauvegardes protégées\nstockage séparé à définir" as BK
+}
+cloud "SMTP production\nfournisseur à définir" as M
+B --> G : HTTPS :443 / même origine
+G --> A : HTTP privé (variante cible)
+A --> D : SQL
+S --> D : planification / queue
+W --> D : queue / métier
+A --> M : SMTP sécurisé
+W --> M : SMTP sécurisé
+A -- P
+S -- P
+W -- P
+D ..> BK : sauvegarde
+P ..> BK : sauvegarde
+note bottom of G
+Pas de serveur Vite dev, ni Mailpit en production.
+Routes API/auth distinctes du fallback SPA.
+Fournisseur, TLS, SAPI et topologie exacte ouverts.
+end note
+@enduml

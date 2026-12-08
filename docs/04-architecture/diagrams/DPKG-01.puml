@@ -1,0 +1,41 @@
+@startuml
+title DPKG-01 — Packages et dépendances (v0.13)
+package "frontend/src" {
+ package "app" as FAPP
+ package "features" as FFEAT
+ package "shared" as FSH
+ FAPP ..> FFEAT
+ FAPP ..> FSH
+ FFEAT ..> FSH
+}
+package "backend/app" {
+ package "Http / Jobs / Console" as AD
+ package "Application / Workflows" as ORCH
+ package "Modules" as MOD {
+  package "Identity" as ID
+  package "Reception" as REC
+  package "Dossiers" as DOS
+  package "Diagnostic" as DIA
+  package "Quotes" as QUO
+  package "Stock" as STO
+  package "Interventions" as INT
+  package "Finance" as FIN
+  package "Settings" as SET
+ }
+ package "ReadModels / Documents" as READ
+ package "Shared / Infrastructure" as INF
+ AD ..> ORCH
+ AD ..> READ
+ ORCH ..> MOD : contrats publics
+ ORCH ..> INF : unité de travail
+ MOD ..> INF : ports/adaptateurs locaux
+ READ ..> MOD : contrats de lecture
+ READ ..> INF
+}
+FFEAT ..> AD : contrat HTTP JSON
+note bottom of MOD
+Pas de dépendance circulaire entre modules.
+Les workflows composent les écritures ;
+les modules possèdent leurs données.
+end note
+@enduml

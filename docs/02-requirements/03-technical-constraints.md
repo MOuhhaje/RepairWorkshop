@@ -34,3 +34,5 @@ Source : cahier des charges OFPPT M204/C12, sections 2 à 6. D14 fixe le choix p
 ## Traçabilité des choix validés
 
 Voir [CT-01–CT-26 ↔ AT](../04-architecture/03-technology-traceability.md). Les obligations académiques ne sont ni réduites ni réputées satisfaites par la sélection technologique. Aucune implémentation ni test exécuté.
+
+Architecture globale v0.13 : [AG-01–AG-12 et traçabilité](../04-architecture/09-architecture-traceability.md). Apache/PHP, monorepo, même origine et environnements isolés documentés ; CT-01–CT-26 inchangées. Aucun code ni test exécuté.

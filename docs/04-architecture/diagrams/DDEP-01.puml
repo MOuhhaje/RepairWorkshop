@@ -1,0 +1,39 @@
+@startuml
+title DDEP-01 — Déploiement développement (v0.13, variante Compose)
+node "Poste développeur" as HOST {
+ node "Navigateur" as B
+ node "Docker Engine / Compose" {
+  node "gateway : Apache reverse proxy" as G
+  node "frontend : Node 24 / Vite" as F
+  node "backend : Apache / PHP 8.5" as A
+  node "scheduler : même runtime backend" as S
+  node "worker : même runtime backend" as W
+  node "db : MySQL 8.4" as D
+  node "mailpit : SMTP et UI locale" as M
+  artifact "Volume MySQL" as V
+  artifact "Stockage applicatif privé partagé" as P
+ }
+}
+B --> G : HTTP 127.0.0.1:8080 (exemple)
+G --> F : HTTP :5173 + WebSocket HMR
+G --> A : HTTP :80 / routes Laravel
+A --> D : SQL :3306
+S --> D : queue / données
+W --> D : queue / données
+A --> M : SMTP :1025
+W --> M : SMTP :1025
+B --> M : UI 127.0.0.1:8025 seulement
+D -- V
+A -- P
+W -- P
+S -- P
+note bottom of A
+Même code et configuration applicative
+pour backend, scheduler et worker.
+edge : gateway, frontend, backend
+application : backend, db, scheduler, worker, mailpit
+Gateway sans accès direct MySQL.
+Seuls gateway et UI Mailpit publiés sur loopback.
+Version Apache/SAPI, images, ports exacts à confirmer.
+end note
+@enduml
