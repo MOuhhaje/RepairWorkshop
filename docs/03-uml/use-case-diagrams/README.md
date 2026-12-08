@@ -1,4 +1,4 @@
-# Diagrammes de cas d'utilisation — v0.7
+# Diagrammes de cas d'utilisation — v0.9
 
 Huit vues actualisées, 42 CU et 20 AUX. Sources PlantUML et aperçus SVG reconstruits ; pas de rendu par PlantUML exécuté. Les associations étiquetées limitent la participation. EF-02 transversal.
 
@@ -143,3 +143,8 @@ Filtrage étend consultation ; libération conditionnelle lors abandon décidé.
 | CU-22 | extend | CU-41 | <<extend>> [abandon validé et réserve restante] |
 
 Les include ne donnent pas de droits directs au déclencheur ; les extensions s'exécutent lorsque leur garde est vraie. Les diagrammes ne sont pas des workflows. D24–D31 validées ; conventions techniques résiduelles dans le référentiel.
+
+
+## Consolidation v0.9
+
+D32–D38 validées. Les 42 CU et 20 AUX sont conservés ; gardes complémentaires dans les vues concernées et les spécifications. D33 interdit la réaffectation, D36 crée la situation financière à la finalisation uniquement, D37 distingue INTERROMPU, D38 reporte les détails tarifaires. Voir [classes et contraintes](../class-diagrams/README.md).

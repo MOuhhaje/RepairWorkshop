@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1138 3698" width="1138" height="3698" role="img"><title>DA-02 — Réception et affectation</title><defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 1 L9 5 L0 9" fill="#52667c"/></marker></defs><rect width="1138" height="3698" fill="#fff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1138 3750" width="1138" height="3750" role="img"><title>DA-02 — Réception et affectation</title><defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 1 L9 5 L0 9" fill="#52667c"/></marker></defs><rect width="1138" height="3698" fill="#fff"/>
 <text x="24" y="30" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#315b84" >REPAIRWORKSHOP  /  DA-02</text>
 <text x="24" y="57" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="bold" text-anchor="start" fill="#22334a" >Réception et affectation</text>
-<text x="24" y="79" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#52667c" >Référentiel v0.7 · diagramme d’activités · partitions par responsable</text>
+<text x="24" y="79" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#52667c" >Référentiel v0.9 · diagramme d’activités · partitions par responsable</text>
 <rect x="24" y="88" width="280" height="3544" fill="#f6f9fc" stroke="#d1dbe5"/>
 <rect x="24" y="88" width="280" height="25" fill="#e3ebf4" stroke="#c4d3e3"/>
 <text x="164.0" y="106" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22334a" >Client</text>
@@ -114,21 +114,21 @@
 <text x="444.0" y="2593.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Consulter et sélectionner un</text>
 <text x="444.0" y="2606.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >technicien actif</text>
 <rect x="600.0" y="2674" width="248" height="68" rx="12" fill="#e8f0f9" stroke="#7695b6" stroke-width="1.25"/>
-<text x="724.0" y="2705.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Vérifier rôle, activité, droit et</text>
-<text x="724.0" y="2718.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >état du dossier</text>
+<text x="724.0" y="2705.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Vérifier rôle, activité, état et</text>
+<text x="724.0" y="2718.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >absence d’affectation</text>
 <path d="M724.0 2780 L850.0 2820 L724.0 2860 L598.0 2820 Z" fill="#fff9e9" stroke="#a78947" stroke-width="1.3"/>
 <text x="724.0" y="2824.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#22334a" >Affectation valide ?</text>
 <rect x="600.0" y="2898" width="248" height="68" rx="12" fill="#e8f0f9" stroke="#7695b6" stroke-width="1.25"/>
-<text x="724.0" y="2936.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Enregistrer l&#x27;affectation</text>
+<text x="724.0" y="2936.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Enregistrer affectation unique</text>
 <rect x="600.0" y="3010" width="248" height="68" rx="12" fill="#e8f0f9" stroke="#7695b6" stroke-width="1.25"/>
 <text x="724.0" y="3041.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Refuser l&#x27;affectation ; dossier</text>
 <text x="724.0" y="3054.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >ouvert sans nouvelle affectation</text>
 <rect x="600.0" y="3122" width="248" height="68" rx="12" fill="#eef3e8" stroke="#87997c" stroke-width="1.25"/>
-<text x="724.0" y="3160.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="bold" text-anchor="middle" fill="#22334a" >Nouvelle affectation nécessaire</text>
+<text x="724.0" y="3160.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="bold" text-anchor="middle" fill="#22334a" >Conserver affectation si présente</text>
 <circle cx="724.0" cy="3268" r="10" fill="white" stroke="#24364b" stroke-width="1.6"/><circle cx="724.0" cy="3268" r="6" fill="#24364b"/>
 <rect x="600.0" y="3346" width="248" height="68" rx="12" fill="#eef3e8" stroke="#87997c" stroke-width="1.25"/>
 <text x="724.0" y="3384.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="bold" text-anchor="middle" fill="#22334a" >Dossier reçu et technicien affecté</text>
 <circle cx="724.0" cy="3492" r="10" fill="white" stroke="#24364b" stroke-width="1.6"/><circle cx="724.0" cy="3492" r="6" fill="#24364b"/>
 <text x="24" y="3659" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#52667c" >CU : CU-05 à CU-09 ; renvoi DA-01</text>
 <text x="24" y="3678" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#52667c" >RG : RG05–09, RG36, RG58, RG65</text>
-</svg>
+<rect x="16" y="3702" width="1106" height="40" rx="5" fill="#eef3f9" stroke="#a9bacd"/><text x="25" y="3726" font-family="DejaVu Sans,Arial,sans-serif" font-size="11" fill="#24364c">D33 : affectation unique, aucun remplacement. D36 : aucune situation financière à l'ouverture.</text></svg>

@@ -50,13 +50,13 @@ else ([non : mouvement / libération])
 |Gérant / stock|
 if (Sortie pour réparation ?) then ([oui])
 |Système|
-:Vérifier restant réservé, physique, accord et état;
+:Vérifier reste réservé, physique, accord et intervention planifiée ou active;
 |Système|
 if (Sortie admissible ?) then ([oui])
 |Gérant / stock|
 :Remettre effectivement les pièces;
 |Système|
-:Tracer sortie, figer CUMP, diminuer physique et réservé , présumé consommé augmente;
+:Tracer sortie liée, figer CUMP, diminuer physique et réservé , présumé consommé augmente sans démarrage implicite;
 else ([non])
 |Système|
 :Refuser sortie excessive ou non autorisée;

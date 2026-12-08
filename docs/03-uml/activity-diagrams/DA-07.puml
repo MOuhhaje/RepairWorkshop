@@ -6,9 +6,9 @@ title DA-07 — Intervention et tests techniques
 start
 repeat
 |Technicien|
-:Ouvrir dossier affecté pour démarrer ou reprendre;
+:Ouvrir dossier du technicien unique pour démarrer ou reprendre intervention planifiée;
 |Système|
-:Recontrôler atomiquement affectation, diagnostic, devis accepté, état et pièces requises;
+:Recontrôler atomiquement même technicien actif, diagnostic, version acceptée, état et pièces requises;
 |Système|
 if (Travaux autorisés ?) then ([oui])
 else ([non])
@@ -19,7 +19,7 @@ else ([non])
 stop
 endif
 |Système|
-:Tracer début effectif et avancement;
+:Tracer début effectif (distinct de planification/sortie);
 |Technicien|
 :Réaliser les travaux autorisés , saisir observations;
 |Technicien|
@@ -27,7 +27,7 @@ if (Nouveau besoin hors accord ?) then ([oui])
 |Système|
 :Suspendre les travaux concernés;
 |Système|
-:DA-05 puis DA-06 avant reprise autorisée;
+:DA-05 puis DA-06, nouvelle intervention si nécessaire, même technicien;
 stop
 else ([non])
 endif

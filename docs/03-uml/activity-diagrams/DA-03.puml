@@ -61,7 +61,7 @@ repeat while (Tarif confirmé encore valide ?) is ([non]) not ([oui])
 |Technicien|
 :Ouvrir son dossier affecté;
 |Système|
-:Vérifier accord historique, affectation et état (AUX-05);
+:Vérifier accord, technicien unique et état (AUX-05);
 |Système|
 if (Diagnostic autorisé ?) then ([oui])
 else ([non])
@@ -72,13 +72,13 @@ else ([non])
 stop
 endif
 |Technicien|
-:Examiner l'appareil et saisir constats / besoins;
+:Examiner l'appareil et compléter le diagnostic unique;
 |Système|
-:Tracer le diagnostic réalisé et son résultat;
+:Tracer diagnostic logique et investigations;
 |Technicien|
 if (Réparation pertinente ?) then ([oui])
 |Système|
-:Rendre le diagnostic facturable , préparer DA-04;
+:Facturer le diagnostic une seule fois , préparer DA-04;
 else ([non])
 |Système|
 :Diagnostic réalisé dû , orienter vers issue autorisée et DA-08;

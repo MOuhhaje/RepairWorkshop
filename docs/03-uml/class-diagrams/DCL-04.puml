@@ -1,0 +1,48 @@
+@startuml
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+hide empty members
+skinparam linetype ortho
+title DCL-04 — Interventions et tests
+class DossierReparation
+class AffectationTechnicien
+class Intervention {
+  - id: Identifiant
+  - debutLe: Instant [0..1]
+  - finLe: Instant [0..1]
+  - etat: EtatIntervention
+  - operationsRealisees: Texte
+  - observations: Texte [0..1]
+  --
+  + demarrer()
+  + suspendre()
+  + terminer()
+}
+class TestTechnique {
+  - id: Identifiant
+  - libelle: String
+  - realiseLe: Instant
+  - resultat: ResultatTest
+  - observations: Texte [0..1]
+  --
+  + enregistrerResultat()
+}
+class VersionDevis
+class Utilisateur
+Utilisateur "1" -- "0..*" DossierReparation : réceptionné par
+DossierReparation "1" *-- "0..1" AffectationTechnicien : affectation unique
+Utilisateur "1" -- "0..*" AffectationTechnicien : technicien
+Utilisateur "1" -- "0..*" AffectationTechnicien : auteur
+Utilisateur "1" -- "0..*" VersionDevis : créateur
+Utilisateur "0..1" -- "0..*" VersionDevis : gérant remise
+DossierReparation "1" *-- "0..*" Intervention : travaux
+VersionDevis "1" -- "0..*" Intervention : autorisation historique
+AffectationTechnicien "1" -- "0..*" Intervention : affectation responsable
+Intervention "1" *-- "0..*" TestTechnique : tests
+Utilisateur "1" -- "0..*" TestTechnique : réalisé par
+note bottom of DossierReparation
+  D32–D38 : diagnostic/devis uniques, affectation non remplaçable.
+  Situation financière absente avant finalisation ; INTERROMPU distinct d'ECHEC.
+  Détails tarifaires ouverts. Voir contraintes CI et dictionnaire.
+end note
+@enduml

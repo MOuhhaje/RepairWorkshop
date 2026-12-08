@@ -1,6 +1,6 @@
-# Conditions communes — v0.7
+# Conditions communes — v0.9
 
-Source : [référentiel métier v0.7](../../02-requirements/00-decisions-regles-metier.md) (D01–D31), [catalogue](../03-use-case-catalog.md), [matrice UML](../04-traceability-matrix.md). La v0.6 reste l'instantané historique. Les cas décrivent des résultats attendus, pas des fonctionnalités implémentées.
+Source : [référentiel métier v0.9](../../02-requirements/00-decisions-regles-metier.md) (D01–D38), [catalogue](../03-use-case-catalog.md), [matrice UML](../04-traceability-matrix.md). La v0.6 reste l'instantané historique. Les cas décrivent des résultats attendus, pas des fonctionnalités implémentées.
 
 | ID | Précondition transversale |
 |---|---|
@@ -25,3 +25,8 @@ CU-01 (connexion), CU-02 et CU-03 sont publics selon leurs conditions propres ; 
 | EX07 | Transition interdite | Refuser et conserver état cohérent. |
 
 Échec d'une opération atomique : aucune écriture partielle. L'insuffisance métier de stock lors d'un accord valide n'annule pas l'accord : attente sans nouvelle réserve partielle. Les étapes physiques (diagnostic, remise de pièces, argent, appareil) sont effectuées par les acteurs, puis enregistrées. Les exceptions de messagerie ne doivent pas simuler l'échec d'une opération métier déjà persistée. Toutes les références CA pointent vers [critères](../../02-requirements/04-acceptance-criteria.md) ; T vers [plan de validation](../../02-requirements/06-test-plan.md). EF-02/CA-02 transversal aux cas protégés.
+
+
+## Compléments v0.9
+
+D32–D38 validées (D38 = report). Voir [référentiel métier](../../02-requirements/00-decisions-regles-metier.md) et [modèle de classes](../class-diagrams/README.md). D33 interdit la réaffectation ; D36 crée la situation financière à finalisation seulement ; D37 ajoute INTERROMPU. D38 ne valide aucune précision interne, arrondi ou barème nouveau.

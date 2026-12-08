@@ -1,6 +1,6 @@
-# Plan de validation — v0.7
+# Plan de validation — v0.9
 
-73 scénarios proposés, aucun exécuté. T01–56 conservés/actualisés, T57–73 nouveaux.
+85 scénarios proposés, aucun exécuté. T01–73 conservés/actualisés, T74–85 nouveaux. T84 inclut une revue documentaire ; les tests de précision détaillée restent à définir après D38.
 
 | Test | Exigences | Scénario | Résultat attendu |
 | --- | --- | --- | --- |
@@ -31,7 +31,7 @@
 | T25 | EF-33 | Ajouter des frais fictifs/non justifiés. | Refus. |
 | T26 | EF-13, ENF-27 | Nouvelle version après acceptation, tentative de reprise avant réacceptation. | Refus, ancienne version conservée. |
 | T27 | EF-18, EF-19, EF-38 | Acceptation puis demande sans sortie ; 3 pièces nécessaires sur stock 10. | Physique 10, réservé 3, disponible 7. |
-| T28 | EF-07 | Gérant et réceptionniste affectent ; client tente d'affecter. | Deux premiers autorisés, client refusé. |
+| T28 | EF-07 | Gérant et réceptionniste affectent chacun sur un dossier différent non affecté ; client tente d'affecter. | Deux premiers autorisés, client refusé. |
 | T29 | ENF-26, EF-38 | Deux réservations concurrentes pour dernière unité. | Une seule réussit ; physique 1, réservé 1, disponible 0. |
 | T30 | ENF-26 | Deux paiements intégraux concurrents. | Un seul paiement valide. |
 | T31 | EF-35, EF-25 | Échec restitué après règlement intégral. | Clôturé, résultat échec conservé, KPI succès inchangé. |
@@ -77,6 +77,18 @@
 | T71 | EF-46, EF-33 | Perte d'une pièce sortie proposée automatiquement à facturation. | Exclue de consommation présumée ; facturation automatique refusée. |
 | T72 | EF-45, EF-34 | Annuler après diagnostic sans travaux, aucun devis accepté. | Diagnostic réalisé accepté seul dû ; dossier non restitué. |
 | T73 | EF-45, EF-35 | Annulation avant diagnostic sans frais, restitution. | Montant nul, restitution sans paiement, historique conservé. |
+| T74 | EF-09, EF-32, ENF-18 | Deux investigations du même diagnostic, tarif accepté 100. | Un seul diagnostic logique, historique conservé, tarif facturable une fois si réalisé. |
+| T75 | EF-07, EF-08, EF-14 | Affecter A puis tenter B et répéter affectation A. | Affectation unique inchangée ; B refusé ; répétition sans doublon. |
+| T76 | EF-07, EF-14, ENF-26 | Deux affectations concurrentes A et B sur dossier non affecté. | Une seule affectation créée ; autre refusée ou conflit sans changement. |
+| T77 | EF-10, EF-13, EF-12 | Créer devis logique puis réviser, tenter deuxième devis et deuxième décision sur version. | Un devis, versions numérotées uniques, décision terminale unique ; doublons refusés. |
+| T78 | EF-14, EF-18, EF-15 | Planifier intervention après accord, sortir pièces avant début effectif. | Sortie liée à intervention planifiée ; aucun début effectif créé par planification ou sortie. |
+| T79 | EF-13, EF-14, EF-46 | Nouvelle version acceptée nécessite nouvelle intervention. | Même technicien, ancienne intervention conservée, seules quantités restantes réservées/sorties. |
+| T80 | EF-34, EF-21, EF-35, ENF-34 | Ouvrir dossier, tenter paiement et restitution avant finalisation. | Situation absente, montant non déterminé ; paiement et restitution refusés. |
+| T81 | EF-34, EF-35, ENF-16, ENF-26 | Finaliser zéro puis relancer/concurrence. | Une seule situation créée avec montant zéro ; aucune transaction nulle ; restitution possible sous autres conditions. |
+| T82 | EF-45, EF-15, EF-25, EF-35 | Gérant annule après début sans résultat concluant. | INTERROMPU, ni succès ni échec établi ; montant à finaliser, non restitué. |
+| T83 | EF-45, EF-15 | Annuler avant travaux sans résultat établi ; annuler après ECHEC établi. | NON_REALISE pour premier, ECHEC préservé pour second ; règles D24 respectées. |
+| T84 | EF-40, EF-42, EF-33, ENF-17 | Vérifier spécification de précision et règles tarifaires avant implémentation. | MAD deux décimales, CUMP historique, remise gérant, plafond et justification respectés ; précision/arrondis/barèmes marqués à définir, aucun 6 décimales/HALF_UP imposé. |
+| T85 | EF-07, EF-14, EF-09 | Technicien unique désactivé ou indisponible après affectation. | Aucune substitution ; actions techniques bloquées, dossier suspendu/traitement autorisé sans réaffectation. |
 
 ## Stratégie
 

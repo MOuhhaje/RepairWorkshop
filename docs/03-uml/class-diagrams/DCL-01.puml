@@ -1,0 +1,96 @@
+@startuml
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+hide empty members
+skinparam linetype ortho
+title DCL-01 — Identité et réception
+class Utilisateur {
+  - id: Identifiant
+  - email: String
+  - nom: String
+  - prenom: String
+  - actif: Boolean
+  - role: Role
+  - emailVerifieLe: Instant [0..1]
+  --
+  + estActif(): Boolean
+  + estVerifie(): Boolean
+  + activer()
+  + desactiver()
+}
+class Client {
+  - id: Identifiant
+  - nom: String
+  - prenom: String
+  - telephone: String [0..1]
+  - emailContact: String [0..1]
+  --
+  + modifierCoordonnees()
+  + estAdmissibleReception(): Boolean
+}
+class CategorieAppareil {
+  - id: Identifiant
+  - libelle: String
+  --
+  + renommer()
+}
+class Appareil {
+  - id: Identifiant
+  - designation: String
+  - marque: String [0..1]
+  - modele: String [0..1]
+  - numeroSerie: String [0..1]
+  --
+  + modifierDescription()
+}
+class DossierReparation {
+  - id: Identifiant
+  - reference: String
+  - recuLe: Instant
+  - motifDepot: String
+  - avancement: Avancement
+  - resultat: ResultatTechnique
+  - /premierDebutTravaux: Instant [0..1]
+  - /cloture: Boolean
+  - /restitue: Boolean
+  --
+  + ouvrir()
+  + affecter()
+  + changerAvancement()
+  + peutAnnuler(role): Boolean
+  + peutRestituer(): Boolean
+}
+class AffectationTechnicien {
+  - id: Identifiant
+  - affecteLe: Instant
+  --
+  + attribuerUneFois()
+}
+class HistoriqueStatut {
+  - id: Identifiant
+  - avant: Avancement [0..1]
+  - apres: Avancement
+  - resultatAvant: ResultatTechnique [0..1]
+  - resultatApres: ResultatTechnique
+  - survenuLe: Instant
+  - origine: OrigineAction
+  - motif: String [0..1]
+  --
+  + consigner()
+}
+Utilisateur "0..1" -- "0..1" Client : compte / fiche
+Client "1" -- "0..*" Appareil : possède
+CategorieAppareil "1" -- "0..*" Appareil : classe
+Appareil "1" -- "0..*" DossierReparation : historique
+Utilisateur "1" -- "0..*" DossierReparation : réceptionné par
+DossierReparation "1" *-- "0..1" AffectationTechnicien : affectation unique
+Utilisateur "1" -- "0..*" AffectationTechnicien : technicien
+Utilisateur "1" -- "0..*" AffectationTechnicien : auteur
+DossierReparation "1" *-- "1..*" HistoriqueStatut : journal
+Utilisateur "0..1" -- "0..*" HistoriqueStatut : initiateur
+note bottom of DossierReparation
+  D32–D38 : diagnostic/devis uniques, affectation non remplaçable.
+  Situation financière absente avant finalisation ; INTERROMPU distinct d'ECHEC.
+  Détails tarifaires ouverts. Voir contraintes CI et dictionnaire.
+end note
+@enduml

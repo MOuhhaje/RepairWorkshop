@@ -1,4 +1,4 @@
-# Catalogue des cas d'utilisation — v0.7
+# Catalogue des cas d'utilisation — v0.9
 
 42 cas : 37 M, 3 S, 2 C. CU-01–41 conservés ; CU-42 ajouté à DCU-02. AUX-01–19 conservés, AUX-20 contrôle l'annulation ; les AUX sont des comportements auxiliaires, pas de nouveaux objectifs utilisateur.
 
@@ -87,3 +87,6 @@
 ## Contraintes générales
 
 EF-02 transversal ; rôle, ressource et phase vérifiés côté serveur. CU-07 requiert compte client vérifié, CU-11 accord numérique propriétaire uniquement, CU-42 permissions selon démarrage. CU-41 décision gérant, signalement réceptionniste, restitution CU-33. D30 : pas de CU de consommation séparée ; calcul présumé dans CU-24. Voir [spécifications](use-case-specifications/README.md).
+
+
+D32–D38 : catalogue CU-01–42 et EF-01–46 inchangés en identifiants ; affectation initiale unique, diagnostic/devis logiques uniques, interventions multiples même technicien, situation créée à finalisation, INTERROMPU, détails tarifaires ouverts. Voir [modèle de classes](class-diagrams/README.md).

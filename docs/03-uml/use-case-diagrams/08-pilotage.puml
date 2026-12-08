@@ -42,5 +42,6 @@ CU37 ..> CU08 : <<extend>> [critères saisis]
 CU22 ..> CU41 : <<extend>> [abandon validé et réserve restante]
 legend bottom
 D31 : réceptionniste signale, gérant décide abandon ; restitution CU-33 par gérant/réceptionniste ; pas de clôture automatique. Lecture selon ressource.
+D36/D37 : montant non finalisé distinct de zéro ; INTERROMPU ni succès ni échec établi.
 endlegend
 @enduml

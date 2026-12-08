@@ -1,4 +1,4 @@
-# Matrice de traçabilité — v0.7
+# Matrice de traçabilité — v0.9
 
 Couverture documentaire ; tests proposés, non exécutés. Les tests non nommés restent à spécifier.
 
@@ -12,46 +12,46 @@ Couverture documentaire ; tests proposés, non exécutés. Les tests non nommés
 | EF-04 | OBJ01 | RG05, RG44, RG65 | D02, D20, D25 | CA-04 | À spécifier |
 | EF-05 | OBJ01 | RG06 | D01 | CA-05 | À spécifier |
 | EF-06 | OBJ01, OBJ02 | RG07, RG08, RG65 | D01, D25 | CA-06 | T11, T60 |
-| EF-07 | OBJ03 | RG02,RG09 | D10 | CA-07 | T28 |
-| EF-08 | OBJ03 | RG02,RG09 | D02 | CA-08 | À spécifier |
-| EF-09 | OBJ02 | RG10, RG49, RG66 | D07, D15, D26 | CA-09 | T34 |
-| EF-10 | OBJ04, OBJ09 | RG14, RG15, RG16, RG41, RG55, RG56 | D07, D15, D22 | CA-10 | T12 |
+| EF-07 | OBJ03 | RG02, RG09, RG74 | D10, D33 | CA-07 | T28, T75, T76, T85 |
+| EF-08 | OBJ03 | RG02, RG09, RG74 | D02, D33 | CA-08 | T75 |
+| EF-09 | OBJ02 | RG10, RG49, RG66, RG73, RG74 | D07, D15, D26, D32, D33 | CA-09 | T34, T74, T85 |
+| EF-10 | OBJ04, OBJ09 | RG14, RG15, RG16, RG41, RG55, RG56, RG75, RG79 | D07, D15, D22, D34, D38 | CA-10 | T12, T77 |
 | EF-11 | OBJ04, OBJ07 | RG10, RG14, RG19, RG54 | D03, D21 | CA-11 | À spécifier |
-| EF-12 | OBJ07 | RG11, RG17, RG42, RG50, RG54 | D03, D05, D19, D21 | CA-12 | T44 |
-| EF-13 | OBJ04, OBJ06 | RG11, RG18, RG19, RG51, RG54, RG55 | D09, D19, D21, D22 | CA-13 | T07, T26, T45, T49 |
-| EF-14 | OBJ02 | RG09, RG10, RG11, RG37, RG50, RG63, RG68 | D03, D09, D19, D21, D24, D28 | CA-14 | T01, T69 |
-| EF-15 | OBJ02 | RG34, RG35, RG36, RG46, RG63, RG64 | D02, D24 | CA-15 | T57 |
-| EF-16 | OBJ02,OBJ07 | RG12,RG46 | D08 | CA-16 | T08 |
+| EF-12 | OBJ07 | RG11, RG17, RG42, RG50, RG54, RG75 | D03, D05, D19, D21, D34 | CA-12 | T44, T77 |
+| EF-13 | OBJ04, OBJ06 | RG11, RG18, RG19, RG51, RG54, RG55, RG75, RG76 | D09, D19, D21, D22, D34, D35 | CA-13 | T07, T26, T45, T49, T77, T79 |
+| EF-14 | OBJ02 | RG09, RG10, RG11, RG37, RG50, RG63, RG68, RG74, RG76 | D03, D09, D19, D21, D24, D28, D33, D35 | CA-14 | T01, T69, T75, T76, T78, T79, T85 |
+| EF-15 | OBJ02 | RG34, RG35, RG36, RG46, RG63, RG64, RG76, RG78 | D02, D24, D35, D37 | CA-15 | T57, T78, T82, T83 |
+| EF-16 | OBJ02,OBJ07 | RG12, RG46, RG78 | D08, D37 | CA-16 | T08 |
 | EF-17 | OBJ05 | RG20,RG26 | D04 | CA-17 | À spécifier |
-| EF-18 | OBJ05 | RG21, RG22, RG23, RG24, RG42, RG52, RG53, RG70, RG71 | D04, D11, D19, D30 | CA-18 | T02, T13, T27, T42, T51, T66 |
+| EF-18 | OBJ05 | RG21, RG22, RG23, RG24, RG42, RG52, RG53, RG70, RG71, RG76 | D04, D11, D19, D30, D35 | CA-18 | T02, T13, T27, T42, T51, T66, T78 |
 | EF-19 | OBJ03, OBJ05 | RG37, RG42, RG50 | D04, D11, D19 | CA-19 | T27 |
 | EF-20 | OBJ05 | RG25, RG21 | D04, D19 | CA-20 | À spécifier |
-| EF-21 | OBJ06 | RG27, RG28, RG29, RG30, RG31, RG45, RG59, RG60 | D06, D13, D17, D18 | CA-21 | T03, T04, T19, T38 |
+| EF-21 | OBJ06 | RG27, RG28, RG29, RG30, RG31, RG45, RG59, RG60, RG77 | D06, D13, D17, D18, D36 | CA-21 | T03, T04, T19, T38, T80 |
 | EF-22 | OBJ06 | RG33, RG60, RG61, RG69 | D06, D13, D18, D29 | CA-22 | T39, T40, T64, T65 |
-| EF-23 | OBJ02, OBJ06 | RG12, RG13, RG32, RG38, RG59 | D06, D17 | CA-23 | T05, T20, T36 |
+| EF-23 | OBJ02, OBJ06 | RG12, RG13, RG32, RG38, RG59, RG77 | D06, D17, D36 | CA-23 | T05, T20, T36 |
 | EF-24 | OBJ07 | RG04, RG17, RG44, RG57, RG58 | D05, D20, D23 | CA-24 | T06 |
-| EF-25 | OBJ08 | RG46, CT-17, RG61, RG69 | D08, D18, D29 | CA-25 | T18, T31, T64 |
+| EF-25 | OBJ08 | RG46, CT-17, RG61, RG69, RG77, RG78 | D08, D18, D29, D36, D37 | CA-25 | T18, T31, T64, T82 |
 | EF-26 | OBJ09 | CT-08,CT-09,CT-18 | D02 | CA-26 | T14, T15 |
 | EF-27 | OBJ02,OBJ05 | RG24,RG36,RG42 | D11 | CA-27 | À spécifier |
 | EF-28 | OBJ07, OBJ09 | RG15, RG30, RG56 | D13, D22 | CA-28 | T48 |
 | EF-29 | OBJ07 | RG04 | D05 | CA-29 | À spécifier |
 | EF-30 | OBJ08,OBJ09 | RG02 | D02 | CA-30 | À spécifier |
 | EF-31 | OBJ01, OBJ07 | RG01, RG43, RG44, RG57, RG58 | D12, D20, D23 | CA-31 | T21, T22, T46 |
-| EF-32 | OBJ04, OBJ06 | RG15, RG39, RG41, RG49, RG66 | D07, D15, D26 | CA-32 | T23, T33 |
-| EF-33 | OBJ04, OBJ06 | RG40, RG41, RG47, RG53, RG67, RG70, RG71 | D08, D16, D19, D27, D30 | CA-33 | T24, T25, T35, T55, T62, T63, T71 |
-| EF-34 | OBJ04, OBJ06, OBJ09 | RG15, RG30, RG39, RG40, RG41, RG47, RG55, RG56, RG59, RG64, RG67 | D06, D07, D08, D15, D16, D17, D22, D24, D27 | CA-34 | T24, T35, T55, T62, T63, T72 |
-| EF-35 | OBJ02, OBJ06, OBJ07 | RG13, RG35, RG38, RG39, RG40, RG46, RG48, RG59, RG64, RG72 | D07, D08, D17, D24, D31 | CA-35 | T31, T36, T37, T68, T73 |
+| EF-32 | OBJ04, OBJ06 | RG15, RG39, RG41, RG49, RG66, RG73 | D07, D15, D26, D32 | CA-32 | T23, T33, T74 |
+| EF-33 | OBJ04, OBJ06 | RG40, RG41, RG47, RG53, RG67, RG70, RG71, RG79 | D08, D16, D19, D27, D30, D38 | CA-33 | T24, T25, T35, T55, T62, T63, T71, T84 |
+| EF-34 | OBJ04, OBJ06, OBJ09 | RG15, RG30, RG39, RG40, RG41, RG47, RG55, RG56, RG59, RG64, RG67, RG77, RG78, RG79 | D06, D07, D08, D15, D16, D17, D22, D24, D27, D36, D37, D38 | CA-34 | T24, T35, T55, T62, T63, T72, T80, T81 |
+| EF-35 | OBJ02, OBJ06, OBJ07 | RG13, RG35, RG38, RG39, RG40, RG46, RG48, RG59, RG64, RG72, RG77, RG78 | D07, D08, D17, D24, D31, D36, D37 | CA-35 | T31, T36, T37, T68, T73, T80, T81, T82 |
 | EF-36 | OBJ04 | RG39, RG49 | D15 | CA-36 | T33 |
 | EF-37 | OBJ04 | RG10, RG39, RG49, RG66 | D15, D26 | CA-37 | T23, T34, T61, T70 |
 | EF-38 | OBJ05 | RG21, RG22, RG42, RG50, RG68 | D19, D28 | CA-38 | T02, T13, T27, T29, T50 |
 | EF-39 | OBJ05 | RG51, RG64, RG72 | D19, D21, D24, D31 | CA-39 | T41, T49, T57 |
-| EF-40 | OBJ05 | RG53, RG52 | D19 | CA-40 | T43, T53 |
+| EF-40 | OBJ05 | RG53, RG52, RG79 | D19, D38 | CA-40 | T43, T53, T84 |
 | EF-41 | OBJ04 | RG54, RG19 | D21 | CA-41 | T44, T56 |
-| EF-42 | OBJ04, OBJ06 | RG55, RG18 | D22, D21 | CA-42 | T45 |
+| EF-42 | OBJ04, OBJ06 | RG55, RG18, RG79 | D22, D21, D38 | CA-42 | T45, T84 |
 | EF-43 | OBJ06 | RG33, RG60, RG61, RG31, RG69 | D18, D06, D29 | CA-43 | T39, T40, T54, T64, T65 |
 | EF-44 | OBJ02 | RG62, RG35, RG72 | D17, D31 | CA-44 | T52, T68 |
-| EF-45 | OBJ02, OBJ03, OBJ06 | RG13, RG34, RG35, RG36, RG48, RG51, RG63, RG64 | D24, D27 | CA-45 | T57, T58, T59, T69, T72, T73 |
-| EF-46 | OBJ05, OBJ06 | RG23, RG41, RG52, RG53, RG70, RG71 | D30, D19 | CA-46 | T42, T55, T66, T67, T71 |
+| EF-45 | OBJ02, OBJ03, OBJ06 | RG13, RG34, RG35, RG36, RG48, RG51, RG63, RG64, RG78 | D24, D27, D37 | CA-45 | T57, T58, T59, T69, T72, T73, T82, T83 |
+| EF-46 | OBJ05, OBJ06 | RG23, RG41, RG52, RG53, RG70, RG71, RG76 | D30, D19, D35 | CA-46 | T42, T55, T66, T67, T71, T79 |
 
 ## ENF
 
@@ -72,9 +72,9 @@ Couverture documentaire ; tests proposés, non exécutés. Les tests non nommés
 | ENF-13 | OBJ07 | Labels associés aux champs, focus visible et contrôles utilisables au clavier. | À spécifier |
 | ENF-14 | OBJ07; CT-12 | Revue des formulaires, boutons, tableaux et statuts selon charte validée. | À spécifier |
 | ENF-15 | RG06,RG07,RG14,RG27; D14 | Création d'un dossier, devis ou paiement lié à une entité inexistante refusée. | À spécifier |
-| ENF-16 | D19,D24,D28,D29,D30; RG21,RG50,RG64,RG68,RG69,RG71 | Échec d'une référence ou écriture liée : rollback complet de l'opération ; aucune réservation partielle ni correction orpheline. | T32, T50 |
-| ENF-17 | D15,D16,D19,D22,D27,D29; RG15,RG40,RG53,RG67,RG69 | Calcul exact, frais réels plafonnés, diagnostic unique ; remboursement net/dette exacts et arrondis documentés. | T43 |
-| ENF-18 | D24,D26,D29,D30,D31; RG24,RG36,RG49,RG64,RG66,RG69,RG71,RG72 | Date/heure serveur, auteurs, motifs, montant historique et liens préservés ; décision de dette vérifiable. | À spécifier |
+| ENF-16 | D19, D24, D28, D29, D30, D33, D36; RG21, RG50, RG64, RG68, RG69, RG71, RG74, RG77 | Échec d'une référence ou écriture liée : rollback complet de l'opération ; aucune réservation partielle ni correction orpheline. Affectation initiale et première finalisation atomiques, sans doublon. | T32, T50, T81 |
+| ENF-17 | D15, D16, D19, D22, D27, D29, D38; RG15, RG40, RG53, RG67, RG69, RG79 | Calcul exact, frais réels plafonnés, diagnostic unique ; remboursement net/dette exacts et arrondis documentés. Précision CUMP et mode d'arrondi non fixés ; spécifier avant implémentation. | T43, T84 |
+| ENF-18 | D24, D26, D29, D30, D31, D32, D35, D37; RG24, RG36, RG49, RG64, RG66, RG69, RG71, RG72, RG73, RG76, RG78 | Date/heure serveur, auteurs, motifs, montant historique et liens préservés ; décision de dette vérifiable. Investigations, interventions et résultat INTERROMPU traçables. | T74 |
 | ENF-19 | D14; R07 | Restaurer une sauvegarde sur environnement de test et vérifier les données. | À spécifier |
 | ENF-20 | CT-05,CT-09 | Responsabilités des modules et slices identifiables en revue. | À spécifier |
 | ENF-21 | CT-14 | Deux hooks personnalisés utilisés chacun deux fois au minimum. | À spécifier |
@@ -82,7 +82,7 @@ Couverture documentaire ; tests proposés, non exécutés. Les tests non nommés
 | ENF-23 | OBJ07 | Parcours principaux validés sur Chrome, Firefox et Edge (cible proposée). | À spécifier |
 | ENF-24 | CT-22 | Installation et lancement réussis en suivant uniquement le README. | À spécifier |
 | ENF-25 | D12,D20,D23; RG43,RG57 | Rôle injecté refusé ou neutralisé ; rôle client unique, limite de tentatives à définir. | T21 |
-| ENF-26 | D24,D28,D29,D30; RG22,RG31,RG63,RG68,RG69,RG70 | Une seule réservation/encaissement/correction concurrente admissible ; annulation et démarrage concurrents recontrôlés atomiquement. | T29, T30, T51, T69 |
+| ENF-26 | D24, D28, D29, D30, D33, D36; RG22, RG31, RG63, RG68, RG69, RG70, RG74, RG77 | Une seule réservation/encaissement/correction concurrente admissible ; annulation et démarrage concurrents recontrôlés atomiquement. Deux affectations ou finalisations concurrentes ne créent qu'une instance. | T29, T30, T51, T69, T76, T81 |
 | ENF-27 | D09,D21; RG18,RG19,RG54 | Accepté immuable ; version obsolète/expirée non acceptable ; historique préservé. | T26, T56 |
 | ENF-28 | D20,D25; RG44,RG57,RG65 | Compte non vérifié ou ancienne fiche non liée refusés à la création de dossier même par employé. | T22, T60 |
 | ENF-29 | D19,D28,D30; RG21,RG22,RG68,RG70,RG71 | 0 ≤ réservé ≤ physique ; disponible = physique − réservé ; retours + pertes liées ≤ sortie ; aucun double décrément. | T41, T42, T66, T67 |
@@ -90,7 +90,7 @@ Couverture documentaire ; tests proposés, non exécutés. Les tests non nommés
 | ENF-31 | D21; RG54 | Un changement d'horloge navigateur ne permet pas d'accepter un devis expiré ; date et fuseau de référence documentés. | T44 |
 | ENF-32 | D20; RG43,RG57 | Lien à durée limitée, usage unique, associé au compte ; aucun accès métier avant vérification ; durée à fixer. | T46 |
 | ENF-33 | D26; RG49,RG66 | Accord attribué au client propriétaire vérifié, horodatage serveur et montant historique immuables ; acteur tiers ou falsification refusés. | T61, T70 |
-| ENF-34 | D24,D29,D31; RG13,RG35,RG46,RG64,RG69,RG72 | Annulation ne marque pas restitué ; correction post-clôture n'altère pas résultat technique ni restitution ; transitions concurrentes revalidées. | T59, T65, T69 |
+| ENF-34 | D24, D29, D31, D35, D36, D37; RG13, RG35, RG46, RG64, RG69, RG72, RG76, RG77, RG78 | Annulation ne marque pas restitué ; correction post-clôture n'altère pas résultat technique ni restitution ; transitions concurrentes revalidées. Absence de situation distincte de zéro ; interruption distincte d'échec ; planification distincte du démarrage. | T59, T65, T69, T80 |
 
 ## Traçabilité inverse : décisions
 
@@ -127,6 +127,13 @@ Couverture documentaire ; tests proposés, non exécutés. Les tests non nommés
 | D29 | EF-22, EF-25, EF-43 | ENF-16, ENF-17, ENF-18, ENF-26, ENF-30, ENF-34 |
 | D30 | EF-18, EF-33, EF-46 | ENF-16, ENF-18, ENF-26, ENF-29 |
 | D31 | EF-02, EF-35, EF-39, EF-44 | ENF-02, ENF-18, ENF-34 |
+| D32 | EF-09, EF-32 | ENF-18 |
+| D33 | EF-07, EF-08, EF-09, EF-14 | ENF-16, ENF-26 |
+| D34 | EF-10, EF-12, EF-13 | — |
+| D35 | EF-13, EF-14, EF-15, EF-18, EF-46 | ENF-18, ENF-34 |
+| D36 | EF-21, EF-23, EF-25, EF-34, EF-35 | ENF-16, ENF-26, ENF-34 |
+| D37 | EF-15, EF-16, EF-25, EF-34, EF-35, EF-45 | ENF-18, ENF-34 |
+| D38 | EF-10, EF-33, EF-34, EF-40, EF-42 | ENF-17 |
 
 ## Traçabilité inverse : RG
 
@@ -204,6 +211,13 @@ Couverture documentaire ; tests proposés, non exécutés. Les tests non nommés
 | RG70 | EF-18, EF-33, EF-46 |
 | RG71 | EF-18, EF-33, EF-46 |
 | RG72 | EF-02, EF-35, EF-39, EF-44 |
+| RG73 | EF-09, EF-32 |
+| RG74 | EF-07, EF-08, EF-09, EF-14 |
+| RG75 | EF-10, EF-12, EF-13 |
+| RG76 | EF-13, EF-14, EF-15, EF-18, EF-46 |
+| RG77 | EF-21, EF-23, EF-25, EF-34, EF-35 |
+| RG78 | EF-15, EF-16, EF-25, EF-34, EF-35, EF-45 |
+| RG79 | EF-10, EF-33, EF-34, EF-40, EF-42 |
 
 ## Traçabilité inverse : objectifs
 

@@ -1,12 +1,12 @@
 # RepairWorkshop — Phase 3.4 : diagrammes d'activités (v0.8)
 
-Base : [référentiel v0.7](https://github.com/MOuhhaje/RepairWorkshop/tree/7f95397eb0cd1b3eeb68bef3fb35bb60f95946b4/docs), D01–D31, 72 RG, 42 CU. Les dix workflows couvrent les processus principaux ; les CRUD, consultations, statistiques, notifications et export restent décrits dans les fiches textuelles. Ils ne sont pas tous modélisés dans un DA autonome.
+Base : [référentiel v0.9](../../02-requirements/00-decisions-regles-metier.md), D01–D38, 79 RG, 42 CU. Les dix workflows couvrent les processus principaux ; les CRUD, consultations, statistiques, notifications et export restent décrits dans les fiches textuelles. Ils ne sont pas tous modélisés dans un DA autonome.
 
 ## Lecture
 
 Partitions verticales par rôle ; le système est une partition, pas un acteur UML. Les gardes sont entre crochets. Le cercle final termine l'activité locale, pas nécessairement le dossier. Les renvois DA/CU indiquent des activités à effectuer selon leur propre garde. PC01–PC07 et EX01–EX07 des spécifications s'appliquent à chaque action protégée ; toute erreur transactionnelle entraîne rollback des écritures liées ; si l'issue d'une opération physique est incertaine, relire l'état et régulariser, sans recommencer la remise d'argent/pièce/appareil. Les attentes impliquent une nouvelle action ou événement ; elles ne sont pas des boucles de polling automatique.
 
-Les sources PlantUML sont éditables, produites à partir des mêmes structures que les SVG/PNG. PlantUML n'est pas installé dans l'environnement : le rendu SVG indépendant n'est pas un rendu PlantUML, les sources n'ont pas été compilées. Aucune exécution de tests. Les diagrammes sont des modèles de conception publiés en v0.8 ; le référentiel métier v0.7 reste inchangé. Les sources et SVG sont les fichiers originaux de la phase 3.4, contrôlés par empreintes Git.
+Les sources PlantUML sont éditables, produites à partir des mêmes structures que les SVG/PNG. PlantUML n'est pas installé dans l'environnement : le rendu SVG indépendant n'est pas un rendu PlantUML, les sources n'ont pas été compilées. Aucune exécution de tests. Les diagrammes sont des modèles de conception publiés en v0.8 ; le référentiel métier est consolidé en v0.9. Les sources et SVG concernés sont actualisés en v0.9 à partir de la phase 3.4.
 
 ## Traçabilité
 
@@ -115,3 +115,15 @@ Trois entrées métier indépendantes : annuler, signaler/décider abandon, rest
 - D30 : aucune action de consommation séparée ; sortie moins retours/pertes ; perte déjà sortie ne diminue pas à nouveau le physique.
 - D31 : le gérant seul décide de l'abandon ; le réceptionniste peut signaler et restituer sous conditions.
 - Les étapes de contrôle/confirmation, le choix des partitions et les branchements de reprise sont des choix de modélisation. Pas de changement D01–D31. O10–O12 restent ouverts ; aucun contrôle de conformité juridique/fiscale.
+## Consolidation v0.9 — D32 à D38
+
+- DA-02 : D33 : affectation unique, aucun remplacement. D36 : aucune situation financière à l'ouverture.
+- DA-03 : D32 : diagnostic logique unique, investigations tracées, tarif facturable une fois.
+- DA-04 : D34 : devis logique unique, une décision terminale par version.
+- DA-05 : D34/D35 : versions uniques dans le même devis, nouvelle intervention si nécessaire, même technicien.
+- DA-06 : D35 : intervention planifiée avant sortie, aucun début implicite. D38 : précision/arrondis ouverts.
+- DA-07 : D33/D35 : même technicien pour toutes interventions, planification avant sortie, début effectif distinct.
+- DA-08 : D36 : création atomique unique à finalisation, zéro inclus, absence distincte de zéro. D37 : INTERROMPU. D38 : barèmes ouverts.
+- DA-10 : D37 : préserver résultat établi, sinon NON_REALISE avant travaux ou INTERROMPU après début. D36 : situation créée exigée.
+
+DA-01 et DA-09 restent inchangés. Les sources et aperçus des activités concernées ont été adaptés ; aucun rendu PlantUML exécuté. Le référentiel v0.9 prévaut sur les anciennes annotations. D38 reporte les détails tarifaires.

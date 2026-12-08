@@ -1,0 +1,50 @@
+@startuml
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+hide empty members
+skinparam linetype ortho
+title DCL-02 — Tarification et diagnostic
+class TarifDiagnostic {
+  - id: Identifiant
+  - montant: MontantMAD
+  - modifieLe: Instant
+  --
+  + modifierMontant()
+}
+class AccordDiagnostic {
+  - id: Identifiant
+  - montantAccepte: MontantMAD
+  - accepteLe: Instant
+  - versionConditions: String [0..1]
+  --
+  + estValidePour(dossier): Boolean
+}
+class Diagnostic {
+  - id: Identifiant
+  - commenceLe: Instant [0..1]
+  - realiseLe: Instant [0..1]
+  - constats: Texte
+  - conclusion: Texte [0..1]
+  --
+  + enregistrerConstats()
+  + finaliser()
+  + estRealise(): Boolean
+  + montantDu(): MontantMAD
+}
+class CategorieAppareil
+class DossierReparation
+class Utilisateur
+Utilisateur "1" -- "0..*" DossierReparation : réceptionné par
+CategorieAppareil "1" -- "0..1" TarifDiagnostic : tarif courant
+Utilisateur "1" -- "0..*" TarifDiagnostic : dernière modification
+DossierReparation "1" *-- "0..1" AccordDiagnostic : preuve acceptée
+Utilisateur "1" -- "0..*" AccordDiagnostic : client signataire
+DossierReparation "1" *-- "0..1" Diagnostic : diagnostic
+AccordDiagnostic "1" -- "0..1" Diagnostic : autorise
+Utilisateur "1" -- "0..*" Diagnostic : technicien responsable
+note bottom of DossierReparation
+  D32–D38 : diagnostic/devis uniques, affectation non remplaçable.
+  Situation financière absente avant finalisation ; INTERROMPU distinct d'ECHEC.
+  Détails tarifaires ouverts. Voir contraintes CI et dictionnaire.
+end note
+@enduml

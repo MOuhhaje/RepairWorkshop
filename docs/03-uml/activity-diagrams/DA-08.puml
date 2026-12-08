@@ -7,7 +7,7 @@ start
 |Gérant / réceptionniste|
 :Ouvrir dossier dont l'issue est connue;
 |Système|
-:Contrôler droit, issue, données historiques et absence de modification directe d'un payé;
+:Contrôler droit, issue (INTERROMPU inclus), données historiques et absence de modification directe d'un payé;
 |Système|
 if (Finalisation admissible ?) then ([oui])
 else ([non])
@@ -53,7 +53,7 @@ endif
 endif
 endif
 |Système|
-:Figer montant final MAD à deux décimales;
+:Créer situation unique à finalisation réussie, montant MAD deux décimales, zéro inclus;
 |Système|
 if (Montant dû positif ?) then ([oui])
 |Gérant / réceptionniste|
@@ -65,7 +65,7 @@ if (Règlement intégral en espèces ?) then ([oui])
 |Gérant / réceptionniste|
 :Confirmer montant effectivement reçu;
 |Système|
-:Contrôler montant exact, espèces, unicité et dette exigible;
+:Contrôler situation existante, montant exact, espèces, unicité et dette exigible;
 |Système|
 if (Encaissement admissible ?) then ([oui])
 |Système|

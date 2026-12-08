@@ -1,4 +1,4 @@
-# DCU-05 — Stock et réservations — v0.7
+# DCU-05 — Stock et réservations — v0.9
 
 [Conditions et exceptions communes](00-common-conditions.md) · [Diagramme PlantUML](../use-case-diagrams/05-stock.puml) · [SVG](../use-case-diagrams/05-stock.svg)
 
@@ -184,6 +184,8 @@
 **Précisions résiduelles :** Précision CUMP, évaluation retour et validation motif perte à définir.
 
 ---
+
+**Consolidation v0.9 :** D35/RG76 : sortie liée à intervention planifiée ou démarrée du même dossier, même affectation et version acceptée. Planification et sortie ne marquent pas le début effectif. D38 : précision CUMP et arrondi ouverts.
 
 ## CU-25 — Consulter les alertes de stock faible
 

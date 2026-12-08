@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1441 5602" width="1441" height="5602" role="img"><title>DA-04 — Création et décision sur un devis</title><defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 1 L9 5 L0 9" fill="#52667c"/></marker></defs><rect width="1441" height="5602" fill="#fff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1441 5654" width="1441" height="5654" role="img"><title>DA-04 — Création et décision sur un devis</title><defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 1 L9 5 L0 9" fill="#52667c"/></marker></defs><rect width="1441" height="5602" fill="#fff"/>
 <text x="24" y="30" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#315b84" >REPAIRWORKSHOP  /  DA-04</text>
 <text x="24" y="57" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="bold" text-anchor="start" fill="#22334a" >Création et décision sur un devis</text>
-<text x="24" y="79" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#52667c" >Référentiel v0.7 · diagramme d’activités · partitions par responsable</text>
+<text x="24" y="79" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#52667c" >Référentiel v0.9 · diagramme d’activités · partitions par responsable</text>
 <rect x="24" y="88" width="280" height="5448" fill="#f6f9fc" stroke="#d1dbe5"/>
 <rect x="24" y="88" width="280" height="25" fill="#e3ebf4" stroke="#c4d3e3"/>
 <text x="164.0" y="106" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22334a" >Gérant / réceptionniste</text>
@@ -106,8 +106,8 @@
 <rect x="40.0" y="210" width="248" height="68" rx="12" fill="#f0f4f6" stroke="#8a9bab" stroke-width="1.25"/>
 <text x="164.0" y="248.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Ouvrir le dossier diagnostiqué</text>
 <rect x="320.0" y="322" width="248" height="68" rx="12" fill="#e8f0f9" stroke="#7695b6" stroke-width="1.25"/>
-<text x="444.0" y="353.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Contrôler diagnostic réalisé, droit</text>
-<text x="444.0" y="366.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >et dossier ouvert</text>
+<text x="444.0" y="353.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Contrôler diagnostic, droit et</text>
+<text x="444.0" y="366.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >devis absent ou brouillon</text>
 <path d="M444.0 428 L570.0 468 L444.0 508 L318.0 468 Z" fill="#fff9e9" stroke="#a78947" stroke-width="1.3"/>
 <text x="444.0" y="472.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#22334a" >Dossier admissible ?</text>
 <rect x="320.0" y="546" width="248" height="68" rx="12" fill="#e8f0f9" stroke="#7695b6" stroke-width="1.25"/>
@@ -131,7 +131,7 @@
 <path d="M444.0 1548 L570.0 1588 L444.0 1628 L318.0 1588 Z" fill="#fff9e9" stroke="#a78947" stroke-width="1.3"/>
 <text x="444.0" y="1592.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#22334a" >Brouillon valide ?</text>
 <rect x="320.0" y="1666" width="248" height="68" rx="12" fill="#e8f0f9" stroke="#7695b6" stroke-width="1.25"/>
-<text x="444.0" y="1704.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Enregistrer brouillon</text>
+<text x="444.0" y="1704.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Brouillon du devis unique</text>
 <rect x="320.0" y="1778" width="248" height="68" rx="12" fill="#e8f0f9" stroke="#7695b6" stroke-width="1.25"/>
 <text x="444.0" y="1809.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >Afficher erreurs de calcul ou de</text>
 <text x="444.0" y="1822.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" text-anchor="middle" fill="#22334a" >saisie</text>
@@ -208,4 +208,4 @@
 <circle cx="444.0" cy="5396" r="10" fill="white" stroke="#24364b" stroke-width="1.6"/><circle cx="444.0" cy="5396" r="6" fill="#24364b"/>
 <text x="24" y="5563" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#52667c" >CU : CU-13 à CU-16, CU-18–19 ; renvoi CU-21</text>
 <text x="24" y="5582" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#52667c" >RG : RG10–11, RG14–19, RG39, RG50, RG54–56, RG68</text>
-</svg>
+<rect x="16" y="5606" width="1409" height="40" rx="5" fill="#eef3f9" stroke="#a9bacd"/><text x="25" y="5630" font-family="DejaVu Sans,Arial,sans-serif" font-size="11" fill="#24364c">D34 : devis logique unique, une décision terminale par version.</text></svg>

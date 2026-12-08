@@ -37,5 +37,6 @@ AUX19 --|> CU31
 CU22 ..> CU33 : <<extend>> [réserve restante]
 legend bottom
 D17/D18/D27/D29 : plafond dernier accepté ; espèces ; zéro sans paiement ; correction gérant avec dette maintenue/abandonnée motivée ; restitution historique intacte.
+D36 : situation créée uniquement à finalisation, zéro inclus. D37 : INTERROMPU. D38 : barèmes ouverts.
 endlegend
 @enduml

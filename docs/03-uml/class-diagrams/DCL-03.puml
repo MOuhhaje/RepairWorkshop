@@ -1,0 +1,73 @@
+@startuml
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+hide empty members
+skinparam linetype ortho
+title DCL-03 — Devis et décisions
+class ParametresAtelier {
+  - dureeValiditeDevisJours: Integer = 15
+  --
+  + modifierDureeValidite()
+}
+class Devis {
+  - id: Identifiant
+  - reference: String
+  --
+  + creerVersion()
+  + versionEnVigueur(): VersionDevis
+  + dernierAccepte(): VersionDevis [0..1]
+}
+class VersionDevis {
+  - id: Identifiant
+  - numero: Integer
+  - creeeLe: Instant
+  - soumiseLe: Instant [0..1]
+  - expireLe: Instant [0..1]
+  - remplaceeLe: Instant [0..1]
+  - montantDiagnostic: MontantMAD
+  - remise: MontantMAD
+  - /total: MontantMAD
+  - /etat: EtatVersionDevis
+  --
+  + calculerTotal(): MontantMAD
+  + soumettre()
+  + estAcceptable(aDate): Boolean
+  + remplacer()
+}
+class LigneDevis {
+  - id: Identifiant
+  - type: TypeLigneDevis
+  - libelle: String
+  - quantite: Integer
+  - prixUnitaire: MontantMAD
+  - /sousTotal: MontantMAD
+  --
+  + calculerSousTotal(): MontantMAD
+}
+class DecisionDevis {
+  - id: Identifiant
+  - choix: ChoixDevis
+  - decideLe: Instant
+  --
+  + enregistrerDecision()
+}
+class DossierReparation
+class Piece
+class Utilisateur
+Utilisateur "1" -- "0..*" DossierReparation : réceptionné par
+DossierReparation "1" *-- "0..1" Devis : devis logique
+Devis "1" *-- "1..*" VersionDevis : versions
+Devis "0..1" -- "1" VersionDevis : en vigueur
+Utilisateur "1" -- "0..*" VersionDevis : créateur
+Utilisateur "0..1" -- "0..*" VersionDevis : gérant remise
+VersionDevis "1" *-- "0..*" LigneDevis : lignes
+Piece "0..1" -- "0..*" LigneDevis : référence si pièce
+VersionDevis "1" *-- "0..1" DecisionDevis : décision
+Utilisateur "1" -- "0..*" DecisionDevis : client décideur
+VersionDevis ..> ParametresAtelier : durée à la soumission
+note bottom of DossierReparation
+  D32–D38 : diagnostic/devis uniques, affectation non remplaçable.
+  Situation financière absente avant finalisation ; INTERROMPU distinct d'ECHEC.
+  Détails tarifaires ouverts. Voir contraintes CI et dictionnaire.
+end note
+@enduml

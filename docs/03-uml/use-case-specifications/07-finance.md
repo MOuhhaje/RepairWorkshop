@@ -1,4 +1,4 @@
-# DCU-07 — Finance et restitution — v0.7
+# DCU-07 — Finance et restitution — v0.9
 
 [Conditions et exceptions communes](00-common-conditions.md) · [Diagramme PlantUML](../use-case-diagrams/07-finance.puml) · [SVG](../use-case-diagrams/07-finance.svg)
 
@@ -39,6 +39,8 @@
 
 ---
 
+**Consolidation v0.9 :** D38/RG79 : catégories, barèmes, calcul détaillé et arrondis restent ouverts. D27 et D30 maintenus ; pas de forfait ou marge supplémentaire automatiquement imposés. INTERROMPU suit le parcours frais admissibles si travaux commencés.
+
 ## CU-29 — Finaliser le montant dû
 
 | Champ | Description |
@@ -57,7 +59,7 @@
 2. Récupère montant/accords historiques.
 3. AUX-15 calcule selon issue et dernier plafond accepté si applicable.
 4. Vérifie frais/diagnostic/remise et absence de doublon.
-5. Fige montant dû et état financier.
+5. Crée atomiquement la situation financière unique avec montant finalisé et date ; aucune instance avant cette étape.
 
 **Scénarios alternatifs :** Succès : devis accepté ; sans devis accepté, diagnostic réalisé accepté seul ; échec/annulation après travaux : frais réels plafonnés ; avant diagnostic sans frais : zéro.
 
@@ -74,6 +76,8 @@
 **Précisions résiduelles :** Effet remises sur diagnostic et précision frais à fixer.
 
 ---
+
+**Consolidation v0.9 :** D36/RG77 : avant première finalisation réussie aucune SituationFinanciere. Créer une seule instance atomiquement au montant calculé (y compris zéro), date et base historique conservées. Relance/concurrence ne duplique pas ; échec laisse absence. D37 : INTERROMPU est une issue connue distincte d'ECHEC, frais autorisés sous plafond si travaux commencés.
 
 ## CU-30 — Enregistrer un paiement intégral en espèces
 
@@ -112,6 +116,8 @@
 **Précisions résiduelles :** Traitement de monnaie rendue hors saisie du montant net exact.
 
 ---
+
+**Consolidation v0.9 :** D36/RG77 : situation financière existante avec montant finalisé positif obligatoire ; absence n'est pas zéro et bloque l'encaissement.
 
 ## CU-31 — Corriger un paiement ou enregistrer un remboursement intégral
 
@@ -221,4 +227,6 @@
 **Tests proposés :** T05, T20, T31, T36, T37, T65, T68, T73.
 
 **Précisions résiduelles :** Procédure physique de remise à préciser.
+
+**Consolidation v0.9 :** D36/D37/RG77–78 : situation financière existante, solde exigible nul et issue connue obligatoires. INTERROMPU admissible sous autres conditions ; absence de situation bloque restitution même si aucun paiement n'est présent.
 

@@ -41,7 +41,7 @@ endif
 |Système|
 if (Aucun dossier actif concurrent ?) then ([oui])
 |Système|
-:Créer dossier et tracer la réception;
+:Créer dossier sans situation financière et tracer réception;
 else ([non])
 |Système|
 :Refuser le deuxième dossier actif;
@@ -52,16 +52,16 @@ endif
 |Gérant / réceptionniste|
 :Consulter et sélectionner un technicien actif;
 |Système|
-:Vérifier rôle, activité, droit et état du dossier;
+:Vérifier rôle, activité, droit, état et absence d'affectation;
 |Système|
 if (Affectation valide ?) then ([oui])
 |Système|
-:Enregistrer l'affectation;
+:Enregistrer l'affectation unique;
 else ([non])
 |Système|
 :Refuser l'affectation , dossier ouvert sans nouvelle affectation;
 |Système|
-:Nouvelle affectation nécessaire;
+:Première affectation si absente, sinon conserver;
 stop
 endif
 |Système|

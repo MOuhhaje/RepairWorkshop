@@ -40,5 +40,6 @@ CU19 ..> CU17 : <<extend>> [remise révisée]
 CU22 ..> CU17 : <<extend>> [réserve restante]
 legend bottom
 D21/D27/D28 : accord client seul ; 15 jours par défaut ; dernier devis accepté historique comme plafond ; réservation complète ou attente, accord conservé.
+D34 : devis logique unique, versions uniques, décision unique/version. D38 : détails tarifaires ouverts.
 endlegend
 @enduml

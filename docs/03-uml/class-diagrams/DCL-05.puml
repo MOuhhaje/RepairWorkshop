@@ -1,0 +1,93 @@
+@startuml
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+hide empty members
+skinparam linetype ortho
+title DCL-05 — Stock et réservation
+class Piece {
+  - id: Identifiant
+  - reference: String
+  - designation: String
+  - seuilMinimal: Integer
+  - stockPhysique: Integer
+  - cump: Decimal
+  - /stockReserve: Integer
+  - /stockDisponible: Integer
+  --
+  + calculerDisponible(): Integer
+  + estStockFaible(): Boolean
+  + valoriserEntree()
+}
+class DemandePiece {
+  - id: Identifiant
+  - quantite: Integer
+  - demandeeLe: Instant
+  - motif: String [0..1]
+  --
+  + enregistrerBesoin()
+  + modifierAvantTraitement()
+}
+class ReservationStock {
+  - id: Identifiant
+  - quantiteInitiale: Integer
+  - creeeLe: Instant
+  - referenceOperation: Identifiant
+  - /quantiteSortie: Integer
+  - /quantiteLiberee: Integer
+  - /restant: Integer
+  --
+  + calculerRestant(): Integer
+  + liberer(qte)
+}
+class EvenementReservation {
+  - id: Identifiant
+  - type: TypeEvenementReservation
+  - quantite: Integer
+  - survenuLe: Instant
+  - origine: OrigineAction
+  - motif: String [0..1]
+  --
+  + consigner()
+}
+class MouvementStock {
+  - id: Identifiant
+  - type: TypeMouvementStock
+  - quantite: Integer
+  - dateMouvement: Instant
+  - coutUnitaireHistorique: Decimal [0..1]
+  - motif: String [0..1]
+  - /variationPhysique: Integer
+  - /consommePresume: Integer [0..1]
+  --
+  + calculerVariation(): Integer
+  + calculerConsommePresume(): Integer
+}
+class DossierReparation
+class VersionDevis
+class Intervention
+class Utilisateur
+Utilisateur "1" -- "0..*" DossierReparation : réceptionné par
+Utilisateur "1" -- "0..*" VersionDevis : créateur
+Utilisateur "0..1" -- "0..*" VersionDevis : gérant remise
+DossierReparation "1" *-- "0..*" Intervention : travaux
+VersionDevis "1" -- "0..*" Intervention : autorisation historique
+DossierReparation "1" *-- "0..*" DemandePiece : besoins
+Piece "1" -- "0..*" DemandePiece : référence demandée
+Utilisateur "1" -- "0..*" DemandePiece : demandeur
+VersionDevis "1" -- "0..*" ReservationStock : version autorisante
+DossierReparation "1" -- "0..*" ReservationStock : réservations
+Piece "1" -- "0..*" ReservationStock : référence réservée
+ReservationStock "1" *-- "1..*" EvenementReservation : journal
+Utilisateur "0..1" -- "0..*" EvenementReservation : initiateur
+Piece "1" -- "0..*" MouvementStock : mouvements
+Utilisateur "1" -- "0..*" MouvementStock : responsable
+ReservationStock "0..1" -- "0..*" MouvementStock : sorties liées
+Intervention "0..1" -- "0..*" MouvementStock : sortie pour travaux
+DossierReparation "0..1" -- "0..*" MouvementStock : dossier concerné
+MouvementStock "0..1" -- "0..*" MouvementStock : sortie origine / retours et pertes
+note bottom of DossierReparation
+  D32–D38 : diagnostic/devis uniques, affectation non remplaçable.
+  Situation financière absente avant finalisation ; INTERROMPU distinct d'ECHEC.
+  Détails tarifaires ouverts. Voir contraintes CI et dictionnaire.
+end note
+@enduml

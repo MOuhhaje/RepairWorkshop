@@ -1,4 +1,4 @@
-# Traçabilité UML — v0.7
+# Traçabilité UML — v0.9
 
 46 EF couvertes documentairement ; EF-02/CA-02 transversal. 42 CU, aucun test exécuté. Les liens supplémentaires ne remplacent pas les critères de référence.
 
@@ -114,3 +114,18 @@
 | DCU-08 | CU-34, CU-35, CU-36, CU-37, CU-38, CU-39, CU-40, CU-41 | EF-24, EF-25, EF-26, EF-27, EF-28, EF-29, EF-30, EF-39, EF-44 |
 
 Les cas référencés entre diagrammes gardent leurs identifiants. D24–D31 sont intégrées ; aucune autorisation n'est conférée à un acteur par un include automatique. Voir [matrice métier](../02-requirements/05-traceability-matrix.md).
+
+
+D32–D38 : catalogue CU-01–42 et EF-01–46 inchangés en identifiants ; affectation initiale unique, diagnostic/devis logiques uniques, interventions multiples même technicien, situation créée à finalisation, INTERROMPU, détails tarifaires ouverts. Voir [modèle de classes](class-diagrams/README.md).
+
+## Traçabilité D32–D38
+
+| Décision | RG | CU principaux | DA | Tests |
+|---|---|---|---|---|
+| D32 | RG73 | CU-12, CU-13 | DA-03 | T74 |
+| D33 | RG74 | CU-08, CU-09, CU-26 | DA-02, DA-07 | T75, T76, T85 |
+| D34 | RG75 | CU-13, CU-15, CU-16, CU-17 | DA-04, DA-05 | T77 |
+| D35 | RG76 | CU-24, CU-26 | DA-06, DA-07 | T78, T79 |
+| D36 | RG77 | CU-29, CU-30, CU-33 | DA-08, DA-10 | T80, T81 |
+| D37 | RG78 | CU-42, CU-33, CU-36 | DA-10 | T82, T83 |
+| D38 | RG79 | CU-19, CU-24, CU-28 | DA-04, DA-06, DA-08 | T84 |

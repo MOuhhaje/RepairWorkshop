@@ -15,5 +15,6 @@ CU26 ..> AUX13 : <<include>>
 CU27 ..> AUX14 : <<include>>
 legend bottom
 D24/D30 : aucune reprise d'un annulé ; travaux autorisés seulement ; sortie présumée consommée, retour/perte enregistrés au stock ; tests avant succès.
+D33/D35 : même technicien, interventions multiples. Planification distincte du début effectif.
 endlegend
 @enduml

@@ -1,4 +1,4 @@
-# Arbitrages et précisions résiduelles — v0.7
+# Arbitrages et précisions résiduelles — v0.9
 
 ## Résolus
 
@@ -15,7 +15,7 @@
 
 ## Précisions non encore validées
 
-- D24 : définition de début de travaux comme début effectif de réparation (diagnostic distinct) et historique de démarrage ; mapping états/issue lors annulation, réaffectation après intervention.
+- D24 : définition de début de travaux comme début effectif de réparation (diagnostic distinct) et historique de démarrage ; D37 fixe les issues d'annulation ; D33 interdit la réaffectation.
 - D26 : contenu/version des conditions, modalités de preuve et horodatage, durée lien e-mail ; parcours d'inscription et récupération de compte.
 - D27 : coûts exacts facturables, main-d'œuvre, remises et arrondis ; aucun devis accepté = diagnostic réalisé et accepté seul ; plafond dernier accepté. Pas de marge/frais non autorisés ajoutés automatiquement.
 - D28/D30 : durée des réservations, détails de relance et de remplacement, preuve d'un retour utilisable et motif de perte ; CUMP interne et précision d'arrondi. Perte déjà sortie n'entraîne jamais deuxième décrément et n'est pas automatiquement facturable.
@@ -24,4 +24,16 @@
 - O10 architecture (SGBD/auth/API/pagination/déploiement), O11 planification et autorisation formateur pour travail individuel, O12 qualité/performance/KPI.
 - Le projet est une simulation académique, sans validation juridique de la rétention ni fiscale des documents.
 
-Les décisions D24–D31 sont validées ; les conventions résiduelles sont clairement séparées. Elles ne doivent pas être interprétées comme nouvelles décisions validées.
+Les décisions D24–D38 sont validées (D38 = report des détails tarifaires) ; les conventions résiduelles sont clairement séparées. Elles ne doivent pas être interprétées comme nouvelles décisions validées.
+
+## CL-O01 à CL-O07
+
+| Point | Décision | Statut |
+|---|---|---|
+| CL-O01 | D32 | Diagnostic logique unique |
+| CL-O02 | D33 | Technicien unique |
+| CL-O03 | D34 | Devis logique unique |
+| CL-O04 | D35 | Interventions multiples, même technicien |
+| CL-O05 | D36 | Situation créée à finalisation |
+| CL-O06 | D37 | INTERROMPU |
+| CL-O07 | D38 | Détails tarifaires reportés à conception technique |

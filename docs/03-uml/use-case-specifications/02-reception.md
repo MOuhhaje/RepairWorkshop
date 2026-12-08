@@ -1,4 +1,4 @@
-# DCU-02 — Clients, appareils, réception et annulation — v0.7
+# DCU-02 — Clients, appareils, réception et annulation — v0.9
 
 [Conditions et exceptions communes](00-common-conditions.md) · [Diagramme PlantUML](../use-case-diagrams/02-reception.puml) · [SVG](../use-case-diagrams/02-reception.svg)
 
@@ -110,6 +110,8 @@
 
 ---
 
+**Consolidation v0.9 :** D36/RG77 : ne pas créer de situation financière à l'ouverture du dossier ; absence de montant finalisé distincte de zéro.
+
 ## CU-08 — Consulter les dossiers de réparation
 
 | Champ | Description |
@@ -164,9 +166,9 @@
 2. Consulte techniciens actifs.
 3. Sélectionne technicien.
 4. AUX-03 vérifie rôle/activité.
-5. Système enregistre affectation et confirme.
+5. Système vérifie atomiquement l'absence d'affectation, enregistre attribution unique et confirme.
 
-**Scénarios alternatifs :** Réaffectation si état autorisé ; dossier sans affectation reste non réparable.
+**Scénarios alternatifs :** Dossier sans affectation reste non réparable ; une affectation existante est conservée, remplacement interdit.
 
 **Exceptions :** Rôle non technicien, compte inactif, clôture, accès interdit. Exceptions communes applicables.
 
@@ -178,9 +180,11 @@
 
 **Tests proposés :** T28.
 
-**Précisions résiduelles :** Conditions de réaffectation pendant travaux à préciser.
+**Précisions résiduelles :** Traitement exceptionnel d'un technicien indisponible hors MVP à préciser ; aucun remplacement dans le dossier.
 
 ---
+
+**Consolidation v0.9 :** D33/RG74 : première affectation seulement, unique pour tout le dossier. Contrôler atomiquement l'absence d'affectation ; autre technicien refusé, répétition sans doublon. Si inactif après attribution, bloquer les opérations techniques et suspendre sans remplacement.
 
 ## CU-42 — Annuler un dossier de réparation
 
@@ -217,4 +221,6 @@
 **Tests proposés :** T57, T58, T59, T69, T72, T73.
 
 **Précisions résiduelles :** Convention : travaux = réparation effective, non diagnostic ; état annulé et issue technique exacte à modéliser.
+
+**Consolidation v0.9 :** D37/RG78 : si résultat établi, le préserver (succès interdit à l'annulation) ; sinon NON_REALISE avant travaux ou INTERROMPU après début effectif. D36 : préparer finalisation CU-29 sans créer SituationFinanciere dans CU-42 ; aucune restitution implicite.
 

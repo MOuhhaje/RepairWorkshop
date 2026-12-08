@@ -1,4 +1,4 @@
-# DCU-08 — Espace client et pilotage — v0.7
+# DCU-08 — Espace client et pilotage — v0.9
 
 [Conditions et exceptions communes](00-common-conditions.md) · [Diagramme PlantUML](../use-case-diagrams/08-pilotage.puml) · [SVG](../use-case-diagrams/08-pilotage.svg)
 
@@ -108,6 +108,8 @@
 **Précisions résiduelles :** Périodes et population O12.
 
 ---
+
+**Consolidation v0.9 :** D36/D37/RG77–78 : absence de situation financière = NON_FINALISE en lecture, exclue du montant à encaisser ; INTERROMPU n'est ni succès ni échec technique établi.
 
 ## CU-37 — Rechercher et filtrer les dossiers
 

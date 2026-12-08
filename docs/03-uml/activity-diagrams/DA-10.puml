@@ -15,7 +15,7 @@ if (Annulation ?) then ([oui])
 |Système|
 if (Avant succès/clôture et rôle autorisé ?) then ([oui])
 |Système|
-:Arrêter travaux , tracer annulation et conserver issue, accords et sorties;
+:Arrêter travaux, tracer annulation et préserver résultat établi, sinon NON_REALISE avant travaux ou INTERROMPU après début, conserver accords et sorties;
 |Système|
 :Libérer réservations non sorties via CU-22 , préparer montant final (DA-08);
 |Système|
@@ -76,7 +76,7 @@ else ([non])
 :Conserver résultat non réussi;
 endif
 |Système|
-:Vérifier montant final et dette intégralement réglée ou nulle;
+:Vérifier situation financière existante, montant final et dette réglée ou nulle;
 |Système|
 if (Conditions financières remplies ?) then ([oui])
 |Système|

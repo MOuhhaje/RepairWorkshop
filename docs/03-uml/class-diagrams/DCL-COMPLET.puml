@@ -1,0 +1,482 @@
+@startuml
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+hide empty members
+skinparam linetype ortho
+title DCL-COMPLET — Modèle métier intégral
+class Utilisateur {
+  - id: Identifiant
+  - email: String
+  - nom: String
+  - prenom: String
+  - actif: Boolean
+  - role: Role
+  - emailVerifieLe: Instant [0..1]
+  --
+  + estActif(): Boolean
+  + estVerifie(): Boolean
+  + activer()
+  + desactiver()
+}
+class Client {
+  - id: Identifiant
+  - nom: String
+  - prenom: String
+  - telephone: String [0..1]
+  - emailContact: String [0..1]
+  --
+  + modifierCoordonnees()
+  + estAdmissibleReception(): Boolean
+}
+class CategorieAppareil {
+  - id: Identifiant
+  - libelle: String
+  --
+  + renommer()
+}
+class Appareil {
+  - id: Identifiant
+  - designation: String
+  - marque: String [0..1]
+  - modele: String [0..1]
+  - numeroSerie: String [0..1]
+  --
+  + modifierDescription()
+}
+class DossierReparation {
+  - id: Identifiant
+  - reference: String
+  - recuLe: Instant
+  - motifDepot: String
+  - avancement: Avancement
+  - resultat: ResultatTechnique
+  - /premierDebutTravaux: Instant [0..1]
+  - /cloture: Boolean
+  - /restitue: Boolean
+  --
+  + ouvrir()
+  + affecter()
+  + changerAvancement()
+  + peutAnnuler(role): Boolean
+  + peutRestituer(): Boolean
+}
+class AffectationTechnicien {
+  - id: Identifiant
+  - affecteLe: Instant
+  --
+  + attribuerUneFois()
+}
+class HistoriqueStatut {
+  - id: Identifiant
+  - avant: Avancement [0..1]
+  - apres: Avancement
+  - resultatAvant: ResultatTechnique [0..1]
+  - resultatApres: ResultatTechnique
+  - survenuLe: Instant
+  - origine: OrigineAction
+  - motif: String [0..1]
+  --
+  + consigner()
+}
+class Annulation {
+  - id: Identifiant
+  - annuleLe: Instant
+  - motif: String
+  - travauxCommences: Boolean
+  - roleAuteurAuMoment: Role
+  - resultatAuMoment: ResultatTechnique
+  --
+  + enregistrer()
+}
+class Abandon {
+  - id: Identifiant
+  - signaleLe: Instant
+  - motifSignalement: String
+  - decideLe: Instant [0..1]
+  - motifDecision: String [0..1]
+  - decision: DecisionAbandon
+  --
+  + signaler()
+  + decider()
+}
+class Restitution {
+  - id: Identifiant
+  - restitueLe: Instant
+  - resultatConserve: ResultatTechnique
+  - soldeAuMoment: MontantMAD
+  --
+  + enregistrerRemise()
+}
+class TarifDiagnostic {
+  - id: Identifiant
+  - montant: MontantMAD
+  - modifieLe: Instant
+  --
+  + modifierMontant()
+}
+class AccordDiagnostic {
+  - id: Identifiant
+  - montantAccepte: MontantMAD
+  - accepteLe: Instant
+  - versionConditions: String [0..1]
+  --
+  + estValidePour(dossier): Boolean
+}
+class Diagnostic {
+  - id: Identifiant
+  - commenceLe: Instant [0..1]
+  - realiseLe: Instant [0..1]
+  - constats: Texte
+  - conclusion: Texte [0..1]
+  --
+  + enregistrerConstats()
+  + finaliser()
+  + estRealise(): Boolean
+  + montantDu(): MontantMAD
+}
+class ParametresAtelier {
+  - dureeValiditeDevisJours: Integer = 15
+  --
+  + modifierDureeValidite()
+}
+class Devis {
+  - id: Identifiant
+  - reference: String
+  --
+  + creerVersion()
+  + versionEnVigueur(): VersionDevis
+  + dernierAccepte(): VersionDevis [0..1]
+}
+class VersionDevis {
+  - id: Identifiant
+  - numero: Integer
+  - creeeLe: Instant
+  - soumiseLe: Instant [0..1]
+  - expireLe: Instant [0..1]
+  - remplaceeLe: Instant [0..1]
+  - montantDiagnostic: MontantMAD
+  - remise: MontantMAD
+  - /total: MontantMAD
+  - /etat: EtatVersionDevis
+  --
+  + calculerTotal(): MontantMAD
+  + soumettre()
+  + estAcceptable(aDate): Boolean
+  + remplacer()
+}
+class LigneDevis {
+  - id: Identifiant
+  - type: TypeLigneDevis
+  - libelle: String
+  - quantite: Integer
+  - prixUnitaire: MontantMAD
+  - /sousTotal: MontantMAD
+  --
+  + calculerSousTotal(): MontantMAD
+}
+class DecisionDevis {
+  - id: Identifiant
+  - choix: ChoixDevis
+  - decideLe: Instant
+  --
+  + enregistrerDecision()
+}
+class Intervention {
+  - id: Identifiant
+  - debutLe: Instant [0..1]
+  - finLe: Instant [0..1]
+  - etat: EtatIntervention
+  - operationsRealisees: Texte
+  - observations: Texte [0..1]
+  --
+  + demarrer()
+  + suspendre()
+  + terminer()
+}
+class TestTechnique {
+  - id: Identifiant
+  - libelle: String
+  - realiseLe: Instant
+  - resultat: ResultatTest
+  - observations: Texte [0..1]
+  --
+  + enregistrerResultat()
+}
+class Piece {
+  - id: Identifiant
+  - reference: String
+  - designation: String
+  - seuilMinimal: Integer
+  - stockPhysique: Integer
+  - cump: Decimal
+  - /stockReserve: Integer
+  - /stockDisponible: Integer
+  --
+  + calculerDisponible(): Integer
+  + estStockFaible(): Boolean
+  + valoriserEntree()
+}
+class DemandePiece {
+  - id: Identifiant
+  - quantite: Integer
+  - demandeeLe: Instant
+  - motif: String [0..1]
+  --
+  + enregistrerBesoin()
+  + modifierAvantTraitement()
+}
+class ReservationStock {
+  - id: Identifiant
+  - quantiteInitiale: Integer
+  - creeeLe: Instant
+  - referenceOperation: Identifiant
+  - /quantiteSortie: Integer
+  - /quantiteLiberee: Integer
+  - /restant: Integer
+  --
+  + calculerRestant(): Integer
+  + liberer(qte)
+}
+class EvenementReservation {
+  - id: Identifiant
+  - type: TypeEvenementReservation
+  - quantite: Integer
+  - survenuLe: Instant
+  - origine: OrigineAction
+  - motif: String [0..1]
+  --
+  + consigner()
+}
+class MouvementStock {
+  - id: Identifiant
+  - type: TypeMouvementStock
+  - quantite: Integer
+  - dateMouvement: Instant
+  - coutUnitaireHistorique: Decimal [0..1]
+  - motif: String [0..1]
+  - /variationPhysique: Integer
+  - /consommePresume: Integer [0..1]
+  --
+  + calculerVariation(): Integer
+  + calculerConsommePresume(): Integer
+}
+class FraisReel {
+  - id: Identifiant
+  - nature: NatureFrais
+  - libelle: String
+  - montant: MontantMAD
+  - engageLe: Instant
+  - justificatif: Texte
+  - preuveAutorisation: Texte
+  - quantiteImputee: Integer [0..1]
+  --
+  + estJustifie(): Boolean
+  + estAutorise(): Boolean
+}
+class SituationFinanciere {
+  - id: Identifiant
+  - montantFinal: MontantMAD
+  - finaliseLe: Instant
+  - /encaisseNet: MontantMAD
+  - /detteAbandonnee: MontantMAD
+  - /soldeExigible: MontantMAD
+  - /etat: EtatFinancier
+  --
+  + creerAuMontantFinalise()
+  + calculerNet(): MontantMAD
+  + calculerSolde(): MontantMAD
+}
+class Paiement {
+  - id: Identifiant
+  - montant: MontantMAD
+  - encaisseLe: Instant
+  - mode: ModePaiement = ESPECES
+  - referenceRecu: String
+  - /valide: Boolean
+  --
+  + enregistrerEncaissement()
+  + estValide(): Boolean
+}
+class CorrectionPaiement {
+  - id: Identifiant
+  - type: TypeCorrection
+  - montant: MontantMAD
+  - motif: String
+  - decisionDette: DecisionDette
+  - corrigeLe: Instant
+  --
+  + annulerErreur()
+  + rembourserIntegralement()
+}
+enum Role {
+  GERANT
+  RECEPTIONNISTE
+  TECHNICIEN
+  GESTIONNAIRE_STOCK
+  CLIENT
+}
+enum Avancement {
+  RECU
+  ATTENTE_ACCORD_DIAGNOSTIC
+  DIAGNOSTIC
+  ATTENTE_DEVIS
+  ATTENTE_DECISION
+  ATTENTE_PIECES
+  PRET_TRAVAUX
+  EN_REPARATION
+  SUSPENDU
+  EN_TEST
+  A_RESTITUER
+  ANNULE
+  CLOTURE
+}
+enum ResultatTechnique {
+  NON_DETERMINE
+  SUCCES
+  ECHEC
+  NON_REALISE
+  INTERROMPU
+}
+enum OrigineAction {
+  MANUELLE
+  AUTOMATIQUE
+}
+enum DecisionAbandon {
+  EN_ATTENTE
+  ABANDON_CONFIRME
+  NON_CONFIRME
+}
+enum ChoixDevis {
+  ACCEPTE
+  REFUSE
+}
+enum EtatVersionDevis {
+  BROUILLON
+  SOUMIS
+  ACCEPTE
+  REFUSE
+  EXPIRE
+  REMPLACE
+}
+enum TypeLigneDevis {
+  PIECE
+  MAIN_OEUVRE
+  AUTRE
+}
+enum EtatIntervention {
+  PLANIFIEE
+  EN_COURS
+  SUSPENDUE
+  TERMINEE
+  ARRETEE
+}
+enum ResultatTest {
+  REUSSI
+  ECHOUE
+}
+enum TypeEvenementReservation {
+  RESERVATION
+  LIBERATION
+}
+enum TypeMouvementStock {
+  ENTREE
+  SORTIE
+  RETOUR
+  PERTE_EN_STOCK
+  PERTE_APRES_SORTIE
+  AJUSTEMENT_PLUS
+  AJUSTEMENT_MOINS
+}
+enum NatureFrais {
+  PIECE
+  MAIN_OEUVRE
+  EXTERNE
+  AUTRE
+}
+enum EtatFinancier {
+  NON_FINALISE
+  NON_FACTURABLE
+  A_REGLER
+  REGLE
+  DETTE_ABANDONNEE
+}
+enum ModePaiement {
+  ESPECES
+}
+enum TypeCorrection {
+  ANNULATION_ERREUR
+  REMBOURSEMENT
+}
+enum DecisionDette {
+  MAINTIEN
+  ABANDON_INTEGRAL
+}
+Utilisateur "0..1" -- "0..1" Client : compte / fiche
+Client "1" -- "0..*" Appareil : possède
+CategorieAppareil "1" -- "0..*" Appareil : classe
+Appareil "1" -- "0..*" DossierReparation : historique
+Utilisateur "1" -- "0..*" DossierReparation : réceptionné par
+DossierReparation "1" *-- "0..1" AffectationTechnicien : affectation unique
+Utilisateur "1" -- "0..*" AffectationTechnicien : technicien
+Utilisateur "1" -- "0..*" AffectationTechnicien : auteur
+DossierReparation "1" *-- "1..*" HistoriqueStatut : journal
+Utilisateur "0..1" -- "0..*" HistoriqueStatut : initiateur
+DossierReparation "1" *-- "0..1" Annulation : annulation
+Utilisateur "1" -- "0..*" Annulation : auteur
+DossierReparation "1" *-- "0..*" Abandon : signalements / décisions
+Utilisateur "1" -- "0..*" Abandon : signalé par
+Utilisateur "0..1" -- "0..*" Abandon : décidé par
+DossierReparation "1" *-- "0..1" Restitution : restitution
+Utilisateur "1" -- "0..*" Restitution : remis par
+CategorieAppareil "1" -- "0..1" TarifDiagnostic : tarif courant
+Utilisateur "1" -- "0..*" TarifDiagnostic : dernière modification
+DossierReparation "1" *-- "0..1" AccordDiagnostic : preuve acceptée
+Utilisateur "1" -- "0..*" AccordDiagnostic : client signataire
+DossierReparation "1" *-- "0..1" Diagnostic : diagnostic
+AccordDiagnostic "1" -- "0..1" Diagnostic : autorise
+Utilisateur "1" -- "0..*" Diagnostic : technicien responsable
+DossierReparation "1" *-- "0..1" Devis : devis logique
+Devis "1" *-- "1..*" VersionDevis : versions
+Devis "0..1" -- "1" VersionDevis : en vigueur
+Utilisateur "1" -- "0..*" VersionDevis : créateur
+Utilisateur "0..1" -- "0..*" VersionDevis : gérant remise
+VersionDevis "1" *-- "0..*" LigneDevis : lignes
+Piece "0..1" -- "0..*" LigneDevis : référence si pièce
+VersionDevis "1" *-- "0..1" DecisionDevis : décision
+Utilisateur "1" -- "0..*" DecisionDevis : client décideur
+DossierReparation "1" *-- "0..*" Intervention : travaux
+VersionDevis "1" -- "0..*" Intervention : autorisation historique
+AffectationTechnicien "1" -- "0..*" Intervention : affectation responsable
+Intervention "1" *-- "0..*" TestTechnique : tests
+Utilisateur "1" -- "0..*" TestTechnique : réalisé par
+DossierReparation "1" *-- "0..*" DemandePiece : besoins
+Piece "1" -- "0..*" DemandePiece : référence demandée
+Utilisateur "1" -- "0..*" DemandePiece : demandeur
+VersionDevis "1" -- "0..*" ReservationStock : version autorisante
+DossierReparation "1" -- "0..*" ReservationStock : réservations
+Piece "1" -- "0..*" ReservationStock : référence réservée
+ReservationStock "1" *-- "1..*" EvenementReservation : journal
+Utilisateur "0..1" -- "0..*" EvenementReservation : initiateur
+Piece "1" -- "0..*" MouvementStock : mouvements
+Utilisateur "1" -- "0..*" MouvementStock : responsable
+ReservationStock "0..1" -- "0..*" MouvementStock : sorties liées
+Intervention "0..1" -- "0..*" MouvementStock : sortie pour travaux
+DossierReparation "0..1" -- "0..*" MouvementStock : dossier concerné
+MouvementStock "0..1" -- "0..*" MouvementStock : sortie origine / retours et pertes
+DossierReparation "1" *-- "0..*" FraisReel : frais hors diagnostic
+VersionDevis "1" -- "0..*" FraisReel : autorisation historique
+MouvementStock "0..1" -- "0..*" FraisReel : sortie justificative
+Utilisateur "1" -- "0..*" FraisReel : saisi par
+DossierReparation "1" *-- "0..1" SituationFinanciere : situation finalisée
+VersionDevis "0..1" -- "0..1" SituationFinanciere : base de finalisation
+SituationFinanciere "1" *-- "0..*" Paiement : encaissements
+Utilisateur "1" -- "0..*" Paiement : encaissé par
+Paiement "1" *-- "0..1" CorrectionPaiement : correction
+Utilisateur "1" -- "0..*" CorrectionPaiement : gérant auteur
+VersionDevis ..> ParametresAtelier : durée à la soumission
+note bottom of DossierReparation
+  D32–D38 : diagnostic/devis uniques, affectation non remplaçable.
+  Situation financière absente avant finalisation ; INTERROMPU distinct d'ECHEC.
+  Détails tarifaires ouverts. Voir contraintes CI et dictionnaire.
+end note
+@enduml

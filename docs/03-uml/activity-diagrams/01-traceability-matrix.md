@@ -1,6 +1,6 @@
 # Matrice de traçabilité des activités — v0.8
 
-Base : [référentiel métier v0.7](../../02-requirements/00-decisions-regles-metier.md), [matrice UML EF ↔ CU](../04-traceability-matrix.md), [42 spécifications](../use-case-specifications/README.md), [plan de validation](../../02-requirements/06-test-plan.md). Commit source `7f95397eb0cd1b3eeb68bef3fb35bb60f95946b4`. Les RG et tests sont repris de la matrice de la phase 3.4 ; les EF sont dérivées des CU principaux et ne prouvent pas l'exécution de chaque scénario. Les renvois entre activités ne sont pas des cas entièrement représentés. EF-02/CA-02 et PC/EX transversaux s'appliquent aux actions protégées. Aucun test exécuté.
+Base : [référentiel métier v0.9](../../02-requirements/00-decisions-regles-metier.md), [matrice UML EF ↔ CU](../04-traceability-matrix.md), [42 spécifications](../use-case-specifications/README.md), [plan de validation](../../02-requirements/06-test-plan.md). Commit source `7f95397eb0cd1b3eeb68bef3fb35bb60f95946b4`. Les RG et tests sont repris de la matrice de la phase 3.4 ; les EF sont dérivées des CU principaux et ne prouvent pas l'exécution de chaque scénario. Les renvois entre activités ne sont pas des cas entièrement représentés. EF-02/CA-02 et PC/EX transversaux s'appliquent aux actions protégées. Aucun test exécuté.
 
 | DA | Processus | CU principaux et renvois | EF associées aux CU principaux | RG | Tests proposés |
 | --- | --- | --- | --- | --- | --- |
@@ -67,3 +67,26 @@ Base : [référentiel métier v0.7](../../02-requirements/00-decisions-regles-me
 | EF-46 | DA-06, DA-07 |
 
 Les dix DA ciblent le parcours métier. Les fonctionnalités de consultation, administration, alertes, statistiques, notifications et export ne sont pas toutes détaillées en activité. Les CU de support présents dans les liens ne signifient pas couverture intégrale de leur CRUD. D14 relève de l'architecture technique, non d'une partition acteur.
+
+## Consolidation v0.9 — D32 à D38
+
+- DA-02 : D33 : affectation unique, aucun remplacement. D36 : aucune situation financière à l'ouverture.
+- DA-03 : D32 : diagnostic logique unique, investigations tracées, tarif facturable une fois.
+- DA-04 : D34 : devis logique unique, une décision terminale par version.
+- DA-05 : D34/D35 : versions uniques dans le même devis, nouvelle intervention si nécessaire, même technicien.
+- DA-06 : D35 : intervention planifiée avant sortie, aucun début implicite. D38 : précision/arrondis ouverts.
+- DA-07 : D33/D35 : même technicien pour toutes interventions, planification avant sortie, début effectif distinct.
+- DA-08 : D36 : création atomique unique à finalisation, zéro inclus, absence distincte de zéro. D37 : INTERROMPU. D38 : barèmes ouverts.
+- DA-10 : D37 : préserver résultat établi, sinon NON_REALISE avant travaux ou INTERROMPU après début. D36 : situation créée exigée.
+
+DA-01 et DA-09 restent inchangés. Les sources et aperçus des activités concernées ont été adaptés ; aucun rendu PlantUML exécuté. Le référentiel v0.9 prévaut sur les anciennes annotations. D38 reporte les détails tarifaires.
+
+| Décision | RG | DA | Tests |
+|---|---|---|---|
+| D32 | RG73 | DA-03 | T74 |
+| D33 | RG74 | DA-02, DA-07 | T75, T76, T85 |
+| D34 | RG75 | DA-04, DA-05 | T77 |
+| D35 | RG76 | DA-06, DA-07 | T78, T79 |
+| D36 | RG77 | DA-08, DA-10 | T80, T81 |
+| D37 | RG78 | DA-10 | T82, T83 |
+| D38 | RG79 | DA-04, DA-06, DA-08 | T84 |

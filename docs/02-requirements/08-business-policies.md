@@ -1,6 +1,6 @@
-# Politiques métier et matrice des permissions — v0.7
+# Politiques métier et matrice des permissions — v0.9
 
-D15–D31 sont validées. Les modalités détaillées ci-dessous qui dépassent le choix explicite sont des conventions de conception proposées, identifiées comme telles ; elles ne sont pas des règles légales ou fiscales vérifiées.
+D15–D38 sont validées, dont D38 comme report. Les modalités détaillées ci-dessous qui dépassent le choix explicite sont des conventions de conception proposées, identifiées comme telles ; elles ne sont pas des règles légales ou fiscales vérifiées.
 
 ## Tarification et frais
 
@@ -28,7 +28,7 @@ CUMP après entrée = (valeur stock physique avant entrée + valeur entrée) / (
 
 ## Paiement et restitution
 
-Espèces exclusivement, en une fois, montant exact dû > 0. Gérant et réceptionniste enregistrent. Montant nul : restitution sans transaction de zéro. En cas de succès, tests validés obligatoires ; en cas d'échec/refus, préserver résultat. Tout montant dû doit être réglé avant restitution selon politique du mini-projet.
+Espèces exclusivement, en une fois, montant exact dû > 0. Gérant et réceptionniste enregistrent. Montant nul : restitution sans transaction de zéro. Avant finalisation, aucune situation financière ; créer une seule situation au montant finalisé, zéro compris (D36). En cas de succès, tests validés obligatoires ; préserver résultat établi. INTERROMPU est distinct d'ECHEC. Tout montant dû doit être réglé avant restitution selon politique du mini-projet.
 
 Gérant seul annule une erreur d'enregistrement ou enregistre le remboursement intégral réellement remis en espèces ; original, auteur, date, motif et montant conservés. Aucun double remboursement ; annulation ne masque pas un encaissement réel. Un nouveau règlement est possible uniquement si une dette reste exigible. D29 : erreur d'encaissement fictif maintient dette ; remboursement réel intégral avec dette maintenue ou abandonnée selon motif explicite tracé. Un dossier restitué demeure clôturé ; correction financière distincte, aucun nouvel encaissement si dette nulle. Aucun appareil abandonné détruit, vendu ou supprimé automatiquement.
 
@@ -36,13 +36,13 @@ Gérant seul annule une erreur d'enregistrement ou enregistre le remboursement i
 
 Compte client autonome, rôle CLIENT unique, e-mail vérifié avant accès métier, e-mail de compte unique. Aucun rattachement à une fiche préexistante dans le MVP, même si coordonnées identiques ; une nouvelle fiche est créée selon convention proposée. D25 : tout nouveau dossier requiert un compte CLIENT actif vérifié du propriétaire ; anciennes fiches non liées restent historiques. D26 : accord numérique horodaté par client propriétaire dans espace client ; personnel communique tarif mais ne valide jamais à sa place. Gérant seul crée les comptes internes. Téléphone obligatoire et récupération mot de passe par e-mail : détails proposés.
 
-Devis soumis : durée configurable de 15 jours par défaut, date d'échéance figée. Seule version en vigueur, soumise et non expirée acceptable. Une version acceptée avant échéance ne devient pas invalide pendant les travaux convenus (convention proposée). Modification = nouvelle version + nouvel accord ; suspendre travaux concernés. Anciennes versions conservées. Dossier payé : pas de modification directe.
+Devis soumis : durée configurable de 15 jours par défaut, date d'échéance figée. Seule version en vigueur, soumise et non expirée acceptable. Une version acceptée avant échéance ne devient pas invalide pendant les travaux convenus (convention proposée). Modification = nouvelle version + nouvel accord ; suspendre travaux concernés. Un devis logique par dossier, numéros de versions uniques, une décision par version (D34). Anciennes versions conservées. Dossier payé : pas de modification directe.
 
 ## Annulation et abandon
 
 D24 : annulation avant travaux par gérant/réceptionniste, après démarrage gérant seul, interdite après succès/clôture. Interprétation : démarrage = réparation effective, pas diagnostic. Arrêter travaux, tracer motif/date/auteur, libérer réservations non sorties, conserver coûts/accords et préparer montant dû ; aucune restitution implicite. D31 : réceptionniste peut signaler abandon ; gérant décide ; restitution via CU-33 par les deux rôles si conditions remplies.
 
-## Matrice de permissions (D23–D31)
+## Matrice de permissions (D23–D38)
 
 | Permission | Gérant | Réceptionniste | Technicien | Gestionnaire stock | Client |
 |---|:---:|:---:|:---:|:---:|:---:|
@@ -53,7 +53,7 @@ D24 : annulation avant travaux par gérant/réceptionniste, après démarrage g�
 | Créer dossiers | ✓ | ✓ | — | — | — |
 | Consulter tous dossiers | ✓ | ✓ | — | — | — |
 | Consulter dossiers affectés | ✓ | ✓ | ✓ | — | — |
-| Affecter technicien | ✓ | ✓ | — | — | — |
+| Affecter technicien (une fois) | ✓ | ✓ | — | — | — |
 | Accepter tarif diagnostic | — | — | — | — | ✓ |
 | Communiquer tarif diagnostic | ✓ | ✓ | — | — | — |
 | Annuler dossier avant travaux | ✓ | ✓ | — | — | — |
@@ -76,3 +76,7 @@ D24 : annulation avant travaux par gérant/réceptionniste, après démarrage g�
 | Consulter statistiques globales | ✓ | — | — | — | — |
 
 La permission de rattachement présente dans l'ancienne matrice est neutralisée par D20 (exclusion MVP). Le technicien est limité à ses dossiers affectés ; le stock ne voit que les informations nécessaires aux pièces, pas les informations financières privées. Le gérant ne contourne aucun accord du client. La création de dossier exige le compte vérifié du propriétaire. Les accès documentaires, le format technique de preuve d'accord et la consultation des tarifs nécessaires au travail seront précisés dans les cas d'utilisation sans élargir les droits validés.
+
+## Compléments D32–D38
+
+Diagnostic logique unique ; investigations tracées sans double facturation. Affectation unique et non remplaçable ; indisponibilité du technicien bloque ses actions, aucune substitution. Plusieurs interventions du même technicien possibles, planification après accord avant sortie, début effectif distinct ; nouvelle autorisation peut créer nouvelle intervention. Situation financière créée uniquement à finalisation réussie, même zéro. Annulation sans conclusion après début = INTERROMPU, avant travaux sans résultat établi = NON_REALISE ; ECHEC établi conservé. D38 : précision CUMP interne, arrondi, type/portée des remises et frais détaillés restent ouverts ; les conventions tarifaires proposées ci-dessus ne deviennent pas des décisions validées. D19/D22/D27 s'appliquent.

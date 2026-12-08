@@ -1,4 +1,4 @@
-# Acteurs UML — v0.7
+# Acteurs UML — v0.9
 
 | ID | Acteur | Objectif et limites |
 |---|---|---|
@@ -24,6 +24,9 @@ flowchart BT
 
 Les flèches de cette vue synthétique représentent des spécialisations vers le parent. La notation UML formelle (triangle vide) est utilisée dans DCU-01.
 
-Voir [matrice des permissions v0.7](../02-requirements/08-business-policies.md). EF-02 : contrôle transversal côté serveur, jamais un contournement via un cas inclus. Les comportements automatiques déclenchés par un cas autorisé ne confèrent pas au déclencheur le droit d'exécuter directement l'opération interne.
+Voir [matrice des permissions v0.9](../02-requirements/08-business-policies.md). EF-02 : contrôle transversal côté serveur, jamais un contournement via un cas inclus. Les comportements automatiques déclenchés par un cas autorisé ne confèrent pas au déclencheur le droit d'exécuter directement l'opération interne.
 
 D25/D26 : client propriétaire actif vérifié obligatoire pour nouveau dossier ; accord diagnostic et devis par le client seul. Les associations de personnel à CU-11 et CU-41 représentent uniquement communication/signalement, jamais décision.
+
+
+D32–D38 : catalogue CU-01–42 et EF-01–46 inchangés en identifiants ; affectation initiale unique, diagnostic/devis logiques uniques, interventions multiples même technicien, situation créée à finalisation, INTERROMPU, détails tarifaires ouverts. Voir [modèle de classes](class-diagrams/README.md).

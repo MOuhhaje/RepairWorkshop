@@ -1,4 +1,4 @@
-# DCU-04 — Devis — v0.7
+# DCU-04 — Devis — v0.9
 
 [Conditions et exceptions communes](00-common-conditions.md) · [Diagramme PlantUML](../use-case-diagrams/04-devis.puml) · [SVG](../use-case-diagrams/04-devis.svg)
 
@@ -37,6 +37,8 @@
 **Précisions résiduelles :** Format remise à préciser.
 
 ---
+
+**Consolidation v0.9 :** D34/RG75 : créer le devis logique uniquement s'il n'existe pas ; sinon travailler dans la version modifiable ou CU-17. Un devis possède au moins une version ; diagnostic unique.
 
 ## CU-14 — Soumettre un devis
 
@@ -112,6 +114,8 @@
 
 ---
 
+**Consolidation v0.9 :** D34/RG75 : une décision terminale par version, vérifier atomiquement l'absence d'une décision antérieure.
+
 ## CU-16 — Refuser un devis
 
 | Champ | Description |
@@ -147,6 +151,8 @@
 **Précisions résiduelles :** Pas de nouvel accord implicite.
 
 ---
+
+**Consolidation v0.9 :** D34/RG75 : une décision terminale par version ; le refus ne peut être remplacé par acceptation sur la même version.
 
 ## CU-17 — Réviser un devis
 
@@ -184,6 +190,8 @@
 **Précisions résiduelles :** Instant du remplacement et détails de coûts à préciser.
 
 ---
+
+**Consolidation v0.9 :** D34/D35/RG75–76 : version numérotée unique au sein du même devis logique ; nouvelle intervention si nouvelle autorisation nécessaire, même technicien ; aucun doublon de sortie.
 
 ## CU-18 — Configurer la durée de validité des devis
 
@@ -253,4 +261,6 @@
 **Tests proposés :** T45.
 
 **Précisions résiduelles :** Montant fixe ou pourcentage et effet diagnostic à fixer.
+
+**Consolidation v0.9 :** D38/RG79 : montant fixe ou pourcentage et effet sur le diagnostic restent à définir ; aucun des modes proposés n'est imposé. Remise par gérant et nouvelle version après accord restent requis.
 

@@ -1,0 +1,80 @@
+@startuml
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+hide empty members
+skinparam linetype ortho
+title DCL-06 — Finance et corrections
+class FraisReel {
+  - id: Identifiant
+  - nature: NatureFrais
+  - libelle: String
+  - montant: MontantMAD
+  - engageLe: Instant
+  - justificatif: Texte
+  - preuveAutorisation: Texte
+  - quantiteImputee: Integer [0..1]
+  --
+  + estJustifie(): Boolean
+  + estAutorise(): Boolean
+}
+class SituationFinanciere {
+  - id: Identifiant
+  - montantFinal: MontantMAD
+  - finaliseLe: Instant
+  - /encaisseNet: MontantMAD
+  - /detteAbandonnee: MontantMAD
+  - /soldeExigible: MontantMAD
+  - /etat: EtatFinancier
+  --
+  + creerAuMontantFinalise()
+  + calculerNet(): MontantMAD
+  + calculerSolde(): MontantMAD
+}
+class Paiement {
+  - id: Identifiant
+  - montant: MontantMAD
+  - encaisseLe: Instant
+  - mode: ModePaiement = ESPECES
+  - referenceRecu: String
+  - /valide: Boolean
+  --
+  + enregistrerEncaissement()
+  + estValide(): Boolean
+}
+class CorrectionPaiement {
+  - id: Identifiant
+  - type: TypeCorrection
+  - montant: MontantMAD
+  - motif: String
+  - decisionDette: DecisionDette
+  - corrigeLe: Instant
+  --
+  + annulerErreur()
+  + rembourserIntegralement()
+}
+class DossierReparation
+class VersionDevis
+class MouvementStock
+class Utilisateur
+Utilisateur "1" -- "0..*" DossierReparation : réceptionné par
+Utilisateur "1" -- "0..*" VersionDevis : créateur
+Utilisateur "0..1" -- "0..*" VersionDevis : gérant remise
+Utilisateur "1" -- "0..*" MouvementStock : responsable
+DossierReparation "0..1" -- "0..*" MouvementStock : dossier concerné
+MouvementStock "0..1" -- "0..*" MouvementStock : sortie origine / retours et pertes
+DossierReparation "1" *-- "0..*" FraisReel : frais hors diagnostic
+VersionDevis "1" -- "0..*" FraisReel : autorisation historique
+MouvementStock "0..1" -- "0..*" FraisReel : sortie justificative
+Utilisateur "1" -- "0..*" FraisReel : saisi par
+DossierReparation "1" *-- "0..1" SituationFinanciere : situation finalisée
+VersionDevis "0..1" -- "0..1" SituationFinanciere : base de finalisation
+SituationFinanciere "1" *-- "0..*" Paiement : encaissements
+Utilisateur "1" -- "0..*" Paiement : encaissé par
+Paiement "1" *-- "0..1" CorrectionPaiement : correction
+Utilisateur "1" -- "0..*" CorrectionPaiement : gérant auteur
+note bottom of DossierReparation
+  D32–D38 : diagnostic/devis uniques, affectation non remplaçable.
+  Situation financière absente avant finalisation ; INTERROMPU distinct d'ECHEC.
+  Détails tarifaires ouverts. Voir contraintes CI et dictionnaire.
+end note
+@enduml

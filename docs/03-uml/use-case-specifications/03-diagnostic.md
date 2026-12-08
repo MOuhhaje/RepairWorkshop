@@ -1,4 +1,4 @@
-# DCU-03 — Diagnostics et tarification — v0.7
+# DCU-03 — Diagnostics et tarification — v0.9
 
 [Conditions et exceptions communes](00-common-conditions.md) · [Diagramme PlantUML](../use-case-diagrams/03-diagnostic.puml) · [SVG](../use-case-diagrams/03-diagnostic.svg)
 
@@ -109,4 +109,6 @@
 **Tests proposés :** T23, T34, T61.
 
 **Précisions résiduelles :** Champs de diagnostic à définir.
+
+**Consolidation v0.9 :** D32/RG73 : un diagnostic logique au plus par dossier ; investigations complémentaires dans ce diagnostic, observation complémentaire tracée sans écraser résultat historique ni nouveau tarif. D33 : même technicien.
 

@@ -1,0 +1,56 @@
+@startuml
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+hide empty members
+skinparam linetype ortho
+title DCL-07 — Annulation, abandon et restitution
+class DossierReparation
+class Annulation {
+  - id: Identifiant
+  - annuleLe: Instant
+  - motif: String
+  - travauxCommences: Boolean
+  - roleAuteurAuMoment: Role
+  - resultatAuMoment: ResultatTechnique
+  --
+  + enregistrer()
+}
+class Abandon {
+  - id: Identifiant
+  - signaleLe: Instant
+  - motifSignalement: String
+  - decideLe: Instant [0..1]
+  - motifDecision: String [0..1]
+  - decision: DecisionAbandon
+  --
+  + signaler()
+  + decider()
+}
+class Restitution {
+  - id: Identifiant
+  - restitueLe: Instant
+  - resultatConserve: ResultatTechnique
+  - soldeAuMoment: MontantMAD
+  --
+  + enregistrerRemise()
+}
+class HistoriqueStatut
+class Utilisateur
+class SituationFinanciere
+Utilisateur "1" -- "0..*" DossierReparation : réceptionné par
+DossierReparation "1" *-- "1..*" HistoriqueStatut : journal
+Utilisateur "0..1" -- "0..*" HistoriqueStatut : initiateur
+DossierReparation "1" *-- "0..1" Annulation : annulation
+Utilisateur "1" -- "0..*" Annulation : auteur
+DossierReparation "1" *-- "0..*" Abandon : signalements / décisions
+Utilisateur "1" -- "0..*" Abandon : signalé par
+Utilisateur "0..1" -- "0..*" Abandon : décidé par
+DossierReparation "1" *-- "0..1" Restitution : restitution
+Utilisateur "1" -- "0..*" Restitution : remis par
+DossierReparation "1" *-- "0..1" SituationFinanciere : situation finalisée
+note bottom of DossierReparation
+  D32–D38 : diagnostic/devis uniques, affectation non remplaçable.
+  Situation financière absente avant finalisation ; INTERROMPU distinct d'ECHEC.
+  Détails tarifaires ouverts. Voir contraintes CI et dictionnaire.
+end note
+@enduml

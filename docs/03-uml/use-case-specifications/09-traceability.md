@@ -1,4 +1,4 @@
-# Matrice des spécifications — v0.7
+# Matrice des spécifications — v0.9
 
 Références officielles de la [matrice EF ↔ CU](../04-traceability-matrix.md). Les cas liés à la préparation d'une opération ne l'exécutent pas nécessairement : CU-42 prépare CU-29 et CU-33 sans finaliser systématiquement le montant ni restituer. EF-02/CA-02 transversal. Les tests ci-dessous sont ciblés, non exhaustifs et non exécutés.
 
@@ -46,3 +46,20 @@ Références officielles de la [matrice EF ↔ CU](../04-traceability-matrix.md)
 | CU-40 | EF-30 | CA-30 | RG02,RG04,RG58 | À spécifier | [DCU-08](08-pilotage.md) |
 | CU-41 | EF-39, EF-44 | CA-39, CA-44 | RG13,RG35,RG36,RG38,RG48,RG51,RG62,RG72 | T52,T68 | [DCU-08](08-pilotage.md) |
 | CU-42 | EF-15, EF-34, EF-35, EF-39, EF-45 | CA-15, CA-34, CA-35, CA-39, CA-45 | RG13,RG34,RG35,RG36,RG40,RG48,RG51,RG63,RG64,RG67,RG68 | T57,T58,T59,T69,T72,T73 | [DCU-02](02-reception.md) |
+
+
+## Compléments v0.9
+
+D32–D38 validées (D38 = report). Voir [référentiel métier](../../02-requirements/00-decisions-regles-metier.md) et [modèle de classes](../class-diagrams/README.md). D33 interdit la réaffectation ; D36 crée la situation financière à finalisation seulement ; D37 ajoute INTERROMPU. D38 ne valide aucune précision interne, arrondi ou barème nouveau.
+
+## Traçabilité D32–D38
+
+| Décision | RG | CU principaux | DA | Tests |
+|---|---|---|---|---|
+| D32 | RG73 | CU-12, CU-13 | DA-03 | T74 |
+| D33 | RG74 | CU-08, CU-09, CU-26 | DA-02, DA-07 | T75, T76, T85 |
+| D34 | RG75 | CU-13, CU-15, CU-16, CU-17 | DA-04, DA-05 | T77 |
+| D35 | RG76 | CU-24, CU-26 | DA-06, DA-07 | T78, T79 |
+| D36 | RG77 | CU-29, CU-30, CU-33 | DA-08, DA-10 | T80, T81 |
+| D37 | RG78 | CU-42, CU-33, CU-36 | DA-10 | T82, T83 |
+| D38 | RG79 | CU-19, CU-24, CU-28 | DA-04, DA-06, DA-08 | T84 |

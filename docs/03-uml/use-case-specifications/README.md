@@ -1,4 +1,4 @@
-# Phase 3.3 — Spécifications textuelles (v0.7)
+# Phase 3.3 — Spécifications textuelles (v0.9)
 
 42 fiches CU-01 à CU-42 réparties en 8 domaines. 37 Must, 3 Should, 2 Could. Toutes contiennent objectif, acteurs, priorité, déclencheur, préconditions, scénario nominal, variantes, exceptions, postconditions, RG, CA et liens vers tests (ou à spécifier). Les conditions communes sont applicables à chaque fiche. Les 46 EF sont reliées, EF-02 transversal. D24–D31 sont consolidées ; aucune implémentation ni exécution de tests attestée.
 
@@ -14,6 +14,11 @@
 - [Traçabilité CU–EF–CA–RG–T](09-traceability.md)
 - [Arbitrages résolus et précisions](10-open-issues.md)
 
-## Prochaine phase : activités (non commencée)
+## Activités et classes (publiées) ; séquences à faire
 
 DA-01 inscription/vérification ; DA-02 réception/affectation ; DA-03 accord/diagnostic ; DA-04 devis/décision ; DA-05 révision/réacceptation ; DA-06 réservation/mouvements/retour/perte ; DA-07 travaux/tests ; DA-08 frais/paiement ; DA-09 correction/remboursement/dette ; DA-10 annulation/abandon/restitution. Garder D30 simplifiée et distinguer CU-42 de CU-33.
+
+
+## Compléments v0.9
+
+D32–D38 validées (D38 = report). Voir [référentiel métier](../../02-requirements/00-decisions-regles-metier.md) et [modèle de classes](../class-diagrams/README.md). D33 interdit la réaffectation ; D36 crée la situation financière à finalisation seulement ; D37 ajoute INTERROMPU. D38 ne valide aucune précision interne, arrondi ou barème nouveau.

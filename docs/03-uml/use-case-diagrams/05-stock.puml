@@ -35,5 +35,6 @@ AUX11 ..> CU24 : <<extend>> [entrée / retour valorisé]
 AUX12 ..> CU24 : <<extend>> [sortie physique]
 legend bottom
 D28/D30 : réservation tout ou rien ; sortie présumée consommée, sauf retour/perte liée. Perte déjà sortie : aucun second décrément ; coût historique.
+D35 : sortie liée à intervention planifiée ou active. D38 : précision CUMP ouverte.
 endlegend
 @enduml

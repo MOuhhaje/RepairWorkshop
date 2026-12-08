@@ -1,0 +1,77 @@
+@startuml
+skinparam shadowing false
+skinparam linetype ortho
+hide empty members
+title DCL-00 — Vue globale (associations principales)
+class Utilisateur
+class Client
+class CategorieAppareil
+class Appareil
+class DossierReparation
+class AffectationTechnicien
+class HistoriqueStatut
+class Annulation
+class Abandon
+class Restitution
+class TarifDiagnostic
+class AccordDiagnostic
+class Diagnostic
+class ParametresAtelier
+class Devis
+class VersionDevis
+class LigneDevis
+class DecisionDevis
+class Intervention
+class TestTechnique
+class Piece
+class DemandePiece
+class ReservationStock
+class EvenementReservation
+class MouvementStock
+class FraisReel
+class SituationFinanciere
+class Paiement
+class CorrectionPaiement
+Utilisateur "0..1" -- "0..1" Client : compte / fiche
+Client "1" -- "0..*" Appareil : possède
+CategorieAppareil "1" -- "0..*" Appareil : classe
+Appareil "1" -- "0..*" DossierReparation : historique
+DossierReparation "1" *-- "0..1" AffectationTechnicien : affectation unique
+DossierReparation "1" *-- "1..*" HistoriqueStatut : journal
+DossierReparation "1" *-- "0..1" Annulation : annulation
+DossierReparation "1" *-- "0..*" Abandon : signalements / décisions
+DossierReparation "1" *-- "0..1" Restitution : restitution
+CategorieAppareil "1" -- "0..1" TarifDiagnostic : tarif courant
+DossierReparation "1" *-- "0..1" AccordDiagnostic : preuve acceptée
+DossierReparation "1" *-- "0..1" Diagnostic : diagnostic
+AccordDiagnostic "1" -- "0..1" Diagnostic : autorise
+DossierReparation "1" *-- "0..1" Devis : devis logique
+Devis "1" *-- "1..*" VersionDevis : versions
+Devis "0..1" -- "1" VersionDevis : en vigueur
+VersionDevis "1" *-- "0..*" LigneDevis : lignes
+Piece "0..1" -- "0..*" LigneDevis : référence si pièce
+VersionDevis "1" *-- "0..1" DecisionDevis : décision
+DossierReparation "1" *-- "0..*" Intervention : travaux
+VersionDevis "1" -- "0..*" Intervention : autorisation historique
+AffectationTechnicien "1" -- "0..*" Intervention : affectation responsable
+Intervention "1" *-- "0..*" TestTechnique : tests
+DossierReparation "1" *-- "0..*" DemandePiece : besoins
+Piece "1" -- "0..*" DemandePiece : référence demandée
+VersionDevis "1" -- "0..*" ReservationStock : version autorisante
+DossierReparation "1" -- "0..*" ReservationStock : réservations
+Piece "1" -- "0..*" ReservationStock : référence réservée
+ReservationStock "1" *-- "1..*" EvenementReservation : journal
+Piece "1" -- "0..*" MouvementStock : mouvements
+ReservationStock "0..1" -- "0..*" MouvementStock : sorties liées
+Intervention "0..1" -- "0..*" MouvementStock : sortie pour travaux
+DossierReparation "0..1" -- "0..*" MouvementStock : dossier concerné
+MouvementStock "0..1" -- "0..*" MouvementStock : sortie origine / retours et pertes
+DossierReparation "1" *-- "0..*" FraisReel : frais hors diagnostic
+VersionDevis "1" -- "0..*" FraisReel : autorisation historique
+MouvementStock "0..1" -- "0..*" FraisReel : sortie justificative
+DossierReparation "1" *-- "0..1" SituationFinanciere : situation finalisée
+VersionDevis "0..1" -- "0..1" SituationFinanciere : base de finalisation
+SituationFinanciere "1" *-- "0..*" Paiement : encaissements
+Paiement "1" *-- "0..1" CorrectionPaiement : correction
+VersionDevis ..> ParametresAtelier : durée à la soumission
+@enduml

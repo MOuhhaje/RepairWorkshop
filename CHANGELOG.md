@@ -7,6 +7,14 @@
 - Correspondance visuelle avec les statuts métier proposés, sans changement des décisions D01–D06.
 - Maquettes différées jusqu'à la finalisation de la conception ; aucune fonctionnalité développée.
 
+## 0.9 — 2026-12-08
+
+- D32–D38 validées : diagnostic et devis logiques uniques, technicien unique sans réaffectation, interventions multiples même technicien, situation financière créée à finalisation, résultat INTERROMPU, détails tarifaires reportés.
+- RG73–79, 46 EF / 34 ENF / 46 CA actualisés, T74–85 ajoutés ; 85 scénarios proposés. 42 CU conservés.
+- Publication des 29 classes, 62 associations dont 19 compositions, 17 énumérations, 8 vues SVG, 9 sources PlantUML, dictionnaire, contraintes et traçabilité.
+- AS-06/AS-57 à 0..1 ; modèles comportementaux concernés actualisés ; SVG adaptés des rendus antérieurs. D38 n'impose ni six décimales ni HALF_UP, ni remise fixe.
+- Aucun test applicatif ou compilation PlantUML exécuté. Prochaine étape : diagrammes de séquence.
+
 ## 0.8 — 2026-12-08
 
 - Publication des dix diagrammes d'activités DA-01–DA-10 dans docs/03-uml/activity-diagrams : dix sources PlantUML et dix SVG originaux, vérifiés par empreinte Git.

@@ -21,7 +21,7 @@ repeat
 |Système|
 :Conserver version et accord historiques , suspendre travaux concernés;
 |Gérant / réceptionniste|
-:Créer une nouvelle version et actualiser lignes;
+:Créer version numérotée unique du même devis et actualiser lignes;
 |Gérant / réceptionniste|
 if (Remise à modifier ?) then ([oui])
 |Gérant|
@@ -48,7 +48,7 @@ endif
 |Client|
 :Consulter et décider;
 |Système|
-:Contrôler propriétaire, version, statut et échéance;
+:Contrôler propriétaire, version, statut, échéance et décision absente;
 |Système|
 if (Acceptation admissible ?) then ([oui])
 |Système|
@@ -56,7 +56,7 @@ if (Acceptation admissible ?) then ([oui])
 |Système|
 :Déclencher DA-06 sur besoins restants sans dupliquer sorties;
 |Système|
-:Reprise seulement après contrôles DA-07;
+:Nouvelle intervention si autorisation nouvelle, même technicien (DA-07);
 stop
 else ([non])
 |Système|

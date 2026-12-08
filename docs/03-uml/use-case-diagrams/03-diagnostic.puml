@@ -22,5 +22,6 @@ CU11 ..> AUX04 : <<include>>
 CU12 ..> AUX05 : <<include>>
 legend bottom
 D15/D26 : accord numérique horodaté du client propriétaire seul avant diagnostic ; personnel communique le tarif, sans valider.
+D32 : un diagnostic logique et un tarif par dossier.
 endlegend
 @enduml

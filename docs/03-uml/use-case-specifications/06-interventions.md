@@ -1,4 +1,4 @@
-# DCU-06 — Interventions techniques — v0.7
+# DCU-06 — Interventions techniques — v0.9
 
 [Conditions et exceptions communes](00-common-conditions.md) · [Diagramme PlantUML](../use-case-diagrams/06-interventions.puml) · [SVG](../use-case-diagrams/06-interventions.svg)
 
@@ -40,6 +40,8 @@
 
 ---
 
+**Consolidation v0.9 :** D33/D35/RG74,RG76 : planifier une intervention après acceptation avant sortie si nécessaire ; toutes interventions liées au technicien unique. Distinguer planification, remise des pièces et début effectif. Nouvelle intervention pour nouvelle autorisation si nécessaire, sans réaffectation ni double sortie. Technicien inactif : bloquer/suspendre sans remplacement.
+
 ## CU-27 — Effectuer et enregistrer les tests techniques
 
 | Champ | Description |
@@ -73,4 +75,6 @@
 **Tests proposés :** T08, T31.
 
 **Précisions résiduelles :** Critères de tests par catégorie à définir.
+
+**Consolidation v0.9 :** D37/RG78 : ECHEC uniquement si résultat technique définitif établi ; INTERROMPU est réservé à l'arrêt sans conclusion après début effectif, jamais assimilé à un test échoué.
 

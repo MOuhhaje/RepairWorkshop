@@ -7,7 +7,7 @@ start
 |Gérant / réceptionniste|
 :Ouvrir le dossier diagnostiqué;
 |Système|
-:Contrôler diagnostic réalisé, droit et dossier ouvert;
+:Contrôler diagnostic réalisé, droit, dossier et devis logique absent ou brouillon;
 |Système|
 if (Dossier admissible ?) then ([oui])
 else ([non])
@@ -31,7 +31,7 @@ endif
 |Système|
 if (Brouillon valide ?) then ([oui])
 |Système|
-:Enregistrer brouillon;
+:Enregistrer brouillon du devis unique;
 else ([non])
 |Système|
 :Afficher erreurs de calcul ou de saisie;
@@ -67,7 +67,7 @@ else ([non])
 stop
 endif
 |Système|
-:Vérifier identité, version en vigueur, statut et échéance serveur;
+:Vérifier propriétaire, version en vigueur, statut, échéance et absence de décision;
 |Système|
 if (Décision admissible ?) then ([oui])
 else ([non])
