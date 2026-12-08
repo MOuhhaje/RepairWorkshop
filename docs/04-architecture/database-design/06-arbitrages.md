@@ -38,3 +38,6 @@ DATETIME(6) UTC, horloge serveur de confiance. DATETIME ne convertit pas automat
 
 DECIMAL(15,2) pour MAD et DECIMAL(19,6) pour CUMP/coûts unitaires historiques (D38-A). Brick Math exact, HALF_UP : six décimales au CUMP, deux par poste facturable puis somme exacte. Pas de FLOAT/DOUBLE ou arrondi implicite. Plages métier, limites quantités et compatibilité réelle à tester.
 La base_calcul existante doit conserver une version de politique, sources, postes, autorisations, durée effective en minutes et taux historique lorsqu'applicable, coûts, arrondis et plafond ; rectification conserve avant/après. Les colonnes supplémentaires duree_minutes, taux_horaire_snapshot et unite_tarification restent candidates ; choix entre colonnes et preuves structurées non validé. 31 tables et 256 colonnes inchangées ; aucune migration. [Politique D38](../backend-design/06-arbitrages-D38.md).
+
+## Consolidation sécurité v0.18
+[SEC-01/05/11/12](../security-design/README.md) : Database Session Driver et jeton opaque haché 24 h usage unique ; structures infrastructure distinctes à spécifier, journal append-only et preuves versionnées dans les structures existantes. 31 tables et 256 colonnes du MPD métier inchangées, aucun DDL. Formats exacts, privilèges et rétention ouverts.

@@ -1,0 +1,18 @@
+@startuml
+top to bottom direction
+skinparam shadowing false
+title DSEC-03 — Authentification Sanctum (v0.18)
+component "GET /sanctum/csrf-cookie" as CSRF
+component "204 / XSRF-TOKEN" as COOKIE
+component "POST /login + X-XSRF-TOKEN" as POST
+component "200 / session régénérée" as SESSION
+component "GET /api/v1/me" as ME
+component "200 / rôle et vérification" as GUARD
+component "401 / 403 / 419 / 429" as FAIL
+CSRF --> COOKIE : serveur
+COOKIE --> POST : Axios
+POST --> SESSION : si valide
+SESSION --> ME : bootstrap
+ME --> GUARD : projection
+POST --> FAIL : refus / pas de replay
+@enduml

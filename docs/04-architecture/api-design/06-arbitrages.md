@@ -20,3 +20,6 @@ Sécurité 4.7 (session, cookie, liens, anti-abus, dernier gérant, changement e
 
 ## Complément v0.17 (FE-11)
 API-01–12 inchangées ; API-E93 approuvée comme exception strictement conditionnelle CU23. Aucun autre écart frontend/API résolu. Voir [FE-11](../frontend-design/08-arbitrages.md).
+
+## Consolidation sécurité v0.18
+[SEC-01–12](../security-design/10-security-decisions.md) validées : principes session, preuve, autorisation et audit. Aucun changement OpenAPI v0.17 ni nouvelle route ; droits fins, changement e-mail, représentation preuves, limites chiffrées et modalités techniques restent ouverts. Les mentions de report 4.7 sont précisées par le registre SEC, sans réouvrir API-01–12/FE-11.

@@ -1,0 +1,15 @@
+@startuml
+top to bottom direction
+skinparam shadowing false
+title DSEC-02 — Cycle de vie des sessions (v0.18)
+component "Anonyme" as AN
+component "Login / rotation" as LOGIN
+component "Session active / limites serveur" as ACTIVE
+component "Logout / expiration / désactivation" as OUT
+component "Révocation / purge Redux" as REVOKE
+AN --> LOGIN : identifiants + CSRF
+LOGIN --> ACTIVE : succès
+ACTIVE --> OUT : fin / refus
+OUT --> REVOKE : invalidation
+REVOKE --> AN : nouvelle connexion requise
+@enduml

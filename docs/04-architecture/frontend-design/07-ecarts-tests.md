@@ -39,3 +39,6 @@ Les identifiants FET sont locaux à cette conception, pas de nouveaux T officiel
 6 tests minimum doivent réellement passer (CT-15) ; aucun exécuté. Soutenance : deux rôles, CRUD complet, refus, filtres URL copiée, KPI vérifié, serveur arrêté, F5, Redux DevTools time travel sans rejouer mutations réseau ; données fictives. Ne pas confondre tests mockés UI avec preuve d’intégrité serveur. Les 100 T du référentiel sont inchangés.
 
 Complément FET-05/FET-06 : vérifier l'absence de mots de passe et jetons dans Redux, DevTools, meta.arg et journaux, y compris création de compte interne (API-E09) ; aucune session gérant remplacée. Aucun nouveau numéro FET.
+
+## Consolidation sécurité v0.18
+[SEC-01–12](../security-design/10-security-decisions.md) valident les principes session, confidentialité et preuve ; FE-O02–12, CT-09, variantes et droits fins restent ouverts. FET-05/06 à articuler avec [SEC-T](../security-design/08-security-tests.md) ; aucun nouveau FET ni extension API.

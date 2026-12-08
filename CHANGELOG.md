@@ -1,5 +1,11 @@
 # Historique des modifications
 
+## 0.18 — 2026-12-08
+
+- Phase 4.7 : SEC-01–12 validées ; Database Session Driver, 30 min inactivité/8 h absolues, rotation/révocation, Argon2id 15–128, Sanctum sans replay, jeton opaque haché 24 h usage unique, limitation anti-abus (seuils candidats), dernier gérant, RBAC/scope/Policies, projections minimales, défense multicouche, preuves versionnées atomiques et journal append-only.
+- 11 documents, quatre diagrammes DSEC (PlantUML/SVG), matrice SEC ↔ référentiel et 20 scénarios SEC-T candidats. 137 décisions et compléments ; 100 T et 16 FET inchangés. Aucune compilation PlantUML ni test exécuté.
+- Structures techniques sessions/jetons à spécifier ; MPD métier, 93 opérations OpenAPI v0.17, permissions, D38/D44/D45 et FE-O02–12 conservés. Aucun changement API, aucun code, migration ou installation. Seuils anti-abus, rétention chiffrée, droits fins, formats de preuve et courses de révocation restent ouverts. Prochaine étape 4.8.
+
 ## UX/UI — proposition v0.5 (2026-12-08)
 
 - Phase 5.6 : 27 maquettes haute fidélité desktop SVG 1440 × 900 MF-01–27, alignées sur les wireframes, charte v1.1 et D38-A–F ; une planche de bibliothèque visuelle et galerie avec liens WF ↔ MF.
