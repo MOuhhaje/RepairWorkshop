@@ -1,4 +1,4 @@
-# Phase 5 — UX/UI (proposition v0.1)
+# Phase 5 — UX/UI (proposition v0.2)
 
 Base documentaire : [v0.14](https://github.com/MOuhhaje/RepairWorkshop/tree/d326ed0207bf31dd2762febd00ba40b474622ca0/docs), exigences métier v0.11. Les documents UX sont des propositions à valider ; aucune nouvelle règle métier, permission ou décision d'architecture n'est validée implicitement.
 
@@ -7,7 +7,7 @@ Base documentaire : [v0.14](https://github.com/MOuhhaje/RepairWorkshop/tree/d326
 | 5.1 | [Architecture de l'information et sitemap](01-information-architecture.md) | Proposition documentée |
 | 5.2 | [Parcours utilisateurs](02-user-flows.md) | Proposition documentée |
 | 5.3 | [Inventaire des écrans et composants préliminaires](03-screen-inventory.md) | Proposition documentée |
-| 5.4 | Wireframes basse fidélité | [WF-09 premier croquis](wireframes/WF-09-dossier.md) ; reste à dessiner |
+| 5.4 | Wireframes basse fidélité | [Galerie et spécifications](wireframes/README.md) ; 10/27 premiers croquis (lot A + WF-02/03) |
 | 5.5 | Validation UX, états et traçabilité détaillée | À faire |
 | 5.6 | Charte synchronisée, maquettes haute fidélité | Après validation |
 | 5.7 | Prototype interactif | À faire |
