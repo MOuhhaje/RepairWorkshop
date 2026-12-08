@@ -82,7 +82,4 @@ repeat while (Nouvelle intervention prête ?) is ([oui]) not ([non])
 |Système|
 :Attente de conditions admissibles;
 stop
-note right
-D42 : nouvelle intervention après terminaison, même technicien ; reprise suspendue sous gardes. D44 : tous tests requis et réserve valide.
-end note
 @enduml

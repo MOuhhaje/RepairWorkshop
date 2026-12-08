@@ -1,6 +1,6 @@
 # Politiques métier et matrice des permissions — v0.11
 
-D15–D38 sont validées, dont D38 comme report. Les modalités détaillées ci-dessous qui dépassent le choix explicite sont des conventions de conception proposées, identifiées comme telles ; elles ne sont pas des règles légales ou fiscales vérifiées.
+D15–D45 sont validées, dont D38/D45 comme reports et D44 dont les modalités restent ouvertes. Les modalités détaillées ci-dessous qui dépassent le choix explicite sont des conventions de conception proposées, identifiées comme telles ; elles ne sont pas des règles légales ou fiscales vérifiées.
 
 ## Tarification et frais
 
@@ -9,7 +9,7 @@ D15–D38 sont validées, dont D38 comme report. Les modalités détaillées ci-
 - Refus avant réparation après diagnostic : diagnostic dû. Avant diagnostic sans frais : zéro.
 - Échec : diagnostic + frais effectivement engagés, justifiés, autorisés et distincts, plafonnés au dernier devis effectivement accepté (D27), même après refus de révision ; sans devis accepté seul diagnostic réalisé accepté facturable. Dépassement bloque la finalisation jusqu'à correction conforme.
 - Convention proposée : pièces consommées non récupérables au coût historique, main-d'œuvre réelle au tarif convenu, frais externes préautorisés ; pas de marge supplémentaire sur frais d'échec, pas de facturation de pièces retournées. Le coût réel et les catégories exactes doivent être confirmés.
-- Remises gérant uniquement, nouvelle version après accord, MAD deux décimales, aucun calcul TVA. Devis et reçus imprimables ; pas de garantie de conformité fiscale.
+- Remises gérant uniquement, nouvelle version dès modification d'un contenu soumis (D41), MAD deux décimales, aucun calcul TVA. Devis et reçus imprimables ; pas de garantie de conformité fiscale.
 
 ## Réservation, sortie et CUMP
 
@@ -42,11 +42,12 @@ Devis soumis : durée configurable de 15 jours par défaut, date d'échéance fi
 
 D24 : annulation avant travaux par gérant/réceptionniste, après démarrage gérant seul, interdite après succès/clôture. Interprétation : démarrage = réparation effective, pas diagnostic. Arrêter travaux, tracer motif/date/auteur, libérer réservations non sorties, conserver coûts/accords et préparer montant dû ; aucune restitution implicite. D31 : réceptionniste peut signaler abandon ; gérant décide ; restitution via CU-33 par les deux rôles si conditions remplies.
 
-## Matrice de permissions (D23–D38)
+## Matrice de permissions (D23–D45)
 
 | Permission | Gérant | Réceptionniste | Technicien | Gestionnaire stock | Client |
 |---|:---:|:---:|:---:|:---:|:---:|
 | Gérer utilisateurs internes | ✓ | — | — | — | — |
+| Activer/désactiver comptes clients et internes (D39) | ✓ | — | — | — | — |
 | Gérer tarifs | ✓ | — | — | — | — |
 | Gérer clients et appareils | ✓ | ✓ | — | — | — |
 | Lier un compte à une ancienne fiche | — | — | — | — | — |
@@ -56,6 +57,7 @@ D24 : annulation avant travaux par gérant/réceptionniste, après démarrage g�
 | Affecter technicien (une fois) | ✓ | ✓ | — | — | — |
 | Accepter tarif diagnostic | — | — | — | — | ✓ |
 | Communiquer tarif diagnostic | ✓ | ✓ | — | — | — |
+| Constater fin explicite sans travaux (D40) | ✓ | ✓ | — | — | — |
 | Annuler dossier avant travaux | ✓ | ✓ | — | — | — |
 | Annuler dossier après démarrage | ✓ | — | — | — | — |
 | Signaler abandon | ✓ | ✓ | — | — | — |
@@ -67,6 +69,8 @@ D24 : annulation avant travaux par gérant/réceptionniste, après démarrage g�
 | Demander pièces | — | — | ✓ | — | — |
 | Gérer pièces, stock et demandes | ✓ | — | — | ✓ | — |
 | Enregistrer tests | — | — | ✓ | — | — |
+| Finaliser montant dû | ✓ | ✓ | — | — | — |
+| Rectifier montant finalisé avant tout paiement historique et restitution (D43) | ✓ | — | — | — | — |
 | Enregistrer paiement espèces | ✓ | ✓ | — | — | — |
 | Annuler/rembourser | ✓ | — | — | — | — |
 | Appliquer remise | ✓ | — | — | — | — |

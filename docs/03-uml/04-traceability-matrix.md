@@ -8,7 +8,7 @@
 | --- | --- | --- | --- |
 | EF-01 | Authentification | CU-01 | CA-01 |
 | EF-02 | Autorisation | Contrôle transversal des CU protégés | CA-02 |
-| EF-03 | Utilisateurs | CU-04 | CA-03 |
+| EF-03 | Comptes internes et activation clients | CU-04 | CA-03 |
 | EF-04 | Clients | CU-05 | CA-04 |
 | EF-05 | Appareils | CU-06 | CA-05 |
 | EF-06 | Dossiers | CU-07, CU-08 | CA-06 |
@@ -39,7 +39,7 @@
 | EF-31 | Inscription autonome | CU-02, CU-03 | CA-31 |
 | EF-32 | Diagnostic payant | CU-11, CU-12, CU-13 | CA-32 |
 | EF-33 | Frais d'échec | CU-28 | CA-33 |
-| EF-34 | Montant final dû | CU-29, CU-42 | CA-34 |
+| EF-34 | Finalisation / rectification montant dû | CU-29, CU-42 | CA-34 |
 | EF-35 | Restitution sans réparation | CU-33, CU-42 | CA-35 |
 | EF-36 | Tarifs du diagnostic | CU-10 | CA-36 |
 | EF-37 | Accord diagnostic | CU-11 | CA-37 |

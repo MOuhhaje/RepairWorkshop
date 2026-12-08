@@ -13,7 +13,7 @@ state ENTAMEE
 state SOLDEE_SORTIES
 state SOLDEE_LIBERATION
 state SOLDEE_MIXTE
-[*] --> ACTIVE : T01 / Créer toutes réservations dans transaction ; physique/CUMP inchangés
+[*] --> ACTIVE : T01 / Créer toutes réservations dans transaction ; appliquer durée configurable ; physique/CUMP inchangés
 ACTIVE --> ENTAMEE : T02 sortirOuLibererPartie [sortie effective liée admissible OU libération de non-sorti inutile, 0 < q < restant ; si sortie, réserve valide] / Sortie : diminuer physique et réservé, coût figé ; libération : réservé seul ; tracer
 ENTAMEE : T03 sortirOuLibererPartie [mêmes gardes, 0 < q < restant ; si sortie, réserve valide] / Tracer variation cohérente ; recalculer restant
 ACTIVE --> SOLDEE_SORTIES : T04 sortirTout [remise effective admissible, q = restant ; réserve valide] / Diminuer physique et réservé ; tracer coût historique

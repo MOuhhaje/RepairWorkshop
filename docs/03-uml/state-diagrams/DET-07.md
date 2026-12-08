@@ -39,7 +39,6 @@ Projection financière du dossier et cycle de la situation créée. NON_FINALISE
 | DET-07-T13 | DETTE_ABANDONNEE | DETTE_ABANDONNEE | restituer | mêmes conditions applicables, solde zéro | Restitution distincte, historique de dette préservé | RG48,RG61,RG69 | T64,T65 |
 | DET-07-T14 | REGLE | REGLE | relireOuRejouer | demande identique de finalisation déjà confirmée | Retourner situation existante, pas de duplication | RG77 | T81 |
 | DET-07-T15 | DETTE_ABANDONNEE | DETTE_ABANDONNEE | relireOuRejouer | demande identique de finalisation déjà confirmée | Retourner situation existante, pas de duplication | RG77 | T81 |
-
 | DET-07-T16 | NON_FACTURABLE | A_REGLER | rectifierMontant | gérant actif, motif/preuves, aucun paiement historique ni restitution/clôture, recalcul admissible positif | Même situation ; tracer ancien/nouveau, date/auteur/preuves ; recalculer solde | RG84 | T93,T94,T95,T96 |
 | DET-07-T17 | A_REGLER | NON_FACTURABLE | rectifierMontant | mêmes gardes, montant admissible zéro | Même situation ; tracer rectification ; solde zéro | RG84 | T94,T95,T96 |
 | DET-07-T18 | A_REGLER | A_REGLER | rectifierMontant | mêmes gardes, montant admissible positif | Tracer rectification et recalculer solde | RG84 | T93,T94,T95 |
@@ -56,7 +55,6 @@ Projection financière du dossier et cycle de la situation créée. NON_FINALISE
 | REGLE → second paiement valide | Refus, y compris concurrence. | RG31 | T04,T30 |
 | DETTE_ABANDONNEE → paiement sans dette | Refus ; aucune dette exigible. | RG60,RG69 | T64 |
 | Correction → modification rétroactive du montant final payé ou réouverture dossier | Interdit ; net/solde dérivés seulement. | RG13,RG69,RG77 | T65 |
-
 | Tentative contraire aux règles v0.11 | Refus sans mutation incohérente. D43/RG84 : rectification motivée par gérant, avant tout paiement historique et restitution/clôture, même situation, ancien/nouveau montant, date, auteur et preuves ; recalcul conforme à issue/plafond, concurrence recontrôlée. | RG84 | T93,T94,T95,T96 |
 
 ## Traçabilité

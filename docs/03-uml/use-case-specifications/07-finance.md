@@ -73,7 +73,7 @@
 
 **Tests proposés :** T24, T35, T36, T55, T62, T63, T72, T73.
 
-**Précisions résiduelles :** Effet remises sur diagnostic et précision frais à fixer.
+**Précisions résiduelles :** Effet remises sur diagnostic et précision frais à fixer ; représentation technique de la preuve de rectification et concurrence à définir.
 
 ---
 

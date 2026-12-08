@@ -34,10 +34,10 @@ Correspondances de conception, pas preuve de couverture d’implémentation. Les
 | CU-26 | Intervention, VersionDevis, AffectationTechnicien, MouvementStock, DossierReparation | ServiceIntervention | DA-07 |
 | CU-27 | TestTechnique, Intervention, DossierReparation | ServiceIntervention | DA-07 |
 | CU-28 | FraisReel, Diagnostic, MouvementStock, VersionDevis | ServiceFinance | DA-08 |
-| CU-29 | SituationFinanciere, Diagnostic, FraisReel, VersionDevis, DossierReparation | ServiceFinance | DA-08 |
+| CU-29 | SituationFinanciere, Diagnostic, FraisReel, VersionDevis, DossierReparation, RectificationMontant | ServiceFinance | DA-08 |
 | CU-30 | Paiement, SituationFinanciere | ServiceFinance | DA-08 |
 | CU-31 | CorrectionPaiement, Paiement, SituationFinanciere | ServiceFinance | DA-09 |
-| CU-32 | CorrectionPaiement, Paiement, SituationFinanciere | LectureFinance | DA-09 |
+| CU-32 | CorrectionPaiement, Paiement, SituationFinanciere, RectificationMontant | LectureFinance | DA-09 |
 | CU-33 | Restitution, DossierReparation, SituationFinanciere, TestTechnique, ReservationStock | ServiceCloture | DA-10 |
 | CU-34 | Client, Appareil, DossierReparation, Devis, SituationFinanciere | LectureEspaceClient | — |
 | CU-35 | VersionDevis, LigneDevis, Paiement, CorrectionPaiement | ServiceDocuments (projection) | DA-08 (reçu) |

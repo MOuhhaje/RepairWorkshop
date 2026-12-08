@@ -84,14 +84,14 @@
 | Acteurs | Client inscrit |
 | Priorité | M |
 | Déclencheur | Ouverture du lien de confirmation. |
-| Préconditions | Compte existant ; lien authentique, lié au compte, temporaire et non utilisé. Conditions communes applicables. |
+| Préconditions | Compte existant actif ; lien authentique, lié au compte, temporaire et non utilisé. Conditions communes applicables. |
 | EF | EF-31 |
 | CA | CA-31 |
 
 **Scénario nominal**
 
 1. Client ouvre le lien.
-2. Système contrôle identité du lien, échéance et association.
+2. Système contrôle identité du lien, échéance, association et activité du compte.
 3. Système enregistre la vérification.
 4. Système invalide l'usage du lien et confirme.
 

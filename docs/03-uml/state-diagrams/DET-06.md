@@ -24,7 +24,7 @@ Une réservation par référence créée dans un lot atomique complet. États d�
 
 | ID | Source | Destination | Événement | Garde | Action | RG | Tests existants |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| DET-06-T01 | I | ACTIVE | reserverLotComplet | version en vigueur acceptée, tous besoins restants disponibles, quantité > 0, lot sans doublon | Créer toutes réservations dans transaction ; physique/CUMP inchangés | RG21,RG22,RG42,RG50,RG68 | T27,T29,T50 |
+| DET-06-T01 | I | ACTIVE | reserverLotComplet | version en vigueur acceptée, tous besoins restants disponibles, quantité > 0, lot sans doublon | Créer toutes réservations dans transaction ; appliquer durée configurable ; physique/CUMP inchangés | RG21,RG22,RG42,RG50,RG68 | T27,T29,T50 |
 | DET-06-T02 | ACTIVE | ENTAMEE | sortirOuLibererPartie | sortie effective liée admissible OU libération de non-sorti inutile, 0 < q < restant ; si sortie, réserve valide | Sortie : diminuer physique et réservé, coût figé ; libération : réservé seul ; tracer | RG21,RG22,RG23,RG51,RG53,RG85 | T13,T41,T51,T97,T98 |
 | DET-06-T03 | ENTAMEE | ENTAMEE | sortirOuLibererPartie | mêmes gardes, 0 < q < restant ; si sortie, réserve valide | Tracer variation cohérente ; recalculer restant | RG21,RG22,RG23,RG51,RG85 | T13,T41,T51,T97,T98 |
 | DET-06-T04 | ACTIVE | SOLDEE_SORTIES | sortirTout | remise effective admissible, q = restant ; réserve valide | Diminuer physique et réservé ; tracer coût historique | RG22,RG23,RG42,RG53,RG85 | T13,T51,T97,T98 |
@@ -46,7 +46,6 @@ Une réservation par référence créée dans un lot atomique complet. États d�
 | SOLDEE_* → ACTIVE par retour | Interdit ; nouvelle réserve éventuelle via lot distinct autorisé. | RG52,RG68 | T42,T66 |
 | Perte après sortie → second décrément physique | Interdit ; lien obligatoire, cumul borné. | RG70,RG71 | T66,T67 |
 | Réservation → variation CUMP ou physique | Interdit ; seuls mouvements physiques appropriés agissent. | RG42,RG53 | T27,T43 |
-
 | Tentative contraire aux règles v0.11 | Refus sans mutation incohérente. D44/RG85 : durée configurable distincte du devis ; réserve requise non valide interdit sortie/démarrage. Expiration, renouvellement, libération et relance automatique à préciser en phase 4 ; aucune réserve partielle ni perte d'accord. | RG85 | T97,T98 |
 
 ## Traçabilité

@@ -45,7 +45,6 @@ Projection de actif et emailVerifieLe ; rôle unique. Les états CLIENT_* sont d
 | Lien expiré, réutilisé, falsifié, tiers | Refus ; pas de modification de preuve. | RG57 | T46 |
 | Inscription avec rôle interne ou cumul de rôles | Refus ou rôle CLIENT seul ; jamais élévation. | RG02,RG43 | T21,T47 |
 | Nouveau compte → rattacher ancien dossier | Interdit, même coordonnées identiques. | RG44 | T22 |
-
 | Tentative contraire aux règles v0.11 | Refus sans mutation incohérente. D39/RG80 : gérant seul active/désactive comptes clients et internes. Compte inactif ne vérifie pas son e-mail ; réactivation conserve preuve si adresse inchangée. Historique, affectation et dette préservés. | RG80 | T86 |
 
 ## Traçabilité
