@@ -78,17 +78,18 @@ Modèle relationnel MySQL validé (BD-01–BD-12) : 30 tables métier + journal 
 - [MLD](docs/04-architecture/database-design/01-mld.md) · [MPD et dictionnaire](docs/04-architecture/database-design/02-dictionnaire.md)
 - [Décisions BD](docs/04-architecture/database-design/06-arbitrages.md) · [Traçabilité BD](docs/04-architecture/database-design/07-database-traceability.md)
 
-### Phase 5 — UX/UI (proposition v0.3)
+### Phase 5 — UX/UI (proposition v0.4)
 
 - [Index UX/UI](docs/05-ux-ui/README.md)
 - [Architecture de l'information et sitemap](docs/05-ux-ui/01-information-architecture.md)
 - [Parcours utilisateurs](docs/05-ux-ui/02-user-flows.md)
 - [Inventaire des 27 gabarits et composants préliminaires](docs/05-ux-ui/03-screen-inventory.md)
 - [Galerie des 27 wireframes et spécifications](docs/05-ux-ui/wireframes/README.md)
+- [Revue UX v0.15](docs/05-ux-ui/04-ux-validation.md) · [Matrice CU/EF](docs/05-ux-ui/05-traceability-matrix.md) · [États UI et responsive](docs/05-ux-ui/06-ui-states-responsive.md)
 
-Phase 5 lancée en parallèle de 4.4–4.9 ; propositions UX à valider, maquettes finales différées.
+Phase 5 : 27 croquis desktop, revue documentaire v0.15, traçabilité 42 CU/46 EF, exemples mobiles et états UI ; propositions à valider, variantes et maquettes finales différées.
 
-### Identité visuelle — proposition v1.0
+### Identité visuelle — proposition v1.1
 - [Charte graphique RepairFlow](docs/02-design/charte-graphique.md)
 - [Logo horizontal](docs/02-design/assets/logo-horizontal.svg) · [Logotype](docs/02-design/assets/logo-wordmark.svg) · [Symbole](docs/02-design/assets/logo-symbol.svg) · [Version sombre](docs/02-design/assets/logo-dark.svg)
 
@@ -101,7 +102,7 @@ La charte est une proposition à valider. Les maquettes sont différées jusqu'�
 
 ## État du projet
 
-Phases 1 et 2 documentées, référentiel métier v0.11 consolidé : D01–D45, 87 RG, 46 EF, 34 ENF. UML v0.11 : 42 CU, huit diagrammes de cas d'utilisation, 42 spécifications textuelles, dix diagrammes d'activités, huit vues du modèle de classes, quinze diagrammes de séquence et huit diagrammes d'états-transitions. Annulation selon phase, compte vérifié, accord numérique, dernier plafond accepté, réservation complète, dette motivée, sortie présumée consommée, décision abandon gérant. Aucun test exécuté. Phase 4.1 : AT-01–AT-16 validés (v0.12). Phase 4.2 : AG-01–AG-12 validés (v0.13). Phase 4.3 : BD-01–BD-12 validées (v0.14). Phase 4.4 : BK-01–BK-10 et D38-A–F validés (v0.15). Prochaine étape technique : phase 4.5 — API REST ; phase 5 UX/UI lancée avec les propositions 5.1–5.3 et 27/27 premiers croquis desktop. Aucun développement, migration, installation ou test effectué. D39–D45 validées ; D38-A–F résolvent les arbitrages validés ; D45 préserve les modalités résiduelles, D44 prévoit durée configurable et relance automatique à préciser. O10 partiellement résolu par AT-01–AT-16, AG-01–AG-12, BD-01–BD-12 et BK-01–BK-10 ; O11–O12 et précisions résiduelles ouvertes.
+Phases 1 et 2 documentées, référentiel métier v0.11 consolidé : D01–D45, 87 RG, 46 EF, 34 ENF. UML v0.11 : 42 CU, huit diagrammes de cas d'utilisation, 42 spécifications textuelles, dix diagrammes d'activités, huit vues du modèle de classes, quinze diagrammes de séquence et huit diagrammes d'états-transitions. Annulation selon phase, compte vérifié, accord numérique, dernier plafond accepté, réservation complète, dette motivée, sortie présumée consommée, décision abandon gérant. Aucun test exécuté. Phase 4.1 : AT-01–AT-16 validés (v0.12). Phase 4.2 : AG-01–AG-12 validés (v0.13). Phase 4.3 : BD-01–BD-12 validées (v0.14). Phase 4.4 : BK-01–BK-10 et D38-A–F validés (v0.15). Prochaine étape technique : phase 4.5 — API REST ; phase 5 UX/UI lancée avec les propositions 5.1–5.3 et 27/27 premiers croquis desktop et revue UX documentaire v0.4. Aucun développement, migration, installation ou test effectué. D39–D45 validées ; D38-A–F résolvent les arbitrages validés ; D45 préserve les modalités résiduelles, D44 prévoit durée configurable et relance automatique à préciser. O10 partiellement résolu par AT-01–AT-16, AG-01–AG-12, BD-01–BD-12 et BK-01–BK-10 ; O11–O12 et précisions résiduelles ouvertes.
 
 ## Organisation
 
