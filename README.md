@@ -57,8 +57,6 @@ La charte est une proposition à valider. Les maquettes sont différées jusqu'�
 
 Phases 1 et 2 documentées, référentiel métier v0.7 consolidé : D01–D31, 72 RG, 46 EF, 34 ENF. UML v0.8 : 42 CU, huit diagrammes de cas d'utilisation, 42 spécifications textuelles et dix diagrammes d'activités. Annulation selon phase, compte vérifié, accord numérique, dernier plafond accepté, réservation complète, dette motivée, sortie présumée consommée, décision abandon gérant. Aucun test exécuté. Prochaine étape : diagramme de classes métier. O10–O12 et précisions résiduelles ouvertes.
 
-Le travail individuel souhaité reste soumis à l’autorisation du formateur.
-
 ## Organisation
 
 Conserver les instantanés de découverte et maintenir le référentiel d'exigences courant ; synchroniser le document de conception Word et Markdown lors de sa prochaine révision. Consigner les modifications dans CHANGELOG.md. Le README de livraison sera complété avec captures, installation, comptes de test, fonctionnalités réalisées/non réalisées, bugs connus, architecture et répartition du travail.
