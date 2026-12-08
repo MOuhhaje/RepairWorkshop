@@ -1,6 +1,6 @@
-# Contraintes techniques et académiques — v0.7
+# Contraintes techniques et académiques — v0.12 (CT inchangées)
 
-Source : cahier des charges OFPPT M204/C12, sections 2 à 6. D14 fixe le choix parmi MockAPI et Laravel. Les versions de Laravel/PHP, la base de données, l'authentification et l'hébergement seront décidés en architecture.
+Source : cahier des charges OFPPT M204/C12, sections 2 à 6. D14 fixe le choix parmi MockAPI et Laravel. La phase 4.1 valide les [AT-01–AT-16](../04-architecture/01-technology-decisions.md), dont Laravel 13, PHP 8.5, MySQL 8.4 LTS et Sanctum SPA. Le fournisseur d'hébergement et les détails restent ouverts.
 
 | ID | Contrainte | Vérification |
 | --- | --- | --- |
@@ -30,3 +30,7 @@ Source : cahier des charges OFPPT M204/C12, sections 2 à 6. D14 fixe le choix p
 | CT-24 | Équipe et avancement | Binôme, trinôme sur dérogation ; travail individuel non autorisé à ce stade. Séance : document, app connectée, CRUD, Redux DevTools, commits des membres. |
 | CT-25 | Soutenance | 15 minutes max : 2 problème, 6 démonstration, 2 bilan, 5 questions ; deux rôles, CRUD, refus, filtres URL copiée, KPI vérifié, serveur arrêté, F5 en ligne et time travel Redux ; chaque membre explique le code. |
 | CT-26 | Bilan | Comptes composants/slices/thunks/sélecteurs/tests, longueur max, commits par personne, temps estimé, tâches difficiles/faciles, réflexion de 15 lignes ; code et URL déployée. |
+
+## Traçabilité des choix validés
+
+Voir [CT-01–CT-26 ↔ AT](../04-architecture/03-technology-traceability.md). Les obligations académiques ne sont ni réduites ni réputées satisfaites par la sélection technologique. Aucune implémentation ni test exécuté.

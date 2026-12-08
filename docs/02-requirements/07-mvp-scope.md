@@ -30,14 +30,14 @@ O01–O09 validés sous D15–D23 ; UML-O01–O08 validés sous D24–D31 ; CL-O
 
 | ID | Reste à traiter | Phase |
 |---|---|---|
-| O10 | SGBD, versions, auth Laravel, hébergement, pagination/sélecteurs et mécanismes transactionnels. | Architecture |
+| O10 | Partiellement résolu : branches, MySQL 8.4 LTS, Sanctum SPA, domaine commun et outils validés sous AT-01–AT-16 ; hébergeur, pagination/sélecteurs et mécanismes transactionnels ouverts. | Architecture |
 | O11 | Taille MVP, répartition, planning et autorisation de travail individuel par formateur. | Planification |
 | O12 | Seuils performance, conservation des données, périodes KPI et environnement de test. | Architecture/qualité |
 
-### Précisions résiduelles (ne rouvrent pas D24–D38)
+### Précisions résiduelles (ne rouvrent pas D01–D45)
 
 - Tarifs réels, catégories exactes de frais, convention de main-d'œuvre et effet des remises sur le diagnostic ; plafond dernier accepté fixé par D27.
-- Précision interne CUMP/arrondis, durée de réservation, reprise de réservation par personnel, modalités de retour réel et motif de perte ; D28 et D30 sont fixées.
+- Précision interne CUMP/arrondis, durée configurable de réservation, expiration/renouvellement et relance automatique D44 (modalités ouvertes), modalités de retour réel et motif de perte ; D28 et D30 sont fixées.
 - Motifs/justificatifs précis des corrections et abandon de dette, preuve remise espèces, audit ; D29 impose décision explicite sans réouverture technique.
 - Instant serveur/fuseau, durée du lien e-mail, format/version de preuve numérique, accès documentaire détaillé, traitement d'un abandon sans restitution ; aucun acte de disposition automatique.
 - Conformité fiscale et droit de rétention non établis : politique de simulation académique, pas validation juridique.
@@ -48,7 +48,7 @@ Conserver R01–R08. Risques spécifiques : surréservation, coûts historiques 
 
 ## Statut
 
-Référentiel consolidé v0.11 ; modèle de classes v0.11 ; séquences à faire. Aucun test exécuté, aucune fonctionnalité implémentée. Word/Markdown v0.2 historiques.
+Référentiel métier v0.11 ; UML documenté et publié (séquences et états-transitions inclus) ; choix technologiques v0.12 validés, phase 4.2 à concevoir. Aucun test exécuté, aucune fonctionnalité implémentée. Word/Markdown v0.2 historiques.
 
 
 ## Compléments D39–D45 (normatifs)
@@ -62,3 +62,7 @@ Référentiel consolidé v0.11 ; modèle de classes v0.11 ; séquences à faire.
 - **D45** : ET-O07 — Reporter les choix techniques en phase 4 et maintenir explicitement ouverts les détails métier/opérationnels non résolus.
 
 D44 : durée configurable distincte de validité du devis. Une réservation non valide ne peut autoriser une sortie ; expiration, libération, renouvellement, traitement des travaux en cours, valeur par défaut et déclencheur de relance automatique à arbitrer en phase 4. Aucune perte d'accord ni double sortie, réservation complète seulement. D43 ne remplace pas CorrectionPaiement ; preuve historique distincte. D40 est une étape de fin explicite dans le parcours de CU-29, distincte de CU-42 et CU-33. D45 conserve D38, O10–O12, catalogue des tests par catégorie, délais d'abandon, droits de lecture détaillés, protection dernier gérant, changement d'adresse et rapprochement physique ouverts.
+
+## Architecture v0.12
+
+[Registre AT-01–AT-16](../04-architecture/01-technology-decisions.md) · [Arbitrages ouverts](../04-architecture/04-open-architecture-decisions.md). Aucun périmètre métier modifié.

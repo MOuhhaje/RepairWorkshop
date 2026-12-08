@@ -278,3 +278,7 @@ Couverture documentaire ; tests proposés, non exécutés. Les tests non nommés
 | CT-24 | Binôme, trinôme sur dérogation ; travail individuel non autorisé à ce stade. Séance : document, app connectée, CRUD, Redux DevTools, commits des membres. |
 | CT-25 | 15 minutes max : 2 problème, 6 démonstration, 2 bilan, 5 questions ; deux rôles, CRUD, refus, filtres URL copiée, KPI vérifié, serveur arrêté, F5 en ligne et time travel Redux ; chaque membre explique le code. |
 | CT-26 | Comptes composants/slices/thunks/sélecteurs/tests, longueur max, commits par personne, temps estimé, tâches difficiles/faciles, réflexion de 15 lignes ; code et URL déployée. |
+
+## Choix technologiques v0.12
+
+[AT-01–AT-16 ↔ D/RG/EF/ENF/CT/tests et CT-01–26](../04-architecture/03-technology-traceability.md). Liaisons de contribution documentaire ; aucune exigence ni aucun scénario métier ajouté/modifié. Les 87 RG restent reliées aux EF ; les preuves de réalisation restent à produire.

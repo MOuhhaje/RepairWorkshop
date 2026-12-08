@@ -23,7 +23,7 @@ Référentiel courant [v0.11](../02-requirements/00-decisions-regles-metier.md),
 - [Traçabilité des états](state-diagrams/01-traceability-matrix.md)
 - [Invariants et arbitrages](state-diagrams/02-invariants-et-arbitrages.md)
 
-11/11 livrables UML documentés : frontière, contexte, acteurs, catalogue, traçabilité, cas d'utilisation, spécifications textuelles, activités, classes séquences et états-transitions. Prochaine phase : architecture technique. Les 20 AUX sont des choix de modélisation. Sources PlantUML non exécutées ; SVG de cas d'utilisation reconstruits ; SVG d'activités actualisés sur géométries d'origine ; vues de classes publiées. Les points UML et CL-O sont arbitrés selon D24–D38, avec détails techniques et conventions résiduelles signalés. O10–O12 inchangés ; Word/Markdown v0.2 historiques.
+11/11 livrables UML documentés : frontière, contexte, acteurs, catalogue, traçabilité, cas d'utilisation, spécifications textuelles, activités, classes séquences et états-transitions. Phase 4.1 validée en v0.12 ; prochaine étape : architecture globale (4.2). Les 20 AUX sont des choix de modélisation. Sources PlantUML non exécutées ; SVG de cas d'utilisation reconstruits ; SVG d'activités actualisés sur géométries d'origine ; vues de classes publiées. Les points UML et CL-O sont arbitrés selon D24–D38, avec détails techniques et conventions résiduelles signalés. O10 partiellement résolu par AT-01–AT-16 ; O11–O12 ouverts ; Word/Markdown v0.2 historiques.
 
 D38 valide le report des détails tarifaires ; les 30 classes, 64 associations et 17 énumérations sont des choix de conception. Les sources PlantUML ne sont pas compilées. Aucun test exécuté.
 
@@ -31,3 +31,5 @@ Phase 3.6 : 15 diagrammes, 22 frontières logiques transactionnelles proposées,
 
 
 Phase 3.7 : 8 DET, 47 états/projections et 113 transitions/événements. D39–D45 validées, 87 RG et 100 tests proposés. RectificationMontant est un choix de modélisation pour D43. Les sources et fiches prévalent ; SVG adaptés avec panneaux de compléments, pas de compilation PlantUML. Les modalités D44, D38, D45 et O10–O12 restent ouvertes. Aucun test applicatif ni migration.
+
+[Architecture v0.12](../04-architecture/README.md) · [Traçabilité technique et UML](../04-architecture/03-technology-traceability.md). Modèles métier v0.11 conservés, aucun schéma SQL ni code créé.

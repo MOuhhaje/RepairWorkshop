@@ -52,6 +52,16 @@ Les décisions et règles actualisées sont dans la phase 2 v0.11.
 - [Traçabilité des états et invariants](docs/03-uml/state-diagrams/01-traceability-matrix.md)
 - [Arbitrages techniques et opérationnels](docs/03-uml/state-diagrams/02-invariants-et-arbitrages.md)
 
+### Phase 4 — Architecture technique (v0.12)
+
+- [Index de la phase 4](docs/04-architecture/README.md)
+- [AT-01–AT-16 : choix technologiques validés](docs/04-architecture/01-technology-decisions.md)
+- [Implications MySQL 8.4 LTS](docs/04-architecture/02-mysql-design-implications.md)
+- [Traçabilité technologique](docs/04-architecture/03-technology-traceability.md)
+- [Arbitrages ouverts et feuille de route](docs/04-architecture/04-open-architecture-decisions.md)
+
+Stack validée : Laravel 13 / PHP 8.5, React 19.2 / TypeScript 6 strict, Redux Toolkit 2 / React Redux 9 / createAsyncThunk, React Router 6.30, Bootstrap 5.3 / React Bootstrap 2, MySQL 8.4 LTS, Node 24 LTS / npm 11, Vite 8, Axios 1, Sanctum SPA sessions/cookies, Scheduler / Database Queue / Mailpit, PHPUnit / Vitest / React Testing Library puis Playwright, Docker Compose, domaine commun SPA/API (fournisseur ouvert).
+
 ### Identité visuelle — proposition v1.0
 - [Charte graphique RepairFlow](docs/02-design/charte-graphique.md)
 - [Logo horizontal](docs/02-design/assets/logo-horizontal.svg) · [Logotype](docs/02-design/assets/logo-wordmark.svg) · [Symbole](docs/02-design/assets/logo-symbol.svg) · [Version sombre](docs/02-design/assets/logo-dark.svg)
@@ -65,7 +75,7 @@ La charte est une proposition à valider. Les maquettes sont différées jusqu'�
 
 ## État du projet
 
-Phases 1 et 2 documentées, référentiel métier v0.11 consolidé : D01–D45, 87 RG, 46 EF, 34 ENF. UML v0.11 : 42 CU, huit diagrammes de cas d'utilisation, 42 spécifications textuelles, dix diagrammes d'activités, huit vues du modèle de classes, quinze diagrammes de séquence et huit diagrammes d'états-transitions. Annulation selon phase, compte vérifié, accord numérique, dernier plafond accepté, réservation complète, dette motivée, sortie présumée consommée, décision abandon gérant. Aucun test exécuté. Prochaine étape : phase 4 — architecture technique. D39–D45 validées ; D38 et D45 reportent les détails, D44 prévoit durée configurable et relance automatique à préciser. O10–O12 et précisions résiduelles ouvertes.
+Phases 1 et 2 documentées, référentiel métier v0.11 consolidé : D01–D45, 87 RG, 46 EF, 34 ENF. UML v0.11 : 42 CU, huit diagrammes de cas d'utilisation, 42 spécifications textuelles, dix diagrammes d'activités, huit vues du modèle de classes, quinze diagrammes de séquence et huit diagrammes d'états-transitions. Annulation selon phase, compte vérifié, accord numérique, dernier plafond accepté, réservation complète, dette motivée, sortie présumée consommée, décision abandon gérant. Aucun test exécuté. Phase 4.1 : AT-01–AT-16 validés, version documentaire v0.12. Prochaine étape : phase 4.2 — architecture globale. Aucun développement, migration, installation ou test effectué. D39–D45 validées ; D38 et D45 reportent les détails, D44 prévoit durée configurable et relance automatique à préciser. O10 partiellement résolu par AT-01–AT-16 ; O11–O12 et précisions résiduelles ouvertes.
 
 ## Organisation
 

@@ -62,4 +62,8 @@ Fin explicite D40 synchronise DET-02/03/04/05/06. Rectification D43 synchronise 
 
 ## Arbitrages ouverts
 
-D38/D45/O10–O12 : CUMP, arrondis, remises, barèmes, SGBD/API/auth, verrous, idempotence, preuve, rapprochement physique, protection dernier gérant, changement d'adresse/renvoi, durée et point de départ réservations, expiration/renouvellement/libération/relance automatique, catalogue de tests par catégorie, abandon exceptionnel, droits de lecture, planification et qualité. Aucun test exécuté.
+D38/D45/O10–O12 : CUMP, arrondis, remises, barèmes, SGBD MySQL 8.4 LTS et mode Sanctum SPA validés ; contrats API, détails auth, verrous, idempotence, preuve, rapprochement physique, protection dernier gérant, changement d'adresse/renvoi, durée et point de départ réservations, expiration/renouvellement/libération/relance automatique, catalogue de tests par catégorie, abandon exceptionnel, droits de lecture, planification et qualité. Aucun test exécuté.
+
+## Suite architecture v0.12
+
+[AT-01–AT-16](../../04-architecture/01-technology-decisions.md) · [Implications MySQL](../../04-architecture/02-mysql-design-implications.md) · [Arbitrages résiduels](../../04-architecture/04-open-architecture-decisions.md). Les invariants sont inchangés, les modalités de transactions et de relance D44 restent ouvertes.

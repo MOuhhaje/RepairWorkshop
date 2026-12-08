@@ -141,3 +141,7 @@ D32–D38 : catalogue CU-01–42 et EF-01–46 inchangés en identifiants ; affe
 | D43 | RG84 | CU-29–33 | EF-21, EF-23, EF-34, EF-35, EF-43 | CA-21, CA-23, CA-34, CA-35, CA-43 | T93–96 |
 | D44 | RG85, RG86 | CU-21, CU-22, CU-24, CU-26, CU-27 | EF-14, EF-16, EF-18, EF-19, EF-23, EF-38, EF-39 | CA-14, CA-16, CA-18, CA-19, CA-23, CA-38, CA-39 | T97–99 |
 | D45 | RG87 | CU-19, CU-24, CU-29 | EF-34, EF-40, EF-42 | CA-34, CA-40, CA-42 | T100 |
+
+## Traçabilité vers l'architecture v0.12
+
+Voir [AT ↔ D/RG/EF/ENF/CT/tests et liens UML](../04-architecture/03-technology-traceability.md). AT-08 MySQL 8.4 LTS : aucune syntaxe d'index partiel PostgreSQL ne doit être reprise ; conception en 4.3. Les CU et modèles restent inchangés.

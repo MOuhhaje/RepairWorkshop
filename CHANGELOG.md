@@ -7,6 +7,14 @@
 - Correspondance visuelle avec les statuts métier proposés, sans changement des décisions D01–D06.
 - Maquettes différées jusqu'à la finalisation de la conception ; aucune fonctionnalité développée.
 
+## 0.12 — 2026-12-08
+
+- Phase 4.1 : AT-01–AT-16 explicitement validés ; Laravel 13/PHP 8.5, React 19.2/TS 6 strict, Redux Toolkit 2/React Redux 9/thunks, Router 6.30, Bootstrap 5.3/React Bootstrap 2, MySQL 8.4 LTS, Node 24/npm 11, Vite 8, Axios, Sanctum SPA, Scheduler/Database Queue/Mailpit, PHPUnit/Vitest/RTL puis Playwright, Docker Compose, domaine commun SPA/API.
+- MySQL 8.4 LTS retenu à la place de PostgreSQL proposé ; contraintes d'unicité conditionnelle et transactions à concevoir pour MySQL, aucun DDL validé.
+- Publication de cinq documents dans docs/04-architecture (index, registre AT, implications MySQL, traçabilité, arbitrages ouverts) ; actualisation des index et matrices.
+- O10 partiellement résolu ; D38/D44/D45, O11–O12, fournisseur, versions correctives et détails métier/techniques ouverts. Harmonisation des mentions historiques de séquences et relances.
+- Référentiel métier v0.11 inchangé : D01–D45, 87 RG, 46 EF, 34 ENF, 26 CT, 46 CA, 100 tests proposés, 42 CU. Aucun code, migration, installation, build ni test. Prochaine étape 4.2.
+
 ## 0.11 — 2026-12-08
 
 - D39–D45 validées ; RG80–87, 46 EF / 34 ENF / 46 CA actualisés, T86–100 ajoutés (100 scénarios proposés, aucun exécuté).
