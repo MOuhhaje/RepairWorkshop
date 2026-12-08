@@ -84,7 +84,6 @@ Correspondances de conception, pas preuve de couverture d’implémentation. Les
 | D29 | CorrectionPaiement, SituationFinanciere, Paiement, Restitution |
 | D30 | MouvementStock (consommation dérivée), FraisReel |
 | D31 | Abandon, Restitution, Utilisateur |
-
 | D32 | Diagnostic, AccordDiagnostic ; CI-04 |
 | D33 | AffectationTechnicien, Utilisateur ; CI-02 |
 | D34 | Devis, VersionDevis, DecisionDevis ; CI-05/06 |

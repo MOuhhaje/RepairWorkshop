@@ -16,6 +16,6 @@ Référentiel courant [v0.9](../02-requirements/00-decisions-regles-metier.md), 
 - [Modèle de classes métier, vues, dictionnaire et contraintes](class-diagrams/README.md)
 - [Traçabilité des classes](class-diagrams/04-traceabilite.md)
 
-9/11 livrables UML documentés : frontière, contexte, acteurs, catalogue, traçabilité, cas d'utilisation, spécifications textuelles activités et classes. Restent séquences et états-transitions. Les 20 AUX sont des choix de modélisation. Sources PlantUML non exécutées ; SVG de cas d'utilisation reconstruits ; SVG d'activités actualisés sur géométries d'origine ; vues de classes publiées. Les points UML et CL-O sont arbitrés selon D24–D38, avec détails techniques et conventions résiduelles signalés. O10–O12 inchangés ; Word/Markdown v0.2 historiques.
+9/11 livrables UML documentés : frontière, contexte, acteurs, catalogue, traçabilité, cas d'utilisation, spécifications textuelles, activités et classes. Restent séquences et états-transitions. Les 20 AUX sont des choix de modélisation. Sources PlantUML non exécutées ; SVG de cas d'utilisation reconstruits ; SVG d'activités actualisés sur géométries d'origine ; vues de classes publiées. Les points UML et CL-O sont arbitrés selon D24–D38, avec détails techniques et conventions résiduelles signalés. O10–O12 inchangés ; Word/Markdown v0.2 historiques.
 
 D38 valide le report des détails tarifaires ; les 29 classes, 62 associations et 17 énumérations sont des choix de conception. Les sources PlantUML ne sont pas compilées. Aucun test exécuté.

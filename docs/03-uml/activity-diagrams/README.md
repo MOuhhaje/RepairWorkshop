@@ -1,4 +1,4 @@
-# RepairWorkshop — Phase 3.4 : diagrammes d'activités (v0.8)
+# RepairWorkshop — Phase 3.4 : diagrammes d'activités (v0.9)
 
 Base : [référentiel v0.9](../../02-requirements/00-decisions-regles-metier.md), D01–D38, 79 RG, 42 CU. Les dix workflows couvrent les processus principaux ; les CRUD, consultations, statistiques, notifications et export restent décrits dans les fiches textuelles. Ils ne sont pas tous modélisés dans un DA autonome.
 
@@ -114,7 +114,7 @@ Trois entrées métier indépendantes : annuler, signaler/décider abandon, rest
 - D29 : correction d'erreur et remboursement distincts ; motif et dette explicites. Réconciliation après échec d'écriture d'une remise physique à définir en architecture, sans double remise.
 - D30 : aucune action de consommation séparée ; sortie moins retours/pertes ; perte déjà sortie ne diminue pas à nouveau le physique.
 - D31 : le gérant seul décide de l'abandon ; le réceptionniste peut signaler et restituer sous conditions.
-- Les étapes de contrôle/confirmation, le choix des partitions et les branchements de reprise sont des choix de modélisation. Pas de changement D01–D31. O10–O12 restent ouverts ; aucun contrôle de conformité juridique/fiscale.
+- Les étapes de contrôle/confirmation, le choix des partitions et les branchements de reprise sont des choix de modélisation. D01–D31 conservées ; compléments D32–D38 validés. O10–O12 restent ouverts ; aucun contrôle de conformité juridique/fiscale.
 ## Consolidation v0.9 — D32 à D38
 
 - DA-02 : D33 : affectation unique, aucun remplacement. D36 : aucune situation financière à l'ouverture.

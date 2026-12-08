@@ -58,7 +58,7 @@ La charte est une proposition à valider. Les maquettes sont différées jusqu'�
 
 ## État du projet
 
-Phases 1 et 2 documentées, référentiel métier v0.9 consolidé : D01–D38, 79 RG, 46 EF, 34 ENF. UML v0.9 : 42 CU, huit diagrammes de cas d'utilisation, 42 spécifications textuelles dix diagrammes d'activités et huit vues du modèle de classes. Annulation selon phase, compte vérifié, accord numérique, dernier plafond accepté, réservation complète, dette motivée, sortie présumée consommée, décision abandon gérant. Aucun test exécuté. Prochaine étape : diagrammes de séquence. D32–D38 validées ; D38 reporte les détails tarifaires. O10–O12 et précisions résiduelles ouvertes.
+Phases 1 et 2 documentées, référentiel métier v0.9 consolidé : D01–D38, 79 RG, 46 EF, 34 ENF. UML v0.9 : 42 CU, huit diagrammes de cas d'utilisation, 42 spécifications textuelles, dix diagrammes d'activités et huit vues du modèle de classes. Annulation selon phase, compte vérifié, accord numérique, dernier plafond accepté, réservation complète, dette motivée, sortie présumée consommée, décision abandon gérant. Aucun test exécuté. Prochaine étape : diagrammes de séquence. D32–D38 validées ; D38 reporte les détails tarifaires. O10–O12 et précisions résiduelles ouvertes.
 
 ## Organisation
 

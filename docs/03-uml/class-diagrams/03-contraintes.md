@@ -124,7 +124,7 @@ Formules pour situation finalisée, tous les montants non négatifs, `encaisseNe
 
 ## État financier dérivé (proposition)
 
-NON_FINALISE si montantFinal absent ; NON_FACTURABLE si montantFinal = 0 ; DETTE_ABANDONNEE si dette abandonnée intégralement et solde 0 ; REGLE si solde 0 par encaissement valide ; A_REGLER si solde > 0. Les codes et transitions restent à valider en phase états-transitions.
+NON_FINALISE en projection si SituationFinanciere absente (D36) ; NON_FACTURABLE si montantFinal = 0 ; DETTE_ABANDONNEE si dette abandonnée intégralement et solde 0 ; REGLE si solde 0 par encaissement valide ; A_REGLER si solde > 0. Les codes et transitions restent à valider en phase états-transitions.
 
 ## Contraintes transactionnelles
 
