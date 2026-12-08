@@ -1,7 +1,7 @@
 @startuml
 left to right direction
 skinparam shadowing false
-title DFE-03 — Flux Redux / URL et asynchronisme (proposition)
+title DFE-03 — Flux Redux / URL et asynchronisme — v0.17
 component "URL : q / filtres / page" as URL
 component "createSelector : queryArgs" as SEL
 component "createAsyncThunk" as TH
@@ -20,5 +20,5 @@ RED --> STATE : écrit si courant
 STATE --> VIEW : scope exact
 VIEW --> UI : props
 UI --> URL : interaction filtre
-LOCAL --> TH : commande confirmée
+LOCAL --> TH : sans secret
 @enduml

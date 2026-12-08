@@ -28,3 +28,6 @@ Empreinte Git OpenAPI exacte ; 93 operationId uniques, chaque opération associ�
 Contrat source [OpenAPI v0.17](../api-design/openapi.yaml), empreinte Git 2de9b2753f422f16f1e8d3a732a274bc3ab72991. FE-11 ajoute API-E93 au chemin existant, 85 thunks candidats et 8 transports dédiés ; 93 opérations/74 chemins, 118 schémas, 42 CU, 27 MF. FET-11 complété, 16 scénarios conservés. CT-09 et FE-O02–12 non résolus ; maquettes et charte non approuvées.
 
 Le catalogue exclut explicitement API-E09 (CompteInterne contient mot_de_passe) des arguments des thunks ; ceci applique la politique de non-sérialisation des secrets déjà retenue, sans modification OpenAPI.
+
+### Portée des diagrammes consolidés
+DFE-01 à DFE-04 : version v0.17, schémas de conception et non preuve d’implémentation. DFE-03 représente les thunks sans secrets ; les huit transports dédiés décrits dans [04-thunks-api.md](04-thunks-api.md) restent hors de ce flux Redux. DFE-04 représente les commandes via thunk ou adaptateur local selon le contrat ; les règles de purge, de confirmation et de non-rejeu restent identiques. CT-09 reste à confirmer.

@@ -9,7 +9,7 @@
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 149)">
 <title>G</title>
 <polygon fill="white" stroke="transparent" points="-18,18 -18,-149 1089,-149 1089,18 -18,18"/>
-<text text-anchor="middle" x="535.5" y="-115.8" font-family="DejaVu Sans" font-size="14.00">DFE&#45;01 — Architecture feature&#45;based</text>
+<text text-anchor="middle" x="535.5" y="-115.8" font-family="DejaVu Sans" font-size="14.00">DFE&#45;01 — Architecture feature&#45;based — v0.17</text>
 <!-- UI -->
 <g id="node1" class="node">
 <title>UI</title>
@@ -92,7 +92,7 @@
 <g id="node6" class="node">
 <title>API</title>
 <path fill="#eef4f7" stroke="#46657b" d="M1059,-36C1059,-36 970,-36 970,-36 964,-36 958,-30 958,-24 958,-24 958,-12 958,-12 958,-6 964,0 970,0 970,0 1059,0 1059,0 1065,0 1071,-6 1071,-12 1071,-12 1071,-24 1071,-24 1071,-30 1065,-36 1059,-36"/>
-<text text-anchor="middle" x="1014.5" y="-15.2" font-family="DejaVu Sans" font-size="11.00">Laravel API v0.16</text>
+<text text-anchor="middle" x="1014.5" y="-15.2" font-family="DejaVu Sans" font-size="11.00">Laravel API v0.17</text>
 </g>
 <!-- A&#45;&gt;API -->
 <g id="edge7" class="edge">

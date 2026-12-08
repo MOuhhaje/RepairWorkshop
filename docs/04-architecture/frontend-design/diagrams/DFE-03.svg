@@ -9,7 +9,7 @@
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 179)">
 <title>G</title>
 <polygon fill="white" stroke="transparent" points="-18,18 -18,-179 1814,-179 1814,18 -18,18"/>
-<text text-anchor="middle" x="898" y="-145.8" font-family="DejaVu Sans" font-size="14.00">DFE&#45;03 — Flux Redux / URL et asynchronisme</text>
+<text text-anchor="middle" x="898" y="-145.8" font-family="DejaVu Sans" font-size="14.00">DFE&#45;03 — Flux Redux / URL et asynchronisme — v0.17</text>
 <!-- URL -->
 <g id="node1" class="node">
 <title>URL</title>
@@ -132,7 +132,7 @@
 <title>LOCAL&#45;&gt;TH</title>
 <path fill="none" stroke="#566f81" d="M379.67,-107.8C423.77,-102.57 478.48,-96.09 520.9,-91.07"/>
 <polygon fill="#566f81" stroke="#566f81" points="521.34,-94.54 530.86,-89.89 520.51,-87.59 521.34,-94.54"/>
-<text text-anchor="middle" x="457" y="-106.8" font-family="DejaVu Sans" font-size="9.00">commande confirmée</text>
+<text text-anchor="middle" x="457" y="-106.8" font-family="DejaVu Sans" font-size="9.00">sans secret</text>
 </g>
 </g>
 </svg>
