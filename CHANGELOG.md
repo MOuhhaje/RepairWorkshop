@@ -1,5 +1,10 @@
 # Historique des modifications
 
+## UX/UI — proposition v0.1 (2026-12-08)
+
+- Phase 5 UX/UI lancée : architecture de l'information, sitemap, 14 parcours, inventaire de 27 gabarits et composants préliminaires ; propositions à valider.
+- WF-09 : premier croquis basse fidélité SVG du dossier (variante réception), basé sur les dimensions métier v0.11 et les modules v0.14 ; aucune nouvelle permission ni règle métier. Maquettes finales, validation UX et routes/props définitives reportées.
+
 ## Non publié — 2026-12-07
 
 - Ajout de la charte graphique RepairFlow v1.0 (proposition à valider) : palette, typographie Manrope, composants, accessibilité et thèmes.
