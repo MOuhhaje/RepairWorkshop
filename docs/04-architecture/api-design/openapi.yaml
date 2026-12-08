@@ -1,9 +1,9 @@
 openapi: 3.1.2
 info:
   title: RepairWorkshop — API REST
-  version: '0.16'
+  version: '0.17'
   description: Phase 4.5 validée (API-01–API-12). Base v0.15 aed95c3. Routes anglaises kebab-case, propriétés JSON snake_case
-    (vocabulaire métier conservé), aucune implémentation. Preuves, sécurité, idempotence et politiques D44 restent ouvertes.
+    (vocabulaire métier conservé), aucune implémentation. Preuves, sécurité, idempotence et politiques D44 restent ouvertes. Complément FE-11 - API-E93 DELETE conditionnel des pièces.
 servers:
 - url: /
   description: Même origine (AG-07), pas de domaine imposé
@@ -3119,6 +3119,49 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/PiecePatch'
+    delete:
+      operationId: DeleteUnusedPart
+      summary: DeleteUnusedPart
+      description: 'Gérant/gestionnaire stock actifs. CU-23 / FE-11 : uniquement référence sans historique ni dépendance
+        (mouvements, réservations, demandes, lignes de devis, frais ou autres liens), stock physique et réservé nuls.
+        Vérification et suppression atomiques, RESTRICT, aucune cascade ; refus 409 si garde non satisfaite.'
+      x-endpoint-id: API-E93
+      x-cu:
+      - CU-23
+      x-priority: M
+      x-policy-scope: Gérant/gestionnaire stock actifs
+      security:
+      - sessionCookie: []
+        csrfHeader: []
+      responses:
+        '204':
+          description: Aucun corps
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '419':
+          $ref: '#/components/responses/Error419'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+      parameters:
+      - name: part
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/ULID'
   /api/v1/stock-movements:
     post:
       operationId: RecordStockMovement

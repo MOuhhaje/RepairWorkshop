@@ -1,0 +1,24 @@
+@startuml
+left to right direction
+skinparam shadowing false
+title DFE-03 — Flux Redux / URL et asynchronisme (proposition)
+component "URL : q / filtres / page" as URL
+component "createSelector : queryArgs" as SEL
+component "createAsyncThunk" as TH
+component "Axios / API" as AX
+component "createSlice : pending / fulfilled / rejected" as RED
+component "Réponse brute / requestId / epoch" as STATE
+component "createSelector : vue / meta" as VIEW
+component "DataState / Table" as UI
+component "Formulaire et modal local" as LOCAL
+URL --> SEL : critères
+SEL --> TH : args
+TH --> AX : requête
+TH --> RED : pending / résultat
+AX --> TH : réponse / Problem
+RED --> STATE : écrit si courant
+STATE --> VIEW : scope exact
+VIEW --> UI : props
+UI --> URL : interaction filtre
+LOCAL --> TH : commande confirmée
+@enduml

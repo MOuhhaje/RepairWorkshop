@@ -1,4 +1,4 @@
-# Conventions et contrats — v0.16
+# Conventions et contrats — v0.17
 
 ## Transport et routes
 API-02 : chemins anglais kebab-case ; variables de chemin anglaises snake_case ; clés JSON et paramètres de requête snake_case du vocabulaire métier v0.15 (français), sans traduction des 17 enums. Les operationId et API-E restent stables.
@@ -19,3 +19,6 @@ Tous comptes actifs ; client non vérifié limité à session/vérification. Pro
 HTML imprimable même origine pour devis soumis et reçus ; marquer historique/remplacé/corrigé ; pas de TVA automatique. HTML échappé et accès contrôlé ; `Cache-Control: no-store` candidat pour données privées. PDF non imposé. Export CSV facultatif G, compatible Excel (alternative XLSX à arbitrer selon CU40), neutralisation formules, taille/format à définir. Notifications facultatives CU39 internes après commit, email de vérification obligatoire distinct. D44 scheduler/job interne, pas de route système publique. Aucun POST de mouvement, paiement, remboursement ou restitution rejoué automatiquement ; en conflit ou résultat réseau incertain, lire état, rapprochement manuel selon 4.8. Idempotency-Key et If-Match étudiés en 4.8, non imposés dans OpenAPI.
 
 Références : [Sanctum 13](https://laravel.com/docs/13.x/sanctum), [OpenAPI 3.1.2](https://spec.openapis.org/oas/3.1.2.html), [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457.html).
+
+## Complément FE-11
+API-E93 DELETE /api/v1/parts/{part} : ULID, session et CSRF, aucun corps ; G/S actifs ; 204 sans corps uniquement si aucun historique ni dépendance et physique/réservé nuls. 409 sinon ; 403 rôle incompatible, 404 absent/confidentiel. Vérification atomique + RESTRICT, aucun effacement en cascade. Aucun replay automatique ; relecture après succès, conflit ou résultat réseau incertain.

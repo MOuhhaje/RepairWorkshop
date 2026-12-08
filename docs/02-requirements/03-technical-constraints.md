@@ -36,3 +36,6 @@ Source : cahier des charges OFPPT M204/C12, sections 2 à 6. D14 fixe le choix p
 Voir [CT-01–CT-26 ↔ AT](../04-architecture/03-technology-traceability.md). Les obligations académiques ne sont ni réduites ni réputées satisfaites par la sélection technologique. Aucune implémentation ni test exécuté.
 
 Architecture globale v0.13 : [AG-01–AG-12 et traçabilité](../04-architecture/09-architecture-traceability.md). Apache/PHP, monorepo, même origine et environnements isolés documentés ; CT-01–CT-26 inchangées. Aucun code ni test exécuté.
+
+## Consolidation frontend v0.17
+[FE-01–12 et CT](../04-architecture/frontend-design/06-traceabilite.md). CT-03 : deux CRUD conditionnels documentés (API-E85 et API-E93) ; preuve applicative attendue. CT-09 : sélecteur de critères URL + filtrage global serveur ; conformité pédagogique à confirmer. CT-15/20/21–26 non réputées satisfaites. Aucun test exécuté.

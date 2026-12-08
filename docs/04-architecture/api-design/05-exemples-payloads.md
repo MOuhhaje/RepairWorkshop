@@ -350,3 +350,11 @@ Données fictives, indépendantes (pas un seul dossier chronologique). Les preuv
 }
 ```
 
+
+## API-E93 — suppression conditionnelle d’une pièce (FE-11)
+
+`DELETE /api/v1/parts/01ARZ3NDEKTSV4RRFFQ69G5FAV` — session G/S active et CSRF, aucun corps. 204 sans corps si admissible. Exemple de refus 409 :
+
+```json
+{"type":"/problems/part-delete-forbidden","title":"Suppression impossible","status":409,"code":"PART_DELETE_FORBIDDEN","detail":"La référence ne peut pas être supprimée : historique, dépendance ou stock non nul.","request_id":"req-exemple-93"}
+```

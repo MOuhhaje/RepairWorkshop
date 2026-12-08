@@ -8,3 +8,6 @@
 
 - Traduction des 74 chemins et paramètres de chemin, comparaison structurelle de chaque opération avec le brouillon après inversion de la traduction et résolution des réponses mutualisées : aucun changement de garde, rôle, schéma ou code HTTP.
 - Les propriétés JSON, query params, codes métier et operationId restent inchangés.
+
+## Contrôle différentiel v0.17
+93 opérations, 74 chemins, 118 schémas, 17 enums ; 1293 références internes résolues. Comparaison structurelle YAML : les 92 opérations précédentes et tous les composants sont identiques ; ajout unique DELETE sur chemin existant. Aucun test HTTP ni validateur OpenAPI spécialisé exécuté.

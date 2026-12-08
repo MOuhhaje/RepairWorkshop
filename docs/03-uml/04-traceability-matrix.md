@@ -161,3 +161,7 @@ Voir [AT ↔ D/RG/EF/ENF/CT/tests et liens UML](../04-architecture/03-technology
 ## Contrat API REST v0.16
 
 [API-01–12 et traçabilité des 92 opérations, 42 CU, EF, TX, permissions et tests](../04-architecture/api-design/04-traceabilite.md). Les 17 énumérations, identifiants, règles métier et priorités sont conservés. Aucun test contractuel HTTP exécuté.
+
+## Architecture frontend v0.17
+
+[FE-01–12, 27 MF, 42 CU, 93 opérations et CT](../04-architecture/frontend-design/06-traceabilite.md). FE-11 ajoute API-E93 ↔ CU-23/EF-17/CA-17/RG05/RG26/CT-03 ; suppression uniquement sans historique ni dépendance et compteurs nuls. Cas serveur à spécifier ; FET-11 candidat. CT-09 et FE-O02–12 ouverts, aucune preuve d’exécution. Les maquettes et autres décisions sont conservées.

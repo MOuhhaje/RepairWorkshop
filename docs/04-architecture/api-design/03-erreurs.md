@@ -22,6 +22,7 @@
 | 409 | TRANSITION_NOT_ALLOWED | État incompatible |
 | 409 | RESERVATION_INVALID | Réserve non valide, D44 |
 | 409 | STOCK_INVARIANT_VIOLATION | Sortie/ajustement impossible |
+| 409 | PART_DELETE_FORBIDDEN | API-E93 : historique, dépendance ou compteurs non nuls ; message sans détail confidentiel |
 | 409 | EXPENSE_NOT_ADMISSIBLE | Frais sans autorisation/justification ou doublon |
 | 409 | ACCEPTED_CAP_EXCEEDED | D27, dépassement bloque |
 | 409 | REQUIRED_TESTS_NOT_PASSED | D44 |

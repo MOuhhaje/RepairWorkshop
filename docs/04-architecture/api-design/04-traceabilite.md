@@ -26,7 +26,7 @@ Source : [catalogue backend v0.15](https://github.com/MOuhhaje/RepairWorkshop/tr
 | CU-20 | Stock | RequestParts | API-E44, API-E45 | — | EF-19 | T27,T78 | M |
 | CU-21 | Stock | ReserveRemainingParts / RetryReservations | API-E46, API-E47, API-E48 | TX11 | EF-19/38 | T29,T50,T98 | M |
 | CU-22 | Stock | ReleaseReservations | API-E49 | TX12 ou parent | EF-39 | T49,T57 | M |
-| CU-23 | Stock | ManagePart | API-E50, API-E51, API-E52, API-E53 | — | EF-17 | T41 | M |
+| CU-23 | Stock | ManagePart | API-E50, API-E51, API-E52, API-E53, API-E93 | — | EF-17 | À spécifier (FET-11 UI) | M |
 | CU-24 | Stock | ReceiveParts / IssueParts / ReturnParts / RecordLoss / AdjustStock | API-E54 | TX12 | EF-18/40/46 | T13,T32,T43,T51,T53,T66,T67 | M |
 | CU-25 | Stock/Reporting | ListLowStock | API-E55 | lecture | EF-20 | T18 | S |
 | CU-26 | Interventions | Plan / Start / Suspend / Resume / CompleteIntervention | API-E56, API-E57, API-E58, API-E59, API-E60, API-E61 | TX13/TX14 | EF-14/15/46 | T69,T78,T79,T92,T97 | M |
@@ -103,6 +103,7 @@ Source : [catalogue backend v0.15](https://github.com/MOuhhaje/RepairWorkshop/tr
 | API-E51 | ✓ | — | — | ✓ | — | — | Référence unique ; stock initial serveur zéro. |
 | API-E52 | ✓ | — | — | ✓ | — | — |  |
 | API-E53 | ✓ | — | — | ✓ | — | — | Pas de mutation directe stock/CUMP/référence historique. |
+| API-E93 | ✓ | — | — | ✓ | — | — | Gérant/gestionnaire stock actifs. CU-23 / FE-11 : uniquement référence sans historique ni dépendance (mouvements, réservations, demandes, lignes de devis, frais ou autres liens), stock physique et réservé nuls. Vérification et suppression atomiques, RESTRICT, aucune cascade ; refus 409 si garde non satisfaite. |
 | API-E54 | ✓ | — | — | ✓ | — | — | TX12 ; coûts serveur, quantités, réserve, origine et dossier cohérents. |
 | API-E55 | ✓ | — | — | ✓ | — | — | Seuil disponible candidat ; priorité S. |
 | API-E56 | — | — | ✓ | — | — | — | T affecté. |
@@ -144,3 +145,6 @@ Source : [catalogue backend v0.15](https://github.com/MOuhhaje/RepairWorkshop/tr
 | API-E92 | — | — | — | — | ✓ | — | Accord propre s’il existe, 404 sinon. |
 
 AUTH ne donne aucun accès métier. C_NV limité à vérification. DOC : autres droits fins refusés par défaut jusqu’à arbitrage. G ne signe jamais pour C.
+
+
+FE-11 : API-E93 ↔ CU-23 / EF-17 / CA-17 / RG05, RG26 / CT-03 ; tests serveur à spécifier ; aucun nouveau TX numéroté. Vérification et suppression atomiques, concurrence détaillée en 4.8.

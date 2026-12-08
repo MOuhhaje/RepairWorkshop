@@ -17,3 +17,6 @@
 
 ## Points non résolus
 Sécurité 4.7 (session, cookie, liens, anti-abus, dernier gérant, changement email, preuves et autorisations fines) ; D38 taux chiffrés, source structurée temps/taux, frais avant début, pertes non atelier ; D44 durée/cadence/renouvellement ; 4.8 verrous, idempotence, rapprochement physique, outbox ; O12 KPI/périodes et limites export ; catalogue des tests requis ; autorisation précise des lectures T/stock/documents ; catégorie appareil et gestion de références à arbitrer sans transfert d’historique. Les endpoints de création/édition des catégories ne sont pas imposés : catalogue source CU06 ne définit pas une gestion autonome de catégories. Le renvoi et l’authentification préalable à la vérification sont des propositions de contrat, pas des règles définitivement choisies. Le statut du signalement courant d’abandon et sa cardinalité doivent être précisés si plusieurs signalements existent. Aucun CRUD générique journal, affectation, paiements, accords, tests ou version soumise.
+
+## Complément v0.17 (FE-11)
+API-01–12 inchangées ; API-E93 approuvée comme exception strictement conditionnelle CU23. Aucun autre écart frontend/API résolu. Voir [FE-11](../frontend-design/08-arbitrages.md).

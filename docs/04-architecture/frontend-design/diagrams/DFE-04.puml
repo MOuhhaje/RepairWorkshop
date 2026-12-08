@@ -1,0 +1,28 @@
+@startuml
+left to right direction
+skinparam shadowing false
+title DFE-04 — Session et commandes critiques (proposition)
+component "Bootstrap /me" as BOOT
+component "Session connue" as AUTH
+component "401 / purge / login" as DENY
+component "Guard UI / Policy serveur" as POL
+component "Commande / confirmation locale" as CMD
+component "Pending / verrou UI" as WAIT
+component "Commit confirmé" as OK
+component "Refus / Problem" as ERR
+component "Réseau incertain" as UNK
+component "Relecture autorisée / invalidation" as READ
+component "Rapprochement humain 4.8" as RECON
+BOOT --> AUTH : 200
+BOOT --> DENY : 401
+AUTH --> POL : role / scope
+POL --> CMD : autorisé en UI
+CMD --> WAIT : thunk
+WAIT --> OK : 2xx confirmé
+WAIT --> ERR : refus
+WAIT --> UNK : pas de réponse
+OK --> READ : après commit
+ERR --> READ : 409 si utile
+UNK --> READ : GET seulement
+READ --> RECON : si geste incertain
+@enduml

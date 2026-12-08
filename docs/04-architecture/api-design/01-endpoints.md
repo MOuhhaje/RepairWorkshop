@@ -1,6 +1,6 @@
-# Catalogue des opérations REST — v0.16
+# Catalogue des opérations REST — v0.17
 
-Base [v0.15](https://github.com/MOuhhaje/RepairWorkshop/tree/aed95c372f9faa00f71b47f2feda8e391936a355). Les chemins sont complets, pas de DELETE générique ; exception CU05 pour fiche strictement sans compte, historique ni dépendance. Codes API-E stables dans ce dossier ; priorité CU M/S/C. Les rôles sont des restrictions, jamais une garantie d’autorisation. Les requêtes sans corps ne transmettent aucun attribut autoritaire.
+Base [v0.15](https://github.com/MOuhhaje/RepairWorkshop/tree/aed95c372f9faa00f71b47f2feda8e391936a355). Les chemins sont complets, pas de DELETE générique ; exceptions CU05 pour fiche strictement sans compte, historique ni dépendance et CU23/FE-11 pour pièce inutilisée, sans historique ni dépendance, compteurs nuls. Codes API-E stables dans ce dossier ; priorité CU M/S/C. Les rôles sont des restrictions, jamais une garantie d’autorisation. Les requêtes sans corps ne transmettent aucun attribut autoritaire.
 
 | ID | Méthode | URI | CU | Rôles | Opération | Entrée | Sortie / HTTP | Garde | Priorité |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -57,6 +57,7 @@ Base [v0.15](https://github.com/MOuhhaje/RepairWorkshop/tree/aed95c372f9faa00f71
 | API-E51 | POST | `/api/v1/parts` | 23 | GS | CreatePart | PieceInput | Piece / 201 | Référence unique ; stock initial serveur zéro. | M |
 | API-E52 | GET | `/api/v1/parts/{part}` | 23 | GS | GetPart | — | Piece / 200 |  | M |
 | API-E53 | PATCH | `/api/v1/parts/{part}` | 23 | GS | UpdatePart | PiecePatch | Piece / 200 | Pas de mutation directe stock/CUMP/référence historique. | M |
+| API-E93 | DELETE | `/api/v1/parts/{part}` | 23 | GS | DeleteUnusedPart | — | — / 204 | Gérant/gestionnaire stock actifs. CU-23 / FE-11 : uniquement référence sans historique ni dépendance (mouvements, réservations, demandes, lignes de devis, frais ou autres liens), stock physique et réservé nuls. Vérification et suppression atomiques, RESTRICT, aucune cascade ; refus 409 si garde non satisfaite. | M |
 | API-E54 | POST | `/api/v1/stock-movements` | 24 | GS | RecordStockMovement | MouvementInput | Mouvement / 201 | TX12 ; coûts serveur, quantités, réserve, origine et dossier cohérents. | M |
 | API-E55 | GET | `/api/v1/alerts/low-stock` | 25 | GS | ListLowStock | — | Piece[] / 200 | Seuil disponible candidat ; priorité S. | S |
 | API-E56 | GET | `/api/v1/repair-cases/{repair_case}/interventions` | 26 | T | ListInterventions | — | Intervention[] / 200 | T affecté. | M |

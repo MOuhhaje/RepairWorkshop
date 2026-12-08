@@ -1,0 +1,35 @@
+@startuml
+left to right direction
+skinparam shadowing false
+title DFE-02 — Arbre des routes et guards (proposition)
+component "BrowserRouter / Routes" as R
+component "Public : login/register" as P
+component "Verify-email : client non vérifié" as V
+component "RequireSession" as A
+component "InternalLayout / Outlet" as I
+component "PortalLayout / Outlet" as C
+component "G/R : clients, devices, dossiers" as G
+component "T : my-cases / workspace" as T
+component "G/S : stock" as S
+component "G : dashboard/users/settings" as M
+component "Workspace dossier / Outlet" as W
+component "Diagnostic / devis / interventions / tests" as D
+component "Finance / corrections / restitution / docs" as F
+component "Own cases / consent / decision / docs" as O
+component "403 / 404 path=*" as X
+R --> P : public
+R --> V : session limitée
+R --> A : privé
+R --> X : fallback
+A --> I : interne
+A --> C : client vérifié
+I --> G : roles
+I --> T : roles
+I --> S : roles
+I --> M : roles
+G --> W : caseId
+T --> W : caseId
+W --> D : onglets autorisés
+W --> F : onglets autorisés
+C --> O : propriétaire
+@enduml

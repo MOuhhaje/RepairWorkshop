@@ -25,7 +25,7 @@ Les 42 CU du [catalogue v0.14](https://github.com/MOuhhaje/RepairWorkshop/tree/d
 | CU-20 | Stock + Dossiers | RequestParts | T affecté ; besoin, pas sortie | — | DS-07 | EF-19 | T27,T78 |
 | CU-21 | Stock + Quotes + Dossiers | ReserveRemainingParts / RetryReservations | G/S ou système ; lot complet, accord valide | TX11 | DS-05/07 | EF-19,EF-38 | T29,T50,T98 |
 | CU-22 | Stock + Dossiers | ReleaseReservations | G/S ou système ; restant non sorti, motif | TX12 ou transaction du workflow parent | DS-06/07/12/14 | EF-39 | T49,T57 |
-| CU-23 | Stock | ManagePart | G/S ; référence unique ; historique préservé | — | DS-07 support | EF-17 | T41 |
+| CU-23 | Stock | ManagePart / DeleteUnusedPart | G/S ; référence unique ; suppression uniquement sans historique ni dépendance et compteurs nuls (FE-11/API-E93) | — ; transaction atomique | DS-07 support | EF-17 | À spécifier (T41 concerne libération de réserve) |
 | CU-24 | Stock + Interventions + Dossiers | ReceiveParts / IssueParts / ReturnParts / RecordLoss / AdjustStock | G/S ; gardes par mouvement, coût figé, pas double décrément | TX12 | DS-07 | EF-18,EF-40,EF-46 | T13,T32,T43,T51,T53,T66,T67 |
 | CU-25 | Stock / Reporting | ListLowStock | G/S ; seuil, priorité S | lecture | DS-15 | EF-20 | T18 |
 | CU-26 | Interventions + Quotes + Stock + Dossiers | PlanIntervention / StartIntervention / SuspendIntervention / ResumeIntervention / CompleteIntervention | T affecté ; pas de réouverture terminale, même T, autorisation | TX13,TX14 | DS-08 | EF-14,EF-15,EF-46 | T69,T78,T79,T92,T97 |
@@ -75,3 +75,5 @@ Services de calcul sans I/O si possible ; dépendances via valeurs/DTO. Services
 BK-01–BK-10 et D38-A–F validés. Noms de classes/méthodes et détails non arbitrés restent indicatifs. [Politique tarifaire normative](06-arbitrages-D38.md) prévaut sur les mentions antérieures de report D38. Aucun code ou test exécuté.
 
 StockValuation applique D38-C ; QuoteCalculator la remise fixe hors diagnostic ; ActualExpenseEligibility et FinalAmountCalculator appliquent les frais nets, l'arrondi par poste et le plafond historique, sans troncature automatique. RectifyAmount utilise les mêmes règles et conserve la base avant/après.
+
+FE-11 : Action DeleteUnusedPart candidate, Policy G/S, vérification atomique et RESTRICT ; aucun nouveau TX numéroté. [Contrat](../api-design/01-endpoints.md). Aucun code.

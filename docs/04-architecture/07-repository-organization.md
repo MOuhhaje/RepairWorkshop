@@ -39,7 +39,7 @@ RepairWorkshop/
 │   ├── public/
 │   ├── src/
 │   │   ├── app/{router,store,providers}/
-│   │   ├── features/{auth,users,clients,devices,dossiers,diagnostics,quotes,stock,interventions,finance,settings,dashboard,portal}/
+│   │   ├── features/{auth,users,clients,devices,dossiers,diagnostics,quotes,stock,interventions,finance,settings,dashboard,portal,documents}/
 │   │   ├── shared/{api,components,hooks,layouts,types,utils}/
 │   │   ├── assets/
 │   │   ├── styles/
@@ -58,4 +58,6 @@ RepairWorkshop/
 ├── README.md
 └── CHANGELOG.md
 ```
-Accolades : groupes de sous-dossiers, pas noms littéraux. Un module complexe peut contenir Models, Actions, Services, Contracts, DTOs, Enums, Exceptions selon nécessité ; pas d'abstraction systématique. app assemble, features porte pages/composants/hooks/api/store/types, shared ne dépend pas des features. Exemple dossiers : dossiersSlice.ts, dossiersThunks.ts, dossiersSelectors.ts. Thunks explicites, client Axios central, selectors externes, données filtrées non stockées, URL recherche + deux filtres. KPI/pagination à définir en 4.6. Document académique JS commenté malgré TS strict. Conventions détaillées, lockfiles, branches, CI/CD, secrets et répartition des commits restent ouverts. Aucun fichier exécutable ajouté.
+Accolades : groupes de sous-dossiers, pas noms littéraux. Un module complexe peut contenir Models, Actions, Services, Contracts, DTOs, Enums, Exceptions selon nécessité ; pas d'abstraction systématique. app assemble, features porte pages/composants/hooks/api/store/types, shared ne dépend pas des features. Exemple dossiers : dossiersSlice.ts, dossiersThunks.ts, dossiersSelectors.ts. Thunks explicites, client Axios central, selectors externes, données filtrées non stockées, URL recherche + deux filtres. Pagination API-07, stratégie Redux/URL FE-04–06 et KPI serveur FE-12 validés ; CT-09 et périodes KPI à confirmer. Document académique JS commenté malgré TS strict. Conventions détaillées, lockfiles, branches, CI/CD, secrets et répartition des commits restent ouverts. Aucun fichier exécutable ajouté.
+
+[Architecture frontend validée v0.17](frontend-design/README.md). Arborescence cible, pas de dossier applicatif créé.

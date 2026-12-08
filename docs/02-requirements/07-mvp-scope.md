@@ -30,7 +30,7 @@ O01–O09 validés sous D15–D23 ; UML-O01–O08 validés sous D24–D31 ; CL-O
 
 | ID | Reste à traiter | Phase |
 |---|---|---|
-| O10 | Partiellement résolu : branches, MySQL 8.4 LTS, Sanctum SPA, domaine commun et outils validés sous AT-01–AT-16 ; architecture globale AG-01–AG-12 validée en v0.13 ; modèle relationnel BD-01–BD-12 validé en v0.14 ; API-01–API-12 validées en v0.16 ; hébergeur, configurations Apache/PHP/Compose, sélecteurs frontend et mécanismes transactionnels ouverts. | Architecture |
+| O10 | Partiellement résolu : branches, MySQL 8.4 LTS, Sanctum SPA, domaine commun et outils validés sous AT-01–AT-16 ; architecture globale AG-01–AG-12 validée en v0.13 ; modèle relationnel BD-01–BD-12 validé en v0.14 ; API-01–API-12 validées en v0.16 ; hébergeur, configurations Apache/PHP/Compose, FE-01–12 validées en v0.17 ; conformité CT-09, autres écarts frontend et mécanismes transactionnels ouverts. | Architecture |
 | O11 | Taille MVP, répartition, planning et autorisation de travail individuel par formateur. | Planification |
 | O12 | Seuils performance, conservation des données, périodes KPI et environnement de test. | Architecture/qualité |
 
@@ -48,7 +48,7 @@ Conserver R01–R08. Risques spécifiques : surréservation, coûts historiques 
 
 ## Statut
 
-Référentiel métier v0.11 ; UML documenté et publié (séquences et états-transitions inclus) ; choix technologiques v0.12, architecture globale v0.13 et modèle relationnel v0.14 et architecture backend v0.15 et API REST v0.16 validés, phase 4.6 à concevoir. Aucun test exécuté, aucune fonctionnalité implémentée. Word/Markdown v0.2 historiques.
+Référentiel métier v0.11 ; UML documenté et publié (séquences et états-transitions inclus) ; choix technologiques v0.12, architecture globale v0.13 et modèle relationnel v0.14 et architecture backend v0.15 et API REST v0.16 validés, architecture frontend v0.17 validée, phase 4.7 à concevoir. Aucun test exécuté, aucune fonctionnalité implémentée. Word/Markdown v0.2 historiques.
 
 
 ## Compléments D39–D45 (normatifs)
@@ -73,4 +73,6 @@ D44 : durée configurable distincte de validité du devis. Une réservation non 
 
 [Architecture backend v0.15](../04-architecture/backend-design/README.md).
 
-[Conception API REST v0.16](../04-architecture/api-design/README.md). Périmètre et priorités métier inchangés.
+[Conception API REST v0.17](../04-architecture/api-design/README.md). Périmètre et priorités métier inchangés.
+
+[Conception frontend v0.17](../04-architecture/frontend-design/README.md). Périmètre et priorités inchangés ; seul complément API-E93.
