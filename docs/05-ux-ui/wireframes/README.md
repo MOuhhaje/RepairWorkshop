@@ -168,7 +168,7 @@ Voir [spécification et croquis](WF-09-dossier.md).
 - **Traçabilité :** CU-13,14,17,19,35 / EF-10,11,13,42,28 / CA-10,11,13,42,28.
 - **Acteurs :** Gérant, réceptionniste.
 - **Contenu et actions :** Brouillon de version courante, diagnostic inclus une fois, lignes, total, remise gérant seul, soumission et historique ; impression via WF-27.
-- **Gardes et variantes :** Diagnostic préalable ; contenu commercial figé dès soumission. Révision = nouvelle version du même devis, remplacement atomique et accord renouvelé. Dernier accepté conservé comme plafond. Format de remise et précision D38 ouverts. Réceptionniste sans contrôle remise.
+- **Gardes et variantes :** Diagnostic préalable ; contenu commercial figé dès soumission. Révision = nouvelle version du même devis, remplacement atomique et accord renouvelé. Dernier accepté conservé comme plafond. Remise fixe MAD hors diagnostic (D38-D), précision et arrondi validés D38-A–B ; taux et unités commerciales restent ouverts. Réceptionniste sans contrôle remise.
 
 ### WF-15 — Intervention
 
@@ -195,7 +195,7 @@ Voir [spécification et croquis](WF-09-dossier.md).
 - **Traçabilité :** CU-24,25 / EF-18,40,46,20 / CA-18,40,46,20.
 - **Acteurs :** Gérant, gestionnaire stock.
 - **Contenu et actions :** Quantités physique/réservé/disponible, CUMP, mouvements historiques, formulaire contextuel entrée/sortie/retour/perte/ajustement.
-- **Gardes et variantes :** Sortie liée à réserve valide et intervention autorisée ; retour/perte liée à sortie originale. Retour utilisable réintègre physique ; perte déjà sortie ne décrémente pas une seconde fois. Coût historique immuable, précision D38 ouverte.
+- **Gardes et variantes :** Sortie liée à réserve valide et intervention autorisée ; retour/perte liée à sortie originale. Retour utilisable réintègre physique ; perte déjà sortie ne décrémente pas une seconde fois. Coût historique immuable ; CUMP à six décimales HALF_UP, zéro si physique nul (D38-A–C). Ajustement positif au coût justifié, négatif au coût courant.
 
 ### WF-19 — Demandes et réservations
 
@@ -213,7 +213,7 @@ Voir [spécification et croquis](WF-09-dossier.md).
 - **Traçabilité :** CU-28,29,30 / EF-33,34,21 / CA-33,34,21.
 - **Acteurs :** Gérant, réceptionniste.
 - **Contenu et actions :** État illustré : situation finalisée positive ; base historique, diagnostic et frais admissibles, solde exigible, paiement intégral en espèces. Variante avant finalisation : issue connue, frais justifiés, plafond et action finaliser.
-- **Gardes et variantes :** Avant finalisation, absence de situation ≠ zéro et encaissement interdit. Montant final nul : aucune transaction. Échec/interruption : frais admissibles sous dernier accepté ; diagnostic seul si aucun devis accepté. Pas de paiement partiel, acompte, excédent, en ligne ou double paiement. Recontrôle avant remise puis écriture.
+- **Gardes et variantes :** Avant finalisation, absence de situation ≠ zéro et encaissement interdit. Montant final nul : aucune transaction. Échec/interruption : frais nets sans marge sous dernier accepté, sans seconde remise ; minutes effectives justifiées × taux historique / 60 ; pièces nettes au coût historique ; pertes atelier non facturables. Diagnostic seul si aucun devis accepté. Au-delà du plafond, finalisation bloquée, sans troncature. Base de calcul versionnée D38-F. Pas de paiement partiel, acompte, excédent, en ligne ou double paiement. Recontrôle avant remise puis écriture.
 
 ### WF-21 — Corrections financières
 
@@ -277,6 +277,10 @@ Voir [spécification et croquis](WF-09-dossier.md).
 - **Acteurs :** Client propriétaire ; personnel autorisé.
 - **Contenu et actions :** Liste et aperçu imprimable des devis/versions et reçus historiques, état des corrections, MAD deux décimales.
 - **Gardes et variantes :** Pas de reçu sans encaissement, y compris zéro dû ; document corrigé garde original et état actuel. Droits fins et modèle documentaire ouverts, aucune garantie fiscale.
+
+## Consolidation v0.15
+
+WF-14, WF-18 et WF-20 actualisés pour D38-A–F ; voir [arbitrages validés](../../04-architecture/backend-design/06-arbitrages-D38.md). WF-21 exige aussi la conservation ancienne/nouvelle base détaillée lors d'une rectification. La charte v1.1 distingue les dimensions du dossier. Voir [revue UX](../04-ux-validation.md) pour les écarts et les variantes manquantes.
 
 ## États UI communs (spécification, pas encore planches)
 
