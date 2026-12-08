@@ -37,3 +37,5 @@ Les identifiants FET sont locaux à cette conception, pas de nouveaux T officiel
 | FET-16 | Modal clavier/erreur/confirmation | Focus, aria-live, disabled pending, confirmation non persistée |
 
 6 tests minimum doivent réellement passer (CT-15) ; aucun exécuté. Soutenance : deux rôles, CRUD complet, refus, filtres URL copiée, KPI vérifié, serveur arrêté, F5, Redux DevTools time travel sans rejouer mutations réseau ; données fictives. Ne pas confondre tests mockés UI avec preuve d’intégrité serveur. Les 100 T du référentiel sont inchangés.
+
+Complément FET-05/FET-06 : vérifier l'absence de mots de passe et jetons dans Redux, DevTools, meta.arg et journaux, y compris création de compte interne (API-E09) ; aucune session gérant remplacée. Aucun nouveau numéro FET.

@@ -38,7 +38,7 @@
 ## 0.17 — 2026-12-08
 
 - FE-01–FE-12 validées : feature-based, 13 slices, routes SPA anglaises, guards, cache par requête et projection, thunks/requestId/epoch, sélecteurs et URL, Axios/Sanctum, types depuis OpenAPI, debounce 300 ms, Bootstrap et états UI, 16 scénarios FET ; 27 MF, 42 CU, quatre diagrammes DFE (PlantUML/SVG).
-- FE-11 : ajout unique API-E93 DeleteUnusedPart, DELETE /api/v1/parts/{part} ; G/S actifs, sans historique ni dépendance et compteurs physique/réservé nuls, 204 sinon 409, session/CSRF et RESTRICT, contrôle atomique. 93 opérations, 74 chemins, 118 schémas ; 92 opérations préexistantes et composants inchangés. 86 opérations candidates pour thunks et 7 transports dédiés.
+- FE-11 : ajout unique API-E93 DeleteUnusedPart, DELETE /api/v1/parts/{part} ; G/S actifs, sans historique ni dépendance et compteurs physique/réservé nuls, 204 sinon 409, session/CSRF et RESTRICT, contrôle atomique. 93 opérations, 74 chemins, 118 schémas ; 92 opérations préexistantes et composants inchangés. 85 opérations candidates pour thunks et 8 transports dédiés (création interne avec mot de passe en transport local).
 - FE-O01 résolu contractuellement, preuve CT-03 à produire ; FE-O02–12 dont CT-09, charte, droits fins, preuves, D44, idempotence et O11/O12 restent ouverts. T41 concerne la libération de réserve et non la suppression de pièce ; cas serveur de suppression à spécifier, FET-11 complété sans nouveau numéro T.
 - 125 décisions et compléments validés ; D/D38/AT/AG/BD/BK/API-01–12, MPD, maquettes, exigences et 100 scénarios métier préservés. Aucun code, migration, génération de types, installation ni test exécuté. SVG XML contrôlés ; PlantUML non compilé. Prochaine étape 4.7.
 
