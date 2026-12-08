@@ -1,0 +1,47 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam sequenceMessageAlign center
+hide footbox
+title DS-02 — Réception et affectation unique
+actor "Gérant / Réception" as R
+boundary "Interface" as I
+participant "API" as A
+participant "ServiceRéception" as S
+participant "Dossier / Affectation" as D
+database "Persistance" as P
+R -> I : sélectionner fiche et appareil
+I -> A : ouvrirDossier(client, appareil, motif)
+A -> S : contrôler rôle et ressource
+group TX03 — ouverture
+S -> P : relire propriétaire, compte actif/vérifié, appareil, dossiers actifs
+alt [compte absent/non vérifié ou appareil non admissible ou dossier actif]
+S --> A : refus, aucune ouverture
+else [conditions satisfaites]
+S -> D : ouvrir() et tracer réception
+D -> P : enregistrer dossier et HistoriqueStatut
+note over D,P : Aucune SituationFinanciere à ce stade (D36).
+P --> S : commit ou rollback sur conflit
+S --> A : résultat réel de la transaction
+end
+end
+A --> I : dossier ouvert ou erreur
+opt [dossier ouvert]
+R -> I : choisir technicien actif
+I -> A : affecter(dossier, technicien)
+A -> S : vérifier acteur autorisé
+group TX04 — première affectation
+S -> P : relire dossier, technicien et affectation
+alt [dossier admissible, technicien actif, aucune affectation]
+S -> D : attribuerUneFois()
+D -> P : créer AffectationTechnicien unique
+P --> S : commit ou rollback sur conflit
+else [même technicien déjà affecté]
+S --> A : affectation existante, aucun doublon
+else [autre technicien / état ou rôle invalide]
+S --> A : refus, affectation inchangée
+end
+end
+A --> I : résultat
+end
+@enduml

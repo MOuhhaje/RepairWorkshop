@@ -1,0 +1,52 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam sequenceMessageAlign center
+hide footbox
+title DS-04 — Création et soumission du devis
+actor "Gérant / Réception" as R
+boundary "Interface" as I
+participant "API" as A
+participant "ServiceDevis" as S
+participant "Devis / VersionDevis" as D
+database "Persistance" as P
+R -> I : saisir lignes du devis
+I -> A : enregistrerBrouillon(dossier, lignes, remise)
+A -> S : vérifier droit et dossier
+group TX07 — brouillon
+S -> P : charger diagnostic réalisé, devis logique éventuel, version
+alt [dossier admissible et devis absent ou brouillon modifiable]
+opt [remise demandée]
+S -> S : contrôler rôle gérant et règle autorisée (D38 ouverte)
+end
+S -> D : calculerTotal() avec diagnostic unique
+alt [lignes/remise/total valides]
+S -> D : créer devis et première version si absent, sinon modifier brouillon
+D -> P : conserver un devis logique et numéros uniques
+P --> S : commit ou rollback sur conflit
+else [données invalides ou remise interdite]
+S --> A : refus, aucune écriture
+end
+else [version acceptée / dossier non admissible]
+S --> A : refus ou orienter vers révision DS-06
+end
+end
+A --> I : brouillon ou erreur
+note over R,I : Une soumission ultérieure est une requête indépendante.
+opt [brouillon valide]
+R -> I : soumettre version
+I -> A : soumettre(version)
+A -> S : contrôler autorisation
+group TX08 — soumission
+S -> P : relire état, diagnostic et durée configurée
+alt [version brouillon en vigueur, données valides]
+S -> D : soumettre() et figer échéance serveur (15 j par défaut)
+D -> P : enregistrer version soumise et historique
+P --> S : commit ou rollback
+else [non admissible]
+S --> A : refus
+end
+end
+A --> I : version soumise ou erreur
+end
+@enduml

@@ -27,7 +27,7 @@ Les décisions et règles actualisées sont dans la phase 2 v0.9.
 
 - [Politiques métier et matrice des permissions](docs/02-requirements/08-business-policies.md)
 
-### Phase 3 — Analyse et conception UML (v0.9)
+### Phase 3 — Analyse et conception UML (v0.10)
 
 - [Index UML et hypothèses](docs/03-uml/README.md)
 - [Diagramme de contexte](docs/03-uml/01-system-context.md)
@@ -45,6 +45,9 @@ Les décisions et règles actualisées sont dans la phase 2 v0.9.
 - [Modèle de classes (29 classes, 62 associations, 17 énumérations)](docs/03-uml/class-diagrams/README.md)
 - [Traçabilité du modèle de classes](docs/03-uml/class-diagrams/04-traceabilite.md)
 
+- [Quinze diagrammes de séquence DS-01–DS-15 (SVG et PlantUML)](docs/03-uml/sequence-diagrams/README.md)
+- [Matrice de traçabilité des séquences](docs/03-uml/sequence-diagrams/01-traceability-matrix.md)
+
 ### Identité visuelle — proposition v1.0
 - [Charte graphique RepairFlow](docs/02-design/charte-graphique.md)
 - [Logo horizontal](docs/02-design/assets/logo-horizontal.svg) · [Logotype](docs/02-design/assets/logo-wordmark.svg) · [Symbole](docs/02-design/assets/logo-symbol.svg) · [Version sombre](docs/02-design/assets/logo-dark.svg)
@@ -58,7 +61,7 @@ La charte est une proposition à valider. Les maquettes sont différées jusqu'�
 
 ## État du projet
 
-Phases 1 et 2 documentées, référentiel métier v0.9 consolidé : D01–D38, 79 RG, 46 EF, 34 ENF. UML v0.9 : 42 CU, huit diagrammes de cas d'utilisation, 42 spécifications textuelles, dix diagrammes d'activités et huit vues du modèle de classes. Annulation selon phase, compte vérifié, accord numérique, dernier plafond accepté, réservation complète, dette motivée, sortie présumée consommée, décision abandon gérant. Aucun test exécuté. Prochaine étape : diagrammes de séquence. D32–D38 validées ; D38 reporte les détails tarifaires. O10–O12 et précisions résiduelles ouvertes.
+Phases 1 et 2 documentées, référentiel métier v0.9 consolidé : D01–D38, 79 RG, 46 EF, 34 ENF. UML v0.10 : 42 CU, huit diagrammes de cas d'utilisation, 42 spécifications textuelles, dix diagrammes d'activités, huit vues du modèle de classes et quinze diagrammes de séquence. Annulation selon phase, compte vérifié, accord numérique, dernier plafond accepté, réservation complète, dette motivée, sortie présumée consommée, décision abandon gérant. Aucun test exécuté. Prochaine étape : diagrammes d'états-transitions. D32–D38 validées ; D38 reporte les détails tarifaires. O10–O12 et précisions résiduelles ouvertes.
 
 ## Organisation
 

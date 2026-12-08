@@ -1,0 +1,54 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam sequenceMessageAlign center
+hide footbox
+title DS-11 — Correction financière et remboursement
+actor "Gérant" as G
+actor "Réception" as R
+actor "Client" as C
+boundary "Interface" as I
+participant "API / ServiceFinance" as S
+participant "Paiement / Correction" as D
+database "Persistance" as P
+G -> I : sélectionner paiement et motif de correction
+I -> S : vérifierCorrection(type, motif, décisionDette)
+S -> P : contrôler gérant, original et correction absente
+alt [non autorisé / motif absent / montant non intégral]
+S --> I : refus
+else [correction recevable sous recontrôle]
+alt [ANNULATION_ERREUR : argent jamais reçu]
+S --> I : aucune sortie espèces, dette maintenue
+else [REMBOURSEMENT réel intégral et décision de dette motivée]
+S --> I : confirmer montant intégral et choix de dette motivé
+G -> C : remettre réellement les espèces
+end
+G -> I : confirmer fait réel ou erreur fictive
+I -> S : enregistrerCorrection()
+group TX18 — correction unique
+S -> P : relire original, droits, motif, montant, absence de correction
+alt [erreur fictive admissible]
+S -> D : annulerErreur(), dette maintenue
+D -> P : conserver original et correction liée
+else [remboursement réel intégral admissible]
+S -> D : rembourserIntegralement(), maintien ou abandon intégral motivé
+D -> P : conserver original, correction et décisionDette
+else [conflit / fait non conforme]
+S --> I : refus, rapprocher faits réels si nécessaire
+end
+opt [correction admissible]
+S -> D : recalculer encaissement net et solde sans double déduction
+P --> S : commit ou rollback
+note over D,P : Aucun changement du résultat technique, de la restitution ou de la clôture.
+end
+end
+S --> I : situation confirmée ou erreur
+end
+R -> I : consulter historique financier
+I -> S : lireCorrections()
+S -> P : vérifier lecture autorisée et charger originaux + corrections
+S --> I : historique et dette, lecture seule
+opt [dette toujours exigible]
+ref over I,P : DS-10 : nouveau règlement intégral possible
+end
+@enduml

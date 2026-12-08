@@ -7,6 +7,14 @@
 - Correspondance visuelle avec les statuts métier proposés, sans changement des décisions D01–D06.
 - Maquettes différées jusqu'à la finalisation de la conception ; aucune fonctionnalité développée.
 
+## 0.10 — 2026-12-08
+
+- Publication des quinze diagrammes de séquence DS-01–DS-15 : quinze sources PlantUML et quinze SVG originaux, vérifiés par empreinte Git.
+- Documentation des scénarios, fragments alt/opt/loop/ref, messages synchrones, exceptions et 22 frontières logiques transactionnelles proposées.
+- Matrice de traçabilité DS → CU / DA / D / RG / EF / classes / tests ; 34 CU principaux et 8 de support ou textuels, 42 référencés.
+- Référentiel métier v0.9 inchangé : D01–D38, 79 RG, 46 EF, 34 ENF, 46 CA, 85 scénarios proposés, 29 classes. D38 et O10–O12 restent ouverts.
+- Sources PlantUML non compilées ; SVG produits par un rendu indépendant. Aucun test applicatif exécuté. Prochaine étape : diagrammes d'états-transitions.
+
 ## 0.9 — 2026-12-08
 
 - D32–D38 validées : diagnostic et devis logiques uniques, technicien unique sans réaffectation, interventions multiples même technicien, situation financière créée à finalisation, résultat INTERROMPU, détails tarifaires reportés.

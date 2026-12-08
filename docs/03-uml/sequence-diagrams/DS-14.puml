@@ -1,0 +1,43 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam sequenceMessageAlign center
+hide footbox
+title DS-14 — Restitution et clôture
+actor "Gérant / Réception" as R
+actor "Client" as C
+boundary "Interface" as I
+participant "API / ServiceClôture" as S
+participant "ServiceStock" as K
+database "Persistance" as P
+R -> I : vérifier admissibilité restitution
+I -> S : contrôlerRestitution(dossier)
+S -> P : contrôler accès, lire issue, tests, état, situation et dette
+alt [rôle interdit / issue inconnue / déjà restitué / état interdit / succès sans tests]
+S --> I : refus
+else [situation absente ou dette exigible positive]
+S --> I : refus, orienter finalisation DS-09 ou règlement DS-10
+else [issue connue, conditions remplies et rôle autorisé]
+S --> I : restitution admissible sous recontrôle
+R -> C : remettre effectivement appareil
+R -> I : confirmer remise réelle
+I -> S : enregistrerRestitution()
+group TX22 — clôture et restitution
+S -> P : recontrôler rôle, état, issue, tests si succès, situation et solde nul
+alt [gardes valides et aucune restitution antérieure]
+S -> K : libérer réserves restantes inutiles
+K -> P : tracer libération
+S -> P : créer Restitution(date, auteur, issue, solde) et clôturer
+alt [écritures cohérentes]
+P --> S : commit
+else [échec technique]
+P --> S : rollback, rapprocher remise réelle avant réessai
+end
+else [garde devenue invalide / conflit]
+S --> I : refus d'écriture, rapprochement nécessaire si remise réalisée
+end
+end
+S --> I : clôture confirmée ou erreur
+end
+note over I,P : INTERROMPU est admissible sous conditions ; montant final zéro exige une situation existante, pas de paiement zéro. Une correction ultérieure ne rouvre pas la clôture.
+@enduml

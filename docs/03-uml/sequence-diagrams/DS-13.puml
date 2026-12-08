@@ -1,0 +1,51 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam sequenceMessageAlign center
+hide footbox
+title DS-13 — Signalement et décision d’abandon
+actor "Gérant / Réception" as R
+actor "Gérant" as G
+boundary "Interface" as I
+participant "API / ServiceClôture" as S
+participant "ServiceStock" as K
+database "Persistance" as P
+R -> I : signaler non-récupération
+I -> S : signalerAbandon(dossier, motif)
+group TX20 — signalement
+S -> P : vérifier rôle, dossier non clôturé et données
+alt [signalement admissible]
+S -> P : enregistrer Abandon, date et auteur du signalement
+P --> S : commit ou rollback
+else [non admissible]
+S --> I : refus
+end
+end
+S --> I : signalement ou erreur
+opt [gérant décide ultérieurement]
+G -> I : consulter dossier, issue, dette et réserves
+I -> S : consulterAbandon()
+S -> P : contrôler accès et lire historique
+S --> I : éléments de décision
+G -> I : décider et motiver
+I -> S : déciderAbandon()
+group TX21 — décision officielle
+S -> P : recontrôler gérant, dossier, signalement et état
+alt [gérant et décision motivée admissible]
+S -> P : tracer décision officielle
+opt [réserves devenues inutiles]
+S -> K : libérer restant non sorti
+K -> P : tracer libération
+end
+P --> S : commit ou rollback complet
+else [réceptionniste décide / motif absent / état incompatible]
+S --> I : refus, signalement conservé
+end
+end
+S --> I : décision confirmée ou erreur
+end
+note over I,P : Dossier reste ouvert. Ni vente, destruction, suppression, ni clôture automatique.
+opt [client reprend contact, conditions de restitution réunies]
+ref over I,P : DS-14 restitution autorisée
+end
+@enduml

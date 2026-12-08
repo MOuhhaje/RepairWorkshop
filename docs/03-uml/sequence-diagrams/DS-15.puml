@@ -1,0 +1,41 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam sequenceMessageAlign center
+hide footbox
+title DS-15 — Consultation sécurisée, filtres et KPI
+actor "Utilisateur" as U
+boundary "Interface" as I
+participant "API" as A
+participant "ServiceLecture" as S
+database "Persistance" as P
+U -> I : consulter dossier, historique ou tableau de bord
+I -> A : demander projection(type, ressource, filtres)
+A -> S : authentifier et autoriser côté serveur
+alt [client vérifié propriétaire]
+S -> P : charger seulement ses dossiers et documents liés
+else [technicien actif affecté]
+S -> P : charger dossiers affectés dans son périmètre
+else [gérant / réceptionniste autorisé]
+S -> P : charger dossiers et historiques permis
+else [gestionnaire stock autorisé]
+S -> P : charger stock, alertes et informations strictement nécessaires
+else [accès interdit]
+S --> A : refus sans fuite
+end
+opt [lecture autorisée]
+P --> S : données du périmètre autorisé
+opt [gérant demande KPI]
+S -> S : calculer actifs, succès, encaissements nets et dette finalisée exigible
+note over S,P : INTERROMPU exclu du succès et de l'échec établi ; situation absente exclue de dette finalisée.
+end
+opt [document demandé et autorisé]
+S -> S : générer devis versionné / reçu existant imprimable
+end
+S --> A : projection sans écriture métier
+A --> I : données ou liste vide
+opt [recherche et filtres de dossiers]
+I -> I : combiner recherche + deux filtres, synchroniser URL ; liste dérivée
+end
+end
+@enduml

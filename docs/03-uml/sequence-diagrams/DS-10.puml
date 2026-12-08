@@ -1,0 +1,44 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam sequenceMessageAlign center
+hide footbox
+title DS-10 — Encaissement intégral et reçu
+actor "Gérant / Réception" as R
+actor "Client" as C
+boundary "Interface" as I
+participant "API / ServiceFinance" as S
+participant "Situation / Paiement" as D
+database "Persistance" as P
+R -> I : consulter montant exigible
+I -> S : consulterSolde(dossier)
+S -> P : contrôler accès et charger situation
+alt [situation absente]
+S --> I : NON_FINALISE, paiement interdit
+else [situation finalisée, dette nulle]
+S --> I : rien à encaisser, aucun paiement zéro
+else [dette positive et aucun paiement valide]
+S --> I : montant exact et espèces uniquement
+C -> R : remettre intégralement les espèces
+R -> I : confirmer montant effectivement reçu
+I -> S : enregistrerEncaissement()
+group TX17 — encaissement
+S -> P : recontrôler droit, situation, montant exact, espèces et unicité
+alt [toutes gardes valides]
+S -> D : enregistrerEncaissement() et calculer solde
+D -> P : conserver original, auteur, date et référence reçu
+P --> S : commit ou rollback
+else [partiel / autre mode / doublon / conflit]
+S --> I : refus, rapprocher faits réels si argent remis
+end
+end
+S --> I : confirmation réelle ou erreur
+opt [encaissement confirmé et accès autorisé]
+I -> S : consulterImprimerReçu()
+S -> P : lire paiement historique et corrections
+S --> I : document imprimable, sans TVA automatique
+end
+else [encaissement déjà valide]
+S --> I : refus doublon
+end
+@enduml

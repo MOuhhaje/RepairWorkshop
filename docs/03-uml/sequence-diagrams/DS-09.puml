@@ -1,0 +1,50 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam sequenceMessageAlign center
+hide footbox
+title DS-09 — Frais réels et finalisation du montant
+actor "Gérant / Réception" as R
+boundary "Interface" as I
+participant "API" as A
+participant "ServiceFinance" as S
+participant "Diagnostic / Devis / Frais" as D
+database "Persistance" as P
+R -> I : consulter issue et saisir frais justifiés si nécessaires
+I -> A : enregistrerFrais(dossier, preuves)
+A -> S : contrôler droit et historique
+opt [frais à enregistrer]
+S -> D : vérifier frais réels, autorisés lors engagement, liens et non-doublon
+S -> P : enregistrer frais admissibles si gardes valides, sinon refuser
+end
+R -> I : demander finalisation
+I -> A : finaliserMontant(dossier)
+A -> S : contrôler droit
+group TX16 — création financière unique
+S -> P : relire issue, situation éventuelle, diagnostic et décisions historiques
+alt [situation déjà finalisée et demande identique]
+S --> A : situation existante, pas de doublon
+else [issue inconnue / modification directe interdite]
+S --> A : refus, aucune création
+else [issue connue, finalisation admissible]
+alt [SUCCES]
+S -> D : lire total du devis accepté applicable
+else [non réussi avec devis effectivement accepté]
+S -> D : calculer diagnostic dû + frais réels autorisés, distincts
+S -> D : dernierAccepte() : plafond historique
+else [aucun devis accepté]
+S -> D : diagnostic réalisé accepté seul, sinon zéro
+end
+S -> D : vérifier justification, autorisation, plafond, diagnostic unique
+alt [calcul admissible]
+S -> P : créer SituationFinanciere(montant, date, référence) unique
+P --> S : commit ou rollback sur conflit
+else [frais invalides / dépassement / calcul non conforme]
+S --> A : finalisation bloquée, aucun min() silencieux
+note over S,P : Avant première finalisation réussie, aucune situation créée.
+end
+end
+end
+S --> A : résultat réel, montant positif ou zéro si confirmé
+A --> I : montant / absence de montant / erreur
+@enduml

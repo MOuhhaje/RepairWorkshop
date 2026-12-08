@@ -1,0 +1,64 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam sequenceMessageAlign center
+hide footbox
+title DS-01 — Inscription, vérification et session
+actor "Visiteur" as V
+boundary "Interface" as I
+participant "API / Auth" as A
+participant "Utilisateur + Client" as U
+database "Persistance" as P
+participant "Messagerie" as M
+V -> I : Saisir inscription
+I -> A : inscrire(données)
+A -> P : contrôler unicité et données
+alt [données invalides / e-mail existant / rôle interne demandé]
+A --> I : Refus, aucun compte créé
+else [données admissibles]
+group TX01 — création atomique
+A -> U : créer CLIENT non vérifié + nouvelle fiche
+U -> P : enregistrer les deux objets, sans rattachement historique
+alt [écriture confirmée]
+P --> A : commit
+else [échec / conflit d'unicité]
+P --> A : rollback, aucune création partielle
+end
+end
+opt [création confirmée]
+A -> M : transmettre lien de vérification
+alt [envoi réussi]
+M --> A : confirmation
+else [échec messagerie]
+M --> A : échec, compte reste non vérifié
+end
+A --> I : compte non vérifié, confirmation requise
+end
+end
+note over V,I : Étape ultérieure : ouverture du lien. Pas de transaction pendant l'attente.
+V -> I : ouvrir lien reçu
+I -> A : vérifier(lien)
+group TX02 — vérification
+A -> P : vérifier compte cible, authenticité, délai, usage
+alt [lien valide et non utilisé]
+A -> U : marquer e-mail vérifié
+U -> P : enregistrer vérification et invalider usage
+P --> A : commit
+else [expiré / falsifié / déjà utilisé]
+P --> A : refus sans nouvelle validation
+end
+end
+A --> I : résultat de vérification
+V -> I : saisir identifiants
+I -> A : ouvrirSession(identifiants)
+A -> P : vérifier compte actif et secret
+alt [identifiants valides et compte actif]
+A --> I : session, accès métier seulement si vérifié
+else [invalides / inactif]
+A --> I : refus, aucune session autorisée
+end
+opt [déconnexion]
+I -> A : fermerSession()
+A --> I : session invalidée
+end
+@enduml

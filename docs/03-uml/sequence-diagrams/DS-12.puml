@@ -1,0 +1,44 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam sequenceMessageAlign center
+hide footbox
+title DS-12 — Annulation selon phase et résultat
+actor "Gérant / Réception" as R
+boundary "Interface" as I
+participant "API" as A
+participant "ServiceClôture" as S
+participant "ServiceStock" as K
+database "Persistance" as P
+R -> I : demander annulation avec motif
+I -> A : annuler(dossier, motif)
+A -> S : contrôler acteur et ressource
+group TX19 — concurrence annulation / démarrage
+S -> P : relire état, résultat, premier début effectif, annulation éventuelle
+alt [déjà annulé / succès / clôturé / motif absent / rôle interdit]
+S --> A : refus, état inchangé
+else [avant travaux et gérant/réceptionniste, ou après début et gérant]
+alt [résultat technique déjà établi compatible]
+S -> P : préserver résultat (ex. ECHEC)
+else [aucun résultat et travaux jamais commencés]
+S -> P : fixer NON_REALISE
+else [aucun résultat et travaux commencés]
+S -> P : fixer INTERROMPU
+end
+S -> P : arrêter interventions concernées, enregistrer Annulation et historique
+S -> K : libérer restant non sorti devenu inutile
+K -> P : tracer libération, conserver sorties et accords
+alt [ensemble des écritures cohérent]
+P --> S : commit
+else [échec / conflit]
+P --> S : rollback complet, aucun état annulé confirmé
+end
+end
+end
+S --> A : résultat réel
+A --> I : annulé ou refus/erreur
+opt [annulation confirmée]
+ref over I,P : DS-09 finaliser montant selon diagnostic, frais et plafond
+end
+note over I,P : Pas de reprise, pas de restitution/clôture implicite, pas de création financière dans CU-42.
+@enduml

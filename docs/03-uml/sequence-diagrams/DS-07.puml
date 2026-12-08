@@ -1,0 +1,78 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam sequenceMessageAlign center
+hide footbox
+title DS-07 — Réservation, sortie, retour et perte
+actor "Technicien" as T
+actor "Gérant / Stock" as G
+boundary "Interface" as I
+participant "API / ServiceStock" as S
+participant "Pièce / Réservation / Mouvement" as D
+database "Persistance" as P
+opt [besoin technique]
+T -> I : demander pièces
+I -> S : enregistrerBesoin()
+S -> P : contrôler technicien unique, dossier, références et quantité
+S --> I : besoin tracé ou refus, aucun mouvement
+end
+opt [relance de réservation après acceptation]
+G -> I : relancer besoins restants
+I -> S : réserverTout(dossier, version)
+group TX11 — réservation complète
+S -> P : recontrôler version acceptée et disponibilités de toutes références
+alt [toutes disponibles]
+loop [besoins restants]
+S -> D : engager quantité sans toucher physique/CUMP
+D -> P : enregistrer réserves et événements
+end
+P --> S : commit ou rollback intégral
+else [insuffisance]
+S -> P : maintenir attente et accord, aucune nouvelle réserve partielle
+P --> S : résultat confirmé
+end
+end
+S --> I : complet, attente ou erreur
+end
+G -> I : demander opération stock
+I -> S : contrôler opération, dossier et quantité
+S -> P : vérifier droit et état avant opération physique
+alt [précontrôle favorable]
+S --> I : admissible sous recontrôle
+note over G,S : Remise/retour réel ou constat de perte hors transaction ; ne pas répéter un fait réel si réponse incertaine.
+G -> I : confirmer fait réel ou libération autorisée
+I -> S : enregistrerOperation()
+group TX12 — mouvement / libération
+S -> P : relire droits, origine, réserves, version, intervention et invariants applicables
+alt [sortie autorisée, intervention planifiée/active, quantité admissible]
+S -> D : figer coût historique, diminuer physique et réservé ensemble
+D -> P : tracer sortie liée, sans début effectif implicite
+else [retour réel utilisable lié, cumul valide]
+S -> D : réintégrer au coût historique, recalculer CUMP
+D -> P : tracer retour, sans nouvelle réserve automatique
+else [perte après sortie liée, cumul valide]
+S -> D : tracer perte, sans deuxième décrément physique
+D -> P : conserver lien et motif
+else [entrée / perte en stock / ajustement admissible]
+S -> D : modifier physique selon type, valoriser entrée si applicable
+D -> P : tracer mouvement et coût justifié
+else [libération autorisée du non-sorti inutile]
+S -> D : liberer(qte)
+D -> P : tracer événement, physique/CUMP inchangés
+else [garde invalide / dépassement]
+S --> I : refus, aucune écriture
+end
+opt [écritures admissibles]
+S -> D : vérifier 0 <= réservé <= physique ; présumé = sorti - retours - pertes
+alt [écritures cohérentes]
+P --> S : commit
+else [conflit / échec]
+P --> S : rollback, relire état et rapprocher faits réels
+end
+end
+end
+S --> I : résultat confirmé, ou régularisation nécessaire
+else [précontrôle défavorable]
+S --> I : refus, aucune opération physique autorisée
+end
+@enduml

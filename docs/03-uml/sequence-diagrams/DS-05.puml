@@ -1,0 +1,50 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam sequenceMessageAlign center
+hide footbox
+title DS-05 — Décision client et réservation complète
+actor "Client" as C
+boundary "Interface" as I
+participant "API" as A
+participant "ServiceDevis" as S
+participant "ServiceStock" as K
+database "Persistance" as P
+C -> I : confirmer acceptation ou refus
+I -> A : décider(version, choix)
+A -> S : vérifier client propriétaire actif vérifié
+group TX09 — décision et état initial de traitement
+S -> P : relire version soumise en vigueur, échéance, dossier et décision
+alt [tiers / expirée / remplacée / décision existante]
+S --> A : refus sans mutation
+else [décision recevable]
+S -> P : enregistrer décision terminale datée et historique
+alt [refus]
+S -> P : bloquer travaux non autorisés, conserver dernier accepté
+else [acceptation]
+S -> K : calculer besoins restants et tenter réservation complète
+K -> P : relire disponibilités et réservations cohérentes
+alt [toutes références disponibles / aucun besoin]
+loop [chaque référence restant à réserver]
+K -> P : créer réservation et événement (physique/CUMP inchangés)
+end
+K --> S : complet ou aucun besoin
+else [au moins une référence manque]
+K --> S : insuffisance métier, aucune nouvelle réserve partielle
+S -> P : tracer attente pièces, accord conservé
+end
+end
+alt [écritures cohérentes]
+P --> S : commit décision + état et réserves éventuelles
+else [erreur technique / conflit non résolu]
+P --> S : rollback intégral, aucun accord confirmé fictivement
+end
+end
+end
+S --> A : décision et résultat confirmé ou erreur
+A --> I : accepté complet / attente / refus / erreur
+note over C,P : L'insuffisance métier conserve l'accord. L'erreur technique ne simule pas un succès.
+opt [accepté en attente, réapprovisionnement ultérieur]
+K -> K : relance autorisée, recontrôler version et besoins (DS-07)
+end
+@enduml

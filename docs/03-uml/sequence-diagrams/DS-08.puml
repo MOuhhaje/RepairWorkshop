@@ -1,0 +1,74 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam sequenceMessageAlign center
+hide footbox
+title DS-08 — Planification, démarrage et tests
+actor "Technicien" as T
+boundary "Interface" as I
+participant "API" as A
+participant "ServiceIntervention" as S
+participant "Intervention / Tests / Dossier" as D
+database "Persistance" as P
+T -> I : planifier intervention
+I -> A : planifier(dossier, version)
+A -> S : contrôler technicien unique actif
+group TX13 — planification
+S -> P : relire dossier, diagnostic, version acceptée, affectation
+alt [autorisation valide, dossier non annulé/clos]
+S -> D : créer ou retrouver intervention planifiée compatible
+D -> P : enregistrer sans date de début effectif
+P --> S : commit ou rollback
+else [non autorisé]
+S --> A : refus
+end
+end
+A --> I : résultat
+opt [planification confirmée et pièces nécessaires]
+ref over I,P : DS-07 sortie autorisée sur intervention planifiée
+end
+loop [intervention planifiée, tentative de démarrage ou reprise autorisée]
+T -> I : demander démarrage effectif
+I -> A : démarrer(intervention)
+A -> S : contrôler rôle et ressource
+group TX14 — concurrence démarrage / annulation
+S -> P : relire état, affectation unique active, version, diagnostic et pièces
+alt [toutes gardes satisfaites]
+S -> D : demarrer(), préserver premier début historique
+D -> P : tracer début/avancement
+P --> S : commit ou rollback
+else [annulé / autorisation absente / pièces manquantes / technicien inactif]
+S --> A : refus ou attente, aucune substitution
+end
+end
+A --> I : résultat réel
+opt [démarrage confirmé]
+note over T,S : Réparation physique hors transaction.
+T -> I : saisir travaux et observations
+I -> A : enregistrerAvancement()
+A -> S : recontrôler état et autorisations
+alt [nouveau besoin hors accord]
+S -> D : suspendre travaux concernés et tracer atomiquement
+S --> I : DS-06 puis DS-05 et DS-07 ; nouvelle intervention si nécessaire
+else [travaux autorisés terminés]
+T -> I : saisir résultats des tests réalisés
+I -> A : enregistrerTests()
+A -> S : recontrôler état et technicien
+group TX15 — résultats techniques
+S -> D : enregistrerResultat() et évaluer tests nécessaires
+alt [tests requis réussis]
+D -> P : tracer SUCCES
+else [échec définitif établi]
+D -> P : tracer ECHEC
+else [test échoué, reprise possible]
+D -> P : tracer tentative sans déclarer succès ni échec définitif
+end
+P --> S : commit ou rollback
+end
+S --> I : issue confirmée ou reprise sous gardes
+else [état devenu incompatible]
+S --> I : refus, pas de reprise d'un annulé
+end
+end
+end
+@enduml

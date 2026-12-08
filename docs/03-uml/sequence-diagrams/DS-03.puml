@@ -1,0 +1,65 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam sequenceMessageAlign center
+hide footbox
+title DS-03 — Accord numérique et diagnostic unique
+actor "Gérant" as G
+actor "Client" as C
+actor "Technicien" as T
+boundary "Interface" as I
+participant "API / ServiceDiagnostic" as S
+participant "Tarif / Accord / Diagnostic" as D
+database "Persistance" as P
+opt [configuration du tarif par gérant]
+G -> I : modifier tarif par catégorie
+I -> S : configurerTarif()
+S -> P : valider rôle, catégorie, montant et enregistrer
+P --> S : résultat, anciens accords inchangés
+end
+C -> I : consulter tarif et conditions
+I -> S : consulterTarif(dossier)
+S -> P : vérifier propriétaire, compte vérifié et tarif courant
+S --> I : montant et conditions présentées si autorisé
+loop [nouvelle confirmation explicite si tarif changé]
+C -> I : confirmer accord numérique
+I -> S : accepterTarif(dossier, montant présenté)
+group TX05 — preuve d'accord
+S -> P : recontrôler identité, état, tarif et accord existant
+alt [propriétaire actif vérifié et montant applicable, pas d'accord antérieur]
+S -> D : figer montant, auteur, date serveur, conditions
+D -> P : enregistrer AccordDiagnostic unique
+P --> S : commit
+else [tarif modifié]
+S --> I : nouveau tarif, nouvelle confirmation nécessaire
+else [tiers / accord déjà enregistré / état invalide]
+S --> I : refus ou preuve existante, aucune réécriture
+end
+end
+end
+note over C,T : Absence/refus d'accord : diagnostic bloqué. Aucun accord saisi par personnel.
+T -> I : demander accès au diagnostic
+I -> S : préparerDiagnostic(dossier)
+S -> P : contrôler accord historique, état et technicien unique actif
+alt [conditions valides]
+S --> I : diagnostic autorisé
+note over T,I : Examen physique hors transaction, puis saisie des constats.
+loop [investigation complémentaire]
+T -> I : transmettre constats
+I -> S : enregistrerConstats()
+group TX06 — diagnostic logique
+S -> P : recontrôler garde et charger diagnostic éventuel
+S -> D : créer si absent, sinon compléter et tracer
+D -> P : conserver constats et historique sans nouveau tarif
+P --> S : commit ou rollback
+end
+S --> I : résultat
+end
+T -> I : confirmer réalisation effective
+I -> S : finaliserDiagnostic()
+S -> P : recontrôler et enregistrer réalisation unique atomiquement
+S --> I : tarif historique dû une seule fois si réalisé
+else [conditions invalides]
+S --> I : refus, aucun diagnostic facturable
+end
+@enduml
