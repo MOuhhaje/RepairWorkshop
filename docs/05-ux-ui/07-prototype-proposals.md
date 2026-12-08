@@ -1,10 +1,10 @@
-# Phase 5.7 — Conception du prototype interactif (proposition à valider)
+# Phase 5.7 — Conception du prototype interactif (PT-01–10 validées)
 
-Base vérifiée : commit [7f89869](https://github.com/MOuhhaje/RepairWorkshop/commit/7f898690c900c336ec799ebc5700f1b3a50b0424), architecture v0.18, frontend v0.17, 27 MF et charte v1.1. Aucun choix PT validé implicitement. Cette phase prépare une expérimentation UX, pas le développement applicatif.
+Base vérifiée : commit [7f89869](https://github.com/MOuhhaje/RepairWorkshop/commit/7f898690c900c336ec799ebc5700f1b3a50b0424), architecture v0.18, frontend v0.17, 27 MF et charte v1.1. PT-01–10 explicitement validées par le porteur du projet le 8 décembre 2026. Cette phase prépare une expérimentation UX, pas le développement applicatif.
 
-## Registre des propositions
+## Registre des décisions validées
 
-| ID | Proposition | Justification |
+| ID | Décision validée | Justification |
 |---|---|---|
 | PT-01 | Prototype HTML/CSS/JavaScript autonome dans docs/05-ux-ui/prototype/, sans installation ni serveur métier. | Séparer l'essai UX des choix AT/FE de production, préserver les maquettes SVG. |
 | PT-02 | Couvrir les 27 gabarits via la navigation ; rendre interactifs les parcours prioritaires UF-01–12 et contrôles critiques. | 27 écrans nominalement accessibles selon rôle, sans prétendre couvrir tous les CU ou variantes. |
@@ -44,4 +44,4 @@ Les essais ci-dessus sont proposés, pas exécutés. Le périmètre exact des pa
 
 Sources : [routes validées](../04-architecture/frontend-design/02-routes-ecrans.md), [FE](../04-architecture/frontend-design/08-arbitrages.md), [sécurité](../04-architecture/security-design/10-security-decisions.md), [charte](../02-design/charte-graphique.md), [parcours](02-user-flows.md), [galerie](mockups/README.md), [revue UX](04-ux-validation.md), [règles](../02-requirements/00-decisions-regles-metier.md).
 
-Statut : proposition PT-01–10 soumise à validation ; aucun prototype exécutable, aucune modification API/MPD ni aucun test exécuté dans cette étape.
+Statut : PT-01–10 validées. [Première version du prototype v0.6](prototype/README.md) publiée ; huit groupes d'assertions du moteur réussis. Les scénarios PX complets, la recette navigateur et les variantes restent à valider. Aucune modification API/MPD ni test de production.
