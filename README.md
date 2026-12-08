@@ -78,13 +78,13 @@ Modèle relationnel MySQL validé (BD-01–BD-12) : 30 tables métier + journal 
 - [MLD](docs/04-architecture/database-design/01-mld.md) · [MPD et dictionnaire](docs/04-architecture/database-design/02-dictionnaire.md)
 - [Décisions BD](docs/04-architecture/database-design/06-arbitrages.md) · [Traçabilité BD](docs/04-architecture/database-design/07-database-traceability.md)
 
-### Phase 5 — UX/UI (proposition v0.1)
+### Phase 5 — UX/UI (proposition v0.2)
 
 - [Index UX/UI](docs/05-ux-ui/README.md)
 - [Architecture de l'information et sitemap](docs/05-ux-ui/01-information-architecture.md)
 - [Parcours utilisateurs](docs/05-ux-ui/02-user-flows.md)
 - [Inventaire des 27 gabarits et composants préliminaires](docs/05-ux-ui/03-screen-inventory.md)
-- [WF-09 — premier croquis du dossier](docs/05-ux-ui/wireframes/WF-09-dossier.md)
+- [Galerie des dix premiers wireframes et spécifications](docs/05-ux-ui/wireframes/README.md)
 
 Phase 5 lancée en parallèle de 4.4–4.9 ; propositions UX à valider, maquettes finales différées.
 
@@ -101,7 +101,7 @@ La charte est une proposition à valider. Les maquettes sont différées jusqu'�
 
 ## État du projet
 
-Phases 1 et 2 documentées, référentiel métier v0.11 consolidé : D01–D45, 87 RG, 46 EF, 34 ENF. UML v0.11 : 42 CU, huit diagrammes de cas d'utilisation, 42 spécifications textuelles, dix diagrammes d'activités, huit vues du modèle de classes, quinze diagrammes de séquence et huit diagrammes d'états-transitions. Annulation selon phase, compte vérifié, accord numérique, dernier plafond accepté, réservation complète, dette motivée, sortie présumée consommée, décision abandon gérant. Aucun test exécuté. Phase 4.1 : AT-01–AT-16 validés (v0.12). Phase 4.2 : AG-01–AG-12 validés (v0.13). Phase 4.3 : BD-01–BD-12 validées, version documentaire v0.14. Prochaine étape technique : phase 4.4 — architecture backend ; phase 5 UX/UI lancée avec les propositions 5.1–5.3 et un premier croquis. Aucun développement, migration, installation ou test effectué. D39–D45 validées ; D38 et D45 reportent les détails, D44 prévoit durée configurable et relance automatique à préciser. O10 partiellement résolu par AT-01–AT-16, AG-01–AG-12 et BD-01–BD-12 ; O11–O12 et précisions résiduelles ouvertes.
+Phases 1 et 2 documentées, référentiel métier v0.11 consolidé : D01–D45, 87 RG, 46 EF, 34 ENF. UML v0.11 : 42 CU, huit diagrammes de cas d'utilisation, 42 spécifications textuelles, dix diagrammes d'activités, huit vues du modèle de classes, quinze diagrammes de séquence et huit diagrammes d'états-transitions. Annulation selon phase, compte vérifié, accord numérique, dernier plafond accepté, réservation complète, dette motivée, sortie présumée consommée, décision abandon gérant. Aucun test exécuté. Phase 4.1 : AT-01–AT-16 validés (v0.12). Phase 4.2 : AG-01–AG-12 validés (v0.13). Phase 4.3 : BD-01–BD-12 validées, version documentaire v0.14. Prochaine étape technique : phase 4.4 — architecture backend ; phase 5 UX/UI lancée avec les propositions 5.1–5.3 et 10/27 premiers croquis. Aucun développement, migration, installation ou test effectué. D39–D45 validées ; D38 et D45 reportent les détails, D44 prévoit durée configurable et relance automatique à préciser. O10 partiellement résolu par AT-01–AT-16, AG-01–AG-12 et BD-01–BD-12 ; O11–O12 et précisions résiduelles ouvertes.
 
 ## Organisation
 
