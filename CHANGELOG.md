@@ -1,5 +1,11 @@
 # Historique des modifications
 
+## UX/UI — proposition v0.5 (2026-12-08)
+
+- Phase 5.6 : 27 maquettes haute fidélité desktop SVG 1440 × 900 MF-01–27, alignées sur les wireframes, charte v1.1 et D38-A–F ; une planche de bibliothèque visuelle et galerie avec liens WF ↔ MF.
+- Thème clair, logo de la charte, Manrope avec repli, sidebar et portail distincts ; données fictives, SVG statiques. Aucune nouvelle règle métier ni permission.
+- Variantes mobiles haute fidélité, dialogues et états détaillés, validation utilisateur, contrôle visuel exhaustif et prototype interactif restent à faire ; aucun développement applicatif ni test exécuté.
+
 ## UX/UI — proposition v0.4 (2026-12-08)
 
 - Revue documentaire basée sur v0.15 ; matrice 42 CU / 46 EF, 13 constats et variantes restantes.
