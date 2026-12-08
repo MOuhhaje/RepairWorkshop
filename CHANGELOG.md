@@ -1,5 +1,10 @@
 # Historique des modifications
 
+## UX/UI — proposition v0.2 (2026-12-08)
+
+- Neuf nouveaux croquis SVG WF-01–08 et WF-17 ; avec WF-09, 10/27 gabarits dessinés (lot A + inscription/vérification anticipées).
+- Galerie, spécifications par écran, traçabilité CU/EF/CA, gardes et comportements communs des états UI. Données fictives ; variantes mobiles, dialogues détaillés, tests et validation visuelle restent à faire. Aucun changement métier ni code applicatif.
+
 ## UX/UI — proposition v0.1 (2026-12-08)
 
 - Phase 5 UX/UI lancée : architecture de l'information, sitemap, 14 parcours, inventaire de 27 gabarits et composants préliminaires ; propositions à valider.
