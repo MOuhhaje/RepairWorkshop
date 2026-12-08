@@ -52,7 +52,7 @@ Les décisions et règles actualisées sont dans la phase 2 v0.11.
 - [Traçabilité des états et invariants](docs/03-uml/state-diagrams/01-traceability-matrix.md)
 - [Arbitrages techniques et opérationnels](docs/03-uml/state-diagrams/02-invariants-et-arbitrages.md)
 
-### Phase 4 — Architecture technique (v0.15)
+### Phase 4 — Architecture technique (v0.16)
 
 - [Index de la phase 4](docs/04-architecture/README.md)
 - [AT-01–AT-16 : choix technologiques validés](docs/04-architecture/01-technology-decisions.md)
@@ -103,10 +103,12 @@ La charte et les maquettes statiques sont des propositions à valider ; variante
 
 ## État du projet
 
-Phases 1 et 2 documentées, référentiel métier v0.11 consolidé : D01–D45, 87 RG, 46 EF, 34 ENF. UML v0.11 : 42 CU, huit diagrammes de cas d'utilisation, 42 spécifications textuelles, dix diagrammes d'activités, huit vues du modèle de classes, quinze diagrammes de séquence et huit diagrammes d'états-transitions. Annulation selon phase, compte vérifié, accord numérique, dernier plafond accepté, réservation complète, dette motivée, sortie présumée consommée, décision abandon gérant. Aucun test exécuté. Phase 4.1 : AT-01–AT-16 validés (v0.12). Phase 4.2 : AG-01–AG-12 validés (v0.13). Phase 4.3 : BD-01–BD-12 validées (v0.14). Phase 4.4 : BK-01–BK-10 et D38-A–F validés (v0.15). Prochaine étape technique : phase 4.5 — API REST ; phase 5 UX/UI lancée avec les propositions 5.1–5.3 et 27/27 premiers croquis desktop, revue UX documentaire v0.4 et 27/27 maquettes haute fidélité v0.5. Aucun développement, migration, installation ou test effectué. D39–D45 validées ; D38-A–F résolvent les arbitrages validés ; D45 préserve les modalités résiduelles, D44 prévoit durée configurable et relance automatique à préciser. O10 partiellement résolu par AT-01–AT-16, AG-01–AG-12, BD-01–BD-12 et BK-01–BK-10 ; O11–O12 et précisions résiduelles ouvertes.
+Phases 1 et 2 documentées, référentiel métier v0.11 consolidé : D01–D45, 87 RG, 46 EF, 34 ENF. UML v0.11 : 42 CU, huit diagrammes de cas d'utilisation, 42 spécifications textuelles, dix diagrammes d'activités, huit vues du modèle de classes, quinze diagrammes de séquence et huit diagrammes d'états-transitions. Annulation selon phase, compte vérifié, accord numérique, dernier plafond accepté, réservation complète, dette motivée, sortie présumée consommée, décision abandon gérant. Aucun test exécuté. Phase 4.1 : AT-01–AT-16 validés (v0.12). Phase 4.2 : AG-01–AG-12 validés (v0.13). Phase 4.3 : BD-01–BD-12 validées (v0.14). Phase 4.4 : BK-01–BK-10 et D38-A–F validés (v0.15). Phase 4.5 : API-01–API-12 validées (v0.16). Prochaine étape technique : phase 4.6 — architecture frontend ; phase 5 UX/UI lancée avec les propositions 5.1–5.3 et 27/27 premiers croquis desktop, revue UX documentaire v0.4 et 27/27 maquettes haute fidélité v0.5. Aucun développement, migration, installation ou test effectué. D39–D45 validées ; D38-A–F résolvent les arbitrages validés ; D45 préserve les modalités résiduelles, D44 prévoit durée configurable et relance automatique à préciser. O10 partiellement résolu par AT-01–AT-16, AG-01–AG-12, BD-01–BD-12, BK-01–BK-10 et API-01–API-12 ; O11–O12 et précisions résiduelles ouvertes.
 
 ## Organisation
 
 Conserver les instantanés de découverte et maintenir le référentiel d'exigences courant ; synchroniser le document de conception Word et Markdown lors de sa prochaine révision. Consigner les modifications dans CHANGELOG.md. Le README de livraison sera complété avec captures, installation, comptes de test, fonctionnalités réalisées/non réalisées, bugs connus, architecture et répartition du travail.
 
 Architecture backend v0.15 : [catalogue et diagrammes](docs/04-architecture/backend-design/README.md) · [D38-A–F](docs/04-architecture/backend-design/06-arbitrages-D38.md). Les travaux UX/UI parallèles sont conservés.
+
+API REST v0.16 : 92 opérations / 74 chemins anglais kebab-case ; JSON snake_case, ULID, Problem Details, pagination 20/100, Sanctum même origine. [Contrats et catalogue](docs/04-architecture/api-design/README.md) · [OpenAPI 3.1.2](docs/04-architecture/api-design/openapi.yaml) · [Matrice CU/EF/TX et permissions](docs/04-architecture/api-design/04-traceabilite.md). Aucune implémentation.

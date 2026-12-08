@@ -1,0 +1,248 @@
+[
+  {
+    "operationId": "Authenticate",
+    "request": {
+      "email": "client@example.test",
+      "mot_de_passe": "exemple-non-reel"
+    },
+    "response": {
+      "data": {
+        "id": "01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "nom": "Exemple",
+        "prenom": "Client",
+        "email": "client@example.test",
+        "role": "CLIENT",
+        "actif": true,
+        "email_verifie_le": null
+      }
+    },
+    "method": "POST",
+    "path": "/login"
+  },
+  {
+    "operationId": "OpenRepairCase",
+    "request": {
+      "appareil_id": "01ARZ3NDEKTSV4RRFFQ69G5FAW",
+      "motif_depot": "Ne démarre plus"
+    },
+    "response": {
+      "data": {
+        "id": "01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "reference": "DOS-2026-0042",
+        "appareil_id": "01ARZ3NDEKTSV4RRFFQ69G5FAW",
+        "recu_le": "2026-12-08T16:30:00.000000Z",
+        "avancement": "RECU",
+        "resultat": "NON_DETERMINE",
+        "technicien_id": null,
+        "motif_depot": "Ne démarre plus"
+      }
+    },
+    "method": "POST",
+    "path": "/api/v1/repair-cases"
+  },
+  {
+    "operationId": "AcceptDiagnosticTerms",
+    "request": {
+      "version_conditions": "diagnostic-v1",
+      "montant_presente": "100.00"
+    },
+    "response": {
+      "data": {
+        "id": "01ARZ3NDEKTSV4RRFFQ69G5FAX",
+        "dossier_id": "01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "montant_accepte": "100.00",
+        "accepte_le": "2026-12-08T16:30:00.000000Z",
+        "version_conditions": "diagnostic-v1"
+      }
+    },
+    "method": "POST",
+    "path": "/api/v1/portal/repair-cases/{repair_case}/diagnostic-consent"
+  },
+  {
+    "operationId": "DecideQuote",
+    "request": {
+      "choix": "ACCEPTE"
+    },
+    "response": {
+      "data": {
+        "version_id": "01ARZ3NDEKTSV4RRFFQ69G5FAW",
+        "choix": "ACCEPTE",
+        "decide_le": "2026-12-08T16:30:00.000000Z",
+        "avancement": "ATTENTE_PIECES",
+        "reservation": "INSUFFISANTE"
+      }
+    },
+    "method": "POST",
+    "path": "/api/v1/portal/repair-cases/{repair_case}/quote-versions/{version}/decision"
+  },
+  {
+    "operationId": "ApplyQuoteDiscount",
+    "request": {
+      "remise": "50.00"
+    },
+    "method": "PUT",
+    "path": "/api/v1/quote-versions/{version}/discount"
+  },
+  {
+    "operationId": "RecordStockMovement",
+    "request": {
+      "type": "SORTIE",
+      "piece_id": "01ARZ3NDEKTSV4RRFFQ69G5FAV",
+      "quantite": 4,
+      "reservation_id": "01ARZ3NDEKTSV4RRFFQ69G5FAW",
+      "intervention_id": "01ARZ3NDEKTSV4RRFFQ69G5FAX",
+      "dossier_id": "01ARZ3NDEKTSV4RRFFQ69G5FAV"
+    },
+    "response": {
+      "data": {
+        "id": "01ARZ3NDEKTSV4RRFFQ69G5FAX",
+        "piece_id": "01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "type": "SORTIE",
+        "quantite": 4,
+        "cout_unitaire_historique": "110.000000",
+        "date_mouvement": "2026-12-08T16:30:00.000000Z",
+        "sortie_origine_id": null,
+        "responsable_id": "01ARZ3NDEKTSV4RRFFQ69G5FAW",
+        "motif": null
+      }
+    },
+    "method": "POST",
+    "path": "/api/v1/stock-movements"
+  },
+  {
+    "operationId": "RecordActualExpense",
+    "request": {
+      "nature": "MAIN_OEUVRE",
+      "libelle": "Travail effectif",
+      "version_id": "01ARZ3NDEKTSV4RRFFQ69G5FAW",
+      "justificatif": {
+        "reference": "preuve-exemple"
+      },
+      "preuve_autorisation": {
+        "reference": "accord-exemple"
+      },
+      "duree_minutes": 90,
+      "reference_taux_autorise": "taux-historique-exemple"
+    },
+    "response": {
+      "data": {
+        "id": "01ARZ3NDEKTSV4RRFFQ69G5FAX",
+        "nature": "MAIN_OEUVRE",
+        "libelle": "Travail effectif",
+        "montant": "180.00",
+        "dossier_id": "01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "version_id": "01ARZ3NDEKTSV4RRFFQ69G5FAW"
+      }
+    },
+    "method": "POST",
+    "path": "/api/v1/repair-cases/{repair_case}/actual-expenses"
+  },
+  {
+    "operationId": "FinalizeAmount",
+    "error": {
+      "type": "/problems/accepted-cap-exceeded",
+      "title": "Plafond dépassé",
+      "status": 409,
+      "code": "ACCEPTED_CAP_EXCEEDED",
+      "detail": "Les frais admissibles dépassent le dernier devis accepté.",
+      "request_id": "req-exemple-01"
+    },
+    "method": "POST",
+    "path": "/api/v1/repair-cases/{repair_case}/financial-situation"
+  },
+  {
+    "operationId": "RecordCashPayment",
+    "request": {
+      "montant_recu": "550.00",
+      "confirmation_encaissement": true
+    },
+    "response": {
+      "data": {
+        "id": "01ARZ3NDEKTSV4RRFFQ69G5FAX",
+        "montant": "550.00",
+        "mode": "ESPECES",
+        "encaisse_le": "2026-12-08T16:30:00.000000Z",
+        "reference_recu": "REC-0042",
+        "invalide_le": null
+      }
+    },
+    "method": "POST",
+    "path": "/api/v1/financial-situations/{financial_situation}/payments"
+  },
+  {
+    "operationId": "CorrectPayment",
+    "request": {
+      "type": "REMBOURSEMENT",
+      "motif": "Remboursement autorisé",
+      "decision_dette": "MAINTIEN",
+      "confirmation_remboursement": true,
+      "preuve": {
+        "reference": "preuve-exemple"
+      }
+    },
+    "response": {
+      "data": {
+        "id": "01ARZ3NDEKTSV4RRFFQ69G5FAW",
+        "paiement_id": "01ARZ3NDEKTSV4RRFFQ69G5FAX",
+        "type": "REMBOURSEMENT",
+        "montant": "550.00",
+        "decision_dette": "MAINTIEN",
+        "corrige_le": "2026-12-08T16:30:00.000000Z",
+        "motif": "Remboursement autorisé"
+      }
+    },
+    "method": "POST",
+    "path": "/api/v1/payments/{payment}/correction"
+  },
+  {
+    "operationId": "RectifyAmount",
+    "request": {
+      "motif": "Rectification justifiée avant paiement",
+      "justificatifs": [
+        {
+          "reference": "preuve-exemple"
+        }
+      ]
+    },
+    "error": {
+      "type": "/problems/rectification-forbidden",
+      "title": "Rectification interdite",
+      "status": 409,
+      "code": "RECTIFICATION_FORBIDDEN",
+      "detail": "Un paiement historique existe.",
+      "request_id": "req-exemple-02"
+    },
+    "method": "POST",
+    "path": "/api/v1/financial-situations/{financial_situation}/amount-rectifications"
+  },
+  {
+    "operationId": "ReturnDevice",
+    "request": {
+      "confirmation_remise": true
+    },
+    "response": {
+      "data": {
+        "dossier_id": "01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "restitue_le": "2026-12-08T16:30:00.000000Z",
+        "resultat_conserve": "SUCCES",
+        "avancement": "CLOTURE"
+      }
+    },
+    "method": "POST",
+    "path": "/api/v1/repair-cases/{repair_case}/return"
+  },
+  {
+    "operationId": "ListRepairCases",
+    "response": {
+      "data": [],
+      "meta": {
+        "page": 1,
+        "per_page": 20,
+        "total": 0,
+        "last_page": 1
+      }
+    },
+    "method": "GET",
+    "path": "/api/v1/repair-cases"
+  }
+]

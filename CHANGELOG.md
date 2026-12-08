@@ -35,6 +35,13 @@
 - Correspondance visuelle avec les statuts métier proposés, sans changement des décisions D01–D06.
 - Maquettes différées jusqu'à la finalisation de la conception ; aucune fonctionnalité développée.
 
+## 0.16 — 2026-12-08
+
+- Phase 4.5 : API-01–API-12 validées. OpenAPI 3.1.2, 92 opérations HTTP, 74 chemins anglais kebab-case, variables de chemin anglaises snake_case, propriétés JSON et paramètres de requête snake_case métier conservés ; 118 schémas et 17 énumérations. Aucun alias de route française.
+- ULID public sous id et *_id ; ressources sans ULID par parent ; data/meta, chaînes décimales, UTC à six décimales ; Problem Details RFC 9457, 404 confidentiel et 403 rôle incompatible ; Sanctum même origine, /sanctum/csrf-cookie et POST /login /logout hors préfixe ; offset 20/100.
+- HTML imprimable, CSV compatible Excel facultatif ; aucun retry physique automatique, aucune route publique pour Jobs CU39/D44. Contrats, erreurs, exemples et matrices 42 CU (41 HTTP + CU39 interne) / 25 TX documentés ; 23 corps JSON contrôlés, références internes résolues. Réponses d'erreur mutualisées sans modification sémantique.
+- D01–D45, D38-A–F, AT/AG/BD/BK, exigences, MPD et UML inchangés. Preuves, taux, catalogue de tests, droits fins, mécanismes Sanctum, D44, idempotence, limites d'export et O11–O12 restent ouverts. Aucun code Laravel/React, migration ou test HTTP. Validateur OpenAPI spécialisé non disponible. Travaux UX/UI parallèles préservés. Prochaine étape technique 4.6.
+
 ## 0.15 — 2026-12-08
 
 - Phase 4.4 : BK-01–BK-10 validés ; 31 modèles, 64 associations et quatre FK de support, 42 CU, 25 TX ; Actions, Services, Workflows, DTO, Policies, Events et Jobs ; quatre diagrammes DBK-01–04 (PlantUML et SVG).

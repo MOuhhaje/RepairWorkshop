@@ -157,3 +157,7 @@ Voir [AT ↔ D/RG/EF/ENF/CT/tests et liens UML](../04-architecture/03-technology
 ## Consolidation v0.15 — architecture backend et D38
 
 [BK-01–10 et D38-A–F](../04-architecture/backend-design/07-traceabilite-et-validation.md) sont validés. Les mentions historiques de report de D38 sont désormais résolues pour les choix A–F : DECIMAL(15,2) MAD, DECIMAL(19,6) coûts, Brick Math HALF_UP, CUMP zéro si physique nul, remise fixe hors diagnostic, frais nets sans marge et base calcul versionnée. D27/D43 inchangés. Les modalités résiduelles restent ouvertes ; aucun nouveau modèle métier, aucun test exécuté.
+
+## Contrat API REST v0.16
+
+[API-01–12 et traçabilité des 92 opérations, 42 CU, EF, TX, permissions et tests](../04-architecture/api-design/04-traceabilite.md). Les 17 énumérations, identifiants, règles métier et priorités sont conservés. Aucun test contractuel HTTP exécuté.

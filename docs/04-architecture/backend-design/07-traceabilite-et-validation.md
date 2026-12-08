@@ -30,3 +30,7 @@ BK-01–BK-10 et D38-A–F validés. Noms de classes/méthodes et détails non a
 | E | 4 sorties, 1 retour, 1 perte atelier | 2 imputables au maximum |
 | E | 650 admissibles, dernier accepté 600, refusé 850 | Blocage |
 | F | Rectification après paiement corrigé | Refus |
+
+## Contrat API REST v0.16
+
+[API-01–12 et traçabilité des 92 opérations, 42 CU, EF, TX, permissions et tests](../api-design/04-traceabilite.md). Les 17 énumérations, identifiants, règles métier et priorités sont conservés. Aucun test contractuel HTTP exécuté.
