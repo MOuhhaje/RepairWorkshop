@@ -10,3 +10,6 @@ INIT-01–12 validées explicitement le 10 décembre 2026. Base Git [1f2c519](ht
 - [Recette technique FT-01–16](07-foundation-tests.md)
 - [Sources, limites et vérification](08-verification.md)
 Les documents historiques restent intacts ; ce registre prévaut pour les choix INIT uniquement. GP-01–14 et la baseline de 10 JH du lot B restent inchangés.
+
+## 7.2 — Préparation du monorepo
+[Organisation et fichiers racine](09-monorepo-foundation.md). Dossiers réservés avec README, conventions et exemple local Compose ; aucun projet Laravel/React, installation, migration ou fichier Compose exécutable. FT : 0/16. Publication de la phase 7.2 sur branche de travail tant que la fusion 7.1 dans main reste bloquée.

@@ -1,5 +1,10 @@
 # Historique des modifications
 
+## Phase 7.2 — préparation du monorepo — 2026-12-10
+
+- Conventions professionnelles, règles d'exclusion, normalisation texte, exemple d'interpolation Compose local sans secrets, dossiers backend/frontend/docker réservés par README ; aucun framework initialisé.
+- Phase 7.2 préparée sur base INIT e95abf2 ; aucune modification OpenAPI/MPD, GP, CG, AT ou workflow prototype. Fusion main bloquée lors de la préparation ; branche conservée sans force. FT 0/16 ; phases 7.3/7.4 non démarrées.
+
 ## Phase 7.1 — validation documentaire du socle INIT-01–12 — 2026-12-10
 
 - 12 INIT explicitement validées ; branches AT/CG conservées, versions correctives proposées sous réserve de sécurité/compatibilité réelle, Docker Compose sept services/deux réseaux, monorepo séparé Laravel/React, TS strict sans baseUrl, Tailwind v4/shadcn Base UI, lockfiles et images à verrouiller.

@@ -111,7 +111,7 @@ Baseline : 44 EF pilote, 2 extensions reportées ; 18 lots, 38 éléments, 188 J
 - [Préparation monorepo 7.2](docs/07-initialization/03-monorepo-preparation.md) · [Infrastructure](docs/07-initialization/04-infrastructure.md) · [Qualité et CI](docs/07-initialization/05-quality-ci.md)
 - [Plan et portes](docs/07-initialization/06-initialization-plan.md) · [FT-01–16](docs/07-initialization/07-foundation-tests.md) · [Sources et limites](docs/07-initialization/08-verification.md)
 
-12 INIT validées ; versions correctives conditionnelles, sept services et deux réseaux, monorepo Laravel/React séparés, TS strict, Tailwind v4 / shadcn Base UI, lockfiles et digests, CI distincte du prototype. 0/16 FT exécuté ; lot B 10 JH conservé. 7.2 préparée, aucune initialisation ou installation autorisée par cette publication ; aucun code applicatif, migration, configuration exécutable ni déploiement. Les arbitrages résiduels, OpenAPI v0.19 et MPD restent intacts.
+12 INIT validées ; versions correctives conditionnelles, sept services et deux réseaux, monorepo Laravel/React séparés, TS strict, Tailwind v4 / shadcn Base UI, lockfiles et digests, CI distincte du prototype. 0/16 FT exécuté ; lot B 10 JH conservé. 7.2 : fichiers racine et dossiers réservés préparés, aucune initialisation ou installation autorisée par cette publication ; aucun code applicatif, migration, configuration exécutable ni déploiement. Les arbitrages résiduels, OpenAPI v0.19 et MPD restent intacts.
 
 ### Documents de conception (instantanés v0.2)
 - [Document de conception (Word)](docs/Document_de_conception.docx)
@@ -150,3 +150,8 @@ Phase 5.8 : [UX-01–14](docs/05-ux-ui/ux-finalization/14-ux-decisions.md) valid
 
 ## Stabilisation UX — prototype v0.9
 [Prototype autonome v0.9](https://github.com/MOuhhaje/RepairWorkshop/tree/main/docs/05-ux-ui/prototype-v0.9) · [rapport](https://github.com/MOuhhaje/RepairWorkshop/blob/main/docs/05-ux-ui/ux-finalization/17-stabilization-report.md). Corrections focus/drawer, confirmations, compte/thème, statuts, historique et jetons fictifs ; 24 groupes moteur et 37 générations HTML vérifiés hors navigateur. Suite Playwright ciblée ajoutée pour automatiser les contrôles ; pas de certification des 36 RUX. Recette ouverte, limites fonctionnelles conservées, aucune modification Laravel/React, API ou MPD.
+
+
+### Phase 7.2 — Monorepo Foundation
+
+[Organisation et fichiers racine](docs/07-initialization/09-monorepo-foundation.md) · [backend réservé](backend/README.md) · [frontend réservé](frontend/README.md) · [Docker réservé](docker/README.md). Conventions Git/EditorConfig, exclusions et exemple local Compose préparés. Les dossiers ne sont pas des projets installés. Aucune dépendance, lockfile, migration ou configuration Compose exécutable. Phase 7.3 et 7.4 non autorisées à ce stade. FT : 0/16. Les branches documentaires et de préparation restent à fusionner dans main si la publication directe est bloquée.

@@ -42,3 +42,21 @@ Thumbs.db
 *.swp
 *~
 ~$*.docx
+
+# Phase 7.2 — local environment, credentials and private outputs
+.envrc
+*.p12
+*.pfx
+*.jks
+*.keystore
+.npmrc.local
+/backup/
+/backups/
+/local-data/
+/tmp/
+# Application QA outputs (do not hide source or historical documentation)
+/backend/.phpstan-cache/
+/frontend/playwright-report/
+/frontend/test-results/
+/frontend/blob-report/
+/docs/05-ux-ui/prototype-v0.9/qa-results/
