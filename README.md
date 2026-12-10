@@ -182,3 +182,6 @@ Phase 5.8 : [UX-01–14](docs/05-ux-ui/ux-finalization/14-ux-decisions.md) valid
 ### Phase 7.6 — Quality & API Contract
 
 [Plan de qualité et contrat](docs/07-initialization/13-quality-api-contract.md). Next.js App Router ; run initial 48612825904 : 8 tests, 15 contrôles HTTP, 5 services et audits réussis, formatage à corriger. Lockfiles et digests à publier par procédure ponctuelle vérifiée. Aucun DDL ni feature métier.
+
+
+**Consolidation Next.js :** [4792e8d](https://github.com/MOuhhaje/RepairWorkshop/commit/4792e8df962a9f54061ae74e25aac88ccb94c179), [preuves Docker](https://github.com/MOuhhaje/RepairWorkshop/actions/runs/48614815524). Les trois locks sont versionnés et les cinq images de base épinglées. Tous les contrôles applicatifs du socle passent, audits sans avis signalé, cinq services healthy ; le lint OpenAPI échoue sur QA-C01 (nom accentué), contrat préservé. [Rapport 7.6](docs/07-initialization/13-quality-api-contract.md). Pas de migration, jobs différés, FT intégral non certifié.

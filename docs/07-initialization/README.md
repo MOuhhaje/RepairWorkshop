@@ -31,3 +31,5 @@ Résultat réel : backend indépendant SUCCESS, frontend bloqué audit Router 6.
 
 ## 7.6 — Quality & API Contract
 [Plan, preuves initiales et contrôles](13-quality-api-contract.md). INIT-R02 consolidé ; qualité du contrat et reproductibilité en cours de vérification.
+
+Résultat de consolidation : 4792e8d, locks et 5 digests versionnés ; contrôles applicatifs réussis. QA-C01 (nom composant accentué) bloque le lint spec ; contrat non modifié. Phase 7.6 ouverte.

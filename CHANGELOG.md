@@ -1,5 +1,9 @@
 # Historique des modifications
 
+## Phase 7.6 — preuves de consolidation — 2026-12-10
+- 4792e8d : deux locks applicatifs exacts et lock qualité versionnés, cinq images de base épinglées, Prettier corrigé. Run 48614815524 : 10 groupes de checks applicatifs PASS, audits sans avis, 8 tests, 15 HTTP, 5 services healthy.
+- Redocly spec : QA-C01, nom de schéma PieceLimitée non conforme OAS ; aucune modification du contrat v0.19, correction à valider. Revue recommended et typegen restent à traiter. MPD et règles intacts, aucune migration. FT intégral non certifié.
+
 ## Phase 7.6 — préparation des contrôles professionnels — 2026-12-10
 - INIT-R02 consolidé sur preuves du premier run Next : audits, tests, build, cinq services, HTTP et PDO ; seul formatage en échec. Restauration exacte des locks et gel des images préparés, publication et vérification conditionnées à la QA.
 - Redocly CLI isolé, lint de spécification et revue de gouvernance, préservation OpenAPI/MPD ; aucun DDL ni métier. Générateur TypeScript à évaluer sans dégrader TS6.

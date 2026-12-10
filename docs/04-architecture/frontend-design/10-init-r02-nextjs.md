@@ -40,3 +40,6 @@ Réutiliser lock Composer exact si absent ; résoudre npm sans Router, audit pui
 
 ## Preuve d'intégration initiale
 Run [48612825904](https://github.com/MOuhhaje/RepairWorkshop/actions/runs/48612825904) : audits Composer/npm sans avis, 3+5 tests, TS/ESLint/build Next, cinq services et 15 contrôles HTTP réussis. Échec global uniquement Prettier (4 fichiers). Router absent du lock npm. Voir [phase 7.6](../../07-initialization/13-quality-api-contract.md). Aucune certification FT complète ni déploiement.
+
+## Consolidation vérifiée
+Commit [4792e8d](https://github.com/MOuhhaje/RepairWorkshop/commit/4792e8df962a9f54061ae74e25aac88ccb94c179), [run 48614815524](https://github.com/MOuhhaje/RepairWorkshop/actions/runs/48614815524) : 3 locks versionnés, 5 images de base épinglées, installation sans drift, 10 groupes applicatifs PASS dont Prettier. INIT-R02 techniquement éprouvé sur socle, aucune feature. Contrat historique intact ; 1 erreur Redocly QA-C01 ouverte. Voir [rapport 7.6](../../07-initialization/13-quality-api-contract.md).
