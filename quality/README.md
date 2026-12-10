@@ -9,3 +9,6 @@ Lockfile versionné au commit 4792e8d. Audit sans avis signalé. Le lint spec d�
 Historical `openapi.yaml` remains byte-identical. Active `openapi-v0.19.1.yaml` only changes the document version, component name and its reference. `contract:guard` rejects any other byte change, with six automated positive/negative tests. For a future approved revision, explicitly update the guard and baseline rather than bypass it.
 
 Generator: openapi-typescript 7.13.0 + TypeScript 5.9.3 in quality only (peer ^5.x), frontend remains TS6. `npm ci`, `npm audit`, `npm run contract:test`, `npm run contract:guard`, `npm run contract:lint`, `npm run contract:review`, `npm run contract:generate`, `npm run contract:check`. Generated file versioned in frontend; no manual changes. Spec and drift are blocking, recommended runs independently and findings are tracked, not silently ignored. No runtime contract conformance claimed until endpoints exist.
+
+## Résultats vérifiés
+Run [48616702374](https://github.com/MOuhhaje/RepairWorkshop/actions/runs/48616702374) SUCCESS : Redocly spec 0/0, recommended 0 erreur/2 avertissements, 6 tests de garde, génération et dérive vérifiées, lock et types publiés au commit f3f1db9. Clone propre et TS6 PASS. Voir QA-C02/C03 dans le rapport ; ne pas inventer de licence ou supprimer un schéma. Intégrer les contrôles permanents à la CI 7.7.

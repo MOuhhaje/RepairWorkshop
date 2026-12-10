@@ -29,3 +29,34 @@ La phase 7.6 est démarrée, non clôturée. La recette FT intégrale n'est pas 
 
 ## QA-C01 — autorisé le 10 décembre 2026
 Révision active `docs/04-architecture/api-design/openapi-v0.19.1.yaml`, historique `openapi.yaml` intact. Exactement trois lignes changent (4 version, 2573 ref, 6661 nom). Contrôle réversible de texte : après inversion de ces trois modifications, égalité exacte avec v0.19 ; toutes routes/propriétés/permissions/règles inchangées. 94 opérations, 75 chemins, 119 schémas conservés. OAS 3.1.2 inchangé. Typegen openapi-typescript 7.13.0/TS5.9.3 isolés dans quality ; TS6 frontend conservé. Fichier généré versionné par workflow restreint ; garde et six tests de mutation, Redocly spec/recommended indépendants, typecheck TS6 et vérification de dérive réels à exécuter. Lint/format excluent exactement le fichier généré, pas le typecheck ; sortie comparée avec le générateur verrouillé. Pas de nouvelle règle métier, ni migration, ni prétention à une conformité HTTP de 94 opérations non réalisées. Rapport final à compléter selon résultats.
+
+## Clôture de la phase 7.6 — preuves du 10 décembre 2026
+
+| Preuve | Résultat observé |
+|---|---|
+| [Run contractuel 48616702374](https://github.com/MOuhhaje/RepairWorkshop/actions/runs/48616702374) | SUCCESS, prepare/publish/verify SUCCESS |
+| [Run Docker 48616702551](https://github.com/MOuhhaje/RepairWorkshop/actions/runs/48616702551) | SUCCESS, commit e39b84a6420fb9739afb50d1443077874803c0a5 |
+| Redocly spec | 0 erreur, 0 avertissement, code 0 |
+| Redocly recommended | 0 erreur, 2 avertissements, code 0 |
+| Garde de contrat | 6/6 tests (historique, route, schéma, ref, version et delta exact) |
+| Génération | openapi-typescript 7.13.0 + TS5.9.3 isolés, fichier généré 5714 lignes |
+| Dérive générée | --check PASS ; mutation volontaire FAIL attendu ; restauration PASS |
+| Compatibilité | typecheck TS6, ESLint, Prettier, Vitest 5/5 et build Next réussis avec le fichier généré |
+| Réinstallation | commit f3f1db942e79687bb00d3a7ac90c161d19b626b6, npm ci, audit, garde, spec et --check PASS ; empreintes lock/types inchangées, typecheck TS6 PASS |
+| Docker | 10 groupes CHECK PASS, PHPUnit 3/3, Vitest 5/5, 15 HTTP, 5 services healthy, PDO MySQL 8.4.13 UTC/InnoDB |
+| Audit | aucun avis signalé sur les dépendances contrôlées, pas une garantie de sécurité exhaustive |
+
+[Artefact QA-C01 (rapports et patch)](https://github.com/MOuhhaje/RepairWorkshop/actions/runs/48616702374/artifacts/16437973221). Les contrôles Docker complets ont été exécutés sur e39b84a ; la préparation contractuelle a testé les types générés avec le frontend complet, puis le job verify a contrôlé le commit f3f1db9 depuis un clone propre. Ne pas prétendre que tous ces tests ont été exécutés sur un même SHA. Le rapport final documentaire ne change aucun code.
+
+## Intégrité et versionnage
+- Contrat actif : openapi-v0.19.1.yaml, blob ec5ba07d07a985a75cce07be02aa211ddede2ad9 ; historique : openapi.yaml, blob 17ba1eb617aba9080efb09f57c8425500500360f.
+- Types générés : frontend/src/shared/api/generated/openapi.ts, blob b628f418b774bbd432f8458f4254a9a1818ffc3d. Lock quality : f881ec7d21628047d820dda2790177a7f693af49. Locks applicatifs inchangés.
+- Comparaison 82fef42 → f3f1db9 : 6 ajouts, 12 modifications, aucune suppression ; 415 blobs protégés inchangés (backend, historique OpenAPI, MPD, sécurité, transactions, exigences/UML et UX dans le périmètre vérifié). Les changements documentaires OP-04/05 explicites définissent la stratégie professionnelle, sans règle métier nouvelle.
+- QA-C01 résolu. Garde de delta exact, génération et contrôle de dérive versionnés. Aucune migration ni endpoint métier.
+
+## Gouvernance : deux avertissements ouverts
+| ID | Règle | Décision proposée |
+|---|---|---|
+| QA-C02 | info-license : info sans license | Fixer le régime de licence de l'API lors de l'arbitrage commercial/juridique ; ne pas inventer une licence. |
+| QA-C03 | no-unused-components : TypeEvenementReservation, ligne 5457 | Examiner sa destination au lot Stock/Réservations ; aucune suppression, référence ou modification de schéma sans justification. |
+Redocly recommended retourne 0 ; ces avertissements sont tracés, non masqués. Les identifiants QA-C02/03 sont des tickets de suivi proposés, pas de nouveaux arbitrages validés. La phase 7.6 est close pour le socle qualité et le contrat statique. La conformité HTTP métier sera vérifiée progressivement après implémentation des opérations. Le pipeline contractuel de cette correction est ponctuel ; intégrer les commandes en CI permanente lecture seule à la phase 7.7. Aucune certification FT intégrale : HMR navigateur, persistance, SMTP, jobs, sécurité des images dérivées et recette FT restent à faire. Avertissements de dépréciation Node/actions à examiner en 7.7, pas un échec des tests. Main non fusionnée. 

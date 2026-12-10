@@ -1,5 +1,9 @@
 # Historique des modifications
 
+## Phase 7.6 — clôture qualité/contrat — 2026-12-10
+- QA-C01 résolu : v0.19.1 active, v0.19 historique identique. Redocly spec et recommended réussis, deux avertissements de gouvernance QA-C02/C03 suivis.
+- 6 tests de garde, génération TypeScript isolée et détection de dérive vérifiées ; lock/types publiés f3f1db9 et réinstallation propre réussie. Docker QA 48616702551 et contrat 48616702374 SUCCESS. Aucune migration ni règle métier modifiée. CI permanente et recette FT intégrale restantes.
+
 ## QA-C01 — révision contractuelle v0.19.1 — 2026-12-10
 - Correction autorisée du nom PieceLimitée et de sa référence ; version 0.19.1 active, v0.19 intacte. Aucune modification des payloads, routes ou règles.
 - Redocly, génération TypeScript isolée, garde de delta exact et tests négatifs préparés ; publication et preuves CI à vérifier. Aucun DDL/métier.

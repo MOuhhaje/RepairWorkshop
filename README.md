@@ -188,3 +188,5 @@ Phase 5.8 : [UX-01–14](docs/05-ux-ui/ux-finalization/14-ux-decisions.md) valid
 
 
 **Contrat API actif :** [v0.19.1](docs/04-architecture/api-design/openapi-v0.19.1.yaml), correctif QA-C01 ; [historique v0.19](docs/04-architecture/api-design/openapi.yaml) préservé. Contrôle de dérive et génération TypeScript isolée via quality/ ; aucun module métier.
+
+**Phase 7.6 clôturée pour le socle :** [contrat actif v0.19.1](docs/04-architecture/api-design/openapi-v0.19.1.yaml), [rapport QA](docs/07-initialization/13-quality-api-contract.md), [workflow contractuel réussi](https://github.com/MOuhhaje/RepairWorkshop/actions/runs/48616702374) et [recette Docker réussie](https://github.com/MOuhhaje/RepairWorkshop/actions/runs/48616702551). Deux avertissements de gouvernance suivis ; types et lock versionnés. Aucune migration ; pipeline permanent et FT intégral à venir.
