@@ -1,5 +1,9 @@
 # Historique des modifications
 
+## Phase 7.7 — preuves CI et sécurité — 2026-12-10
+- 9dda300, run 48618749432 : contrôles applicatifs, contrat et secrets réussis, scans images exécutés, gate rouge (11 occurrences critiques, 9 CVE distinctes). CI-S01 ouverte, aucune exemption.
+- b6a49cc : correction couverture SBOM dev, run 48619816090 job Secrets réussi, 104/574/34 versions verrouillées intégralement recensées. Trois locks inchangés, aucun changement de contrat/MPD ni migration/déploiement. Protection main non appliquée.
+
 ## Phase 7.7 — CI professionnelle — 2026-12-10
 - CI permanente en lecture seule, gates applicatives/contrat, scans Gitleaks/Trivy et SBOM Syft, Actions Node24 épinglées. Quatre workflows ponctuels archivés, prototype intact.
 - Stratégie release/staging/production documentée, aucune migration/déploiement. Protection main bloquée par permissions de l'intégration ; résultats CI à consigner.

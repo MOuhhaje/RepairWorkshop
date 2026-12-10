@@ -40,3 +40,5 @@ QA-C01 validé : [contrat actif v0.19.1](../04-architecture/api-design/openapi-v
 
 ## 7.7 — Continuous Integration
 [CI permanente et stratégie release](14-continuous-integration.md) ; workflows ponctuels archivés, prototype séparé. Résultats réels à consigner, protection main non appliquée (permissions), pas de déploiement.
+
+7.7 : CI permanente publiée, tests applicatifs/contrat et secrets réussis ; scan images bloque sur CI-S01 (11 occurrences critiques au premier run), inventaires de locks complets après CI-S02. Protection main non appliquée (403). Voir [preuves](14-continuous-integration.md).

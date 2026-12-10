@@ -194,3 +194,5 @@ Phase 5.8 : [UX-01–14](docs/05-ux-ui/ux-finalization/14-ux-decisions.md) valid
 
 ### Phase 7.7 — CI professionnelle
 [Pipeline et stratégie de release](docs/07-initialization/14-continuous-integration.md) ; [CI](.github/workflows/ci.yml) permanente en lecture seule, contrôles applicatifs/contrat, secrets, images et SBOM. Workflows ponctuels archivés ; aucune migration ni déploiement. Protection main à appliquer par le propriétaire ; preuves à consigner.
+
+**Résultat CI 7.7 :** [premier run](https://github.com/MOuhhaje/RepairWorkshop/actions/runs/48618749432) : contrôles applicatifs/contrat/secrets PASS, gate FAIL pour 11 occurrences critiques dans les images de développement. [Inventaires corrigés](https://github.com/MOuhhaje/RepairWorkshop/actions/runs/48619816090/artifacts/16440675212) : 104/104 backend, 574/574 frontend, 34/34 quality. CI-S01 bloque la fusion/release ; aucune exception automatique. Voir [rapport](docs/07-initialization/14-continuous-integration.md).
