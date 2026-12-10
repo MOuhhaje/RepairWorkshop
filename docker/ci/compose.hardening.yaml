@@ -1,4 +1,10 @@
 services:
+  backend:
+    build:
+      context: ./docker/php
+      dockerfile: Dockerfile.alpine
+      args:
+        ALPINE_IMAGE: "${ALPINE_IMAGE:?Verified Alpine base required}"
   db:
     image: repairflow-db:ci-hardening
     build:

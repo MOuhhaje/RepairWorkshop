@@ -43,7 +43,7 @@ jobs:
             fi
             printf '%s=%s@%s\n' "$var" "$tag" "$digest" | tee -a "$GITHUB_ENV" "$RUNNER_TEMP/candidate-evidence/candidate-images.env"
           }
-          resolve PHP_IMAGE php:8.5.13-apache-trixie
+          resolve ALPINE_IMAGE alpine:3.24.4
           resolve NODE_IMAGE node:24.23.0-trixie-slim
           resolve MYSQL_IMAGE mysql:8.4.13.1
           resolve GO_IMAGE golang:1.26.12-trixie
