@@ -45,3 +45,8 @@ QA-C01 validé : [contrat actif v0.19.1](../04-architecture/api-design/openapi-v
 
 ## 7.7.1 — Docker Security Hardening
 [Rapport et preuves](15-docker-security-hardening.md). Candidat 4 : zéro CRITICAL, 91 HIGH, 10 groupes de contrôles réussis. Protection main active (ruleset 29221764). Références verrouillées intégrées à la branche de fondation ; validation CI permanente sur le nouveau SHA requise avant clôture de CI-S01. Recette 7.8 et arbitrages ouverts conservés.
+
+**7.7 validée** sur 6ee91fa (push et PR CI SUCCESS, 0 CRITICAL ; CI-S01 clôturé, CI-S03 ouvert avant release). Protection main active.
+
+## 7.8 — Recette technique
+[Matrice et recette complémentaire](16-foundation-acceptance.md). Tests navigateur, HMR, build, isolement/restart DB et SMTP supplémentaires ; FT-09/12 bloqués par DDL, FT-11/15 partiels. Aucune migration ni fusion.

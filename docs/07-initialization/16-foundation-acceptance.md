@@ -1,0 +1,24 @@
+# Phase 7.8 — Recette technique du socle
+Ouverte le 10 décembre 2026 sur base 6ee91fa (CI permanente verte push et PR). [Spécification FT-01–16](07-foundation-tests.md) ; INIT-R02 adapte FT-07 à Next standalone et FT-10 au routage App Router / 404 des pages non réalisées. Aucun changement des exigences métier, OpenAPI v0.19.1, MPD ou arbitrages. La recette supplémentaire ne remplace pas CI gate.
+## Matrice initiale (avant exécution supplémentaire)
+| FT | État initial | Preuve / reste |
+|---|---|---|
+| FT-01 | OK sur 6ee91fa | Clone propre, 3 locks intacts, installations réelles |
+| FT-02 | OK sur 6ee91fa | 6 pins cohérents et versions runtime vérifiées |
+| FT-03 | OK sur 6ee91fa | Extensions/plateforme, PDO MySQL 8.4.13 UTC InnoDB |
+| FT-04 | OK sur 6ee91fa | Audits Composer/npm sans avis et locks inchangés |
+| FT-05 | OK sur 6ee91fa | /up et service healthy, distinct de disponibilité métier/DB |
+| FT-06 | OK sur 6ee91fa | Next typegen + TS strict |
+| FT-07 | PARTIEL | Build réussi ; vérification standalone/assets et secrets fictifs |
+| FT-08 | PARTIEL | RTL/Vitest réussis ; navigateur, clavier, CSS et thème |
+| FT-09 | BLOQUÉ | 5/7 services actifs ; jobs conditionnés au DDL |
+| FT-10 | PARTIEL | 15 HTTP réussis ; HMR navigateur et reload |
+| FT-11 | PARTIEL | Réseaux privés attendus ; vérifier connexion interdite et restart, sans créer de table |
+| FT-12 | BLOQUÉ | Tester SMTP/Mailpit ; worker/scheduler et reprise attendent DDL |
+| FT-13 | OK sur 6ee91fa | 6 gardes, spec/drift, historique intact ; deux avertissements ouverts |
+| FT-14 | OK sur 6ee91fa | Pint, Larastan, ESLint, Prettier |
+| FT-15 | PARTIEL | 3 PHPUnit et 5 Vitest réussis ; PHPUnit ne touche pas MySQL, PDO distinct |
+| FT-16 | OK sur 6ee91fa | Deux CI SUCCESS ; relancer sur tête finale |
+PARTIEL = preuve limitée, non OK au sens INIT-12. Les preuves sur 6ee91fa ne sont pas attribuées à un SHA ultérieur sans nouvelle exécution. Aucun FT intégral déclaré si préconditions manquantes.
+## Recette complémentaire
+Workflow foundation-acceptance.yml en lecture seule, checkout sans identifiants persistés, copie git archive jetable pour HMR (modification et restauration de la copie seulement), cinq services, aucun job activé, aucun DDL ou données métier. Playwright 1.51.0 (version du QA prototype existant), Chromium ; assertions thème/clavier/CSS, changement HMR effectif, F5 sur route indisponible. Build standalone et recherche de secrets de fixture dans les assets publics seulement ; pas de preuve exhaustive. MySQL : vérifier réseau, ports, connexion directe interdite, volume, UUID stable après restart et schéma vide ; pas de persistance de ligne sans autorisation. SMTP Laravel vers Mailpit fictif. Résultats et captures non secrètes en artefact. La réussite de ce workflow ne clôture pas FT-09/11/12/15 ; validation technique complète et fusion restent bloquées jusqu'aux préconditions et revue. Aucune migration ni déploiement.
