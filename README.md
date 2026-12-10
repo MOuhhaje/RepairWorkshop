@@ -170,3 +170,6 @@ Phase 5.8 : [UX-01–14](docs/05-ux-ui/ux-finalization/14-ux-decisions.md) valid
 ### Phase 7.5 — Docker Infrastructure
 
 [Procédure et preuves](docs/07-initialization/12-docker-foundation.md) · [Compose](compose.yaml). Sept services, deux réseaux, cinq volumes, deux ports loopback ; jobs profil différé jusqu'au DDL. Génération locale de .env sans écrasement, bootstrap des dépendances et contrôles sans migration. 21 assertions proxy Apache sur stubs et 7 contrôles secrets locaux réussis ; Docker absent de l'environnement de préparation. Workflow QA ciblé sur branche dédiée, preuves à consulter dans Actions. Aucun lockfile publié par cette préparation ; FT 0/16 certifié, phase 7.5 reste à vérifier sur Docker réel. Aucun déploiement.
+
+
+**Résultats Docker réels :** [run complet](https://github.com/MOuhhaje/RepairWorkshop/actions/runs/48609838996) bloqué par npm audit (React Router 6.30) ; [run backend indépendant](https://github.com/MOuhhaje/RepairWorkshop/actions/runs/48610714175) réussi : lock Composer identique, 3 tests PHPUnit/4 assertions, Pint 19 fichiers, Larastan, Laravel/MySQL/Mailpit healthy, base vide (0 table). Lockfiles disponibles en artefacts, non commités ; npm refusé, INIT-R01 proposé, aucune migration ni certification FT complète. Voir [rapport](docs/07-initialization/12-docker-foundation.md).

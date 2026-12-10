@@ -1,5 +1,9 @@
 # Historique des modifications
 
+## Phase 7.5 — résultats Docker QA — 2026-12-10
+- Run 48609838996 : images construites, deux lockfiles résolus, audit Composer sans avis, audit npm bloqué sur React Router 6.30 ; aucun contournement. INIT-R01 (7.18.7) proposé, non validé.
+- Run 48610714175 : réinstallation du même lock Composer sans drift, 3 tests/4 assertions, Pint 19 fichiers, Larastan et healthchecks backend/DB/Mailpit réussis ; MySQL UTC/InnoDB, zéro table. Lockfiles en artefacts, non commités. Aucun DDL, métier ni certification FT complète. Digests observés consignés, gel restant.
+
 ## Phase 7.5 — Docker Infrastructure, préparation — 2026-12-10
 - Compose 7 services, 2 réseaux, 5 volumes, ports loopback, trois Dockerfiles, Apache same-origin, Vite WebSocket et scripts bootstrap/check ; profil jobs désactivé tant que DDL non autorisé. MySQL 8.4.13.1 correctif LTS candidat.
 - 21/21 contrôles Apache local avec upstreams simulés, 7/7 contrôles du générateur local .env ; aucun test Docker/HMR réel déclaré par ces preuves. Workflow QA isolé pour résolution lockfiles et tests, artefacts sans secrets, pas de publication automatique. Digests et intégration effective à vérifier.

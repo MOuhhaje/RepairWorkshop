@@ -22,3 +22,5 @@ Les documents historiques restent intacts ; ce registre prévaut pour les choix 
 
 ## 7.5 — Docker Infrastructure
 [Compose, procédure et preuves](12-docker-foundation.md). 7 services définis ; 5 par défaut, jobs différés. 21+7 contrôles locaux ciblés, aucune certification FT ; résolution et preuves Docker via workflow ciblé / poste autorisé. Aucun DDL ou déploiement.
+
+Résultat réel : backend indépendant SUCCESS, frontend bloqué audit Router 6.30 ; INIT-R01 proposé. Voir [preuves et digests](12-docker-foundation.md#résultat-backend-indépendant--48610714175-commit-1e645ec).

@@ -57,3 +57,23 @@ Ne jamais afficher docker compose config complet ou inspect env dans des logs pa
 GHSA-wrjc-x8rr-h8h6 et GHSA-337j-9hxr-rhxg corrigés 7.18.0 ; GHSA-7m2v-44vx-v55w et GHSA-x8j4-g9rr-8j87 corrigés 7.18.3 (branches 7.x). L'avis ReDoS concerne le mode déclaratif aussi ; celui SSR n'affecte pas ce mode. L'audit propose 7.18.7 ; vérifier avis actuels et compatibilité au prochain passage, garder BrowserRouter/Routes/Route/Outlet, chemins et règles inchangés. [Avis ReDoS](https://github.com/advisories/GHSA-x8j4-g9rr-8j87). [Autres avis](https://github.com/advisories/GHSA-wrjc-x8rr-h8h6), [SSR](https://github.com/advisories/GHSA-337j-9hxr-rhxg), [redirect](https://github.com/advisories/GHSA-7m2v-44vx-v55w). GP-14 / INIT-01 imposent une révision explicite avant passage 6.30 → 7.x ; aucun changement package.json ici, aucun audit ignoré. Pas de mise à niveau 8 ni RTK Query.
 ### QA backend indépendante
 bootstrap.sh accepte all/backend/frontend ; backend-only permet les contrôles indépendants sans installation frontend vulnérable. Workflow docker-backend-qa.yml reprend le lock Composer du premier artefact exact (vérification SHA), si absent du dépôt ; permissions actions/contents read, preuve de réinstallation et checks backend/DB vide/Mailpit seulement. Référencé sur branche de QA ; artefact expire après 14 jours. Aucun commit automatique. Si artefact expiré, résoudre à nouveau dans environnement compatible et auditer. Aucun FT complet certifié sans preuve.
+
+## Résultat backend indépendant — 48610714175, commit 1e645ec
+[Workflow](https://github.com/MOuhhaje/RepairWorkshop/actions/runs/48610714175) terminé SUCCESS. Reprise exacte du composer.lock de l'artefact précédent ; SHA256 avant/après identique (141187a1564cf534c19afc84ca001a0bfa79e94a56ef8637e7f9d462537b18c9). Composer install et audit à nouveau réussis, aucune exigence de plateforme manquante signalée. [Artefact backend](https://github.com/MOuhhaje/RepairWorkshop/actions/runs/48610714175/artifacts/16435227729).
+| Contrôle | Résultat observé |
+|---|---|
+| PHPUnit 12.5.48 | 3 tests, 4 assertions, OK |
+| Pint | PASS, 19 fichiers |
+| Larastan/PHPStan | No errors |
+| Services db/backend/mailpit | Healthy, 3 services isolés |
+| HTTP backend /up | PASS |
+| MySQL, requête PDO | PASS : VERSION()=8.4.13 (image tag 8.4.13.1), UTC +00:00, InnoDB, tables=0 |
+| Mailpit readyz | PASS |
+Le lock Composer réel est disponible en artefact, non commité ; ne pas reconstituer à la main. Le lock npm reste refusé. Le run complet 48610714099 sur le même commit est en échec ; le backend indépendant ne remplace ni frontend ni intégration. Aucune migration, aucune écriture métier, aucun worker/scheduler actif. Mailpit readiness ne démontre pas livraison SMTP ; pas de test persistance après restart, HMR navigateur, API/contrat complet ou certification FT-01–16. FT-02/03/05/14/15 disposent de preuves partielles ou backend seulement, FT-09/10/12 incomplets. Aucun FT complet certifié par le présent rapport.
+### Digests observés lors du build (runner Linux)
+- PHP 8.5.13-apache-bookworm : sha256:d957bad3ee176f590dd7585c24cbd995e1635d203225d82d0cace11422793e34 (observé aux deux runs backend).
+- Node 24.23.0-bookworm-slim : sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f.
+- HTTPD 2.4.71-alpine : sha256:1552368e778f980c8efecc72dbe224ce3bdb6d79fa15c622bfd1f19ee0912cbc.
+Références enregistrées, non épinglées dans Compose ; contrôler manifest/platformes et digests MySQL/Mailpit avant gel des images. Tags exacts et builds observés ne valent pas reproductibilité binaire intégrale (apt, npm global).
+### Prochaine décision
+Manifestes 7.18.7 react-router/react-router-dom examinés : Node >=20, React/React DOM >=18 ; contraintes déclarées compatibles avec Node24/React19.2. INIT-R01 reste proposé, aucun passage de branche sans validation. Conserver mode déclaratif, routes FE, Redux et API. Réexécuter npm audit, npm ci, types/lint/tests/build, puis démarrage 5 services et contrôles gateway/HMR. Aucun déploiement ni migration.
