@@ -77,12 +77,11 @@ services:
       HOME: "/tmp"
       npm_config_cache: "/tmp/npm-cache"
       REPAIRFLOW_HTTP_PORT: "${REPAIRFLOW_HTTP_PORT:-8080}"
-      REPAIRFLOW_VITE_POLLING: "${REPAIRFLOW_VITE_POLLING:-0}"
     volumes: ["./frontend:/app","frontend_modules:/app/node_modules"]
-    command: ["npm","run","dev","--","--host","0.0.0.0"]
+    command: ["npm","run","dev"]
     networks: ["edge"]
     healthcheck:
-      test: ["CMD","node","-e","fetch('http://127.0.0.1:5173/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
       interval: "10s"
       timeout: "5s"
       retries: 12

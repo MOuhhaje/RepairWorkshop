@@ -24,3 +24,7 @@ Les documents historiques restent intacts ; ce registre prévaut pour les choix 
 [Compose, procédure et preuves](12-docker-foundation.md). 7 services définis ; 5 par défaut, jobs différés. 21+7 contrôles locaux ciblés, aucune certification FT ; résolution et preuves Docker via workflow ciblé / poste autorisé. Aucun DDL ou déploiement.
 
 Résultat réel : backend indépendant SUCCESS, frontend bloqué audit Router 6.30 ; INIT-R01 proposé. Voir [preuves et digests](12-docker-foundation.md#résultat-backend-indépendant--48610714175-commit-1e645ec).
+
+
+## INIT-R02 — révision professionnelle validée
+[Décision et architecture Next.js](../04-architecture/frontend-design/10-init-r02-nextjs.md) : Next 16.5.1 App Router remplace Vite et React Router applicatifs. Mentions antérieures historiques, URL métier et règles intactes ; cahier OFPPT distinct, non bloquant. Validation réelle à établir. Utiliser la branche chore/next-foundation, le port interne 3000 et les scripts Docker existants. Aucune migration ni feature métier.

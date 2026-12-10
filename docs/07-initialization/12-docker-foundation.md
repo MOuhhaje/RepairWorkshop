@@ -77,3 +77,7 @@ Le lock Composer réel est disponible en artefact, non commité ; ne pas reconst
 Références enregistrées, non épinglées dans Compose ; contrôler manifest/platformes et digests MySQL/Mailpit avant gel des images. Tags exacts et builds observés ne valent pas reproductibilité binaire intégrale (apt, npm global).
 ### Prochaine décision
 Manifestes 7.18.7 react-router/react-router-dom examinés : Node >=20, React/React DOM >=18 ; contraintes déclarées compatibles avec Node24/React19.2. INIT-R01 reste proposé, aucun passage de branche sans validation. Conserver mode déclaratif, routes FE, Redux et API. Réexécuter npm audit, npm ci, types/lint/tests/build, puis démarrage 5 services et contrôles gateway/HMR. Aucun déploiement ni migration.
+
+
+## INIT-R02 — révision professionnelle validée
+[Décision et architecture Next.js](../04-architecture/frontend-design/10-init-r02-nextjs.md) : Next 16.5.1 App Router remplace Vite et React Router applicatifs. Mentions antérieures historiques, URL métier et règles intactes ; cahier OFPPT distinct, non bloquant. Validation réelle à établir. Utiliser la branche chore/next-foundation, le port interne 3000 et les scripts Docker existants. Aucune migration ni feature métier.

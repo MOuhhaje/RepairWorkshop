@@ -4,7 +4,7 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import tseslint from 'typescript-eslint';
 
 export default [
-  { ignores: ['dist/**', 'coverage/**', 'node_modules/**'] },
+  { ignores: ['.next/**', 'out/**', 'dist/**', 'coverage/**', 'node_modules/**', 'next-env.d.ts'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
@@ -33,7 +33,7 @@ export default [
     },
   },
   {
-    files: ['vite.config.ts', 'eslint.config.js'],
+    files: ['next.config.ts', 'vitest.config.ts', 'postcss.config.mjs', 'eslint.config.js'],
     languageOptions: { globals: globals.node },
   },
 ];

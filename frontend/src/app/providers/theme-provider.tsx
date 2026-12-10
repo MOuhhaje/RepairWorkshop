@@ -1,9 +1,24 @@
+'use client';
+
 import { useLayoutEffect, useState, type PropsWithChildren } from 'react';
 import { ThemeContext } from './theme-context';
 import { readTheme, resolveTheme, THEME_STORAGE_KEY, type Theme } from '@/shared/utils/theme';
 
 export function ThemeProvider({ children }: PropsWithChildren) {
-  const [theme, setTheme] = useState<Theme>(readTheme);
+  const [theme, updateTheme] = useState<Theme>('system');
+
+  useLayoutEffect(() => {
+    updateTheme(readTheme());
+  }, []);
+
+  const setTheme = (value: Theme) => {
+    updateTheme(value);
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, value);
+    } catch {
+      // The preference still works when browser storage is unavailable.
+    }
+  };
 
   useLayoutEffect(() => {
     const media = window.matchMedia('(prefers-color-scheme: dark)');
@@ -14,11 +29,6 @@ export function ThemeProvider({ children }: PropsWithChildren) {
     };
     apply();
     if (theme === 'system') media.addEventListener('change', apply);
-    try {
-      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
-    } catch {
-      // The current theme works even when browser storage is unavailable.
-    }
     return () => media.removeEventListener('change', apply);
   }, [theme]);
 

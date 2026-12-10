@@ -50,3 +50,7 @@ Les branches sont les choix validés, pas une affirmation de compatibilité exha
 
 
 CG-01–08 : [avenant frontend](frontend-design/09-cg-revision.md). Les choix graphiques sont validés ; les versions correctives et la compatibilité restent ouvertes. CT-12/13 du cahier OFPPT original conservées, aucune conformité présumée du projet principal.
+
+
+## INIT-R02 — révision professionnelle validée
+[Décision et architecture Next.js](frontend-design/10-init-r02-nextjs.md) : Next 16.5.1 App Router remplace Vite et React Router applicatifs. Mentions antérieures correspondantes historiques ; URL métier et règles intactes. Cahier OFPPT distinct, non bloquant pour le produit. Validation réelle à établir.

@@ -173,3 +173,7 @@ Phase 5.8 : [UX-01–14](docs/05-ux-ui/ux-finalization/14-ux-decisions.md) valid
 
 
 **Résultats Docker réels :** [run complet](https://github.com/MOuhhaje/RepairWorkshop/actions/runs/48609838996) bloqué par npm audit (React Router 6.30) ; [run backend indépendant](https://github.com/MOuhhaje/RepairWorkshop/actions/runs/48610714175) réussi : lock Composer identique, 3 tests PHPUnit/4 assertions, Pint 19 fichiers, Larastan, Laravel/MySQL/Mailpit healthy, base vide (0 table). Lockfiles disponibles en artefacts, non commités ; npm refusé, INIT-R01 proposé, aucune migration ni certification FT complète. Voir [rapport](docs/07-initialization/12-docker-foundation.md).
+
+
+## INIT-R02 — révision professionnelle validée
+[Décision et architecture Next.js](docs/04-architecture/frontend-design/10-init-r02-nextjs.md) : Next 16.5.1 App Router remplace Vite et React Router applicatifs. Mentions antérieures historiques, URL métier et règles intactes ; cahier OFPPT distinct, non bloquant. Validation réelle à établir. Utiliser la branche chore/next-foundation, le port interne 3000 et les scripts Docker existants. Aucune migration ni feature métier.

@@ -3,3 +3,8 @@ dist/
 coverage/
 package-lock.json
 src/assets/*.svg
+
+.next/
+out/
+next-env.d.ts
+public/*.svg

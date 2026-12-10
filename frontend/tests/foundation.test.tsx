@@ -1,18 +1,16 @@
 import { fireEvent, render, screen } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
-import { AppRouter } from '@/app/router';
+import { FoundationPage } from '@/app/foundation-page';
+import NotFound from '@/app/not-found';
 import { ThemeProvider } from '@/app/providers/theme-provider';
 import { parseTheme, resolveTheme, THEME_STORAGE_KEY } from '@/shared/utils/theme';
-import { store } from '@/app/store';
+import { makeStore } from '@/app/store';
 import { apiClient } from '@/shared/api/client';
 
-function renderPage(path = '/') {
+function renderPage() {
   return render(
     <ThemeProvider>
-      <MemoryRouter initialEntries={[path]}>
-        <AppRouter />
-      </MemoryRouter>
+      <FoundationPage />
     </ThemeProvider>,
   );
 }
@@ -24,7 +22,7 @@ describe('Frontend foundation', () => {
   });
 
   it('uses a non-business fallback for unavailable routes', () => {
-    renderPage('/app/dashboard');
+    render(<NotFound />);
     expect(screen.getByRole('heading', { name: 'Page indisponible' })).toBeInTheDocument();
   });
 
@@ -44,7 +42,11 @@ describe('Frontend foundation', () => {
   });
 
   it('does not create private Redux state or an external API origin', () => {
-    expect(store.getState()).toEqual({});
+    const first = makeStore();
+    const second = makeStore();
+    expect(first).not.toBe(second);
+    expect(first.getState()).not.toBe(second.getState());
+    expect(first.getState()).toEqual({});
     expect(apiClient.defaults.baseURL).toBe('/');
     expect(apiClient.defaults.withCredentials).toBe(true);
     expect(apiClient.defaults.allowAbsoluteUrls).toBe(false);

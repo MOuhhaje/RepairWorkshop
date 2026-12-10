@@ -18,7 +18,7 @@ function check(string $method, string $path, int $expected, string $kind): void
     $type = implode("\n", array_filter($headers, static fn ($h) => stripos($h, 'Content-Type:') === 0));
     $ok = $body !== false && $actual === $expected;
     if ($kind === 'spa' && $method !== 'HEAD') {
-        $ok = $ok && str_contains((string) $body, 'id="root"');
+        $ok = $ok && str_contains((string) $body, $expected === 200 ? 'Socle technique' : 'Page indisponible');
     } elseif ($kind === 'json') {
         $ok = $ok && str_contains(strtolower($type), 'application/json') && is_array(json_decode((string) $body, true));
     } elseif ($kind === 'js') {
@@ -32,13 +32,15 @@ function check(string $method, string $path, int $expected, string $kind): void
 
 check('GET', '/up', 200, 'health');
 check('GET', '/', 200, 'spa');
-check('GET', '/login', 200, 'spa');
-check('HEAD', '/login', 200, 'spa');
-check('GET', '/register', 200, 'spa');
-check('GET', '/verify-email', 200, 'spa');
-check('GET', '/app/dashboard', 200, 'spa');
-check('GET', '/portal', 200, 'spa');
-check('GET', '/@vite/client', 200, 'js');
+check('GET', '/login', 404, 'spa');
+check('HEAD', '/login', 404, 'spa');
+check('GET', '/register', 404, 'spa');
+check('GET', '/verify-email', 404, 'spa');
+check('GET', '/app/dashboard', 404, 'spa');
+check('GET', '/portal', 404, 'spa');
+check('GET', '/logo-symbol.svg', 200, 'other');
+check('GET', '/_next/webpack-hmr', 403, 'other');
+check('GET', '/src/main.tsx', 404, 'other');
 check('GET', '/api/v1/__foundation_missing__', 404, 'json');
 check('POST', '/login', 404, 'json');
 check('POST', '/logout', 404, 'json');

@@ -1,16 +1,15 @@
 import { configureStore } from '@reduxjs/toolkit';
-import { useDispatch, useSelector } from 'react-redux';
 
-// No domain state until Identity and the subsequent approved lots.
 type FoundationState = Record<string, never>;
-const initialState: FoundationState = {};
 
-export const store = configureStore({
-  reducer: (state: FoundationState = initialState) => state,
-  devTools: import.meta.env.DEV,
-});
+export function makeStore() {
+  const initialState: FoundationState = {};
+  return configureStore({
+    reducer: (state: FoundationState = initialState) => state,
+    devTools: process.env.NODE_ENV !== 'production',
+  });
+}
 
-export type RootState = ReturnType<typeof store.getState>;
-export type AppDispatch = typeof store.dispatch;
-export const useAppDispatch = useDispatch.withTypes<AppDispatch>();
-export const useAppSelector = useSelector.withTypes<RootState>();
+export type AppStore = ReturnType<typeof makeStore>;
+export type RootState = ReturnType<AppStore['getState']>;
+export type AppDispatch = AppStore['dispatch'];

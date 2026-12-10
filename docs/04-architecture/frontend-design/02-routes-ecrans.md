@@ -42,3 +42,7 @@ Les 27 gabarits ne sont pas 27 pages indépendantes. Variantes partagées, dialo
 - Dialogues création/édition, annulation, abandon, affectation, mouvements et paiement ne sont pas des nouvelles routes ; fermeture/back ne relance pas mutation. Refresh relit serveur, pas de restauration des confirmations physiques.
 
 MF-17/18 : dialogue de suppression conditionnelle prévu FE-11, uniquement G/S ; backend vérifie toute dépendance et compteurs. Variante graphique à concevoir, pas de nouveau gabarit.
+
+
+## INIT-R02 — révision professionnelle validée
+[Décision et architecture Next.js](10-init-r02-nextjs.md) : Next 16.5.1 App Router remplace Vite et React Router applicatifs. Mentions antérieures correspondantes historiques ; URL métier et règles intactes. Cahier OFPPT distinct, non bloquant pour le produit. Validation réelle à établir.

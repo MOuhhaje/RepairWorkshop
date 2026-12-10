@@ -15,3 +15,7 @@ Validation explicite du porteur du projet, 10 décembre 2026.
 | INIT-11 | Conserver le workflow de recette du prototype séparément de la future CI. | GP-13, OP-11 | prototype-ux.yml inchangé. | Validé |
 | INIT-12 | Exécuter les 16 contrôles FT avant de déclarer le socle opérationnel. | OP-03/04/07, GP-08 | 0/16 exécuté à ce stade ; preuves requises. | Validé |
 La validation de la conception du socle ne prouve pas sa disponibilité ni sa compatibilité exécutée. Phase 7.2 à lancer séparément. Aucun accord implicite sur les modalités D38/D43/D44/D45, SEC-O/TR-O/FE-O/OP-O ou O12. INIT-02 ne vaut pas gel définitif des versions correctives, INIT-04 n’impose pas un paramètre réseau Docker internal:true sans analyse, INIT-09 n’autorise ni déploiement ni changement de réglage GitHub.
+
+
+## INIT-R02 — révision professionnelle validée
+[Décision et architecture Next.js](../04-architecture/frontend-design/10-init-r02-nextjs.md) : Next 16.5.1 App Router remplace Vite et React Router applicatifs. Mentions antérieures correspondantes historiques ; URL métier et règles intactes. Cahier OFPPT distinct, non bloquant pour le produit. Validation réelle à établir.

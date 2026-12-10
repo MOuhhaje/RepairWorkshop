@@ -60,3 +60,8 @@ Thumbs.db
 /frontend/test-results/
 /frontend/blob-report/
 /docs/05-ux-ui/prototype-v0.9/qa-results/
+
+# Next.js generated outputs
+/frontend/.next/
+/frontend/out/
+/frontend/next-env.d.ts

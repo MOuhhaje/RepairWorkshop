@@ -1,10 +1,11 @@
 name: Docker Foundation QA
 on:
   push:
-    branches: ['chore/docker-foundation']
+    branches: ['chore/docker-foundation', 'chore/next-foundation']
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 jobs:
   foundation:
     runs-on: ubuntu-24.04
@@ -21,6 +22,15 @@ jobs:
           docker compose config --quiet
           docker compose --profile jobs config --services
           for script in docker/scripts/*.sh; do sh -n "$script"; done
+      - name: Restore previously audited Composer lock if absent
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -f backend/composer.lock ]; then
+            gh run download 48610714175 --repo "$GITHUB_REPOSITORY" --name repairflow-backend-foundation-evidence --dir /tmp/repairflow-backend-lock
+            echo "141187a1564cf534c19afc84ca001a0bfa79e94a56ef8637e7f9d462537b18c9  /tmp/repairflow-backend-lock/composer.lock" | sha256sum -c -
+            cp /tmp/repairflow-backend-lock/composer.lock backend/composer.lock
+          fi
       - name: Resolve and install in containers
         id: bootstrap
         run: sh docker/scripts/bootstrap.sh

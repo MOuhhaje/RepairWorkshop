@@ -64,3 +64,7 @@ Accolades : groupes de sous-dossiers, pas noms littéraux. Un module complexe pe
 
 
 [Conception opérationnelle v0.20](operational-design/README.md) ; aucun fichier exécutable ajouté.
+
+
+## INIT-R02 — révision professionnelle validée
+[Décision et architecture Next.js](frontend-design/10-init-r02-nextjs.md) : Next 16.5.1 App Router remplace Vite et React Router applicatifs. Mentions antérieures correspondantes historiques ; URL métier et règles intactes. Cahier OFPPT distinct, non bloquant pour le produit. Validation réelle à établir.

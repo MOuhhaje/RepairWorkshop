@@ -1,5 +1,8 @@
 # Historique des modifications
 
+## INIT-R02 — Next.js App Router — 2026-12-10
+- Révision explicite AT/FE/INIT/AG/OP : Next 16.5.1 remplace React Router et Vite applicatif ; React/TS/Redux/Axios/CG conservés. OFPPT historique, produit professionnel autonome. Store factory, App Router et proxy port 3000 ; aucune feature ou migration. Tests et audit Docker à vérifier sur le commit.
+
 ## Phase 7.5 — résultats Docker QA — 2026-12-10
 - Run 48609838996 : images construites, deux lockfiles résolus, audit Composer sans avis, audit npm bloqué sur React Router 6.30 ; aucun contournement. INIT-R01 (7.18.7) proposé, non validé.
 - Run 48610714175 : réinstallation du même lock Composer sans drift, 3 tests/4 assertions, Pint 19 fichiers, Larastan et healthchecks backend/DB/Mailpit réussis ; MySQL UTC/InnoDB, zéro table. Lockfiles en artefacts, non commités. Aucun DDL, métier ni certification FT complète. Digests observés consignés, gel restant.
