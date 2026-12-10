@@ -50,3 +50,6 @@ QA-C01 validé : [contrat actif v0.19.1](../04-architecture/api-design/openapi-v
 
 ## 7.8 — Recette technique
 [Matrice et recette complémentaire](16-foundation-acceptance.md). Tests navigateur, HMR, build, isolement/restart DB et SMTP supplémentaires ; FT-09/12 bloqués par DDL, FT-11/15 partiels. Aucune migration ni fusion.
+
+## 7.8.1 — Infrastructure de base de données
+[FT-DDL-01](17-technical-database-infrastructure.md) : 12/16 FT OK sur 27672c4 ; cinq propositions de migrations techniques inactives, hors MPD et hors découverte automatique. Validation explicite nécessaire avant promotion et exécution MySQL jetable ; aucune fusion.
