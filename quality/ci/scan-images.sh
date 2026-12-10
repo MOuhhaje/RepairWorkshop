@@ -28,25 +28,11 @@ PY
         failed=1
     fi
 done
-# These are dependency inventories from tracked lockfiles, separate from the
-# dev runtime images (application dependencies are mounted, not baked in).
-tmp=$(mktemp -d)
-trap 'rm -rf "$tmp"' EXIT
-for area in backend frontend quality; do
-    mkdir -p "$tmp/$area"
-    case "$area" in
-        backend) cp backend/composer.json backend/composer.lock "$tmp/$area/" ;;
-        *) cp "$area/package.json" "$area/package-lock.json" "$tmp/$area/" ;;
-    esac
-    if ! SYFT_CHECK_FOR_APP_UPDATE=false syft "dir:$tmp/$area" -o "cyclonedx-json=$evidence/$area.dependencies.cdx.json"; then
-        failed=1
-    fi
-done
 python3 - "$evidence" <<'PY'
 import json, pathlib, sys
 root = pathlib.Path(sys.argv[1])
 files = list(root.glob("*.cdx.json"))
-assert len(files) == 8, f"Expected 8 SBOMs, got {len(files)}"
+assert len(files) == 5, f"Expected 5 image SBOMs, got {len(files)}"
 for f in files:
     doc = json.loads(f.read_text())
     assert doc["bomFormat"] == "CycloneDX"

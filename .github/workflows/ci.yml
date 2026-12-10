@@ -56,6 +56,16 @@ jobs:
           set -e
           printf 'Gitleaks history=%s tree=%s\n' "$history" "$tree"
           test "$history" = 0 && test "$tree" = 0
+      - name: Generate full lock-based dependency inventories
+        run: |
+          export PATH="$RUNNER_TEMP/scanners:$PATH"
+          sh quality/ci/dependency-sbom.sh "$RUNNER_TEMP/dependency-evidence"
+      - name: Upload dependency SBOMs
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: repairflow-dependency-sboms
+          path: ${{ runner.temp }}/dependency-evidence/
+          retention-days: 14
   foundation:
     name: Foundation and image security
     runs-on: ubuntu-24.04
