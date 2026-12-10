@@ -1,0 +1,49 @@
+name: Docker Foundation QA
+on:
+  push:
+    branches: ['chore/docker-foundation']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  foundation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Docker diagnostics and topology
+        run: |
+          docker version
+          docker compose version
+          sh docker/scripts/init-env.sh
+          docker compose config --quiet
+          docker compose --profile jobs config --services
+          for script in docker/scripts/*.sh; do sh -n "$script"; done
+      - name: Resolve and install in containers
+        id: bootstrap
+        run: sh docker/scripts/bootstrap.sh
+      - name: Foundation checks
+        if: steps.bootstrap.outcome == 'success'
+        run: sh docker/scripts/check-foundation.sh
+      - name: Collect nonsecret evidence
+        if: always()
+        run: |
+          mkdir -p /tmp/repairflow-evidence
+          git rev-parse HEAD > /tmp/repairflow-evidence/commit.txt
+          [ ! -f backend/composer.lock ] || cp backend/composer.lock /tmp/repairflow-evidence/composer.lock
+          [ ! -f frontend/package-lock.json ] || cp frontend/package-lock.json /tmp/repairflow-evidence/package-lock.json
+          docker compose ps > /tmp/repairflow-evidence/services.txt 2>&1 || true
+          docker compose images > /tmp/repairflow-evidence/images.txt 2>&1 || true
+          (cd /tmp/repairflow-evidence && sha256sum *.lock package-lock.json 2>/dev/null || true) > /tmp/repairflow-evidence/checksums.txt
+      - name: Upload QA evidence (not a commit)
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: repairflow-docker-foundation-evidence
+          path: /tmp/repairflow-evidence/
+          retention-days: 14
+      - name: Stop disposable QA environment
+        if: always()
+        run: docker compose down --remove-orphans

@@ -1,5 +1,10 @@
 # Historique des modifications
 
+## Phase 7.5 — Docker Infrastructure, préparation — 2026-12-10
+- Compose 7 services, 2 réseaux, 5 volumes, ports loopback, trois Dockerfiles, Apache same-origin, Vite WebSocket et scripts bootstrap/check ; profil jobs désactivé tant que DDL non autorisé. MySQL 8.4.13.1 correctif LTS candidat.
+- 21/21 contrôles Apache local avec upstreams simulés, 7/7 contrôles du générateur local .env ; aucun test Docker/HMR réel déclaré par ces preuves. Workflow QA isolé pour résolution lockfiles et tests, artefacts sans secrets, pas de publication automatique. Digests et intégration effective à vérifier.
+- Backend, OpenAPI, MPD, règles et arbitrages intacts ; aucune migration, aucune feature métier ni déploiement. FT 0/16 certifié à la publication initiale.
+
 ## Phase 7.4 — préparation React Foundation — 2026-12-10
 - Scaffold React 19.2/TS6/Vite8, Tailwind v4, configuration registry shadcn Base UI, 35 tokens v2 et quatre logos, thème clair/sombre/système, page technique, store Redux vide, Router6.30, client Axios même origine ; ESLint/Prettier et cinq tests préparés.
 - Pas de génération CLI shadcn, dépendances installées, lockfile, build ou test. Résolution backend/frontend reportée à Docker phase 7.5. Backend, MPD, OpenAPI, workflow prototype et décisions préservés ; aucun module métier. FT 0/16.

@@ -165,3 +165,8 @@ Phase 5.8 : [UX-01–14](docs/05-ux-ui/ux-finalization/14-ux-decisions.md) valid
 ### Phase 7.4 — React Foundation (préparation)
 
 [Scaffold frontend](docs/07-initialization/11-react-foundation.md). React 19.2/TS6/Vite8, Tailwind v4, registry shadcn Base UI, Redux Toolkit (store vide), Router6.30 et transport Axios même origine ; thème RepairFlow v2.0 et tests smoke préparés. Aucun module métier, installation ni lockfile. Backend intact ; installation des deux applications à la phase Docker 7.5. FT 0/16. Branche de travail descendante de 7.3, main non fusionnée au contrôle initial.
+
+
+### Phase 7.5 — Docker Infrastructure
+
+[Procédure et preuves](docs/07-initialization/12-docker-foundation.md) · [Compose](compose.yaml). Sept services, deux réseaux, cinq volumes, deux ports loopback ; jobs profil différé jusqu'au DDL. Génération locale de .env sans écrasement, bootstrap des dépendances et contrôles sans migration. 21 assertions proxy Apache sur stubs et 7 contrôles secrets locaux réussis ; Docker absent de l'environnement de préparation. Workflow QA ciblé sur branche dédiée, preuves à consulter dans Actions. Aucun lockfile publié par cette préparation ; FT 0/16 certifié, phase 7.5 reste à vérifier sur Docker réel. Aucun déploiement.

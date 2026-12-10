@@ -1,0 +1,225 @@
+name: "${COMPOSE_PROJECT_NAME:-repairflow}"
+services:
+  gateway:
+    build:
+      context: "./docker/apache"
+      args:
+        HTTPD_IMAGE: "${HTTPD_IMAGE:-httpd:2.4.71-alpine}"
+    ports: ["127.0.0.1:${REPAIRFLOW_HTTP_PORT:-8080}:80"]
+    networks: ["edge"]
+    depends_on:
+      backend:
+        condition: "service_healthy"
+      frontend:
+        condition: "service_healthy"
+    healthcheck:
+      test: ["CMD","wget","-q","-O","/dev/null","http://127.0.0.1/up"]
+      interval: "10s"
+      timeout: "5s"
+      retries: 12
+      start_period: "20s"
+  backend:
+    image: "repairflow-backend:dev"
+    build:
+      context: "./docker/php"
+      args:
+        PHP_IMAGE: "${PHP_IMAGE:-php:8.5.13-apache-bookworm}"
+    working_dir: "/var/www/html"
+    environment:
+      APP_NAME: "RepairFlow"
+      APP_ENV: "local"
+      APP_DEBUG: "false"
+      APP_URL: "http://localhost:${REPAIRFLOW_HTTP_PORT:-8080}"
+      APP_KEY: "${APP_KEY:?Set APP_KEY in .env}"
+      APP_LOCALE: "fr"
+      APP_FALLBACK_LOCALE: "fr"
+      APP_MAINTENANCE_DRIVER: "file"
+      DB_CONNECTION: "mysql"
+      DB_HOST: "db"
+      DB_PORT: "3306"
+      DB_DATABASE: "${MYSQL_DATABASE:-repairflow}"
+      DB_USERNAME: "${MYSQL_USER:-repairflow}"
+      DB_PASSWORD: "${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in .env}"
+      SESSION_DRIVER: "database"
+      SESSION_LIFETIME: "30"
+      CACHE_STORE: "database"
+      QUEUE_CONNECTION: "database"
+      HASH_DRIVER: "argon2id"
+      MAIL_MAILER: "smtp"
+      MAIL_HOST: "mailpit"
+      MAIL_PORT: "1025"
+      MAIL_FROM_ADDRESS: "repairflow@example.test"
+      MAIL_FROM_NAME: "RepairFlow"
+      LOG_CHANNEL: "stderr"
+      LOG_LEVEL: "info"
+      TZ: "UTC"
+      HOME: "/tmp"
+      COMPOSER_HOME: "/tmp/composer"
+    volumes: ["./backend:/var/www/html","backend_vendor:/var/www/html/vendor","backend_storage:/var/www/html/storage","backend_cache:/var/www/html/bootstrap/cache"]
+    networks: ["edge","application"]
+    depends_on:
+      db:
+        condition: "service_healthy"
+    healthcheck:
+      test: ["CMD","php","-r","exit(@file_get_contents('http://127.0.0.1/up') === false ? 1 : 0);"]
+      interval: "10s"
+      timeout: "5s"
+      retries: 12
+      start_period: "20s"
+  frontend:
+    build:
+      context: "./docker/node"
+      args:
+        NODE_IMAGE: "${NODE_IMAGE:-node:24.23.0-bookworm-slim}"
+    working_dir: "/app"
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    environment:
+      HOME: "/tmp"
+      npm_config_cache: "/tmp/npm-cache"
+      REPAIRFLOW_HTTP_PORT: "${REPAIRFLOW_HTTP_PORT:-8080}"
+      REPAIRFLOW_VITE_POLLING: "${REPAIRFLOW_VITE_POLLING:-0}"
+    volumes: ["./frontend:/app","frontend_modules:/app/node_modules"]
+    command: ["npm","run","dev","--","--host","0.0.0.0"]
+    networks: ["edge"]
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:5173/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: "10s"
+      timeout: "5s"
+      retries: 12
+      start_period: "20s"
+  db:
+    image: "${MYSQL_IMAGE:-mysql:8.4.13.1}"
+    environment:
+      MYSQL_DATABASE: "${MYSQL_DATABASE:-repairflow}"
+      MYSQL_USER: "${MYSQL_USER:-repairflow}"
+      MYSQL_PASSWORD: "${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in .env}"
+      MYSQL_ROOT_PASSWORD: "${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}"
+      TZ: "UTC"
+    command: ["--default-time-zone=+00:00"]
+    volumes: ["mysql_data:/var/lib/mysql"]
+    networks: ["application"]
+    healthcheck:
+      test: ["CMD-SHELL","MYSQL_PWD=\"$$MYSQL_PASSWORD\" mysql --protocol=TCP -h 127.0.0.1 -u \"$$MYSQL_USER\" \"$$MYSQL_DATABASE\" -Nse \"SELECT 1\" >/dev/null"]
+      interval: "10s"
+      timeout: "5s"
+      retries: 12
+      start_period: "20s"
+  worker:
+    image: "repairflow-backend:dev"
+    working_dir: "/var/www/html"
+    environment:
+      APP_NAME: "RepairFlow"
+      APP_ENV: "local"
+      APP_DEBUG: "false"
+      APP_URL: "http://localhost:${REPAIRFLOW_HTTP_PORT:-8080}"
+      APP_KEY: "${APP_KEY:?Set APP_KEY in .env}"
+      APP_LOCALE: "fr"
+      APP_FALLBACK_LOCALE: "fr"
+      APP_MAINTENANCE_DRIVER: "file"
+      DB_CONNECTION: "mysql"
+      DB_HOST: "db"
+      DB_PORT: "3306"
+      DB_DATABASE: "${MYSQL_DATABASE:-repairflow}"
+      DB_USERNAME: "${MYSQL_USER:-repairflow}"
+      DB_PASSWORD: "${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in .env}"
+      SESSION_DRIVER: "database"
+      SESSION_LIFETIME: "30"
+      CACHE_STORE: "database"
+      QUEUE_CONNECTION: "database"
+      HASH_DRIVER: "argon2id"
+      MAIL_MAILER: "smtp"
+      MAIL_HOST: "mailpit"
+      MAIL_PORT: "1025"
+      MAIL_FROM_ADDRESS: "repairflow@example.test"
+      MAIL_FROM_NAME: "RepairFlow"
+      LOG_CHANNEL: "stderr"
+      LOG_LEVEL: "info"
+      TZ: "UTC"
+      HOME: "/tmp"
+      COMPOSER_HOME: "/tmp/composer"
+      REPAIRFLOW_JOBS_ENABLED: "${REPAIRFLOW_JOBS_ENABLED:-0}"
+    volumes: ["./backend:/var/www/html","backend_vendor:/var/www/html/vendor","backend_storage:/var/www/html/storage","backend_cache:/var/www/html/bootstrap/cache"]
+    networks: ["application"]
+    profiles: ["jobs"]
+    user: "33:33"
+    depends_on:
+      backend:
+        condition: "service_healthy"
+      db:
+        condition: "service_healthy"
+    command: ["sh","-ec","test \"$$REPAIRFLOW_JOBS_ENABLED\" = 1 || { echo 'Jobs disabled: authorize and apply technical DDL first.' >&2; exit 1; }; exec php artisan queue:work"]
+    healthcheck:
+      test: ["CMD","php","-r","exit(str_contains((string)file_get_contents('/proc/1/cmdline'), 'queue:work') ? 0 : 1);"]
+      interval: "10s"
+      timeout: "5s"
+      retries: 12
+      start_period: "20s"
+  scheduler:
+    image: "repairflow-backend:dev"
+    working_dir: "/var/www/html"
+    environment:
+      APP_NAME: "RepairFlow"
+      APP_ENV: "local"
+      APP_DEBUG: "false"
+      APP_URL: "http://localhost:${REPAIRFLOW_HTTP_PORT:-8080}"
+      APP_KEY: "${APP_KEY:?Set APP_KEY in .env}"
+      APP_LOCALE: "fr"
+      APP_FALLBACK_LOCALE: "fr"
+      APP_MAINTENANCE_DRIVER: "file"
+      DB_CONNECTION: "mysql"
+      DB_HOST: "db"
+      DB_PORT: "3306"
+      DB_DATABASE: "${MYSQL_DATABASE:-repairflow}"
+      DB_USERNAME: "${MYSQL_USER:-repairflow}"
+      DB_PASSWORD: "${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in .env}"
+      SESSION_DRIVER: "database"
+      SESSION_LIFETIME: "30"
+      CACHE_STORE: "database"
+      QUEUE_CONNECTION: "database"
+      HASH_DRIVER: "argon2id"
+      MAIL_MAILER: "smtp"
+      MAIL_HOST: "mailpit"
+      MAIL_PORT: "1025"
+      MAIL_FROM_ADDRESS: "repairflow@example.test"
+      MAIL_FROM_NAME: "RepairFlow"
+      LOG_CHANNEL: "stderr"
+      LOG_LEVEL: "info"
+      TZ: "UTC"
+      HOME: "/tmp"
+      COMPOSER_HOME: "/tmp/composer"
+      REPAIRFLOW_JOBS_ENABLED: "${REPAIRFLOW_JOBS_ENABLED:-0}"
+    volumes: ["./backend:/var/www/html","backend_vendor:/var/www/html/vendor","backend_storage:/var/www/html/storage","backend_cache:/var/www/html/bootstrap/cache"]
+    networks: ["application"]
+    profiles: ["jobs"]
+    user: "33:33"
+    depends_on:
+      backend:
+        condition: "service_healthy"
+      db:
+        condition: "service_healthy"
+    command: ["sh","-ec","test \"$$REPAIRFLOW_JOBS_ENABLED\" = 1 || { echo 'Jobs disabled: authorize and apply technical DDL first.' >&2; exit 1; }; exec php artisan schedule:work"]
+    healthcheck:
+      test: ["CMD","php","-r","exit(str_contains((string)file_get_contents('/proc/1/cmdline'), 'schedule:work') ? 0 : 1);"]
+      interval: "10s"
+      timeout: "5s"
+      retries: 12
+      start_period: "20s"
+  mailpit:
+    image: "${MAILPIT_IMAGE:-axllent/mailpit:v1.34.1}"
+    ports: ["127.0.0.1:${REPAIRFLOW_MAILPIT_UI_PORT:-8025}:8025"]
+    networks: ["application"]
+    healthcheck:
+      test: ["CMD","/mailpit","readyz"]
+      interval: "10s"
+      timeout: "5s"
+      retries: 12
+      start_period: "20s"
+networks:
+  edge: {}
+  application: {}
+volumes:
+  mysql_data: {}
+  backend_vendor: {}
+  backend_storage: {}
+  backend_cache: {}
+  frontend_modules: {}

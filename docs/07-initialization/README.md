@@ -19,3 +19,6 @@ Les documents historiques restent intacts ; ce registre prévaut pour les choix 
 
 ## 7.4 — React Foundation
 [Scaffold, configuration et procédure](11-react-foundation.md). Versions conditionnelles, 5 tests préparés, 0 exécuté. Installation Laravel/React et génération lockfiles reportées à Docker 7.5. Aucune feature métier, FT 0/16.
+
+## 7.5 — Docker Infrastructure
+[Compose, procédure et preuves](12-docker-foundation.md). 7 services définis ; 5 par défaut, jobs différés. 21+7 contrôles locaux ciblés, aucune certification FT ; résolution et preuves Docker via workflow ciblé / poste autorisé. Aucun DDL ou déploiement.
