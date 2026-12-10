@@ -37,3 +37,6 @@ Résultat de consolidation : 4792e8d, locks et 5 digests versionnés ; contrôle
 QA-C01 validé : [contrat actif v0.19.1](../04-architecture/api-design/openapi-v0.19.1.yaml), historique conservé. Génération isolée et contrôle de dérive préparés, preuves à consigner.
 
 **7.6 clôturée pour le socle :** QA-C01 corrigé, Redocly spec/recommended 0 erreur, 2 avertissements suivis, 6/6 gardes, types et lock versionnés, vérification sur clone propre réussie. Voir [preuves](13-quality-api-contract.md). Pipeline permanent 7.7 et tests métier futurs.
+
+## 7.7 — Continuous Integration
+[CI permanente et stratégie release](14-continuous-integration.md) ; workflows ponctuels archivés, prototype séparé. Résultats réels à consigner, protection main non appliquée (permissions), pas de déploiement.

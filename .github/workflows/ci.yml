@@ -1,0 +1,121 @@
+name: RepairFlow CI
+on:
+  push:
+    branches: ['main', 'chore/next-foundation', 'feature/**', 'fix/**', 'refactor/**', 'test/**', 'chore/**', 'docs/**', 'hotfix/**']
+  pull_request:
+    branches: ['main']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: repairflow-ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  contract:
+    name: Contract
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install locked contract toolchain
+        run: |
+          test -f quality/package-lock.json
+          docker build -t repairflow-contract:ci docker/node
+          docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD:/repo" -w /repo/quality repairflow-contract:ci sh -ec 'npm ci && npm audit'
+      - name: Contract guard, tests, spec and drift
+        run: docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD:/repo:ro" -w /repo/quality repairflow-contract:ci sh -ec 'npm run contract:guard && npm run contract:test && npm run contract:lint && npm run contract:check'
+      - name: API governance (independent)
+        if: always()
+        run: docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD:/repo:ro" -w /repo/quality repairflow-contract:ci npm run contract:review
+      - name: No tracked changes
+        if: always()
+        run: git diff --exit-code HEAD --
+  secrets:
+    name: Secrets
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify scanner binaries
+        run: sh quality/ci/install-scanners.sh "$RUNNER_TEMP/scanners"
+      - name: Scan committed tree and reachable history
+        run: |
+          set +e
+          "$RUNNER_TEMP/scanners/gitleaks" git --redact=100 --no-banner --log-opts="HEAD" --exit-code 1 .
+          history=$?
+          snapshot=$(mktemp -d)
+          git archive HEAD | tar -x -C "$snapshot"
+          "$RUNNER_TEMP/scanners/gitleaks" dir --redact=100 --no-banner --exit-code 1 "$snapshot"
+          tree=$?
+          rm -rf "$snapshot"
+          set -e
+          printf 'Gitleaks history=%s tree=%s\n' "$history" "$tree"
+          test "$history" = 0 && test "$tree" = 0
+  foundation:
+    name: Foundation and image security
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Require locked inputs
+        run: |
+          test -f backend/composer.lock
+          test -f frontend/package-lock.json
+          test -f quality/package-lock.json
+          sha256sum backend/composer.lock frontend/package-lock.json quality/package-lock.json > "$RUNNER_TEMP/locks.sha256"
+          sh docker/scripts/init-env.sh
+          docker compose config --quiet
+          for script in docker/scripts/*.sh quality/ci/*.sh; do sh -n "$script"; done
+      - name: Build and install from locks
+        run: sh docker/scripts/bootstrap.sh
+      - name: Backend, frontend and real integration
+        id: integration
+        run: sh docker/scripts/check-foundation.sh
+      - name: Verify scanner binaries
+        if: steps.integration.outcome == 'success'
+        run: |
+          sh quality/ci/install-scanners.sh "$RUNNER_TEMP/scanners"
+          echo "$RUNNER_TEMP/scanners" >> "$GITHUB_PATH"
+      - name: Scan running images and create SBOMs
+        if: steps.integration.outcome == 'success'
+        run: sh quality/ci/scan-images.sh "$RUNNER_TEMP/ci-evidence"
+      - name: Record evidence and enforce no tracked changes
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/ci-evidence"
+          git rev-parse HEAD > "$RUNNER_TEMP/ci-evidence/commit.txt"
+          docker compose ps > "$RUNNER_TEMP/ci-evidence/services.txt" 2>&1 || true
+          sha256sum -c "$RUNNER_TEMP/locks.sha256"
+          git diff --exit-code HEAD --
+      - name: Upload nonsecret security evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: repairflow-ci-evidence
+          path: ${{ runner.temp }}/ci-evidence/
+          retention-days: 14
+      - name: Stop disposable services
+        if: always()
+        run: docker compose down --remove-orphans
+  gate:
+    name: CI gate
+    if: always()
+    needs: [contract, secrets, foundation]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Require every job to succeed
+        env:
+          CONTRACT: ${{ needs.contract.result }}
+          SECRETS: ${{ needs.secrets.result }}
+          FOUNDATION: ${{ needs.foundation.result }}
+        run: |
+          printf 'Contract=%s Secrets=%s Foundation=%s\n' "$CONTRACT" "$SECRETS" "$FOUNDATION"
+          test "$CONTRACT" = success && test "$SECRETS" = success && test "$FOUNDATION" = success

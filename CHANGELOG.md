@@ -1,5 +1,9 @@
 # Historique des modifications
 
+## Phase 7.7 — CI professionnelle — 2026-12-10
+- CI permanente en lecture seule, gates applicatives/contrat, scans Gitleaks/Trivy et SBOM Syft, Actions Node24 épinglées. Quatre workflows ponctuels archivés, prototype intact.
+- Stratégie release/staging/production documentée, aucune migration/déploiement. Protection main bloquée par permissions de l'intégration ; résultats CI à consigner.
+
 ## Phase 7.6 — clôture qualité/contrat — 2026-12-10
 - QA-C01 résolu : v0.19.1 active, v0.19 historique identique. Redocly spec et recommended réussis, deux avertissements de gouvernance QA-C02/C03 suivis.
 - 6 tests de garde, génération TypeScript isolée et détection de dérive vérifiées ; lock/types publiés f3f1db9 et réinstallation propre réussie. Docker QA 48616702551 et contrat 48616702374 SUCCESS. Aucune migration ni règle métier modifiée. CI permanente et recette FT intégrale restantes.
