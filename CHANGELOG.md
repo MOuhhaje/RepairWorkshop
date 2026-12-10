@@ -1,5 +1,12 @@
 # Historique des modifications
 
+## Phase 6 — baseline professionnelle GP-01–14 — 2026-12-10
+
+- 14 GP explicitement validées ; 44 EF au pilote (41 M + 3 S), 2 Could reportées ; un développeur, 24 h productives/semaine, sprint 2 semaines, réserve 15 %. Produit professionnel distinct du mini-projet simplifié.
+- 18 lots, 38 éléments avec critères, dépendances, PERT et réseau critique, Gantt capacitaire, 28 sprints (24 base + réserve chevauchant S24), 17 risques, releases, traçabilité EF/UX, portes de décision. 182,83 JH PERT, 188 arrondis + 29 réserve = 217 JH, 54,25 semaines théoriques solo. Correction de transcription du total P=309.
+- Run QA v0.9 [48594646972](https://github.com/MOuhhaje/RepairWorkshop/actions/runs/48594646972) réussi : 24 groupes moteur et 20 essais Chromium ciblés PASS ; aucun RUX complet ou P0 déclaré clos, aucune preuve production. Limites UX transférées au backlog.
+- OpenAPI v0.19, MPD, exigences, UML, architecture, charte v2.0, anciens prototypes et arbitrages résiduels préservés. O11 partiellement résolu ; O12 ouvert. Aucune initialisation ni implémentation Laravel/React.
+
 ## Prototype v0.9 — stabilisation UX — 2026-12-10
 - Corrections du drawer, focus, confirmations, couleurs et impression ; jetons fictifs isolés, historique des exceptions et interventions préservé ; compte/thème. v0.8 historique intacte.
 - 24 groupes moteur rejoués et 37 générations HTML contrôlées hors navigateur. Suite Playwright Chromium ciblée ; aucun succès navigateur déclaré dans ce changelog. Les limites métier, les 36 RUX et les arbitrages restent ouverts. Aucun Laravel/React ni modification API/MPD.

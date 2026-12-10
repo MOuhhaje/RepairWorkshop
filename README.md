@@ -1,6 +1,6 @@
 # Gestion d’un atelier de réparation
 
-Mini-projet OFPPT — M204 / C12 — Développer en front end.
+RepairWorkshop / RepairFlow — produit professionnel de gestion d’atelier (GP-12). Le mini-projet académique simplifié est distinct ; les documents OFPPT historiques restent conservés.
 Application web de gestion des clients, appareils électroniques, interventions, devis, pièces de rechange et paiements, avec espace client authentifié.
 
 ## Documentation
@@ -96,6 +96,14 @@ Phase 5 : 27 croquis et 27 maquettes desktop, revue documentaire v0.15, traçabi
 - [Logo horizontal](docs/02-design/assets/logo-horizontal.svg) · [Logotype](docs/02-design/assets/logo-wordmark.svg) · [Symbole](docs/02-design/assets/logo-symbol.svg) · [Version sombre](docs/02-design/assets/logo-dark.svg)
 
 Charte v2.0 approuvée : bleu/navy/cuivre, Geist, Light/Dark/System ; maquettes et variantes à recetter.
+
+### Phase 6 — Gestion de projet (GP-01–14 validées)
+
+- [Plan directeur et index](docs/06-project-management/README.md) · [WBS](docs/06-project-management/02-wbs.md) · [Backlog](docs/06-project-management/03-product-backlog.md)
+- [PERT](docs/06-project-management/04-pert.md) · [Gantt](docs/06-project-management/05-gantt.md) · [Sprints](docs/06-project-management/06-sprints.md) · [Risques](docs/06-project-management/07-risks.md)
+- [Releases et qualité](docs/06-project-management/08-delivery-strategy.md) · [Traçabilité EF/UX](docs/06-project-management/09-traceability.md) · [Portes](docs/06-project-management/10-decisions-gates.md) · [Décisions GP](docs/06-project-management/11-gp-decisions.md)
+
+Baseline : 44 EF pilote, 2 extensions reportées ; 18 lots, 38 éléments, 188 JH + 29 réserve = 217 JH ; 24 h/semaine, sprints 2 semaines, horizon 28 sprints. O11 partiellement résolu sur planification ; O12 et modalités restantes ouvertes. Recette prototype v0.9 : [20 essais Chromium ciblés PASS](https://github.com/MOuhhaje/RepairWorkshop/actions/runs/48594646972), 24 groupes moteur ; ne clôture pas les 36 RUX ni les P0. Phase 6 documentée et validée ; phase 7 non autorisée.
 
 ### Documents de conception (instantanés v0.2)
 - [Document de conception (Word)](docs/Document_de_conception.docx)
