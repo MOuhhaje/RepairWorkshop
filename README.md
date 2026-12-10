@@ -103,7 +103,15 @@ Charte v2.0 approuvée : bleu/navy/cuivre, Geist, Light/Dark/System ; maquettes 
 - [PERT](docs/06-project-management/04-pert.md) · [Gantt](docs/06-project-management/05-gantt.md) · [Sprints](docs/06-project-management/06-sprints.md) · [Risques](docs/06-project-management/07-risks.md)
 - [Releases et qualité](docs/06-project-management/08-delivery-strategy.md) · [Traçabilité EF/UX](docs/06-project-management/09-traceability.md) · [Portes](docs/06-project-management/10-decisions-gates.md) · [Décisions GP](docs/06-project-management/11-gp-decisions.md)
 
-Baseline : 44 EF pilote, 2 extensions reportées ; 18 lots, 38 éléments, 188 JH + 29 réserve = 217 JH ; 24 h/semaine, sprints 2 semaines, horizon 28 sprints. O11 partiellement résolu sur planification ; O12 et modalités restantes ouvertes. Recette prototype v0.9 : [20 essais Chromium ciblés PASS](https://github.com/MOuhhaje/RepairWorkshop/actions/runs/48594646972), 24 groupes moteur ; ne clôture pas les 36 RUX ni les P0. Phase 6 documentée et validée ; phase 7 non autorisée.
+Baseline : 44 EF pilote, 2 extensions reportées ; 18 lots, 38 éléments, 188 JH + 29 réserve = 217 JH ; 24 h/semaine, sprints 2 semaines, horizon 28 sprints. O11 partiellement résolu sur planification ; O12 et modalités restantes ouvertes. Recette prototype v0.9 : [20 essais Chromium ciblés PASS](https://github.com/MOuhhaje/RepairWorkshop/actions/runs/48594646972), 24 groupes moteur ; ne clôture pas les 36 RUX ni les P0. Phase 6 documentée et validée ; phase 7.1 (plan du socle) validée, initialisation non commencée.
+
+### Phase 7 — Initialisation professionnelle (7.1 validée)
+
+- [Index et plan](docs/07-initialization/README.md) · [INIT-01–12](docs/07-initialization/01-init-decisions.md) · [Compatibilité](docs/07-initialization/02-compatibility.md)
+- [Préparation monorepo 7.2](docs/07-initialization/03-monorepo-preparation.md) · [Infrastructure](docs/07-initialization/04-infrastructure.md) · [Qualité et CI](docs/07-initialization/05-quality-ci.md)
+- [Plan et portes](docs/07-initialization/06-initialization-plan.md) · [FT-01–16](docs/07-initialization/07-foundation-tests.md) · [Sources et limites](docs/07-initialization/08-verification.md)
+
+12 INIT validées ; versions correctives conditionnelles, sept services et deux réseaux, monorepo Laravel/React séparés, TS strict, Tailwind v4 / shadcn Base UI, lockfiles et digests, CI distincte du prototype. 0/16 FT exécuté ; lot B 10 JH conservé. 7.2 préparée, aucune initialisation ou installation autorisée par cette publication ; aucun code applicatif, migration, configuration exécutable ni déploiement. Les arbitrages résiduels, OpenAPI v0.19 et MPD restent intacts.
 
 ### Documents de conception (instantanés v0.2)
 - [Document de conception (Word)](docs/Document_de_conception.docx)

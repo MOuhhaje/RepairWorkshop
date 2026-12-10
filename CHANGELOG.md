@@ -1,5 +1,11 @@
 # Historique des modifications
 
+## Phase 7.1 — validation documentaire du socle INIT-01–12 — 2026-12-10
+
+- 12 INIT explicitement validées ; branches AT/CG conservées, versions correctives proposées sous réserve de sécurité/compatibilité réelle, Docker Compose sept services/deux réseaux, monorepo séparé Laravel/React, TS strict sans baseUrl, Tailwind v4/shadcn Base UI, lockfiles et images à verrouiller.
+- Documentation compatibilité, préconditions, monorepo 7.2, infrastructure, qualité/CI, plan lot B 10 JH et 16 FT publiés ; 0 FT exécuté. Workflow prototype conservé séparément, aucun test de socle réussi déclaré.
+- Aucun changement de règles métier, OpenAPI v0.19, MPD, architecture v0.20 + CG ou GP. Aucune initialisation Laravel/React, installation, migration, configuration exécutable, lockfile, conteneur ni déploiement. 7.2 préparée, arbitrages résiduels maintenus.
+
 ## Phase 6 — baseline professionnelle GP-01–14 — 2026-12-10
 
 - 14 GP explicitement validées ; 44 EF au pilote (41 M + 3 S), 2 Could reportées ; un développeur, 24 h productives/semaine, sprint 2 semaines, réserve 15 %. Produit professionnel distinct du mini-projet simplifié.
