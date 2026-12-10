@@ -29,3 +29,7 @@ Les planches sont des variantes statiques représentatives, pas un contrôle exh
 
 ## Révision CG
 [Charte v2.0](../../02-design/charte-graphique.md), [prototype v0.8](../prototype-v0.8/README.md), [variantes v2](variants-v2/README.md), [rapport visuel](16-visual-revision-report.md). UX-01 est révisée par CG-01/02/04/07 ; UX-02/11/14 complétées graphiquement. Les 36 RUX restent non exécutés ; les anomalies et limitations fonctionnelles ne sont pas closes.
+
+
+## Stabilisation UX — prototype v0.9
+[Prototype autonome v0.9](https://github.com/MOuhhaje/RepairWorkshop/tree/main/docs/05-ux-ui/prototype-v0.9) · [rapport](https://github.com/MOuhhaje/RepairWorkshop/blob/main/docs/05-ux-ui/ux-finalization/17-stabilization-report.md). Corrections focus/drawer, confirmations, compte/thème, statuts, historique et jetons fictifs ; 24 groupes moteur et 37 générations HTML vérifiés hors navigateur. Suite Playwright ciblée ajoutée pour automatiser les contrôles ; pas de certification des 36 RUX. Recette ouverte, limites fonctionnelles conservées, aucune modification Laravel/React, API ou MPD.

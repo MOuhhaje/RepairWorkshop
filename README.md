@@ -78,7 +78,7 @@ Modèle relationnel MySQL validé (BD-01–BD-12) : 30 tables métier + journal 
 - [MLD](docs/04-architecture/database-design/01-mld.md) · [MPD et dictionnaire](docs/04-architecture/database-design/02-dictionnaire.md)
 - [Décisions BD](docs/04-architecture/database-design/06-arbitrages.md) · [Traçabilité BD](docs/04-architecture/database-design/07-database-traceability.md)
 
-### Phase 5 — UX/UI (v0.8 — recette ouverte)
+### Phase 5 — UX/UI (v0.9 — stabilisation, recette ouverte)
 
 - [Index UX/UI](docs/05-ux-ui/README.md)
 - [Architecture de l'information et sitemap](docs/05-ux-ui/01-information-architecture.md)
@@ -130,3 +130,7 @@ Phase 5.8 : [UX-01–14](docs/05-ux-ui/ux-finalization/14-ux-decisions.md) valid
 
 ## Révision graphique — 10 décembre 2026
 [Charte v2.0](docs/02-design/charte-graphique.md) · [tokens](docs/02-design/design-tokens-v2.md) · [registre CG](docs/02-design/cg-decisions-v2.md) · [avenant frontend](docs/04-architecture/frontend-design/09-cg-revision.md) · [maquettes v2](docs/05-ux-ui/mockups-v2/README.md) · [prototype v0.8](docs/05-ux-ui/prototype-v0.8/README.md). AT-07/FE-10 révisées uniquement dans leur volet graphique ; React/Redux/thunks/Router et API/MPD inchangés. Les 36 RUX restent non exécutés au navigateur ; 14 groupes moteur rejoués en JS isolé. Phase 5.9 ouverte, aucune implémentation Laravel/React. Les CT d'origine demeurent une référence historique, pas une dérogation académique attestée.
+
+
+## Stabilisation UX — prototype v0.9
+[Prototype autonome v0.9](https://github.com/MOuhhaje/RepairWorkshop/tree/main/docs/05-ux-ui/prototype-v0.9) · [rapport](https://github.com/MOuhhaje/RepairWorkshop/blob/main/docs/05-ux-ui/ux-finalization/17-stabilization-report.md). Corrections focus/drawer, confirmations, compte/thème, statuts, historique et jetons fictifs ; 24 groupes moteur et 37 générations HTML vérifiés hors navigateur. Suite Playwright ciblée ajoutée pour automatiser les contrôles ; pas de certification des 36 RUX. Recette ouverte, limites fonctionnelles conservées, aucune modification Laravel/React, API ou MPD.

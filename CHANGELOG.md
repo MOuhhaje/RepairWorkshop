@@ -1,5 +1,9 @@
 # Historique des modifications
 
+## Prototype v0.9 — stabilisation UX — 2026-12-10
+- Corrections du drawer, focus, confirmations, couleurs et impression ; jetons fictifs isolés, historique des exceptions et interventions préservé ; compte/thème. v0.8 historique intacte.
+- 24 groupes moteur rejoués et 37 générations HTML contrôlées hors navigateur. Suite Playwright Chromium ciblée ; aucun succès navigateur déclaré dans ce changelog. Les limites métier, les 36 RUX et les arbitrages restent ouverts. Aucun Laravel/React ni modification API/MPD.
+
 ## Charte v2.0 — prototype v0.8 — 2026-12-10
 
 - CG-01–08 validées : Electric Blue, Industrial Navy, Copper Orange, Geist/Geist Mono, Light/Dark/System, sidebar rétractable, RepairFlow et slogan « Repair smarter. Work better. ». Charte et tokens, design system, registre et 4 logos v2 ; charte v1.1 historique conservée.

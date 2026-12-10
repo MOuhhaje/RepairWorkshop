@@ -1,0 +1,42 @@
+name: Prototype UX QA
+on:
+  push:
+    paths:
+      - 'docs/05-ux-ui/prototype-v0.9/**'
+      - '.github/workflows/prototype-ux.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: prototype-ux-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Engine assertions
+        run: |
+          cd docs/05-ux-ui/prototype-v0.9
+          node --check app.js
+          node --check theme.js
+          node -e "const fs = require('fs'); Function(fs.readFileSync('engine.js','utf8') + '\\n' + fs.readFileSync('engine-test.js','utf8'))()"
+      - name: Prepare isolated browser QA
+        run: |
+          python3 -m venv "$RUNNER_TEMP/repairflow-qa"
+          "$RUNNER_TEMP/repairflow-qa/bin/pip" install playwright==1.51.0
+          "$RUNNER_TEMP/repairflow-qa/bin/python" -m playwright install --with-deps chromium
+      - name: Browser assertions
+        run: |
+          "$RUNNER_TEMP/repairflow-qa/bin/python" docs/05-ux-ui/prototype-v0.9/browser-test.py
+      - name: Evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: repairflow-prototype-qa
+          path: docs/05-ux-ui/prototype-v0.9/qa-results/
+          if-no-files-found: ignore
+          retention-days: 14

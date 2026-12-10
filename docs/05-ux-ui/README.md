@@ -1,4 +1,4 @@
-# Phase 5 — UX/UI (v0.8 — recette ouverte)
+# Phase 5 — UX/UI (v0.9 — recette ouverte)
 
 Consolidation : [v0.15](https://github.com/MOuhhaje/RepairWorkshop/tree/aed95c372f9faa00f71b47f2feda8e391936a355/docs), notamment D38-A–F. Base documentaire initiale : [v0.14](https://github.com/MOuhhaje/RepairWorkshop/tree/d326ed0207bf31dd2762febd00ba40b474622ca0/docs), exigences métier v0.11. Les décisions PT-01–10 et UX-01–14 sont validées ; les autres choix UX restent à recetter ; aucune nouvelle règle métier, permission ou décision d'architecture n'est validée implicitement.
 
@@ -21,3 +21,7 @@ Charte : [v2.0](../02-design/charte-graphique.md), synchronisée avec les [codes
 14 groupes moteur v0.7 réussis, 35 générations HTML contrôlées sans DOM, 36 RUX non exécutés. [Rapport et limites](ux-finalization/15-acceptance-report.md).
 
 CG-01–08 validées : v0.6 et v0.7 préservées. Les 27 maquettes v2 et 8 variantes sont des adaptations de palette/typographie, pas une refonte géométrique. [Avenant frontend](../04-architecture/frontend-design/09-cg-revision.md) ; [rapport v0.8](ux-finalization/16-visual-revision-report.md). 36 RUX à reprendre sur v0.8, aucun résultat navigateur hérité.
+
+
+## Stabilisation UX — prototype v0.9
+[Prototype autonome v0.9](https://github.com/MOuhhaje/RepairWorkshop/tree/main/docs/05-ux-ui/prototype-v0.9) · [rapport](https://github.com/MOuhhaje/RepairWorkshop/blob/main/docs/05-ux-ui/ux-finalization/17-stabilization-report.md). Corrections focus/drawer, confirmations, compte/thème, statuts, historique et jetons fictifs ; 24 groupes moteur et 37 générations HTML vérifiés hors navigateur. Suite Playwright ciblée ajoutée pour automatiser les contrôles ; pas de certification des 36 RUX. Recette ouverte, limites fonctionnelles conservées, aucune modification Laravel/React, API ou MPD.
