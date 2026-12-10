@@ -1,0 +1,65 @@
+name: Docker Backend QA (isolated)
+on:
+  push:
+    branches: ['chore/docker-foundation', 'chore/docker-foundation-qa']
+    paths:
+      - '.github/workflows/docker-backend-qa.yml'
+      - 'docker/scripts/check-backend.sh'
+      - 'docker/scripts/bootstrap.sh'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  backend:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Docker and local configuration
+        run: |
+          docker version
+          docker compose version
+          sh docker/scripts/init-env.sh
+          docker compose config --quiet
+          for script in docker/scripts/*.sh; do sh -n "$script"; done
+      - name: Restore exact audited Composer lock from first QA run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -f backend/composer.lock ]; then
+            gh run download 48609838996 --repo "$GITHUB_REPOSITORY" --name repairflow-docker-foundation-evidence --dir /tmp/repairflow-first-qa
+            echo "141187a1564cf534c19afc84ca001a0bfa79e94a56ef8637e7f9d462537b18c9  /tmp/repairflow-first-qa/composer.lock" | sha256sum -c -
+            cp /tmp/repairflow-first-qa/composer.lock backend/composer.lock
+          fi
+          sha256sum backend/composer.lock > /tmp/backend-lock-before.sha256
+      - name: Install backend from lock in Docker
+        id: backend_install
+        run: |
+          sh docker/scripts/bootstrap.sh backend
+          sha256sum -c /tmp/backend-lock-before.sha256
+      - name: Run independent backend checks
+        if: steps.backend_install.outcome == 'success'
+        run: sh docker/scripts/check-backend.sh
+      - name: Collect nonsecret evidence
+        if: always()
+        run: |
+          mkdir -p /tmp/backend-evidence
+          git rev-parse HEAD > /tmp/backend-evidence/commit.txt
+          if [ -f backend/composer.lock ]; then
+            cp backend/composer.lock /tmp/backend-evidence/composer.lock
+            sha256sum backend/composer.lock > /tmp/backend-evidence/checksum.txt
+          fi
+          docker compose ps > /tmp/backend-evidence/services.txt 2>&1 || true
+      - name: Upload backend evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: repairflow-backend-foundation-evidence
+          path: /tmp/backend-evidence/
+          retention-days: 14
+      - name: Stop disposable QA environment
+        if: always()
+        run: docker compose down --remove-orphans
