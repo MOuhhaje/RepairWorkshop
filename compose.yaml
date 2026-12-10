@@ -4,7 +4,7 @@ services:
     build:
       context: "./docker/apache"
       args:
-        HTTPD_IMAGE: "${HTTPD_IMAGE:-httpd:2.4.71-alpine}"
+        HTTPD_IMAGE: "${HTTPD_IMAGE:-httpd:2.4.71-alpine@sha256:1552368e778f980c8efecc72dbe224ce3bdb6d79fa15c622bfd1f19ee0912cbc}"
     ports: ["127.0.0.1:${REPAIRFLOW_HTTP_PORT:-8080}:80"]
     networks: ["edge"]
     depends_on:
@@ -23,7 +23,7 @@ services:
     build:
       context: "./docker/php"
       args:
-        PHP_IMAGE: "${PHP_IMAGE:-php:8.5.13-apache-bookworm}"
+        PHP_IMAGE: "${PHP_IMAGE:-php:8.5.13-apache-bookworm@sha256:d957bad3ee176f590dd7585c24cbd995e1635d203225d82d0cace11422793e34}"
     working_dir: "/var/www/html"
     environment:
       APP_NAME: "RepairFlow"
@@ -70,7 +70,7 @@ services:
     build:
       context: "./docker/node"
       args:
-        NODE_IMAGE: "${NODE_IMAGE:-node:24.23.0-bookworm-slim}"
+        NODE_IMAGE: "${NODE_IMAGE:-node:24.23.0-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f}"
     working_dir: "/app"
     user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
     environment:
@@ -87,7 +87,7 @@ services:
       retries: 12
       start_period: "20s"
   db:
-    image: "${MYSQL_IMAGE:-mysql:8.4.13.1}"
+    image: "${MYSQL_IMAGE:-mysql:8.4.13.1@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b41e7362c378}"
     environment:
       MYSQL_DATABASE: "${MYSQL_DATABASE:-repairflow}"
       MYSQL_USER: "${MYSQL_USER:-repairflow}"
@@ -204,7 +204,7 @@ services:
       retries: 12
       start_period: "20s"
   mailpit:
-    image: "${MAILPIT_IMAGE:-axllent/mailpit:v1.34.1}"
+    image: "${MAILPIT_IMAGE:-axllent/mailpit:v1.34.1@sha256:1c0beb8db617aa61841cfcbb166529a6c246f606059038e3b0bf08d609fbfb3d}"
     ports: ["127.0.0.1:${REPAIRFLOW_MAILPIT_UI_PORT:-8025}:8025"]
     networks: ["application"]
     healthcheck:

@@ -1,4 +1,4 @@
-ARG NODE_IMAGE=node:24.23.0-bookworm-slim
+ARG NODE_IMAGE=node:24.23.0-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f
 FROM $NODE_IMAGE
 RUN npm install --global npm@11.21.3 && node --version && npm --version
 WORKDIR /app

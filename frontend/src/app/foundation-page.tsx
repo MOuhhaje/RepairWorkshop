@@ -27,8 +27,8 @@ export function FoundationPage() {
       <section className="space-y-5 rounded-lg border border-border bg-card p-6 text-card-foreground">
         <h1 className="text-2xl font-semibold">Socle technique</h1>
         <p className="text-sm text-muted-foreground">
-          Préparation frontend. Aucun module métier ni authentification n'est disponible.
-          Socle Next.js App Router, en cours de validation avec Docker.
+          Préparation frontend. Aucun module métier ni authentification n'est disponible. Socle
+          Next.js App Router, en cours de validation avec Docker.
         </p>
         <fieldset className="space-y-2">
           <legend className="text-sm font-medium">Thème</legend>
@@ -37,7 +37,9 @@ export function FoundationPage() {
               <Button
                 key={value}
                 aria-pressed={theme === value}
-                className={theme === value ? undefined : 'border border-input bg-card text-card-foreground'}
+                className={
+                  theme === value ? undefined : 'border border-input bg-card text-card-foreground'
+                }
                 onClick={() => setTheme(value)}
               >
                 {label}

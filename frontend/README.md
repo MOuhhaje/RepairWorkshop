@@ -8,6 +8,6 @@ Scaffold temporaire isolé puis transfert contrôlé, sans .git imbriqué. app a
 
 Manifestes, point d'entrée React, configuration TypeScript/Vite/Tailwind, configuration shadcn Base UI, thème et page de smoke, store vide, transport Axios et cinq tests présents. Le texte de réservation précédent est historique. Voir [procédure et limites](../docs/07-initialization/11-react-foundation.md). Aucun package-lock.json, node_modules, build ou test exécuté. Ne pas lancer npm create vite ni installer les dépendances maintenant : résolution dans Docker phase 7.5. Aucune feature métier.
 
-
 ## INIT-R02 — révision professionnelle validée
+
 [Décision et architecture Next.js](../docs/04-architecture/frontend-design/10-init-r02-nextjs.md) : Next 16.5.1 App Router remplace Vite et React Router applicatifs. Mentions antérieures historiques, URL métier et règles intactes ; cahier OFPPT distinct, non bloquant. Validation réelle à établir. Utiliser la branche chore/next-foundation, le port interne 3000 et les scripts Docker existants. Aucune migration ni feature métier.

@@ -1,4 +1,4 @@
-ARG PHP_IMAGE=php:8.5.13-apache-bookworm
+ARG PHP_IMAGE=php:8.5.13-apache-bookworm@sha256:d957bad3ee176f590dd7585c24cbd995e1635d203225d82d0cace11422793e34
 FROM $PHP_IMAGE
 RUN set -eux; \
     apt-get update; \
