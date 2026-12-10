@@ -29,7 +29,7 @@ with sync_playwright() as p:
         # The provider sets inline colorScheme only in its client layout effect.
         page.wait_for_function("['light', 'dark'].includes(document.documentElement.style.colorScheme)", timeout=30000)
     def on_socket(ws):
-        if "/_next/webpack-hmr" in ws.url:
+        if urlsplit(ws.url).path == "/_next/hmr":
             sockets.append(ws.url)
             ws.on("framereceived", lambda payload: frames.append(True))
     page.on("websocket", on_socket)
@@ -65,7 +65,8 @@ with sync_playwright() as p:
         expect(page.locator("html")).not_to_have_class("dark")
         page.screenshot(path=str(evidence / "theme-light.png"))
         results["FT-08"] = "PASS: Base UI buttons, Tailwind, keyboard, themes, preference reload"
-        assert sockets, "No HMR WebSocket observed"
+        assert sockets, "No Next.js /_next/hmr WebSocket observed"
+        print("FT-10: observed Next.js /_next/hmr WebSocket")
         # Trigger a real Fast Refresh on the disposable copy only.
         frames.clear()
         source.write_text(original.replace(">Socle technique<", ">Socle technique FT-10<"))

@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-function check(string $method, string $path, int $expected, string $kind): void
+function check(string $method, string $path, int $expected, string $kind, string $extraHeaders = ''): void
 {
     $accept = $kind === 'spa' ? 'text/html' : ($kind === 'json' ? 'application/json' : '*/*');
     $context = stream_context_create(['http' => [
         'method' => $method,
-        'header' => "Host: localhost\r\nAccept: $accept\r\n",
+        'header' => "Host: localhost\r\nAccept: $accept\r\n".$extraHeaders,
         'ignore_errors' => true,
         'follow_location' => 0,
         'timeout' => 10,
@@ -40,6 +40,10 @@ check('GET', '/app/dashboard', 404, 'spa');
 check('GET', '/portal', 404, 'spa');
 check('GET', '/logo-symbol.svg', 200, 'other');
 check('GET', '/_next/webpack-hmr', 403, 'other');
+check('GET', '/_next/hmr?id=foundation-smoke', 403, 'other');
+check('GET', '/_next/hmr', 403, 'other', "Origin: http://untrusted.example.test\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n");
+check('GET', '/_next/hmr', 404, 'other', "Origin: http://localhost:8080\r\n");
+check('GET', '/_next/hmr/unexpected', 404, 'other');
 check('GET', '/src/main.tsx', 404, 'other');
 check('GET', '/api/v1/__foundation_missing__', 404, 'json');
 check('POST', '/login', 404, 'json');
