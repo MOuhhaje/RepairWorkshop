@@ -1,0 +1,9 @@
+services:
+  db:
+    image: repairflow-db:ci-hardening
+    build:
+      context: ./docker/ci
+      dockerfile: mysql.Dockerfile
+      args:
+        MYSQL_IMAGE: "${MYSQL_IMAGE:?Verified base image required}"
+        GO_IMAGE: "${GO_IMAGE:?Verified build image required}"

@@ -9,6 +9,8 @@ RUN set -eux; \
     done; \
     if [ -n "$missing" ]; then docker-php-ext-install -j"$(nproc)" $missing; fi; \
     if ! php -r 'exit(extension_loaded("Zend OPcache") ? 0 : 1);'; then docker-php-ext-install opcache; fi; \
+    apt-mark manual libxml2; \
+    apt-get purge -y linux-libc-dev libxml2-dev; \
     rm -rf /var/lib/apt/lists/*; \
     a2enmod rewrite; \
     php -r 'foreach (["pdo_mysql","mbstring","curl","dom","xml","fileinfo","ctype","tokenizer","session","pcntl","openssl"] as $e) { if (!extension_loaded($e)) { fwrite(STDERR, "Missing $e\n"); exit(1); } } if (!defined("PASSWORD_ARGON2ID")) exit(1);'

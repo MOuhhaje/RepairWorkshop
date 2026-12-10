@@ -46,9 +46,12 @@ jobs:
           resolve PHP_IMAGE php:8.5.13-apache-trixie
           resolve NODE_IMAGE node:24.23.0-trixie-slim
           resolve MYSQL_IMAGE mysql:8.4.13.1
+          resolve GO_IMAGE golang:1.26.12-trixie
+          echo 'COMPOSE_FILE=compose.yaml:docker/ci/compose.hardening.yaml' >> "$GITHUB_ENV"
       - name: Build and install with locked dependencies
         run: |
           docker compose config --quiet
+          docker compose build --pull db
           sh docker/scripts/bootstrap.sh
       - name: Backend, frontend and integration
         id: integration
@@ -60,7 +63,20 @@ jobs:
           echo "$RUNNER_TEMP/scanners" >> "$GITHUB_PATH"
       - name: Scan exact running images and generate SBOMs
         if: steps.integration.outcome == 'success'
-        run: sh quality/ci/scan-images.sh "$RUNNER_TEMP/candidate-evidence"
+        run: |
+          set +e
+          sh quality/ci/scan-images.sh "$RUNNER_TEMP/candidate-evidence"
+          result=$?
+          set -e
+          python3 - "$RUNNER_TEMP/candidate-evidence" <<'PY'
+          import json, pathlib, sys
+          for path in sorted(pathlib.Path(sys.argv[1]).glob("*.vulnerabilities.json")):
+              for result in json.loads(path.read_text()).get("Results", []):
+                  for v in result.get("Vulnerabilities") or []:
+                      if v.get("Severity") == "CRITICAL":
+                          print(path.name, v["VulnerabilityID"], v["PkgName"], v.get("InstalledVersion"), v.get("FixedVersion"), v.get("Status"))
+          PY
+          exit "$result"
       - name: Verify tracked files and lock integrity
         if: always()
         run: |
