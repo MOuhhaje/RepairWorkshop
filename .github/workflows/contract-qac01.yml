@@ -1,0 +1,118 @@
+name: Contract QA-C01 and TypeScript
+on:
+  push:
+    branches: ['chore/next-foundation']
+    paths:
+      - '.github/workflows/contract-qac01.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: contract-qac01
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build pinned Node environment
+        run: docker build -t repairflow-contract-qa:local docker/node
+      - name: Resolve isolated tooling, audit and verify delta
+        run: |
+          docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD:/repo" -w /repo/quality repairflow-contract-qa:local sh -ec 'node -v && npm -v && npm install --package-lock-only --ignore-scripts && npm audit && npm ci && npm run contract:guard && npm run contract:test'
+      - name: Redocly spec and independent recommended report
+        run: |
+          mkdir -p /tmp/contract-evidence
+          set +e
+          docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD:/repo:ro" -w /repo/quality repairflow-contract-qa:local npm run contract:lint > /tmp/contract-evidence/spec.txt 2>&1
+          spec=$?
+          docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD:/repo:ro" -w /repo/quality repairflow-contract-qa:local npm run contract:review > /tmp/contract-evidence/recommended.txt 2>&1
+          review=$?
+          set -e
+          cat /tmp/contract-evidence/spec.txt
+          cat /tmp/contract-evidence/recommended.txt
+          printf 'spec=%s\nrecommended=%s\n' "$spec" "$review" | tee /tmp/contract-evidence/lint-status.txt
+          test "$spec" = 0
+      - name: Generate types and prove drift detection
+        run: |
+          docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD:/repo" -w /repo/quality repairflow-contract-qa:local sh -ec 'npm run contract:generate && npm run contract:check'
+          target=frontend/src/shared/api/generated/openapi.ts
+          cp "$target" /tmp/generated-original.ts
+          printf '\n// unauthorized drift\n' >> "$target"
+          if docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD:/repo:ro" -w /repo/quality repairflow-contract-qa:local npm run contract:check; then
+            cp /tmp/generated-original.ts "$target"
+            echo 'Drift was not rejected'; exit 1
+          fi
+          cp /tmp/generated-original.ts "$target"
+          docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD:/repo:ro" -w /repo/quality repairflow-contract-qa:local npm run contract:check
+      - name: Verify generated types with actual frontend TS6
+        run: |
+          docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD:/repo" -w /repo/frontend repairflow-contract-qa:local sh -ec 'npm audit && npm ci && npm run typecheck && npm run lint && npm run format:check && npm test && npm run build'
+      - name: Export verified patch
+        run: |
+          git add -- quality/package-lock.json frontend/src/shared/api/generated/openapi.ts
+          git diff --cached --check
+          git diff --cached --binary > /tmp/contract-evidence/contract.patch
+          git rev-parse HEAD > /tmp/contract-evidence/base.txt
+          sha256sum quality/package-lock.json frontend/src/shared/api/generated/openapi.ts > /tmp/contract-evidence/checksums.txt
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qac01-evidence
+          path: /tmp/contract-evidence/
+          retention-days: 14
+  publish:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    outputs:
+      commit: ${{ steps.publish.outputs.sha }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: chore/next-foundation
+      - name: Apply only reviewed generated files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        id: publish
+        run: |
+          set -eu
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name qac01-evidence --dir /tmp/contract-evidence
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$(cat /tmp/contract-evidence/base.txt)"
+          git apply --index /tmp/contract-evidence/contract.patch
+          test "$(git diff --cached --name-only)" = "$(printf 'frontend/src/shared/api/generated/openapi.ts\nquality/package-lock.json')"
+          sha256sum -c /tmp/contract-evidence/checksums.txt
+          test "$(git hash-object docs/04-architecture/api-design/openapi.yaml)" = 17ba1eb617aba9080efb09f57c8425500500360f
+          git diff --cached --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(contract): lock isolated generator and publish verified API types"
+          git push origin HEAD:refs/heads/chore/next-foundation
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+  verify:
+    needs: publish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ needs.publish.outputs.commit }}
+          persist-credentials: false
+      - name: Reinstall from committed lock and check
+        run: |
+          docker build -t repairflow-contract-qa:local docker/node
+          sha256sum quality/package-lock.json frontend/src/shared/api/generated/openapi.ts > /tmp/contract-before.sha256
+          docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD:/repo" -w /repo/quality repairflow-contract-qa:local sh -ec 'npm ci && npm audit && npm run contract:guard && npm run contract:test && npm run contract:lint && npm run contract:check'
+          sha256sum -c /tmp/contract-before.sha256
+      - name: Verify actual frontend TS6 from clean checkout
+        run: docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD:/repo" -w /repo/frontend repairflow-contract-qa:local sh -ec 'npm ci && npm run typecheck'
+      - name: Record exact tested SHA
+        run: git rev-parse HEAD

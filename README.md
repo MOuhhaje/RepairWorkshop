@@ -185,3 +185,6 @@ Phase 5.8 : [UX-01–14](docs/05-ux-ui/ux-finalization/14-ux-decisions.md) valid
 
 
 **Consolidation Next.js :** [4792e8d](https://github.com/MOuhhaje/RepairWorkshop/commit/4792e8df962a9f54061ae74e25aac88ccb94c179), [preuves Docker](https://github.com/MOuhhaje/RepairWorkshop/actions/runs/48614815524). Les trois locks sont versionnés et les cinq images de base épinglées. Tous les contrôles applicatifs du socle passent, audits sans avis signalé, cinq services healthy ; le lint OpenAPI échoue sur QA-C01 (nom accentué), contrat préservé. [Rapport 7.6](docs/07-initialization/13-quality-api-contract.md). Pas de migration, jobs différés, FT intégral non certifié.
+
+
+**Contrat API actif :** [v0.19.1](docs/04-architecture/api-design/openapi-v0.19.1.yaml), correctif QA-C01 ; [historique v0.19](docs/04-architecture/api-design/openapi.yaml) préservé. Contrôle de dérive et génération TypeScript isolée via quality/ ; aucun module métier.

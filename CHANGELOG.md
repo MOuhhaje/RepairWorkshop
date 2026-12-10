@@ -1,5 +1,9 @@
 # Historique des modifications
 
+## QA-C01 — révision contractuelle v0.19.1 — 2026-12-10
+- Correction autorisée du nom PieceLimitée et de sa référence ; version 0.19.1 active, v0.19 intacte. Aucune modification des payloads, routes ou règles.
+- Redocly, génération TypeScript isolée, garde de delta exact et tests négatifs préparés ; publication et preuves CI à vérifier. Aucun DDL/métier.
+
 ## Phase 7.6 — preuves de consolidation — 2026-12-10
 - 4792e8d : deux locks applicatifs exacts et lock qualité versionnés, cinq images de base épinglées, Prettier corrigé. Run 48614815524 : 10 groupes de checks applicatifs PASS, audits sans avis, 8 tests, 15 HTTP, 5 services healthy.
 - Redocly spec : QA-C01, nom de schéma PieceLimitée non conforme OAS ; aucune modification du contrat v0.19, correction à valider. Revue recommended et typegen restent à traiter. MPD et règles intacts, aucune migration. FT intégral non certifié.

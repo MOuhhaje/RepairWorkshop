@@ -1,3 +1,6 @@
 # Contrats — OP-05
 OpenAPI v0.19 est source contractuelle : 94 opérations, 75 chemins, 119 schémas, 17 enums, dix headers Idempotency-Key et E94. Aucun changement dans cette phase. Redocly CLI (lint/validation complète 3.1.2), openapi-typescript (génération types), Bruno (recette requêtes) candidats à vérifier. Génération reproductible depuis fichier versionné ; comparer sortie générée, aucun drift, pas de correction manuelle des types générés. Axios/thunks explicites FE-08, pas de client opaque.
 Vérifier refs, operationId, paramètres, request/response schemas, erreurs RFC9457, 204 vide, 202 sans garantie livraison, ULID, exactitude Money, UTC, scopes, CSRF. Tests HTTP réels selon rôle/phase, E94 et dix headers ; JSON Schema ne démontre pas les règles inter-tables. Vérifier compatibilité exacte des outils, bloquer divergence ; changement contrat seulement par arbitrage distinct. Aucun parseur spécialisé ni génération exécutés. DOP-02.
+
+## QA-C01 — révision active
+[OpenAPI v0.19.1](../api-design/openapi-v0.19.1.yaml) remplace v0.19 comme entrée des outils ; historique inchangé. Redocly spec/recommended et openapi-typescript 7.13.0 dans quality avec TS5.9.3 isolé, application TS6. Contrôle exact du delta et du fichier généré ; tests HTTP par lot restent indispensables. Aucun changement métier.

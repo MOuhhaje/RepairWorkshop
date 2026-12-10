@@ -8,3 +8,6 @@ src/assets/*.svg
 out/
 next-env.d.ts
 public/*.svg
+
+# Generator-owned output; checked byte-for-byte by quality/contract:check.
+src/shared/api/generated/openapi.ts

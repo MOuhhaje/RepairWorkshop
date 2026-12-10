@@ -4,7 +4,18 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import tseslint from 'typescript-eslint';
 
 export default [
-  { ignores: ['.next/**', 'out/**', 'dist/**', 'coverage/**', 'node_modules/**', 'next-env.d.ts'] },
+  {
+    ignores: [
+      '.next/**',
+      'out/**',
+      'dist/**',
+      'coverage/**',
+      'node_modules/**',
+      'next-env.d.ts',
+      // Generator-owned output is checked for drift and still typechecked.
+      'src/shared/api/generated/openapi.ts',
+    ],
+  },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
