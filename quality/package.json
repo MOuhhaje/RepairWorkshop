@@ -1,0 +1,17 @@
+{
+  "name": "repairflow-quality",
+  "version": "0.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=24 <25",
+    "npm": ">=11 <12"
+  },
+  "packageManager": "npm@11.21.3",
+  "scripts": {
+    "contract:lint": "redocly lint --extends spec ../docs/04-architecture/api-design/openapi.yaml",
+    "contract:review": "redocly lint --extends recommended ../docs/04-architecture/api-design/openapi.yaml"
+  },
+  "devDependencies": {
+    "@redocly/cli": "2.90.0"
+  }
+}

@@ -177,3 +177,8 @@ Phase 5.8 : [UX-01–14](docs/05-ux-ui/ux-finalization/14-ux-decisions.md) valid
 
 ## INIT-R02 — révision professionnelle validée
 [Décision et architecture Next.js](docs/04-architecture/frontend-design/10-init-r02-nextjs.md) : Next 16.5.1 App Router remplace Vite et React Router applicatifs. Mentions antérieures historiques, URL métier et règles intactes ; cahier OFPPT distinct, non bloquant. Validation réelle à établir. Utiliser la branche chore/next-foundation, le port interne 3000 et les scripts Docker existants. Aucune migration ni feature métier.
+
+
+### Phase 7.6 — Quality & API Contract
+
+[Plan de qualité et contrat](docs/07-initialization/13-quality-api-contract.md). Next.js App Router ; run initial 48612825904 : 8 tests, 15 contrôles HTTP, 5 services et audits réussis, formatage à corriger. Lockfiles et digests à publier par procédure ponctuelle vérifiée. Aucun DDL ni feature métier.

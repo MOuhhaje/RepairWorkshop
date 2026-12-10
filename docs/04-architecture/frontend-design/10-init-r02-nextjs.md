@@ -37,3 +37,6 @@ Next 16.5.1 (manifest Node >=20.9, React 19 accepté), React 19.2.9, TS 6.0.3, N
 
 ## Recette
 Réutiliser lock Composer exact si absent ; résoudre npm sans Router, audit puis npm ci. Tests du thème, store isolé, 404, typecheck/lint/format/build, démarrage des cinq services et HTTP réel. HMR navigateur et persistance exigent preuves distinctes. Pas de réussite présumée. Budget GP inchangé à ce stade ; coût réel à replanifier si nécessaire. Aucune migration ni feature métier.
+
+## Preuve d'intégration initiale
+Run [48612825904](https://github.com/MOuhhaje/RepairWorkshop/actions/runs/48612825904) : audits Composer/npm sans avis, 3+5 tests, TS/ESLint/build Next, cinq services et 15 contrôles HTTP réussis. Échec global uniquement Prettier (4 fichiers). Router absent du lock npm. Voir [phase 7.6](../../07-initialization/13-quality-api-contract.md). Aucune certification FT complète ni déploiement.

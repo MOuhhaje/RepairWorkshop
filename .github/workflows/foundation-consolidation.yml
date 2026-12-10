@@ -1,0 +1,127 @@
+name: Foundation lock and quality consolidation
+on:
+  push:
+    branches: ['chore/next-foundation']
+    paths: ['.github/workflows/foundation-consolidation.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: next-foundation-consolidation
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Recover exact reviewed locks
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 48612825904 --repo "$GITHUB_REPOSITORY" --name repairflow-docker-foundation-evidence --dir /tmp/next-locks
+          test "$(cat /tmp/next-locks/commit.txt)" = 066985cd686c12f005523cd4720d65679bb52081
+          cd /tmp/next-locks
+          echo "141187a1564cf534c19afc84ca001a0bfa79e94a56ef8637e7f9d462537b18c9  composer.lock" | sha256sum -c -
+          echo "eeda82a9cc63f6643519fc2ace526c902f67ba9edccd44a645b9e795840cc371  package-lock.json" | sha256sum -c -
+          cp composer.lock "$GITHUB_WORKSPACE/backend/"
+          cp package-lock.json "$GITHUB_WORKSPACE/frontend/"
+      - name: Resolve and pin registry digests
+        run: python3 docker/scripts/pin-foundation-images.py
+      - name: Format four files using verified frontend lock
+        run: |
+          sh docker/scripts/init-env.sh
+          sh docker/scripts/bootstrap.sh frontend
+          docker compose run --rm --no-deps frontend ./node_modules/.bin/prettier --write README.md src/app/foundation-page.tsx src/styles/index.css tsconfig.json
+          docker compose run --rm --no-deps frontend npm run format:check
+          echo "eeda82a9cc63f6643519fc2ace526c902f67ba9edccd44a645b9e795840cc371  frontend/package-lock.json" | sha256sum -c -
+      - name: Resolve and audit isolated contract tools
+        run: |
+          docker compose run --rm --no-deps -v "$PWD/quality:/quality" -w /quality frontend sh -ec 'npm install --package-lock-only --ignore-scripts && npm audit && npm ci'
+      - name: Export exact allowlisted patch
+        run: |
+          git add -- backend/composer.lock frontend/package-lock.json frontend/README.md frontend/src/app/foundation-page.tsx frontend/src/styles/index.css frontend/tsconfig.json .env.example compose.yaml docker/php/Dockerfile docker/node/Dockerfile docker/apache/Dockerfile quality/package-lock.json
+          git diff --cached --check
+          mkdir -p /tmp/consolidation
+          git diff --cached --binary > /tmp/consolidation/foundation.patch
+          git diff --cached --name-only > /tmp/consolidation/paths.txt
+          git rev-parse HEAD > /tmp/consolidation/base.txt
+          test -s /tmp/consolidation/foundation.patch
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: reviewed-foundation-patch
+          path: /tmp/consolidation/
+          retention-days: 14
+  publish:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    outputs:
+      commit: ${{ steps.publish.outputs.sha }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: chore/next-foundation
+      - name: Download generated patch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name reviewed-foundation-patch --dir /tmp/consolidation
+      - name: Apply only authorized changes, verify and publish
+        id: publish
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = "$(cat /tmp/consolidation/base.txt)"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git apply --index /tmp/consolidation/foundation.patch
+          git diff --cached --name-only | while IFS= read -r path; do
+            case "$path" in
+              backend/composer.lock|frontend/package-lock.json|frontend/README.md|frontend/src/app/foundation-page.tsx|frontend/src/styles/index.css|frontend/tsconfig.json|.env.example|compose.yaml|docker/php/Dockerfile|docker/node/Dockerfile|docker/apache/Dockerfile|quality/package-lock.json) ;;
+              *) echo "Unauthorized path: $path"; exit 1 ;;
+            esac
+          done
+          echo "141187a1564cf534c19afc84ca001a0bfa79e94a56ef8637e7f9d462537b18c9  backend/composer.lock" | sha256sum -c -
+          echo "eeda82a9cc63f6643519fc2ace526c902f67ba9edccd44a645b9e795840cc371  frontend/package-lock.json" | sha256sum -c -
+          test "$(git hash-object docs/04-architecture/api-design/openapi.yaml)" = 17ba1eb617aba9080efb09f57c8425500500360f
+          git diff --cached --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(foundation): lock verified dependencies and base images"
+          git push origin HEAD:refs/heads/chore/next-foundation
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+  verify:
+    needs: publish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ needs.publish.outputs.commit }}
+          persist-credentials: false
+      - name: Install from committed locks
+        run: |
+          sh docker/scripts/init-env.sh
+          sha256sum backend/composer.lock frontend/package-lock.json quality/package-lock.json > /tmp/locks.sha256
+          sh docker/scripts/bootstrap.sh
+          sha256sum -c /tmp/locks.sha256
+      - name: Real application foundation checks
+        run: sh docker/scripts/check-foundation.sh
+      - name: OpenAPI specification and governance
+        if: always()
+        run: |
+          test "$(git hash-object docs/04-architecture/api-design/openapi.yaml)" = 17ba1eb617aba9080efb09f57c8425500500360f
+          docker compose run --rm --no-deps -v "$PWD/quality:/quality" -v "$PWD/docs:/docs:ro" -w /quality frontend sh -ec 'npm audit && npm ci && npm run contract:lint'
+          # Governance review is diagnostic, not a silent waiver of spec errors.
+          docker compose run --rm --no-deps -v "$PWD/quality:/quality" -v "$PWD/docs:/docs:ro" -w /quality frontend sh -ec 'npm run contract:review' || echo 'Governance review has findings; triage separately.'
+          sha256sum -c /tmp/locks.sha256
+      - name: Record and clean
+        if: always()
+        run: |
+          git rev-parse HEAD
+          git status --short
+          docker compose ps
+          docker compose down --remove-orphans

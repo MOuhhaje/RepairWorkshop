@@ -1,5 +1,9 @@
 # Historique des modifications
 
+## Phase 7.6 — préparation des contrôles professionnels — 2026-12-10
+- INIT-R02 consolidé sur preuves du premier run Next : audits, tests, build, cinq services, HTTP et PDO ; seul formatage en échec. Restauration exacte des locks et gel des images préparés, publication et vérification conditionnées à la QA.
+- Redocly CLI isolé, lint de spécification et revue de gouvernance, préservation OpenAPI/MPD ; aucun DDL ni métier. Générateur TypeScript à évaluer sans dégrader TS6.
+
 ## INIT-R02 — Next.js App Router — 2026-12-10
 - Révision explicite AT/FE/INIT/AG/OP : Next 16.5.1 remplace React Router et Vite applicatif ; React/TS/Redux/Axios/CG conservés. OFPPT historique, produit professionnel autonome. Store factory, App Router et proxy port 3000 ; aucune feature ou migration. Tests et audit Docker à vérifier sur le commit.
 

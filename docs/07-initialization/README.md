@@ -28,3 +28,6 @@ Résultat réel : backend indépendant SUCCESS, frontend bloqué audit Router 6.
 
 ## INIT-R02 — révision professionnelle validée
 [Décision et architecture Next.js](../04-architecture/frontend-design/10-init-r02-nextjs.md) : Next 16.5.1 App Router remplace Vite et React Router applicatifs. Mentions antérieures historiques, URL métier et règles intactes ; cahier OFPPT distinct, non bloquant. Validation réelle à établir. Utiliser la branche chore/next-foundation, le port interne 3000 et les scripts Docker existants. Aucune migration ni feature métier.
+
+## 7.6 — Quality & API Contract
+[Plan, preuves initiales et contrôles](13-quality-api-contract.md). INIT-R02 consolidé ; qualité du contrat et reproductibilité en cours de vérification.
