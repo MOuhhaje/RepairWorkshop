@@ -1,5 +1,9 @@
 # Historique des modifications
 
+## Phase 7.4 — préparation React Foundation — 2026-12-10
+- Scaffold React 19.2/TS6/Vite8, Tailwind v4, configuration registry shadcn Base UI, 35 tokens v2 et quatre logos, thème clair/sombre/système, page technique, store Redux vide, Router6.30, client Axios même origine ; ESLint/Prettier et cinq tests préparés.
+- Pas de génération CLI shadcn, dépendances installées, lockfile, build ou test. Résolution backend/frontend reportée à Docker phase 7.5. Backend, MPD, OpenAPI, workflow prototype et décisions préservés ; aucun module métier. FT 0/16.
+
 ## Phase 7.3 — préparation Laravel Foundation — 2026-12-10
 - Scaffold sélectif Laravel v13.11.0, manifeste PHP 8.5 / Laravel 13.46.0 et dépendances minimales, configuration, contrôles qualité et trois tests smoke préparés. Pas de migrations par défaut, modèle User, UI ni setup automatique.
 - Environnement PHP 8.4.24, sans Composer/Docker ; résolution réelle, composer.lock, audit, tests et FT restent non exécutés. Aucun changement MPD/OpenAPI, React ou règles métier. Branche de travail uniquement.

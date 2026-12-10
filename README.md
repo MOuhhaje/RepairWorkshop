@@ -160,3 +160,8 @@ Phase 5.8 : [UX-01–14](docs/05-ux-ui/ux-finalization/14-ux-decisions.md) valid
 ### Phase 7.3 — Laravel Foundation (préparation)
 
 [Scaffold backend et procédure](docs/07-initialization/10-laravel-foundation.md). Branche de travail descendante de 7.2 ; main non fusionnée au contrôle initial. PHP 8.5 / Laravel 13.46.0, Sanctum, PHPUnit, Pint/Larastan ; configuration et tests smoke préparés. Aucun lockfile, installation, démarrage, migration, React ou module métier. FT 0/16 ; validation effective à terminer.
+
+
+### Phase 7.4 — React Foundation (préparation)
+
+[Scaffold frontend](docs/07-initialization/11-react-foundation.md). React 19.2/TS6/Vite8, Tailwind v4, registry shadcn Base UI, Redux Toolkit (store vide), Router6.30 et transport Axios même origine ; thème RepairFlow v2.0 et tests smoke préparés. Aucun module métier, installation ni lockfile. Backend intact ; installation des deux applications à la phase Docker 7.5. FT 0/16. Branche de travail descendante de 7.3, main non fusionnée au contrôle initial.

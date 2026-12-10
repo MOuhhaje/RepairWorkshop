@@ -16,3 +16,6 @@ Les documents historiques restent intacts ; ce registre prévaut pour les choix 
 
 ## 7.3 — Laravel Foundation
 [Préparation, dépendances et procédure](10-laravel-foundation.md). Scaffold versionné, résolution/lockfile/démarrage bloqués par runtime absent. Aucun test réussi déclaré, FT 0/16. React et modules métier intacts.
+
+## 7.4 — React Foundation
+[Scaffold, configuration et procédure](11-react-foundation.md). Versions conditionnelles, 5 tests préparés, 0 exécuté. Installation Laravel/React et génération lockfiles reportées à Docker 7.5. Aucune feature métier, FT 0/16.
