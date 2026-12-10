@@ -53,3 +53,5 @@ QA-C01 validé : [contrat actif v0.19.1](../04-architecture/api-design/openapi-v
 
 ## 7.8.1 — Infrastructure de base de données
 [FT-DDL-01](17-technical-database-infrastructure.md) : 12/16 FT OK sur 27672c4 ; cinq propositions de migrations techniques inactives, hors MPD et hors découverte automatique. Validation explicite nécessaire avant promotion et exécution MySQL jetable ; aucune fusion.
+
+FT-DDL-01 autorisé explicitement : cinq migrations techniques activées, recette MySQL jetable uniquement ; résultats à établir. Aucun DDL métier, déploiement ou fusion.

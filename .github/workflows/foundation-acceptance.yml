@@ -21,7 +21,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
-      COMPOSE_PROJECT_NAME: repairflow-acceptance
+      COMPOSE_PROJECT_NAME: repairflow-ft-${{ github.run_id }}-${{ github.run_attempt }}
+      MYSQL_DATABASE: repairflow_test
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -74,10 +75,15 @@ jobs:
         run: |
           cd "$RUNNER_TEMP/ft-copy"
           python3 quality/acceptance/infra-check.py smtp "$RUNNER_TEMP/ft-evidence"
-      - name: Record deferred assertions and protect repository
+      - name: Approved FT-DDL-01 isolated MySQL and jobs acceptance
+        if: always() && steps.foundation.outcome == 'success'
+        run: |
+          cd "$RUNNER_TEMP/ft-copy"
+          python3 quality/acceptance/technical-ddl.py "$RUNNER_TEMP/ft-evidence"
+      - name: Protect repository and locked dependencies
         if: always()
         run: |
-          printf '%s\n' 'FT-09/12: worker and scheduler blocked by separately authorized technical DDL.' 'FT-11: restart identity and private topology only; row persistence not tested without DDL.' 'FT-15: PHP smoke and live PDO separate; DB-backed PHPUnit not certified.' > "$RUNNER_TEMP/ft-evidence/deferred.txt"
+          test -d "$RUNNER_TEMP/ft-evidence"
           (cd "$RUNNER_TEMP/ft-copy" && sha256sum -c "$RUNNER_TEMP/ft-evidence/locks.sha256")
           git diff --exit-code HEAD --
       - name: Publish nonsecret evidence
@@ -91,4 +97,4 @@ jobs:
         if: always()
         run: |
           cd "$RUNNER_TEMP/ft-copy"
-          docker compose down --remove-orphans
+          docker compose --profile jobs down --remove-orphans
