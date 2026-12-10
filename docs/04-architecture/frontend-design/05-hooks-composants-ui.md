@@ -1,5 +1,5 @@
-# Hooks, composants Bootstrap et états UI — FE-09/10
-Les noms/props sont des contrats de conception, pas de code. Bootstrap Container/Row/Col, Navbar/Offcanvas, Table responsive, Form/Modal/Alert, Badge, Spinner, Button, Tabs visuels liés aux routes, Pagination. Assets logo SVG importé de src/assets ; icônes via assets SVG ou bibliothèque à valider ; aucune nouvelle bibliothèque imposée. Charte RepairFlow v1.1 et maquettes sont encore propositions : ne pas figer thème sombre ou nouvelle palette. Transition CSS sur affichage panneau, respecte prefers-reduced-motion ; focus visible, clavier, labels et aria-live, contraste testé ultérieurement. 360/768/1440 cibles UX, pas seuils techniques figés.
+# Hooks, composants shadcn et états UI — FE-09/10
+Les noms/props sont des contrats de conception, pas de code. Tailwind layout Grid/Flex, shadcn Sidebar/Sheet, DataTable (TanStack Table), FormField (React Hook Form + Zod), Dialog/AlertDialog, Alert, Badge, Skeleton, Button, Tabs liés aux routes, Pagination. Assets SVG v2 importés de src/assets ; Lucide. Charte RepairFlow v2.0 et thèmes Light/Dark/System validés par CG. Les composants métier et props restent inchangés, aucune nouvelle permission. Transition CSS sur affichage panneau, respecte prefers-reduced-motion ; focus visible, clavier, labels et aria-live, contraste testé ultérieurement. 360/768/1440 cibles UX, pas seuils techniques figés.
 ## Hooks proposés et réutilisations réelles prévues
 | Hook | Entrées → sortie / responsabilité | Usages prévus |
 | --- | --- | --- |
@@ -39,3 +39,8 @@ Deux hooks fonctionnels minimum (useUrlFilters/useDebouncedValue) sont utilisés
 Les formulaires publics 01/02 sont prêts/pending/error/success, pas de faux tableau vide ; 03 charge session, attente vérification n'est pas un échec. Détails : 404 distinct de sous-collection vide. 27 gabarits héritent DataState, les listes/détails disposent d'un état par lecture ; les dialogues possèdent pending/error/success/unknown. Aucun succès annoncé avant commit. Geste physique avec perte réseau : "Résultat non confirmé", lecture autorisée, rapprochement humain 4.8, pas de répétition. Rechargement ne confirme pas geste. Focus au premier champ invalide, restore focus dialogue, respect reduced-motion.
 
 FE-11 : ConfirmDialog pour API-E93, G/S ; message de refus et conservation de la référence, aucun succès avant 204. Aucun bouton ne garantit l’admissibilité SQL.
+
+
+
+## Avenant CG-01–08 — 10 décembre 2026
+Charte RepairFlow v2.0 validée, Tailwind CSS v4 + shadcn/ui + Base UI remplacent Bootstrap/React Bootstrap (AT-07/FE-10 révisées). Light/Dark/System, Geist/Geist Mono, sidebar rétractable et drawer. Lucide, Sonner, Recharts, TanStack Table, React Hook Form, Zod, Motion et Fontsource retenus selon besoin ; versions et compatibilité à vérifier. [Charte et registre](../../02-design/charte-graphique.md). React 19.2, TS 6, Redux Toolkit/createAsyncThunk, React Router 6.30, Axios, Sanctum, routes, OpenAPI v0.19 et MPD inchangés. Aucun ajout RTK Query, ni passage Router v7 validé. Les CT académiques originales restent historiques ; aucun accord formateur présumé. O11/O12 et autres arbitrages ouverts. Aucun code applicatif ni installation.

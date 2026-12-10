@@ -25,3 +25,7 @@ UX-01–14 validées explicitement le 10 décembre 2026. Base [architecture v0.2
 - [VX-07-portail](variants/VX-07-portail.svg)
 - [VX-08-etats-confirmation](variants/VX-08-etats-confirmation.svg)
 Les planches sont des variantes statiques représentatives, pas un contrôle exhaustif des 54 gabarits. Les choix graphiques UX-01 sont approuvés, pas la conformité AA. Pas de modification de contrat, permissions, tarifs, catalogue tests ou règles métier ; aucun code Laravel/React, installation ou réseau.
+
+
+## Révision CG
+[Charte v2.0](../../02-design/charte-graphique.md), [prototype v0.8](../prototype-v0.8/README.md), [variantes v2](variants-v2/README.md), [rapport visuel](16-visual-revision-report.md). UX-01 est révisée par CG-01/02/04/07 ; UX-02/11/14 complétées graphiquement. Les 36 RUX restent non exécutés ; les anomalies et limitations fonctionnelles ne sont pas closes.

@@ -10,7 +10,7 @@ Les 16 décisions AT ci-dessous sont validées explicitement par le porteur du p
 | AT-04 | TypeScript 6.x strict | Types des contrats API, états et actions ; contrôle à la compilation, validation serveur toujours requise. | JS seul et TS 5.9 non retenus ; conformité pédagogique à confirmer. |
 | AT-05 | Redux Toolkit 2.x + React Redux 9.x + createAsyncThunk | CT-05–09 ; configureStore, slices, thunks, pending/fulfilled/rejected, Provider/hooks, selectors. | RTK Query seul, Zustand et TanStack Query seul non conformes. |
 | AT-06 | React Router 6.30.x | CT-10/11/18 ; Routes, Route element, useParams, Outlet, route protégée, 404 et filtres URL. | v7/v8 non retenues sans dérogation. |
-| AT-07 | Bootstrap 5.3.x + React Bootstrap 2.x + CSS | CT-12/13 ; composants accessibles et responsive, styles personnalisés. | Tailwind seul non conforme ; charte graphique non validée. |
+| AT-07 | Tailwind CSS v4 + shadcn/ui + Base UI (CG-05) | Design system RepairFlow v2.0, composants accessibles et responsive. | Remplace Bootstrap 5.3 / React Bootstrap 2 pour RepairWorkshop ; CT-12 historique non modifié. |
 | AT-08 | MySQL 8.4 LTS | Base relationnelle transactionnelle ; moteur InnoDB recommandé, contraintes et exactitude décimale. | PostgreSQL, MariaDB et SQLite non retenus comme SGBD cible. |
 | AT-09 | Node.js 24 LTS + npm 11.x | Environnement de développement/build reproductible. | Node 26 et autres gestionnaires non retenus. |
 | AT-10 | Vite 8.x | Build SPA, assets et développement local. | CRA, Next.js et Vite 7 non retenus. |
@@ -25,7 +25,7 @@ Les 16 décisions AT ci-dessous sont validées explicitement par le porteur du p
 ## Contraintes d'intégration
 
 - Laravel 13/PHP 8.5 : vérifier Composer, extensions requises (dont PDO MySQL), dépendances et versions correctives. Pas de changement automatique de branche si échec.
-- Frontend : vérifier peerDependencies React 19.2, TypeScript 6 strict, Redux Toolkit 2/React Redux 9, Router 6.30 et React Bootstrap 2 ; compatibilité Vite 8, Vitest et Node 24/npm 11. TypeScript ne remplace pas la validation serveur et le livrable académique conserve l'état global JavaScript commenté. Confirmer acceptation pédagogique TypeScript.
+- Frontend : vérifier peerDependencies React 19.2, TypeScript 6 strict, Redux Toolkit 2/React Redux 9, Router 6.30, Tailwind 4, shadcn/ui et Base UI ; compatibilité Vite 8, Vitest et Node 24/npm 11. TypeScript ne remplace pas la validation serveur et le livrable académique conserve l'état global JavaScript commenté. Confirmer acceptation pédagogique TypeScript.
 - Redux : données sources et états de requêtes, thunks explicites, listes filtrées dérivées via sélecteurs ; URL comme source des filtres, état local pour formulaires. Pagination et KPI serveur vs client à décider, pas de KPI global calculé sur une seule page. DevTools pour démonstration sur données de test, politique production à définir.
 - Sanctum SPA : session serveur et cookies, CSRF, contrôles rôle/ressource/phase côté Laravel. Aucun secret serveur dans bundle ; aucun bearer token persistant dans localStorage comme mode SPA. Même domaine, cible même origine ; routes, session store, flags, révocation, durée et topologie à concevoir.
 - Scheduler et Database Queue : distinguer déclenchement et exécution. Prévoir disponibilité du scheduler et du worker, reprise et déduplication ; envoi e-mail local Mailpit uniquement. D44-A–F (v0.19) fixe 48 h par défaut, expiration/libération et relance chaque minute ; détails exploitation ouverts.
@@ -47,3 +47,6 @@ Les branches sont les choix validés, pas une affirmation de compatibilité exha
 
 
 [OP-01–20](operational-design/19-operational-decisions.md) : branches AT conservées, vérification pratique obligatoire à l'initialisation, aucun fallback sans accord.
+
+
+CG-01–08 : [avenant frontend](frontend-design/09-cg-revision.md). Les choix graphiques sont validés ; les versions correctives et la compatibilité restent ouvertes. CT-12/13 du cahier OFPPT original conservées, aucune conformité présumée du projet principal.

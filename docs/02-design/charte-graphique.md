@@ -1,50 +1,20 @@
-# Charte graphique — RepairFlow
+# Charte graphique — RepairFlow v2.0
 
-**Version 1.1 — Validée par UX-01 · 10 décembre 2026**  
-Mini-projet OFPPT M204/C12 — Gestion d'un atelier de réparation.
+**CG-01–08 validées explicitement — 10 décembre 2026.** [v1.1 historique](charte-graphique-v1.1.md). Nom technique RepairWorkshop, nom commercial RepairFlow. Slogan : **Repair smarter. Work better.** Les textes métier UI restent français ; le slogan ne change pas la langue d'interface. Identité Industrial SaaS, précision technique, surfaces sobres, bleu électrique et accent cuivre. Inspiration structurelle : sidebar rétractable, navigation, design tokens et thèmes du projet SGFRMHB ; aucun logo ou couleur institutionnelle repris.
 
-![Logo horizontal RepairFlow](assets/logo-horizontal.svg)
+![Logo RepairFlow v2](assets-v2/logo-horizontal.svg)
 
-## 1. Direction artistique
-
-RepairFlow est le nom commercial retenu pour RepairWorkshop, une application de gestion d'ateliers de réparation d'appareils électroniques. L'identité évoque fiabilité, précision technique, organisation et simplicité. Style : SaaS B2B moderne, minimaliste et fonctionnel.
-
-Utilisateurs : gérant, réceptionniste, technicien, gestionnaire de stock et client authentifié, conformément au [référentiel métier](../02-requirements/08-business-policies.md).
-
-Slogan retenu : **Réparez mieux. Gérez simplement.**
-
-## 2. Palette
-
-### 2.1 Couleurs principales
-
-| Nom | Hex | Usage |
-|---|---|---|
-| Forest Green | `#1F6F5C` | Identité, boutons principaux, navigation active |
-| Midnight Navy | `#0F172A` | Titres, structure, sidebar |
-| Slate | `#334155` | Textes secondaires |
-| Soft Mint | `#F6F9F8` | Fond général |
-| Pure White | `#FFFFFF` | Surfaces, cartes, tableaux |
-| Soft Border | `#DCE5E1` | Bordures décoratives et séparateurs |
-
-Quatre couleurs de la palette initiale sont retenues. Les couleurs #0284C7, #10B981, #192421 et #F8FAFC ne font pas partie de la palette principale, pour éviter les redondances. Des variantes peuvent être utilisées dans le thème sombre.
-
-Répartition indicative : 60 % surfaces neutres, 30 % structure et textes, 10 % accent vert. Les proportions ne sont pas des contraintes strictes.
-
-### 2.2 Couleurs fonctionnelles
-
-| Fonction | Texte / accent | Fond doux | Cas |
-|---|---|---|---|
-| Succès | `#047857` | `#D1FAE5` | Validation, confirmation |
-| Avertissement | `#B45309` | `#FEF3C7` | Attente, stock faible |
-| Danger | `#B91C1C` | `#FEE2E2` | Erreur, action destructive |
-| Information | `#0369A1` | `#E0F2FE` | Traitement, information |
-| Diagnostic | `#6D28D9` | `#F3E8FF` | Analyse technique |
-| Neutre | `#475569` | `#F1F5F9` | Reçu, brouillon, archivé |
-| Placeholder / texte neutre | `#64748B` | `#FFFFFF` | Indication de saisie |
-
-Pour les avertissements sur fond doux, utiliser #92400E en texte. Ne pas utiliser les accents de statut comme couleurs de navigation.
-
-### 2.3 Statuts métier : correspondance visuelle proposée
+## 1. Palette et thèmes
+| Couleur | Hex | Usage |
+| --- | --- | --- |
+| Electric Blue | #1D4ED8 | Action principale, identité |
+| Industrial Navy | #14243A | Sidebar et texte |
+| Copper Orange | #F4A261 | Repère actif, accent |
+| Steel Gray | #526175 | Texte secondaire |
+| Cloud White | #F6F8FB | Fond |
+| Pure White | #FFFFFF | Cartes |
+Light, Dark et System validés ; [tokens, statuts, contraste](design-tokens-v2.md). Pas d'usage du cuivre comme couleur de succès. Le thème est une préférence locale sans effet métier. 
+### 2.3 Statuts métier : correspondance visuelle — codes conservés
 
 Synchronisation avec les [énumérations v0.14](../04-architecture/database-design/03-domaines-enumerations.md) et les [invariants métier](../03-uml/state-diagrams/02-invariants-et-arbitrages.md). Les dimensions restent indépendantes ; les couleurs ne changent aucun code, transition ou permission.
 
@@ -56,13 +26,13 @@ Synchronisation avec les [énumérations v0.14](../04-architecture/database-desi
 | Avancement | ATTENTE_DEVIS | Attente devis | #92400E | #FEF3C7 |
 | Avancement | ATTENTE_DECISION | Attente décision | #92400E | #FEF3C7 |
 | Avancement | ATTENTE_PIECES | Attente pièces | #92400E | #FEF3C7 |
-| Avancement | PRET_TRAVAUX | Prêt pour travaux | #0369A1 | #E0F2FE |
-| Avancement | EN_REPARATION | En réparation | #0369A1 | #E0F2FE |
+| Avancement | PRET_TRAVAUX | Prêt pour travaux | #1D4ED8 | #DBEAFE |
+| Avancement | EN_REPARATION | En réparation | #1D4ED8 | #DBEAFE |
 | Avancement | SUSPENDU | Suspendu | #92400E | #FEF3C7 |
 | Avancement | EN_TEST | En test | #6D28D9 | #F3E8FF |
-| Avancement | A_RESTITUER | À restituer | #0369A1 | #E0F2FE |
+| Avancement | A_RESTITUER | À restituer | #1D4ED8 | #DBEAFE |
 | Avancement | ANNULE | Annulé | #B91C1C | #FEE2E2 |
-| Avancement | CLOTURE | Clôturé | #1F6F5C | #E0F2E9 |
+| Avancement | CLOTURE | Clôturé | #1D4ED8 | #DBEAFE |
 | Résultat technique | NON_DETERMINE | Non déterminé | #475569 | #F1F5F9 |
 | Résultat technique | SUCCES | Succès | #047857 | #D1FAE5 |
 | Résultat technique | ECHEC | Échec définitif | #B91C1C | #FEE2E2 |
@@ -74,15 +44,15 @@ Synchronisation avec les [énumérations v0.14](../04-architecture/database-desi
 | Situation financière | REGLE | Réglée | #047857 | #D1FAE5 |
 | Situation financière | DETTE_ABANDONNEE | Dette abandonnée | #475569 | #F1F5F9 |
 | Restitution (projection) | Absence | Non restitué | #475569 | #F1F5F9 |
-| Restitution (projection) | Existence | Restitué | #1F6F5C | #E0F2E9 |
+| Restitution (projection) | Existence | Restitué | #1D4ED8 | #DBEAFE |
 | Version devis | BROUILLON | Brouillon | #475569 | #F1F5F9 |
-| Version devis | SOUMIS | Soumis | #0369A1 | #E0F2FE |
+| Version devis | SOUMIS | Soumis | #1D4ED8 | #DBEAFE |
 | Version devis | ACCEPTE | Accepté | #047857 | #D1FAE5 |
 | Version devis | REFUSE | Refusé | #B91C1C | #FEE2E2 |
 | Version devis | EXPIRE | Expiré | #92400E | #FEF3C7 |
 | Version devis | REMPLACE | Remplacé | #475569 | #F1F5F9 |
 | Intervention | PLANIFIEE | Planifiée | #475569 | #F1F5F9 |
-| Intervention | EN_COURS | En cours | #0369A1 | #E0F2FE |
+| Intervention | EN_COURS | En cours | #1D4ED8 | #DBEAFE |
 | Intervention | SUSPENDUE | Suspendue | #92400E | #FEF3C7 |
 | Intervention | TERMINEE | Terminée | #475569 | #F1F5F9 |
 | Intervention | ARRETEE | Arrêtée | #B91C1C | #FEE2E2 |
@@ -94,133 +64,12 @@ Synchronisation avec les [énumérations v0.14](../04-architecture/database-desi
 
 Restitution : projection du fait historique, pas une nouvelle énumération. Aucun paiement partiel. NON_FINALISE ne signifie pas zéro dû ; NON_FACTURABLE représente une situation finalisée à zéro. Une intervention terminée n'est pas nécessairement un succès. La décision d'abandon ne clôture pas le dossier. Les projections devis et finance restent calculées, pas des colonnes autonomes. Les autres énumérations (types de mouvements, motifs, etc.) restent des libellés de données, pas des statuts de dossier. Les libellés et couleurs restent des propositions graphiques.
 
-## 3. Typographie
 
-Police proposée : **[Manrope](https://fonts.google.com/specimen/Manrope)**, sans empattement, géométrique, moderne, adaptée aux interfaces techniques et à la lisibilité des tableaux. Fallback : Arial, sans-serif.
-
-| Élément | Taille | Graisse |
-|---|---:|---:|
-| H1 | 32 px | 700 |
-| H2 / titre de page | 24 px | 700 |
-| H3 / section | 20 px | 600 |
-| Titre de carte | 16 px | 600 |
-| Texte courant | 14 px | 400 |
-| Bouton | 14 px | 600 |
-| Label | 13 px | 500 |
-| Texte secondaire | 12 px | 400 |
-| KPI | 32 px | 700 |
-
-Graisses retenues : 400, 500, 600, 700. Une seule famille pour l'interface. Utiliser une hauteur de ligne de 1,5 pour le texte courant. Prévoir une police adaptée si une interface arabe est décidée ultérieurement.
-
-## 4. Design system
-
-### Boutons et formulaires
-
-| Composant | Traitement |
-|---|---|
-| Primaire | Fond #1F6F5C, texte blanc, rayon 8 px |
-| Secondaire | Fond blanc, texte #334155, bordure #64748B |
-| Destructif | Fond #B91C1C, texte blanc, confirmation avant suppression |
-| Désactivé | Fond #E2E8F0, texte #64748B, attribut disabled |
-| Champ normal | Fond blanc, bordure #64748B, rayon 8 px |
-| Champ en erreur | Bordure #B91C1C et message explicite |
-| Focus | Contour visible #1F6F5C, épaisseur 2 px, décalage 2 px |
-| Notification | Fond doux, icône et message textuel |
-
-Exemples : « Intervention enregistrée avec succès. », « Stock de pièces insuffisant. », « Impossible de joindre le serveur. ». Les messages de refus doivent expliquer la règle métier et la solution possible. Le statut ne doit jamais être exprimé par la couleur seule.
-
-### Dimensions et espacement
-
-- Grille de 4 px : 4, 8, 12, 16, 24, 32, 48 px.
-- Rayons : boutons et champs 8 px, cartes 12 px.
-- Hauteur de champ : 42 px ; sidebar : 248 px ; navbar : 64 px (valeurs desktop indicatives).
-- Animations : transitions de 150 à 250 ms ; respecter prefers-reduced-motion.
-- Ombres légères : 0 2px 8px rgba(15, 23, 42, 0.06).
-- Tableaux lisibles, en-têtes distincts, actions identifiables ; adaptation mobile à définir dans les maquettes.
-- Prévoir les quatre états exigés : chargement (skeleton ou spinner), erreur (message et réessayer), vide (message et action appropriée), rempli (contenu normal).
-
-### Iconographie
-
-Bibliothèque proposée : [Lucide](https://lucide.dev/). Style linéaire homogène, 20 à 24 px.
-
-| Fonction | Icône |
-|---|---|
-| Dashboard | layout-dashboard |
-| Clients | users |
-| Appareils | smartphone |
-| Réparations | wrench |
-| Pièces | package |
-| Devis | file-text |
-| Statistiques | chart-no-axes-combined |
-| Paramètres | settings |
-| Recherche | search |
-| Filtres | list-filter |
-| Notifications | bell |
-| Déconnexion | log-out |
-
-Les icônes informatives sont accompagnées d'un libellé accessible. Les assets sélectionnés seront importés depuis src/assets lors de l'intégration, conformément au cahier des charges.
-
-## 5. Logo et identité de marque
-
-Le nom combine Repair (activité de réparation) et Flow (fluidité du processus). Le symbole représente une clé stylisée dans un carré vert arrondi.
-
-| Déclinaison | Aperçu | Fichier |
-|---|---|---|
-| Horizontale | ![Horizontal](assets/logo-horizontal.svg) | [SVG](assets/logo-horizontal.svg) |
-| Textuelle | ![Wordmark](assets/logo-wordmark.svg) | [SVG](assets/logo-wordmark.svg) |
-| Graphique | ![Symbole](assets/logo-symbol.svg) | [SVG](assets/logo-symbol.svg) |
-| Sombre | ![Sombre](assets/logo-dark.svg) | [SVG](assets/logo-dark.svg) |
-
-Le logotype s'utilise dans les documents et la navigation ; le symbole autonome dans le favicon et la sidebar réduite. Préserver une zone de protection d'au moins un quart de la largeur du symbole. Ne pas déformer, ajouter de dégradés ou d'effets 3D. Taille minimale indicative du symbole : 24 px. Prévoir une variante monochrome avant finalisation de la marque.
-
-Les SVG sont des esquisses vectorielles basées sur la proposition initiale. Le texte utilise Manrope avec fallback Arial ; pour une diffusion finale indépendante des polices installées, convertir le logotype validé en tracés. La planche graphique générée initialement n'a pas pu être produite (erreur technique) ; elle n'est pas jointe.
-
-## 6. Thèmes
-
-| Token | Clair (prioritaire) | Sombre (facultatif) |
-|---|---|---|
-| Fond | #F6F9F8 | #0F172A |
-| Surface | #FFFFFF | #1E293B |
-| Texte principal | #0F172A | #F8FAFC |
-| Texte secondaire | #334155 | #CBD5E1 |
-| Bordure décorative | #DCE5E1 | #334155 |
-| Action principale | #1F6F5C | #1F6F5C |
-| Texte sur action | #FFFFFF | #FFFFFF |
-| Accent informatif vert | #047857 | #6EE7B7 |
-
-Le thème sombre n'est pas un engagement de périmètre. Les autres couleurs de statut devront être adaptées et contrôlées si le thème sombre est retenu.
-
-## 7. Accessibilité
-
-Contrastes calculés selon la formule WCAG (texte normal AA : au moins 4,5:1).
-
-| Paire | Ratio |
-|---|---:|
-| Blanc / Forest Green | 6,02:1 |
-| Blanc / Midnight Navy | 17,85:1 |
-| Slate / blanc | 10,35:1 |
-| Blanc / Danger | 6,47:1 |
-| Blanc / Warning | 5,02:1 |
-| Blanc / Information | 5,93:1 |
-| Blanc / Success | 5,48:1 |
-
-Les paires texte/fond des statuts ci-dessus ont un contraste calculé minimal de 4,84:1. Contrôle arithmétique des couleurs uniquement, pas audit WCAG complet.
-
-Les bordures nécessaires à l'identification des champs doivent être suffisamment contrastées ; #DCE5E1 est réservé aux séparateurs décoratifs. Prévoir navigation clavier, focus visible, labels associés aux champs et libellés textuels des statuts. La conformité globale et les états interactifs devront être vérifiés sur les écrans réalisés.
-
-## 8. Intégration et suite du projet
-
-La charte prépare l'interface React + Bootstrap exigée par le cahier des charges. Les tokens pourront être centralisés en variables CSS et utilisés pour personnaliser les composants Bootstrap.
-
-1. Valider cette charte et les propositions de nom, slogan, logo et typographie.
-2. Finaliser la conception fonctionnelle et les exigences.
-3. Finaliser les données, entités, relations et diagrammes UML.
-4. Définir Redux, sélecteurs, actions, routes et architecture technique.
-5. Produire les wireframes des écrans principaux.
-6. Appliquer cette charte aux maquettes haute fidélité, puis au prototype.
-7. Développer et tester l'application.
-
-Le cahier des charges (section 4.1, page 2) exige les croquis des écrans principaux et l'arbre des composants avec les props. Ces éléments seront intégrés au document de conception de 3 à 6 pages après validation du périmètre. Aucun écran final ni développement n'est attesté par cette charte.
-
-
-UX-01 : charte v1.1 approuvée (nom, palette, Manrope/repli Arial, thème clair), thème sombre reporté. La conformité contraste AA, le rendu et l'accessibilité restent à recetter ; les valeurs indicatives restent indicatives.
+## 3. Typographie et identité
+Geist pour interface (400/500/600/700), Geist Mono pour identifiants/références (tabular nums si montants). Fallback Arial / monospace. H1 32/700, page 24/600, section 20/600, carte 16/600, texte 14/400, label 13/500, secondaire 12/400. Hauteur de ligne 1,5. Logo clé historique recoloré en bleu ; [horizontal](assets-v2/logo-horizontal.svg), [wordmark](assets-v2/logo-wordmark.svg), [symbole](assets-v2/logo-symbol.svg), [sombre](assets-v2/logo-dark.svg). SVG texte non vectorisé, police locale si disponible. Pas de logo SGFRMHB ni slogan ancien dans nouvelle identité.
+## 4. Système de composants et layout
+[Design system v2](design-system-v2.md). Sidebar 256/72 px, header sticky 64px, drawer mobile ; groupes par rôle, actif visible et texte accessible en mode compact. Carte 12px, bouton 8px, champs 40–44px. SettingsDropdown, confirmation de déconnexion et notifications Sonner à l'intégration. Pas de nouveau lien métier ou endpoint.
+## 5. Outils autorisés
+Tailwind CSS v4, shadcn/ui, Base UI (CG-05) remplacent Bootstrap/React Bootstrap dans RepairWorkshop. Lucide, Sonner, Recharts, TanStack Table, React Hook Form, Zod, Motion et Fontsource (CG-06) retenus pour les usages documentés, ajout selon besoin réel ; versions et compatibilité à contrôler. Aucun changement React Router, Redux/thunks, Axios, Sanctum, API, MPD. 
+## 6. Maquettes et recette
+[27 maquettes v2](../05-ux-ui/mockups-v2/README.md), [8 variantes](../05-ux-ui/ux-finalization/variants-v2/README.md), [prototype autonome v0.8](../05-ux-ui/prototype-v0.8/README.md). Maquettes recolorées avec géométrie et données historiques conservées ; ne pas les prendre pour validation du nouveau drawer. 36 RUX à exécuter sur v0.8, contrôle dark/system, responsive et clavier à ajouter à RUX-35. Pas de clôture 5.9. [Registre CG](cg-decisions-v2.md). Les contraintes OFPPT originales restent documentées ; le projet simplifié est déclaré séparé, conformité du livrable académique hors de cette révision. Aucun changement métier, ni implémentation Laravel/React.

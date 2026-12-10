@@ -1,5 +1,11 @@
 # Historique des modifications
 
+## Charte v2.0 — prototype v0.8 — 2026-12-10
+
+- CG-01–08 validées : Electric Blue, Industrial Navy, Copper Orange, Geist/Geist Mono, Light/Dark/System, sidebar rétractable, RepairFlow et slogan « Repair smarter. Work better. ». Charte et tokens, design system, registre et 4 logos v2 ; charte v1.1 historique conservée.
+- AT-07/FE-10 révisées : Tailwind CSS v4, shadcn/ui et Base UI remplacent Bootstrap/React Bootstrap, bibliothèques CG-06 selon besoin ; versions compatibles à vérifier. OP-01 adapté ; Redux/createAsyncThunk, React Router 6.30, TS/React, Axios/Sanctum et autres décisions inchangés. Aucun changement des CT originaux ni dérogation académique présumée.
+- 27 maquettes et 1 planche design system recolorées, 8 variantes recolorées, sources historiques intactes ; prototype HTML/CSS/JS v0.8 séparé avec thème et navigation, moteur identique v0.7. 14 groupes rejoués et syntaxe JS vérifiée, aucun RUX navigateur, rendu exhaustif ou audit WCAG. Phase 5.9 ouverte ; limites fonctionnelles antérieures préservées. Aucun Laravel/React, installation, migration ou modification OpenAPI/MPD.
+
 ## UX/UI — prototype v0.7 et phase 5.8 — 2026-12-10
 
 - UX-01–14 explicitement validées ; charte RepairFlow v1.1 claire approuvée, sombre reporté. 16 documents de consolidation, 8 planches SVG représentatives, matrices MF/PX/RUX, registre UX-A01–15 et 36 RUX non exécutés au navigateur.

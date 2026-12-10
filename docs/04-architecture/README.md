@@ -54,3 +54,7 @@ Aucun code applicatif de production, migration, Dockerfile, compose.yaml, workfl
 - [Registre OP et arbitrages](operational-design/19-operational-decisions.md)
 - [Traçabilité OP](operational-design/18-traceability-matrix.md)
 - [28 scénarios OPT](operational-design/17-operational-test-plan.md)
+
+
+## Avenant graphique CG — 10 décembre 2026
+[v0.20 + révision frontend CG](frontend-design/09-cg-revision.md) : AT-07 et FE-10 révisées, charte v2.0, prototype v0.8 autonome. Les autres décisions et l'architecture de base restent identiques ; OpenAPI v0.19, MPD, règles et tests non modifiés. 179 entrées métier/techniques historiques, 10 PT, 14 UX, 8 CG. Aucun code Laravel/React.

@@ -60,7 +60,7 @@ Les décisions et règles actualisées sont dans la phase 2 v0.11.
 - [Traçabilité technologique](docs/04-architecture/03-technology-traceability.md)
 - [Arbitrages ouverts et feuille de route](docs/04-architecture/04-open-architecture-decisions.md)
 
-Stack validée : Laravel 13 / PHP 8.5, React 19.2 / TypeScript 6 strict, Redux Toolkit 2 / React Redux 9 / createAsyncThunk, React Router 6.30, Bootstrap 5.3 / React Bootstrap 2, MySQL 8.4 LTS, Node 24 LTS / npm 11, Vite 8, Axios 1, Sanctum SPA sessions/cookies, Scheduler / Database Queue / Mailpit, PHPUnit / Vitest / React Testing Library puis Playwright, Docker Compose, domaine commun SPA/API (fournisseur ouvert).
+Stack validée : Laravel 13 / PHP 8.5, React 19.2 / TypeScript 6 strict, Redux Toolkit 2 / React Redux 9 / createAsyncThunk, React Router 6.30, Tailwind CSS v4 / shadcn/ui / Base UI (CG-05), MySQL 8.4 LTS, Node 24 LTS / npm 11, Vite 8, Axios 1, Sanctum SPA sessions/cookies, Scheduler / Database Queue / Mailpit, PHPUnit / Vitest / React Testing Library puis Playwright, Docker Compose, domaine commun SPA/API (fournisseur ouvert).
 
 Architecture globale validée (AG-01–AG-12) : monolithe modulaire, monorepo backend/frontend, SPA feature-based, Apache + PHP, origine commune, topologie Compose adaptée, environnements isolés.
 
@@ -78,7 +78,7 @@ Modèle relationnel MySQL validé (BD-01–BD-12) : 30 tables métier + journal 
 - [MLD](docs/04-architecture/database-design/01-mld.md) · [MPD et dictionnaire](docs/04-architecture/database-design/02-dictionnaire.md)
 - [Décisions BD](docs/04-architecture/database-design/06-arbitrages.md) · [Traçabilité BD](docs/04-architecture/database-design/07-database-traceability.md)
 
-### Phase 5 — UX/UI (v0.7 — recette ouverte)
+### Phase 5 — UX/UI (v0.8 — recette ouverte)
 
 - [Index UX/UI](docs/05-ux-ui/README.md)
 - [Architecture de l'information et sitemap](docs/05-ux-ui/01-information-architecture.md)
@@ -89,13 +89,13 @@ Modèle relationnel MySQL validé (BD-01–BD-12) : 30 tables métier + journal 
 - [Galerie des 27 maquettes haute fidélité](docs/05-ux-ui/mockups/README.md) · [Bibliothèque visuelle](docs/05-ux-ui/mockups/MF-design-system.svg)
 - [Prototype interactif historique v0.6](docs/05-ux-ui/prototype/README.md) · [PT-01–10 validées](docs/05-ux-ui/07-prototype-proposals.md)
 
-Phase 5 : 27 croquis et 27 maquettes desktop, revue documentaire v0.15, traçabilité 42 CU/46 EF, exemples mobiles basse fidélité et états UI ; prototype v0.6 historique et v0.7 enrichi ; UX-01–14 validées, recette navigateur et validation finale ouvertes.
+Phase 5 : 27 croquis et 27 maquettes desktop, revue documentaire v0.15, traçabilité 42 CU/46 EF, exemples mobiles basse fidélité et états UI ; prototypes v0.6/v0.7 historiques et v0.8 charte v2.0 ; UX-01–14 validées, recette navigateur et validation finale ouvertes.
 
-### Identité visuelle — v1.1 validée (UX-01)
+### Identité visuelle — v2.0 validée (CG-01–08)
 - [Charte graphique RepairFlow](docs/02-design/charte-graphique.md)
 - [Logo horizontal](docs/02-design/assets/logo-horizontal.svg) · [Logotype](docs/02-design/assets/logo-wordmark.svg) · [Symbole](docs/02-design/assets/logo-symbol.svg) · [Version sombre](docs/02-design/assets/logo-dark.svg)
 
-Charte v1.1 approuvée ; variantes critiques et maquettes à recetter, thème sombre reporté.
+Charte v2.0 approuvée : bleu/navy/cuivre, Geist, Light/Dark/System ; maquettes et variantes à recetter.
 
 ### Documents de conception (instantanés v0.2)
 - [Document de conception (Word)](docs/Document_de_conception.docx)
@@ -126,3 +126,7 @@ Conception opérationnelle v0.20 : [index](docs/04-architecture/operational-desi
 
 
 Phase 5.8 : [UX-01–14](docs/05-ux-ui/ux-finalization/14-ux-decisions.md) validées le 10 décembre 2026 ; [prototype v0.7](docs/05-ux-ui/prototype-v0.7/README.md), [audit et variantes](docs/05-ux-ui/ux-finalization/README.md), [36 RUX](docs/05-ux-ui/ux-finalization/11-ux-test-plan.md), [rapport](docs/05-ux-ui/ux-finalization/15-acceptance-report.md). 14 groupes moteur v0.7 et 35 générations HTML contrôlés en JS isolé ; 0 RUX navigateur et 0 test applicatif. Phase 5.9 et anomalies résiduelles ouvertes. Architecture v0.20, 179 décisions métier/techniques, OpenAPI v0.19 et MPD inchangés.
+
+
+## Révision graphique — 10 décembre 2026
+[Charte v2.0](docs/02-design/charte-graphique.md) · [tokens](docs/02-design/design-tokens-v2.md) · [registre CG](docs/02-design/cg-decisions-v2.md) · [avenant frontend](docs/04-architecture/frontend-design/09-cg-revision.md) · [maquettes v2](docs/05-ux-ui/mockups-v2/README.md) · [prototype v0.8](docs/05-ux-ui/prototype-v0.8/README.md). AT-07/FE-10 révisées uniquement dans leur volet graphique ; React/Redux/thunks/Router et API/MPD inchangés. Les 36 RUX restent non exécutés au navigateur ; 14 groupes moteur rejoués en JS isolé. Phase 5.9 ouverte, aucune implémentation Laravel/React. Les CT d'origine demeurent une référence historique, pas une dérogation académique attestée.

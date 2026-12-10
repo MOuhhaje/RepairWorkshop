@@ -8,3 +8,6 @@ Exécuté dans un environnement JavaScript isolé : syntaxe engine.js/app.js, 8 
 | Charte | Choix approuvés, contraste à vérifier |
 | Validation UX finale | En attente |
 Limites principales : lot fixe sans sortie partielle ni besoins variables, suspension D44 automatique non démontrée, devis forfaitaire et révision avant début seulement, rectification sans éditeur complet de base, preuves et frais simplifiés, champs CRUD et réception minimaux, pagination/CT-09 non prouvés, états et confirmations non exhaustifs, focus et contrôle visuel non vérifiés. Les valeurs sont fictives et ne ferment aucun arbitrage. La publication est un jalon de travail, pas la clôture de 5.8/5.9.
+
+
+Rapport historique v0.7 conservé ; la recette v0.8 est séparée dans [16-visual-revision-report.md](16-visual-revision-report.md). Aucun résultat navigateur transféré.

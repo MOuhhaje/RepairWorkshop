@@ -32,3 +32,6 @@ D38-A–F validés : DECIMAL(15,2) MAD, DECIMAL(19,6) coûts, Brick Math HALF_UP
 [Registre TR et D44](transaction-design/14-transaction-decisions.md) ; les autres arbitrages et O11/O12 demeurent.
 
 [Registre OP](operational-design/19-operational-decisions.md) : O10 partiellement résolu, O11/O12 ouverts ; CT-09, D38/D44/D45 résiduels et autres arbitrages maintenus. Aucune nouvelle autorisation métier ni API/MPD.
+
+
+CG-01–08 : choix graphiques validés, Bootstrap remplacé par Tailwind/shadcn/Base UI dans RepairWorkshop. Les versions et compatibilités effectives, CT-09, O11/O12, projections et autres arbitrages restent ouverts ; aucune dérogation académique présumée. [Avenant](frontend-design/09-cg-revision.md).

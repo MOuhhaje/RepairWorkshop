@@ -1,0 +1,5 @@
+# RepairFlow — prototype autonome v0.8, charte v2.0
+
+Ouvrir index.html avec les fichiers voisins. Aucun serveur, npm, Composer, React, Tailwind compilé ni requête réseau. Charte CG-01–08 validée ; CSS natif représente les tokens futurs de Tailwind/shadcn. Thème Clair/Sombre/Système avec préférence locale non sensible (si navigateur autorise), menu desktop rétractable et tiroir mobile, navigation et données métier v0.7 préservées. F5 réinitialise les données fictives ; préférence de thème seule éventuellement conservée. Geist/Geist Mono si installées, repli système sinon ; aucune police incorporée.
+
+Moteur et tests identiques à v0.7, 14 groupes rejoués en JS isolé. Syntaxe app.js et theme.js contrôlée ; aucun essai DOM/navigateur, ni impression, clavier, contrastes des composants ou RUX déclaré réussi. Drawer et focus à recetter ; pas de garantie de piège de focus. Les limites du [rapport v0.7](../ux-finalization/15-acceptance-report.md) demeurent ; [36 RUX](../ux-finalization/11-ux-test-plan.md) à reprendre sur v0.8. [v0.7 historique](../prototype-v0.7/README.md) intacte. OpenAPI v0.19, MPD, règles et permissions inchangés.

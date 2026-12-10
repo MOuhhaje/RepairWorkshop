@@ -16,3 +16,6 @@
 | UX-13 | 36 RUX, anomalies et preuves par version | Aucun RUX navigateur exécuté |
 | UX-14 | Compléments prototype autonome v0.7, v0.6 préservée | Couverture encore partielle, pas de Laravel/React |
 Les choix UX ne modifient ni droits ni règles ni contrats. Les 179 décisions métier/techniques et PT-01–10 restent inchangées. UX-14 autorise seulement simulation autonome. Phase 5.9 : recette réelle et approbation finale. Les modalités D38/D44/D45, projections FE, SEC/TR/OP, CT-09, O11/O12 restent ouvertes.
+
+
+Avenant CG-01–08 : UX-01 révisée (palette bleu/navy/cuivre, Geist, slogan et trois thèmes), UX-02/11/14 complétées par sidebar/header et prototype v0.8. La v1.1/v0.7 sont historiques, autres UX inchangées ; [registre CG](../../02-design/cg-decisions-v2.md).

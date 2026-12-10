@@ -38,3 +38,7 @@
 | RUX-35 | Responsive et clavier | Tous | 11 | 360/768/1440, Tab/Shift+Tab/Escape, zoom et contrastes | Pas de débordement global, focus et labels ; AA à mesurer | NON EXÉCUTÉ |
 | RUX-36 | Incertitude | G/R/S/C | 11/07/08 | Annuler dialogue, double clic, activer réponse incertaine et relire | Pas de second effet ni replay ; rapprochement avant commande | NON EXÉCUTÉ |
 Réinitialiser état fictif entre scénarios indépendants, conserver le scénario nominal quand nécessaire. Enregistrer SHA/version, OS, navigateur et version, viewport, données, attendu, observé, captures, résultat OK/KO/BLOQUÉ/NON EXÉCUTÉ. Pour un cas non simulé : BLOQUÉ seulement après constat ; ne pas forcer succès. Aucun test Laravel/React/HTTP/MySQL, aucune conformité CT/AA par déduction. [Rapport](15-acceptance-report.md).
+
+
+## Complément CG — recette v0.8
+Conserver les 36 identifiants et tous les attendus fonctionnels. Pour RUX-01/35 : tester Light/Dark/System (changer préférence OS), vérifier persistance facultative de la préférence, sidebar 256/72, noms accessibles en mode compact, drawer à 360/768, fermeture Escape/clic hors, retour du focus et absence de navigation clavier vers arrière-plan ; vérifier contrastes de chaque état, impression en clair et mode reduced-motion. RUX-36 et autres scénarios critiques dans les deux thèmes. Consigner SHA, navigateur, thème et viewport, observations et preuves. Les limites v0.7 subsistent ; aucun RUX navigateur exécuté.

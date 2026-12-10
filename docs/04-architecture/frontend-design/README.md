@@ -31,3 +31,10 @@ Le catalogue exclut explicitement API-E09 (CompteInterne contient mot_de_passe) 
 
 ### Portée des diagrammes consolidés
 DFE-01 à DFE-04 : version v0.17, schémas de conception et non preuve d’implémentation. DFE-03 représente les thunks sans secrets ; les huit transports dédiés décrits dans [04-thunks-api.md](04-thunks-api.md) restent hors de ce flux Redux. DFE-04 représente les commandes via thunk ou adaptateur local selon le contrat ; les règles de purge, de confirmation et de non-rejeu restent identiques. CT-09 reste à confirmer.
+
+
+
+## Avenant CG-01–08 — 10 décembre 2026
+Charte RepairFlow v2.0 validée, Tailwind CSS v4 + shadcn/ui + Base UI remplacent Bootstrap/React Bootstrap (AT-07/FE-10 révisées). Light/Dark/System, Geist/Geist Mono, sidebar rétractable et drawer. Lucide, Sonner, Recharts, TanStack Table, React Hook Form, Zod, Motion et Fontsource retenus selon besoin ; versions et compatibilité à vérifier. [Charte et registre](../../02-design/charte-graphique.md). React 19.2, TS 6, Redux Toolkit/createAsyncThunk, React Router 6.30, Axios, Sanctum, routes, OpenAPI v0.19 et MPD inchangés. Aucun ajout RTK Query, ni passage Router v7 validé. Les CT académiques originales restent historiques ; aucun accord formateur présumé. O11/O12 et autres arbitrages ouverts. Aucun code applicatif ni installation.
+
+- [Révision frontend CG](09-cg-revision.md) ; les chiffres v0.17 sont historiques, contrat actuel v0.19 (94 opérations, 75 chemins, 119 schémas).
