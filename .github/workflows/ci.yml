@@ -76,6 +76,7 @@ jobs:
           persist-credentials: false
       - name: Require locked inputs
         run: |
+          python3 docker/scripts/pin-foundation-images.py
           test -f backend/composer.lock
           test -f frontend/package-lock.json
           test -f quality/package-lock.json

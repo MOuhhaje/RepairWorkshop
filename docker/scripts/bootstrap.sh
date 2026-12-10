@@ -6,7 +6,7 @@ docker compose version
 docker compose config --quiet
 mode=${1:-all}
 case "$mode" in
-  all) docker compose build --pull backend frontend gateway ;;
+  all) docker compose build --pull db backend frontend gateway ;;
   backend) docker compose build --pull backend ;;
   frontend) docker compose build --pull frontend ;;
   *) echo 'Usage: bootstrap.sh [all|backend|frontend]' >&2; exit 2 ;;

@@ -23,7 +23,7 @@ services:
     build:
       context: "./docker/php"
       args:
-        PHP_IMAGE: "${PHP_IMAGE:-php:8.5.13-apache-bookworm@sha256:d957bad3ee176f590dd7585c24cbd995e1635d203225d82d0cace11422793e34}"
+        ALPINE_IMAGE: "${ALPINE_IMAGE:-alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf}"
     working_dir: "/var/www/html"
     environment:
       APP_NAME: "RepairFlow"
@@ -70,7 +70,7 @@ services:
     build:
       context: "./docker/node"
       args:
-        NODE_IMAGE: "${NODE_IMAGE:-node:24.23.0-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f}"
+        NODE_IMAGE: "${NODE_IMAGE:-node:24.23.0-trixie-slim@sha256:83079001d4ca6bf276035aa1c7b819b9542fc87a858a4fdc52ccc014bbf92143}"
     working_dir: "/app"
     user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
     environment:
@@ -87,7 +87,12 @@ services:
       retries: 12
       start_period: "20s"
   db:
-    image: "${MYSQL_IMAGE:-mysql:8.4.13.1@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b41e7362c378}"
+    image: "repairflow-db:dev"
+    build:
+      context: "./docker/mysql"
+      args:
+        MYSQL_IMAGE: "${MYSQL_IMAGE:-mysql:8.4.13.1@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b41e7362c378}"
+        GO_IMAGE: "${GO_IMAGE:-golang:1.26.12-trixie@sha256:a4e5273a163a48d467ecdf092c9c56e64c3c5d239912fd283b6185c7876da915}"
     environment:
       MYSQL_DATABASE: "${MYSQL_DATABASE:-repairflow}"
       MYSQL_USER: "${MYSQL_USER:-repairflow}"

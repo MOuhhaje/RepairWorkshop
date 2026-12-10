@@ -1,4 +1,4 @@
-ARG NODE_IMAGE=node:24.23.0-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f
+ARG NODE_IMAGE=node:24.23.0-trixie-slim@sha256:83079001d4ca6bf276035aa1c7b819b9542fc87a858a4fdc52ccc014bbf92143
 FROM $NODE_IMAGE
 RUN npm install --global npm@11.21.3 && node --version && npm --version
 WORKDIR /app
