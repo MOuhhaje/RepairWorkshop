@@ -1,5 +1,9 @@
 # Historique des modifications
 
+## Phase 7.3 — préparation Laravel Foundation — 2026-12-10
+- Scaffold sélectif Laravel v13.11.0, manifeste PHP 8.5 / Laravel 13.46.0 et dépendances minimales, configuration, contrôles qualité et trois tests smoke préparés. Pas de migrations par défaut, modèle User, UI ni setup automatique.
+- Environnement PHP 8.4.24, sans Composer/Docker ; résolution réelle, composer.lock, audit, tests et FT restent non exécutés. Aucun changement MPD/OpenAPI, React ou règles métier. Branche de travail uniquement.
+
 ## Phase 7.2 — préparation du monorepo — 2026-12-10
 
 - Conventions professionnelles, règles d'exclusion, normalisation texte, exemple d'interpolation Compose local sans secrets, dossiers backend/frontend/docker réservés par README ; aucun framework initialisé.

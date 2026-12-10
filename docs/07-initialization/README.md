@@ -13,3 +13,6 @@ Les documents historiques restent intacts ; ce registre prévaut pour les choix 
 
 ## 7.2 — Préparation du monorepo
 [Organisation et fichiers racine](09-monorepo-foundation.md). Dossiers réservés avec README, conventions et exemple local Compose ; aucun projet Laravel/React, installation, migration ou fichier Compose exécutable. FT : 0/16. Publication de la phase 7.2 sur branche de travail tant que la fusion 7.1 dans main reste bloquée.
+
+## 7.3 — Laravel Foundation
+[Préparation, dépendances et procédure](10-laravel-foundation.md). Scaffold versionné, résolution/lockfile/démarrage bloqués par runtime absent. Aucun test réussi déclaré, FT 0/16. React et modules métier intacts.

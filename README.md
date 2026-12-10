@@ -155,3 +155,8 @@ Phase 5.8 : [UX-01–14](docs/05-ux-ui/ux-finalization/14-ux-decisions.md) valid
 ### Phase 7.2 — Monorepo Foundation
 
 [Organisation et fichiers racine](docs/07-initialization/09-monorepo-foundation.md) · [backend réservé](backend/README.md) · [frontend réservé](frontend/README.md) · [Docker réservé](docker/README.md). Conventions Git/EditorConfig, exclusions et exemple local Compose préparés. Les dossiers ne sont pas des projets installés. Aucune dépendance, lockfile, migration ou configuration Compose exécutable. Phase 7.3 et 7.4 non autorisées à ce stade. FT : 0/16. Les branches documentaires et de préparation restent à fusionner dans main si la publication directe est bloquée.
+
+
+### Phase 7.3 — Laravel Foundation (préparation)
+
+[Scaffold backend et procédure](docs/07-initialization/10-laravel-foundation.md). Branche de travail descendante de 7.2 ; main non fusionnée au contrôle initial. PHP 8.5 / Laravel 13.46.0, Sanctum, PHPUnit, Pint/Larastan ; configuration et tests smoke préparés. Aucun lockfile, installation, démarrage, migration, React ou module métier. FT 0/16 ; validation effective à terminer.
