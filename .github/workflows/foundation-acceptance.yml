@@ -59,6 +59,11 @@ jobs:
         run: |
           cd "$RUNNER_TEMP/ft-copy"
           "$RUNNER_TEMP/ft-browser/bin/python" quality/acceptance/browser-check.py "$RUNNER_TEMP/ft-evidence"
+      - name: Browser failure diagnostics
+        if: failure() && steps.foundation.outcome == 'success'
+        run: |
+          cd "$RUNNER_TEMP/ft-copy"
+          docker compose logs --no-color --tail=100 frontend gateway
       - name: Database isolation and restart (FT-11, no DDL)
         if: always() && steps.foundation.outcome == 'success'
         run: |
