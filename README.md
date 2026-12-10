@@ -78,7 +78,7 @@ Modèle relationnel MySQL validé (BD-01–BD-12) : 30 tables métier + journal 
 - [MLD](docs/04-architecture/database-design/01-mld.md) · [MPD et dictionnaire](docs/04-architecture/database-design/02-dictionnaire.md)
 - [Décisions BD](docs/04-architecture/database-design/06-arbitrages.md) · [Traçabilité BD](docs/04-architecture/database-design/07-database-traceability.md)
 
-### Phase 5 — UX/UI (v0.6 — prototype en cours)
+### Phase 5 — UX/UI (v0.7 — recette ouverte)
 
 - [Index UX/UI](docs/05-ux-ui/README.md)
 - [Architecture de l'information et sitemap](docs/05-ux-ui/01-information-architecture.md)
@@ -87,15 +87,15 @@ Modèle relationnel MySQL validé (BD-01–BD-12) : 30 tables métier + journal 
 - [Galerie des 27 wireframes et spécifications](docs/05-ux-ui/wireframes/README.md)
 - [Revue UX v0.15](docs/05-ux-ui/04-ux-validation.md) · [Matrice CU/EF](docs/05-ux-ui/05-traceability-matrix.md) · [États UI et responsive](docs/05-ux-ui/06-ui-states-responsive.md)
 - [Galerie des 27 maquettes haute fidélité](docs/05-ux-ui/mockups/README.md) · [Bibliothèque visuelle](docs/05-ux-ui/mockups/MF-design-system.svg)
-- [Prototype interactif v0.6](docs/05-ux-ui/prototype/README.md) · [PT-01–10 validées](docs/05-ux-ui/07-prototype-proposals.md)
+- [Prototype interactif historique v0.6](docs/05-ux-ui/prototype/README.md) · [PT-01–10 validées](docs/05-ux-ui/07-prototype-proposals.md)
 
-Phase 5 : 27 croquis et 27 maquettes desktop, revue documentaire v0.15, traçabilité 42 CU/46 EF, exemples mobiles basse fidélité et états UI ; prototype interactif v0.6 publié ; recette navigateur, variantes et validation finale ouvertes.
+Phase 5 : 27 croquis et 27 maquettes desktop, revue documentaire v0.15, traçabilité 42 CU/46 EF, exemples mobiles basse fidélité et états UI ; prototype v0.6 historique et v0.7 enrichi ; UX-01–14 validées, recette navigateur et validation finale ouvertes.
 
-### Identité visuelle — proposition v1.1
+### Identité visuelle — v1.1 validée (UX-01)
 - [Charte graphique RepairFlow](docs/02-design/charte-graphique.md)
 - [Logo horizontal](docs/02-design/assets/logo-horizontal.svg) · [Logotype](docs/02-design/assets/logo-wordmark.svg) · [Symbole](docs/02-design/assets/logo-symbol.svg) · [Version sombre](docs/02-design/assets/logo-dark.svg)
 
-La charte et les maquettes statiques sont des propositions à valider ; variantes et recette du prototype v0.6 restent ouvertes.
+Charte v1.1 approuvée ; variantes critiques et maquettes à recetter, thème sombre reporté.
 
 ### Documents de conception (instantanés v0.2)
 - [Document de conception (Word)](docs/Document_de_conception.docx)
@@ -123,3 +123,6 @@ Transactions v0.19 : [conception](docs/04-architecture/transaction-design/README
 
 
 Conception opérationnelle v0.20 : [index](docs/04-architecture/operational-design/README.md) · [registre OP-01–20](docs/04-architecture/operational-design/19-operational-decisions.md) · [traçabilité](docs/04-architecture/operational-design/18-traceability-matrix.md). 179 décisions et compléments métier/techniques (hors PT-01–10), 191 scénarios documentés/candidats (100 T, 16 FET, 20 SEC-T, 27 TRT, 28 OPT), avec recouvrements. Aucun test applicatif exécuté ; huit groupes d'assertions du moteur prototype distincts. OpenAPI v0.19, MPD et prototype inchangés. Paramètres opérationnels candidats, CT-09, O11/O12 et autres écarts conservés. Aucun code ni configuration exécutable ajouté.
+
+
+Phase 5.8 : [UX-01–14](docs/05-ux-ui/ux-finalization/14-ux-decisions.md) validées le 10 décembre 2026 ; [prototype v0.7](docs/05-ux-ui/prototype-v0.7/README.md), [audit et variantes](docs/05-ux-ui/ux-finalization/README.md), [36 RUX](docs/05-ux-ui/ux-finalization/11-ux-test-plan.md), [rapport](docs/05-ux-ui/ux-finalization/15-acceptance-report.md). 14 groupes moteur v0.7 et 35 générations HTML contrôlés en JS isolé ; 0 RUX navigateur et 0 test applicatif. Phase 5.9 et anomalies résiduelles ouvertes. Architecture v0.20, 179 décisions métier/techniques, OpenAPI v0.19 et MPD inchangés.

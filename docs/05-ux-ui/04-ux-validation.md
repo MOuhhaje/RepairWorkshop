@@ -30,3 +30,6 @@ Revue du 8 décembre 2026 sur la base [architecture v0.15](https://github.com/MO
 - D38-A–F validés : montant à 2 décimales, coût à 6, HALF_UP par poste, remise fixe, frais nets, base versionnée. Détails résiduels et D44 restent ouverts.
 
 La revue ne vaut pas approbation du propriétaire du projet. [Matrice CU/EF](05-traceability-matrix.md). [Charte](../02-design/charte-graphique.md).
+
+## Complément du 10 décembre 2026
+Revue complémentaire v0.7 : [audit UX](ux-finalization/01-ux-audit.md), [UX-A01–15](ux-finalization/12-anomaly-register.md), [rapport](ux-finalization/15-acceptance-report.md) ; D44-A–F et UX-01–14 validées, aucune anomalie P0 réputée close.

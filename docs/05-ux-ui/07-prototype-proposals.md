@@ -45,3 +45,6 @@ Les essais ci-dessus sont proposés, pas exécutés. Le périmètre exact des pa
 Sources : [routes validées](../04-architecture/frontend-design/02-routes-ecrans.md), [FE](../04-architecture/frontend-design/08-arbitrages.md), [sécurité](../04-architecture/security-design/10-security-decisions.md), [charte](../02-design/charte-graphique.md), [parcours](02-user-flows.md), [galerie](mockups/README.md), [revue UX](04-ux-validation.md), [règles](../02-requirements/00-decisions-regles-metier.md).
 
 Statut : PT-01–10 validées. [Première version du prototype v0.6](prototype/README.md) publiée ; huit groupes d'assertions du moteur réussis. Les scénarios PX complets, la recette navigateur et les variantes restent à valider. Aucune modification API/MPD ni test de production.
+
+## Complément du 10 décembre 2026
+PT et PX historiques : D44-A–F et UX-01–14 sont désormais validées ; [v0.7](prototype-v0.7/README.md), [matrice PX](ux-finalization/03-px-coverage.md) et [recette](ux-finalization/11-ux-test-plan.md). Aucune validation finale ni test navigateur.

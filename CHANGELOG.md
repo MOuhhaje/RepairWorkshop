@@ -1,5 +1,12 @@
 # Historique des modifications
 
+## UX/UI — prototype v0.7 et phase 5.8 — 2026-12-10
+
+- UX-01–14 explicitement validées ; charte RepairFlow v1.1 claire approuvée, sombre reporté. 16 documents de consolidation, 8 planches SVG représentatives, matrices MF/PX/RUX, registre UX-A01–15 et 36 RUX non exécutés au navigateur.
+- Prototype autonome v0.7 dans un dossier distinct ; v0.6 strictement préservée. Simulation enrichie : D44/E94, CRUD minimaux, comptes/session/jetons fictifs, dernier G, exceptions, investigations, suspension/reprise/échec, stock/CUMP, frais et corrections, historique, impression, recherche canonique/debounce et menu mobile. Couverture partielle ; aucune clôture UX.
+- 14 groupes moteur réussis (8 historiques rejoués + 6 nouveaux), syntaxe JS et 35 générations de chaînes HTML sans DOM vérifiées. Aucun RUX navigateur, test d'impression, accessibilité AA ou test applicatif exécuté. Limites et P0 ouverts dans le rapport.
+- Architecture v0.20, 179 décisions métier/techniques, MPD, OpenAPI v0.19, UML, PT-01–10 et arbitrages résiduels inchangés. Aucun Laravel/React, installation ou serveur. Mise à jour textuelle WF/MF-11/19 D44 ; pas de rendu exhaustif des SVG. Phase 5.9 : recette et validation finale.
+
 ## 0.20 — 2026-12-08
 
 - Phase 4.9 : OP-01–20 validées ; phase 4 clôturée au niveau documentaire, 179 décisions et compléments métier/techniques hors PT. Lockfiles, qualité, DoD, stratégie de tests, contrat, sept services dev, environnements, GitHub Flow/SemVer, GitHub Actions, sécurité CI, VPS recommandé, routage TLS, migration contrôlée, jobs, sauvegarde/restauration, observabilité, performance et recette académique.

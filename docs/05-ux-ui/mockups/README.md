@@ -78,3 +78,6 @@ Thème clair prioritaire. Sidebar navy 248 px, topbar 64 px interne, portail cli
 La couverture nominale de 27 gabarits n'épuise pas les variantes de la [revue UX](../04-ux-validation.md) (dialogues CRUD, fin sans travaux, annulation/abandon, révision, frais d'échec, rectification admissible, confirmations, états et variantes par rôle). Les dessins haute fidélité mobiles, le thème sombre (facultatif), les documents imprimables finaux et le prototype interactif restent à produire. Les routes et props définitives attendent 4.5–4.7. Le contrôle exhaustif du rendu navigateur, des débordements et de l'accessibilité réelle n'a pas été effectué. Pas de validation utilisateur ni de tests applicatifs exécutés.
 
 La bibliothèque de composants est une planche statique, pas un framework. Les 27 SVG sont éditables mais leur rendu dépend de la police disponible. Le prochain jalon est 5.7 (prototype interactif), après revue des maquettes et résolution des variantes critiques.
+
+## Complément du 10 décembre 2026
+Complément v0.7 : charte approuvée UX-01, WF/MF-11/19 texte D44 actualisé, [planches VX](../ux-finalization/README.md) et [prototype](../prototype-v0.7/README.md) ; les maquettes restent à recetter.

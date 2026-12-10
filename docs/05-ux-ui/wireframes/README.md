@@ -296,3 +296,6 @@ WF-14, WF-18 et WF-20 actualisés pour D38-A–F ; voir [arbitrages validés](..
 | Écriture incertaine | Relire/rapprocher avant nouvelle tentative, surtout actes physiques. |
 
 Pour auth : états attente, erreur, formulaire prêt, résultat vérifié/non vérifié ; pas de liste vide artificielle. Pour formulaires : erreurs champ et globales, conservation des saisies non sensibles si approprié. Mobile 360/768 px, dialogues CRUD complets, variantes par rôle, planches d'états et validation visuelle navigateur restent à faire. Aucune validation utilisateur, implémentation ou exécution de tests.
+
+## Complément du 10 décembre 2026
+Complément v0.7 : WF-11/19 actualisés pour D44-A–F ; [matrice MF/WF](../ux-finalization/02-screen-coverage.md). Les autres spécifications sont des instantanés ; variantes et recette ouvertes.

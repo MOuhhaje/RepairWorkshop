@@ -1,17 +1,17 @@
 # Charte graphique — RepairFlow
 
-**Version 1.1 — Proposition à valider · 8 décembre 2026**  
+**Version 1.1 — Validée par UX-01 · 10 décembre 2026**  
 Mini-projet OFPPT M204/C12 — Gestion d'un atelier de réparation.
 
 ![Logo horizontal RepairFlow](assets/logo-horizontal.svg)
 
 ## 1. Direction artistique
 
-RepairFlow est le nom commercial proposé pour RepairWorkshop, une application de gestion d'ateliers de réparation d'appareils électroniques. L'identité évoque fiabilité, précision technique, organisation et simplicité. Style : SaaS B2B moderne, minimaliste et fonctionnel.
+RepairFlow est le nom commercial retenu pour RepairWorkshop, une application de gestion d'ateliers de réparation d'appareils électroniques. L'identité évoque fiabilité, précision technique, organisation et simplicité. Style : SaaS B2B moderne, minimaliste et fonctionnel.
 
 Utilisateurs : gérant, réceptionniste, technicien, gestionnaire de stock et client authentifié, conformément au [référentiel métier](../02-requirements/08-business-policies.md).
 
-Slogan proposé : **Réparez mieux. Gérez simplement.**
+Slogan retenu : **Réparez mieux. Gérez simplement.**
 
 ## 2. Palette
 
@@ -221,3 +221,6 @@ La charte prépare l'interface React + Bootstrap exigée par le cahier des charg
 7. Développer et tester l'application.
 
 Le cahier des charges (section 4.1, page 2) exige les croquis des écrans principaux et l'arbre des composants avec les props. Ces éléments seront intégrés au document de conception de 3 à 6 pages après validation du périmètre. Aucun écran final ni développement n'est attesté par cette charte.
+
+
+UX-01 : charte v1.1 approuvée (nom, palette, Manrope/repli Arial, thème clair), thème sombre reporté. La conformité contraste AA, le rendu et l'accessibilité restent à recetter ; les valeurs indicatives restent indicatives.
