@@ -1,0 +1,23 @@
+{
+  "name": "repairflow-quality",
+  "version": "0.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=24 <25",
+    "npm": ">=11 <12"
+  },
+  "packageManager": "npm@11.21.3",
+  "scripts": {
+    "contract:guard": "node scripts/contract-guard.mjs",
+    "contract:test": "node --test scripts/contract-guard.test.mjs",
+    "contract:lint": "redocly lint --extends spec ../docs/04-architecture/api-design/openapi-v0.19.1.yaml",
+    "contract:review": "redocly lint --extends recommended ../docs/04-architecture/api-design/openapi-v0.19.1.yaml",
+    "contract:generate": "openapi-typescript ../docs/04-architecture/api-design/openapi-v0.19.1.yaml -o ../frontend/src/shared/api/generated/openapi.ts",
+    "contract:check": "openapi-typescript ../docs/04-architecture/api-design/openapi-v0.19.1.yaml -o ../frontend/src/shared/api/generated/openapi.ts --check"
+  },
+  "devDependencies": {
+    "@redocly/cli": "2.90.0",
+    "openapi-typescript": "7.13.0",
+    "typescript": "5.9.3"
+  }
+}

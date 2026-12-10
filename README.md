@@ -103,7 +103,15 @@ Charte v2.0 approuvée : bleu/navy/cuivre, Geist, Light/Dark/System ; maquettes 
 - [PERT](docs/06-project-management/04-pert.md) · [Gantt](docs/06-project-management/05-gantt.md) · [Sprints](docs/06-project-management/06-sprints.md) · [Risques](docs/06-project-management/07-risks.md)
 - [Releases et qualité](docs/06-project-management/08-delivery-strategy.md) · [Traçabilité EF/UX](docs/06-project-management/09-traceability.md) · [Portes](docs/06-project-management/10-decisions-gates.md) · [Décisions GP](docs/06-project-management/11-gp-decisions.md)
 
-Baseline : 44 EF pilote, 2 extensions reportées ; 18 lots, 38 éléments, 188 JH + 29 réserve = 217 JH ; 24 h/semaine, sprints 2 semaines, horizon 28 sprints. O11 partiellement résolu sur planification ; O12 et modalités restantes ouvertes. Recette prototype v0.9 : [20 essais Chromium ciblés PASS](https://github.com/MOuhhaje/RepairWorkshop/actions/runs/48594646972), 24 groupes moteur ; ne clôture pas les 36 RUX ni les P0. Phase 6 documentée et validée ; phase 7 non autorisée.
+Baseline : 44 EF pilote, 2 extensions reportées ; 18 lots, 38 éléments, 188 JH + 29 réserve = 217 JH ; 24 h/semaine, sprints 2 semaines, horizon 28 sprints. O11 partiellement résolu sur planification ; O12 et modalités restantes ouvertes. Recette prototype v0.9 : [20 essais Chromium ciblés PASS](https://github.com/MOuhhaje/RepairWorkshop/actions/runs/48594646972), 24 groupes moteur ; ne clôture pas les 36 RUX ni les P0. Phase 6 documentée et validée ; phase 7.1 (plan du socle) validée, initialisation non commencée.
+
+### Phase 7 — Initialisation professionnelle (7.1 validée)
+
+- [Index et plan](docs/07-initialization/README.md) · [INIT-01–12](docs/07-initialization/01-init-decisions.md) · [Compatibilité](docs/07-initialization/02-compatibility.md)
+- [Préparation monorepo 7.2](docs/07-initialization/03-monorepo-preparation.md) · [Infrastructure](docs/07-initialization/04-infrastructure.md) · [Qualité et CI](docs/07-initialization/05-quality-ci.md)
+- [Plan et portes](docs/07-initialization/06-initialization-plan.md) · [FT-01–16](docs/07-initialization/07-foundation-tests.md) · [Sources et limites](docs/07-initialization/08-verification.md)
+
+12 INIT validées ; versions correctives conditionnelles, sept services et deux réseaux, monorepo Laravel/React séparés, TS strict, Tailwind v4 / shadcn Base UI, lockfiles et digests, CI distincte du prototype. 0/16 FT exécuté ; lot B 10 JH conservé. 7.2 : fichiers racine et dossiers réservés préparés, aucune initialisation ou installation autorisée par cette publication ; aucun code applicatif, migration, configuration exécutable ni déploiement. Les arbitrages résiduels, OpenAPI v0.19 et MPD restent intacts.
 
 ### Documents de conception (instantanés v0.2)
 - [Document de conception (Word)](docs/Document_de_conception.docx)
@@ -142,3 +150,49 @@ Phase 5.8 : [UX-01–14](docs/05-ux-ui/ux-finalization/14-ux-decisions.md) valid
 
 ## Stabilisation UX — prototype v0.9
 [Prototype autonome v0.9](https://github.com/MOuhhaje/RepairWorkshop/tree/main/docs/05-ux-ui/prototype-v0.9) · [rapport](https://github.com/MOuhhaje/RepairWorkshop/blob/main/docs/05-ux-ui/ux-finalization/17-stabilization-report.md). Corrections focus/drawer, confirmations, compte/thème, statuts, historique et jetons fictifs ; 24 groupes moteur et 37 générations HTML vérifiés hors navigateur. Suite Playwright ciblée ajoutée pour automatiser les contrôles ; pas de certification des 36 RUX. Recette ouverte, limites fonctionnelles conservées, aucune modification Laravel/React, API ou MPD.
+
+
+### Phase 7.2 — Monorepo Foundation
+
+[Organisation et fichiers racine](docs/07-initialization/09-monorepo-foundation.md) · [backend réservé](backend/README.md) · [frontend réservé](frontend/README.md) · [Docker réservé](docker/README.md). Conventions Git/EditorConfig, exclusions et exemple local Compose préparés. Les dossiers ne sont pas des projets installés. Aucune dépendance, lockfile, migration ou configuration Compose exécutable. Phase 7.3 et 7.4 non autorisées à ce stade. FT : 0/16. Les branches documentaires et de préparation restent à fusionner dans main si la publication directe est bloquée.
+
+
+### Phase 7.3 — Laravel Foundation (préparation)
+
+[Scaffold backend et procédure](docs/07-initialization/10-laravel-foundation.md). Branche de travail descendante de 7.2 ; main non fusionnée au contrôle initial. PHP 8.5 / Laravel 13.46.0, Sanctum, PHPUnit, Pint/Larastan ; configuration et tests smoke préparés. Aucun lockfile, installation, démarrage, migration, React ou module métier. FT 0/16 ; validation effective à terminer.
+
+
+### Phase 7.4 — React Foundation (préparation)
+
+[Scaffold frontend](docs/07-initialization/11-react-foundation.md). React 19.2/TS6/Vite8, Tailwind v4, registry shadcn Base UI, Redux Toolkit (store vide), Router6.30 et transport Axios même origine ; thème RepairFlow v2.0 et tests smoke préparés. Aucun module métier, installation ni lockfile. Backend intact ; installation des deux applications à la phase Docker 7.5. FT 0/16. Branche de travail descendante de 7.3, main non fusionnée au contrôle initial.
+
+
+### Phase 7.5 — Docker Infrastructure
+
+[Procédure et preuves](docs/07-initialization/12-docker-foundation.md) · [Compose](compose.yaml). Sept services, deux réseaux, cinq volumes, deux ports loopback ; jobs profil différé jusqu'au DDL. Génération locale de .env sans écrasement, bootstrap des dépendances et contrôles sans migration. 21 assertions proxy Apache sur stubs et 7 contrôles secrets locaux réussis ; Docker absent de l'environnement de préparation. Workflow QA ciblé sur branche dédiée, preuves à consulter dans Actions. Aucun lockfile publié par cette préparation ; FT 0/16 certifié, phase 7.5 reste à vérifier sur Docker réel. Aucun déploiement.
+
+
+**Résultats Docker réels :** [run complet](https://github.com/MOuhhaje/RepairWorkshop/actions/runs/48609838996) bloqué par npm audit (React Router 6.30) ; [run backend indépendant](https://github.com/MOuhhaje/RepairWorkshop/actions/runs/48610714175) réussi : lock Composer identique, 3 tests PHPUnit/4 assertions, Pint 19 fichiers, Larastan, Laravel/MySQL/Mailpit healthy, base vide (0 table). Lockfiles disponibles en artefacts, non commités ; npm refusé, INIT-R01 proposé, aucune migration ni certification FT complète. Voir [rapport](docs/07-initialization/12-docker-foundation.md).
+
+
+## INIT-R02 — révision professionnelle validée
+[Décision et architecture Next.js](docs/04-architecture/frontend-design/10-init-r02-nextjs.md) : Next 16.5.1 App Router remplace Vite et React Router applicatifs. Mentions antérieures historiques, URL métier et règles intactes ; cahier OFPPT distinct, non bloquant. Validation réelle à établir. Utiliser la branche chore/next-foundation, le port interne 3000 et les scripts Docker existants. Aucune migration ni feature métier.
+
+
+### Phase 7.6 — Quality & API Contract
+
+[Plan de qualité et contrat](docs/07-initialization/13-quality-api-contract.md). Next.js App Router ; run initial 48612825904 : 8 tests, 15 contrôles HTTP, 5 services et audits réussis, formatage à corriger. Lockfiles et digests à publier par procédure ponctuelle vérifiée. Aucun DDL ni feature métier.
+
+
+**Consolidation Next.js :** [4792e8d](https://github.com/MOuhhaje/RepairWorkshop/commit/4792e8df962a9f54061ae74e25aac88ccb94c179), [preuves Docker](https://github.com/MOuhhaje/RepairWorkshop/actions/runs/48614815524). Les trois locks sont versionnés et les cinq images de base épinglées. Tous les contrôles applicatifs du socle passent, audits sans avis signalé, cinq services healthy ; le lint OpenAPI échoue sur QA-C01 (nom accentué), contrat préservé. [Rapport 7.6](docs/07-initialization/13-quality-api-contract.md). Pas de migration, jobs différés, FT intégral non certifié.
+
+
+**Contrat API actif :** [v0.19.1](docs/04-architecture/api-design/openapi-v0.19.1.yaml), correctif QA-C01 ; [historique v0.19](docs/04-architecture/api-design/openapi.yaml) préservé. Contrôle de dérive et génération TypeScript isolée via quality/ ; aucun module métier.
+
+**Phase 7.6 clôturée pour le socle :** [contrat actif v0.19.1](docs/04-architecture/api-design/openapi-v0.19.1.yaml), [rapport QA](docs/07-initialization/13-quality-api-contract.md), [workflow contractuel réussi](https://github.com/MOuhhaje/RepairWorkshop/actions/runs/48616702374) et [recette Docker réussie](https://github.com/MOuhhaje/RepairWorkshop/actions/runs/48616702551). Deux avertissements de gouvernance suivis ; types et lock versionnés. Aucune migration ; pipeline permanent et FT intégral à venir.
+
+
+### Phase 7.7 — CI professionnelle
+[Pipeline et stratégie de release](docs/07-initialization/14-continuous-integration.md) ; [CI](.github/workflows/ci.yml) permanente en lecture seule, contrôles applicatifs/contrat, secrets, images et SBOM. Workflows ponctuels archivés ; aucune migration ni déploiement. Protection main à appliquer par le propriétaire ; preuves à consigner.
+
+**Résultat CI 7.7 :** [premier run](https://github.com/MOuhhaje/RepairWorkshop/actions/runs/48618749432) : contrôles applicatifs/contrat/secrets PASS, gate FAIL pour 11 occurrences critiques dans les images de développement. [Inventaires corrigés](https://github.com/MOuhhaje/RepairWorkshop/actions/runs/48619816090/artifacts/16440675212) : 104/104 backend, 574/574 frontend, 34/34 quality. CI-S01 bloque la fusion/release ; aucune exception automatique. Voir [rapport](docs/07-initialization/14-continuous-integration.md).

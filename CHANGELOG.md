@@ -1,5 +1,60 @@
 # Historique des modifications
 
+## Phase 7.7 — preuves CI et sécurité — 2026-12-10
+- 9dda300, run 48618749432 : contrôles applicatifs, contrat et secrets réussis, scans images exécutés, gate rouge (11 occurrences critiques, 9 CVE distinctes). CI-S01 ouverte, aucune exemption.
+- b6a49cc : correction couverture SBOM dev, run 48619816090 job Secrets réussi, 104/574/34 versions verrouillées intégralement recensées. Trois locks inchangés, aucun changement de contrat/MPD ni migration/déploiement. Protection main non appliquée.
+
+## Phase 7.7 — CI professionnelle — 2026-12-10
+- CI permanente en lecture seule, gates applicatives/contrat, scans Gitleaks/Trivy et SBOM Syft, Actions Node24 épinglées. Quatre workflows ponctuels archivés, prototype intact.
+- Stratégie release/staging/production documentée, aucune migration/déploiement. Protection main bloquée par permissions de l'intégration ; résultats CI à consigner.
+
+## Phase 7.6 — clôture qualité/contrat — 2026-12-10
+- QA-C01 résolu : v0.19.1 active, v0.19 historique identique. Redocly spec et recommended réussis, deux avertissements de gouvernance QA-C02/C03 suivis.
+- 6 tests de garde, génération TypeScript isolée et détection de dérive vérifiées ; lock/types publiés f3f1db9 et réinstallation propre réussie. Docker QA 48616702551 et contrat 48616702374 SUCCESS. Aucune migration ni règle métier modifiée. CI permanente et recette FT intégrale restantes.
+
+## QA-C01 — révision contractuelle v0.19.1 — 2026-12-10
+- Correction autorisée du nom PieceLimitée et de sa référence ; version 0.19.1 active, v0.19 intacte. Aucune modification des payloads, routes ou règles.
+- Redocly, génération TypeScript isolée, garde de delta exact et tests négatifs préparés ; publication et preuves CI à vérifier. Aucun DDL/métier.
+
+## Phase 7.6 — preuves de consolidation — 2026-12-10
+- 4792e8d : deux locks applicatifs exacts et lock qualité versionnés, cinq images de base épinglées, Prettier corrigé. Run 48614815524 : 10 groupes de checks applicatifs PASS, audits sans avis, 8 tests, 15 HTTP, 5 services healthy.
+- Redocly spec : QA-C01, nom de schéma PieceLimitée non conforme OAS ; aucune modification du contrat v0.19, correction à valider. Revue recommended et typegen restent à traiter. MPD et règles intacts, aucune migration. FT intégral non certifié.
+
+## Phase 7.6 — préparation des contrôles professionnels — 2026-12-10
+- INIT-R02 consolidé sur preuves du premier run Next : audits, tests, build, cinq services, HTTP et PDO ; seul formatage en échec. Restauration exacte des locks et gel des images préparés, publication et vérification conditionnées à la QA.
+- Redocly CLI isolé, lint de spécification et revue de gouvernance, préservation OpenAPI/MPD ; aucun DDL ni métier. Générateur TypeScript à évaluer sans dégrader TS6.
+
+## INIT-R02 — Next.js App Router — 2026-12-10
+- Révision explicite AT/FE/INIT/AG/OP : Next 16.5.1 remplace React Router et Vite applicatif ; React/TS/Redux/Axios/CG conservés. OFPPT historique, produit professionnel autonome. Store factory, App Router et proxy port 3000 ; aucune feature ou migration. Tests et audit Docker à vérifier sur le commit.
+
+## Phase 7.5 — résultats Docker QA — 2026-12-10
+- Run 48609838996 : images construites, deux lockfiles résolus, audit Composer sans avis, audit npm bloqué sur React Router 6.30 ; aucun contournement. INIT-R01 (7.18.7) proposé, non validé.
+- Run 48610714175 : réinstallation du même lock Composer sans drift, 3 tests/4 assertions, Pint 19 fichiers, Larastan et healthchecks backend/DB/Mailpit réussis ; MySQL UTC/InnoDB, zéro table. Lockfiles en artefacts, non commités. Aucun DDL, métier ni certification FT complète. Digests observés consignés, gel restant.
+
+## Phase 7.5 — Docker Infrastructure, préparation — 2026-12-10
+- Compose 7 services, 2 réseaux, 5 volumes, ports loopback, trois Dockerfiles, Apache same-origin, Vite WebSocket et scripts bootstrap/check ; profil jobs désactivé tant que DDL non autorisé. MySQL 8.4.13.1 correctif LTS candidat.
+- 21/21 contrôles Apache local avec upstreams simulés, 7/7 contrôles du générateur local .env ; aucun test Docker/HMR réel déclaré par ces preuves. Workflow QA isolé pour résolution lockfiles et tests, artefacts sans secrets, pas de publication automatique. Digests et intégration effective à vérifier.
+- Backend, OpenAPI, MPD, règles et arbitrages intacts ; aucune migration, aucune feature métier ni déploiement. FT 0/16 certifié à la publication initiale.
+
+## Phase 7.4 — préparation React Foundation — 2026-12-10
+- Scaffold React 19.2/TS6/Vite8, Tailwind v4, configuration registry shadcn Base UI, 35 tokens v2 et quatre logos, thème clair/sombre/système, page technique, store Redux vide, Router6.30, client Axios même origine ; ESLint/Prettier et cinq tests préparés.
+- Pas de génération CLI shadcn, dépendances installées, lockfile, build ou test. Résolution backend/frontend reportée à Docker phase 7.5. Backend, MPD, OpenAPI, workflow prototype et décisions préservés ; aucun module métier. FT 0/16.
+
+## Phase 7.3 — préparation Laravel Foundation — 2026-12-10
+- Scaffold sélectif Laravel v13.11.0, manifeste PHP 8.5 / Laravel 13.46.0 et dépendances minimales, configuration, contrôles qualité et trois tests smoke préparés. Pas de migrations par défaut, modèle User, UI ni setup automatique.
+- Environnement PHP 8.4.24, sans Composer/Docker ; résolution réelle, composer.lock, audit, tests et FT restent non exécutés. Aucun changement MPD/OpenAPI, React ou règles métier. Branche de travail uniquement.
+
+## Phase 7.2 — préparation du monorepo — 2026-12-10
+
+- Conventions professionnelles, règles d'exclusion, normalisation texte, exemple d'interpolation Compose local sans secrets, dossiers backend/frontend/docker réservés par README ; aucun framework initialisé.
+- Phase 7.2 préparée sur base INIT e95abf2 ; aucune modification OpenAPI/MPD, GP, CG, AT ou workflow prototype. Fusion main bloquée lors de la préparation ; branche conservée sans force. FT 0/16 ; phases 7.3/7.4 non démarrées.
+
+## Phase 7.1 — validation documentaire du socle INIT-01–12 — 2026-12-10
+
+- 12 INIT explicitement validées ; branches AT/CG conservées, versions correctives proposées sous réserve de sécurité/compatibilité réelle, Docker Compose sept services/deux réseaux, monorepo séparé Laravel/React, TS strict sans baseUrl, Tailwind v4/shadcn Base UI, lockfiles et images à verrouiller.
+- Documentation compatibilité, préconditions, monorepo 7.2, infrastructure, qualité/CI, plan lot B 10 JH et 16 FT publiés ; 0 FT exécuté. Workflow prototype conservé séparément, aucun test de socle réussi déclaré.
+- Aucun changement de règles métier, OpenAPI v0.19, MPD, architecture v0.20 + CG ou GP. Aucune initialisation Laravel/React, installation, migration, configuration exécutable, lockfile, conteneur ni déploiement. 7.2 préparée, arbitrages résiduels maintenus.
+
 ## Phase 6 — baseline professionnelle GP-01–14 — 2026-12-10
 
 - 14 GP explicitement validées ; 44 EF au pilote (41 M + 3 S), 2 Could reportées ; un développeur, 24 h productives/semaine, sprint 2 semaines, réserve 15 %. Produit professionnel distinct du mini-projet simplifié.

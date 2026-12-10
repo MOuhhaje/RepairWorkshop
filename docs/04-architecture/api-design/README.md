@@ -17,3 +17,6 @@ Complément API-E93 validé en phase 4.6 : [conception frontend](../frontend-des
 
 ## Consolidation v0.19 — TR-01–16 / D44-A–F
 [Conception transactionnelle](../transaction-design/README.md) : 25 TX, READ COMMITTED et verrous explicites, clés d'intention, outbox, réconciliation, révocation génération. 48h par défaut, lot UTC, expiration/libération et relance chaque minute. Seuls compléments API : E30, E39, E48, E49, E54, E64, E68, E69, E70, E72 avec Idempotency-Key et E94. Autres arbitrages ouverts. Aucun code/test.
+
+## QA-C01 — révision contractuelle active v0.19.1
+[OpenAPI actif](openapi-v0.19.1.yaml) ; [v0.19 historique inchangé](openapi.yaml). Renommage PieceLimitée → PieceLimitee, unique $ref et info.version uniquement. Aucun changement des payloads, URL, statuts, règles, sécurité ou MPD. Voir [preuve et procédure qualité](../../07-initialization/13-quality-api-contract.md).

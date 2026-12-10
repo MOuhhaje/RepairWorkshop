@@ -17,3 +17,7 @@ Explicitement validées le 10 décembre 2026 ; capacité 24 h productives/semain
 | GP-13 | Transférer limites UX au backlog ; recette sur application réelle | UX/OP-03 | Aucun P0/RUX clôturé automatiquement | Validé |
 | GP-14 | Conserver technologies validées sauf révision explicite | AT/FE/CG | Router 6.30, thunks ; RTK Query/v7 non validés | Validé |
 Les modalités GP-04–11 restent à définir ; GP-13 n’équivaut pas à une clôture UX ; GP-14 n’autorise aucune migration de stack. Les 14 décisions sont des compléments de pilotage distincts des 179 métier/techniques, 10 PT, 14 UX et 8 CG (révisions comprises). Pas de clôture générale O11/O12 ni de droit de commencer Laravel/React.
+
+
+## INIT-R02 — révision professionnelle validée
+[Décision et architecture Next.js](../04-architecture/frontend-design/10-init-r02-nextjs.md) : Next 16.5.1 App Router remplace Vite et React Router applicatifs. Mentions antérieures correspondantes historiques ; URL métier et règles intactes. Cahier OFPPT distinct, non bloquant pour le produit. Validation réelle à établir.

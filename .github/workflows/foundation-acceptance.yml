@@ -1,0 +1,100 @@
+name: Foundation acceptance FT
+on:
+  push:
+    branches: ['chore/next-foundation']
+    paths:
+      - '.github/workflows/foundation-acceptance.yml'
+      - 'quality/acceptance/**'
+      - 'compose.yaml'
+      - 'docker/**'
+      - 'backend/**'
+      - 'frontend/**'
+      - '.env.example'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: foundation-acceptance-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      COMPOSE_PROJECT_NAME: repairflow-ft-${{ github.run_id }}-${{ github.run_attempt }}
+      MYSQL_DATABASE: repairflow_test
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Create isolated disposable workspace
+        run: |
+          mkdir -p "$RUNNER_TEMP/ft-copy" "$RUNNER_TEMP/ft-evidence"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/ft-copy"
+          git rev-parse HEAD > "$RUNNER_TEMP/ft-evidence/commit.txt"
+          cd "$RUNNER_TEMP/ft-copy"
+          sha256sum backend/composer.lock frontend/package-lock.json quality/package-lock.json > "$RUNNER_TEMP/ft-evidence/locks.sha256"
+          python3 docker/scripts/pin-foundation-images.py
+          sh docker/scripts/init-env.sh
+          docker compose config --quiet
+          sh docker/scripts/bootstrap.sh
+      - name: Run foundation checks in the copy
+        id: foundation
+        run: |
+          cd "$RUNNER_TEMP/ft-copy"
+          set -o pipefail
+          sh docker/scripts/check-foundation.sh | tee "$RUNNER_TEMP/ft-evidence/foundation-checks.txt"
+      - name: Check Next build output and absence of fixture secrets in public assets
+        if: steps.foundation.outcome == 'success'
+        run: |
+          cd "$RUNNER_TEMP/ft-copy"
+          python3 quality/acceptance/build-check.py
+      - name: Install browser QA environment
+        if: steps.foundation.outcome == 'success'
+        run: |
+          python3 -m venv "$RUNNER_TEMP/ft-browser"
+          "$RUNNER_TEMP/ft-browser/bin/pip" install playwright==1.51.0
+          "$RUNNER_TEMP/ft-browser/bin/python" -m playwright install --with-deps chromium
+      - name: Browser theme, keyboard, reload and actual HMR (FT-08/10)
+        if: steps.foundation.outcome == 'success'
+        run: |
+          cd "$RUNNER_TEMP/ft-copy"
+          "$RUNNER_TEMP/ft-browser/bin/python" quality/acceptance/browser-check.py "$RUNNER_TEMP/ft-evidence"
+      - name: Browser failure diagnostics
+        if: failure() && steps.foundation.outcome == 'success'
+        run: |
+          cd "$RUNNER_TEMP/ft-copy"
+          docker compose logs --no-color --tail=100 frontend gateway
+      - name: Database isolation and restart (FT-11, no DDL)
+        if: always() && steps.foundation.outcome == 'success'
+        run: |
+          cd "$RUNNER_TEMP/ft-copy"
+          python3 quality/acceptance/infra-check.py db "$RUNNER_TEMP/ft-evidence"
+      - name: Laravel SMTP and Mailpit reception (FT-12 subset)
+        if: always() && steps.foundation.outcome == 'success'
+        run: |
+          cd "$RUNNER_TEMP/ft-copy"
+          python3 quality/acceptance/infra-check.py smtp "$RUNNER_TEMP/ft-evidence"
+      - name: Approved FT-DDL-01 isolated MySQL and jobs acceptance
+        if: always() && steps.foundation.outcome == 'success'
+        run: |
+          cd "$RUNNER_TEMP/ft-copy"
+          python3 quality/acceptance/technical-ddl.py "$RUNNER_TEMP/ft-evidence"
+      - name: Protect repository and locked dependencies
+        if: always()
+        run: |
+          test -d "$RUNNER_TEMP/ft-evidence"
+          (cd "$RUNNER_TEMP/ft-copy" && sha256sum -c "$RUNNER_TEMP/ft-evidence/locks.sha256")
+          git diff --exit-code HEAD --
+      - name: Publish nonsecret evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: repairflow-foundation-acceptance
+          path: ${{ runner.temp }}/ft-evidence/
+          retention-days: 14
+      - name: Stop disposable services
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP/ft-copy"
+          docker compose --profile jobs down --remove-orphans

@@ -1,6 +1,6 @@
 # Organisation Git — RepairWorkshop
 
-Cette convention de travail est validée dans son principe par OP-09/10 (v0.20) pour le mini-projet OFPPT. Le référentiel métier et les exigences validées restent dans docs/02-requirements ; les modèles UML dans docs/03-uml.
+Cette convention de travail est validée dans son principe par OP-09/10 (v0.20) pour le produit professionnel RepairWorkshop (GP-12). Les contraintes OFPPT restent des sources historiques du projet académique distinct. Le référentiel métier et les exigences validées restent dans docs/02-requirements ; les modèles UML dans docs/03-uml.
 
 ## Branches
 
@@ -26,7 +26,7 @@ Exemples :
 - `fix(stock): prevent negative inventory`
 - `test(quotes): cover approval rule`
 
-Conserver des commits atomiques et lisibles, répartis sur toute la période. Le cahier des charges exige au moins 20 commits ; ne pas créer de commits artificiels pour atteindre ce seuil. Chaque membre doit pouvoir expliquer ses contributions.
+Conserver des commits atomiques et lisibles, répartis sur toute la période. Le seuil académique historique de 20 commits ne constitue pas un objectif artificiel du produit professionnel. Chaque contribution doit rester explicable et traçable.
 
 ## Tâches et revues
 
@@ -49,3 +49,13 @@ git push -u origin feature/nom-de-la-tache
 ```
 
 Ouvrir ensuite une pull request vers main sur GitHub. Si une règle de protection est activée, respecter ses exigences.
+
+## Monorepo — phase 7.2
+
+- Deux applications indépendantes : backend/ et frontend/ ; aucun package.json ou composer.json racine. Ne jamais initialiser un dépôt Git imbriqué.
+- Les README de préparation présents dans les deux dossiers rendent ceux-ci non vides. Lors des phases 7.3/7.4 autorisées, générer dans un répertoire temporaire isolé avec les runtimes vérifiés ; inspecter le résultat, retirer tout .git imbriqué et transférer les fichiers explicitement, sans remplacer la documentation de préparation. Aucun install script ou migration automatique non contrôlé.
+- Les lockfiles applicatifs futurs sont versionnés ; pas de contournement des contraintes de versions. Ne pas commiter .env, auth.json, tokens npm, clés, dumps ou données réelles ; une configuration npm versionnée doit être sans credentials. Les règles d'exclusion ne remplacent pas le scan de secrets.
+- Le root .env.example est exclusivement un exemple d'interpolation Compose. backend/.env.example et frontend/.env.example seront définis à leurs phases propres. Tout VITE_* est public ; API relative même origine, aucune clé ou session dans le bundle. Aucun fichier local .env à créer avant besoin autorisé.
+- Avant fusion : vérifier diff, SHA, contrôles pertinents et préserver OpenAPI/MPD. Si publication bloquée, conserver la branche et signaler le blocage ; aucun force-push ni contournement.
+
+Voir [organisation 7.2](docs/07-initialization/09-monorepo-foundation.md). Les phases 7.3/7.4 nécessitent une autorisation distincte.
