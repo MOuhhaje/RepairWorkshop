@@ -1,0 +1,67 @@
+name: CI-S01 image candidate experiment
+on:
+  push:
+    branches: ['experiment/docker-security-hardening']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: image-candidate-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Resolve official candidate tags to immutable registry digests
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/candidate-evidence"
+          sha256sum backend/composer.lock frontend/package-lock.json quality/package-lock.json > "$RUNNER_TEMP/candidate-evidence/locks.sha256"
+          git rev-parse HEAD > "$RUNNER_TEMP/candidate-evidence/commit.txt"
+          sh docker/scripts/init-env.sh
+          resolve() {
+            local var="$1" tag="$2" digest
+            digest="$(docker buildx imagetools inspect "$tag" | awk '$1 == "Digest:" {print $2; exit}')"
+            [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
+            docker buildx imagetools inspect "$tag@$digest" >/dev/null
+            printf '%s=%s@%s\n' "$var" "$tag" "$digest" | tee -a "$GITHUB_ENV" "$RUNNER_TEMP/candidate-evidence/candidate-images.env"
+          }
+          resolve PHP_IMAGE php:8.5.13-apache-trixie
+          resolve NODE_IMAGE node:24.23.0-trixie-slim
+          resolve MYSQL_IMAGE mysql:8.4.13.1
+      - name: Build and install with locked dependencies
+        run: |
+          docker compose config --quiet
+          sh docker/scripts/bootstrap.sh
+      - name: Backend, frontend and integration
+        id: integration
+        run: sh docker/scripts/check-foundation.sh
+      - name: Install verified scanners
+        if: steps.integration.outcome == 'success'
+        run: |
+          sh quality/ci/install-scanners.sh "$RUNNER_TEMP/scanners"
+          echo "$RUNNER_TEMP/scanners" >> "$GITHUB_PATH"
+      - name: Scan exact running images and generate SBOMs
+        if: steps.integration.outcome == 'success'
+        run: sh quality/ci/scan-images.sh "$RUNNER_TEMP/candidate-evidence"
+      - name: Verify tracked files and lock integrity
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/candidate-evidence"
+          sha256sum -c "$RUNNER_TEMP/candidate-evidence/locks.sha256"
+          git diff --exit-code HEAD --
+      - name: Upload candidate evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: repairflow-ci-s01-candidate-evidence
+          path: ${{ runner.temp }}/candidate-evidence/
+          retention-days: 14
+      - name: Stop disposable services
+        if: always()
+        run: docker compose down --remove-orphans
